@@ -15,6 +15,7 @@ let package = Package(
             "DocumentFile",
             "FileEncoding",
             "FolderFind",
+            "GitClient",
             "Invisible",
             "LineDiff",
             "LineEnding",
@@ -47,6 +48,9 @@ let package = Package(
         
         .target(name: "FolderFind", dependencies: ["DocumentFile", "FileEncoding", "LineEnding", "StringUtils", "TextFind"]),
         .testTarget(name: "FolderFindTests", dependencies: ["FolderFind"]),
+        
+        .target(name: "GitClient", dependencies: ["FileEncoding", "LineDiff"]),
+        .testTarget(name: "GitClientTests", dependencies: ["GitClient", "LineDiff"]),
         
         .target(name: "Invisible"),
         

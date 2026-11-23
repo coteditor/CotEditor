@@ -123,6 +123,13 @@
         "identifier" : "LineDiffTests",
         "name" : "LineDiffTests"
       }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:",
+        "identifier" : "GitClientTests",
+        "name" : "GitClientTests"
+      }
     }
   ],
   "version" : 1
