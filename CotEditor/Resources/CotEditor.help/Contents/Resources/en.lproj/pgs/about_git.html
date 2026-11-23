@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="keywords" content="Git, repository, commit, change, version control, source control, sandbox">
+	<link rel="stylesheet" href="../../Shared/sty/standard.css">
+	<script defer src="../../Shared/js/toc.js"></script>
+
+	<title>Work with Git repositories in CotEditor on Mac</title>
+</head>
+
+<body>
+
+<h1>Work with Git repositories in CotEditor on Mac</h1>
+
+<p>When a document or folder you open in CotEditor is in a Git repository, you can see what you changed since the last commit. CotEditor marks the changed lines in the editor and the changed files in the file browser. CotEditor only reads repositories and never changes them.</p>
+
+
+<section>
+<h2>Set up Git integration</h2>
+
+<h3>Set the Git to use</h3>
+
+<p>CotEditor uses only the Git included in Xcode or Command Line Tools. If neither is installed on your Mac, run the following command in Terminal to install Command Line Tools:</p>
+
+<pre class="shell"><code>xcode-select --install</code></pre>
+
+<p>If more than one Git is installed on your Mac, choose CotEditor &gt; Settings, click Integration, click the Git pop-up menu, then choose the one to use.</p>
+
+
+<h3>Allow CotEditor to read your repositories</h3>
+
+<p>Because CotEditor is sandboxed, it reads repositories only in the folders you allow. A repository you open as a <a href="howto_open_folder.html">folder document</a> is readable as it is. To see the changes in documents you open individually, first add a folder that contains your repositories in Integration settings.</p>
+
+<p>To specify the folders in which CotEditor can read repositories, do the following:</p>
+
+<ol>
+	<li><p>In CotEditor on your Mac, choose CotEditor &gt; Settings, then click Integration.</p></li>
+	<li><p>Click the Add (+) button below the “Folders to read repositories in” list, choose a folder, then click Add.</p></li>
+</ol>
+
+<p><em class="tip">Tip:</em> Add a folder where you keep your repositories together, such as the Developer folder in your home folder, so that CotEditor can read all the repositories in it.</p>
+
+
+<h3>Specify your global ignore file</h3>
+
+<p>If you use a global ignore file, such as <code>~/.config/git/ignore</code> or <code>.gitignore_global</code>, specify it in CotEditor as well so that the file browser reflects it.</p>
+
+<ol>
+	<li><p>In CotEditor on your Mac, choose CotEditor &gt; Settings, then click Integration.</p></li>
+	<li><p>Click Select next to “Global ignore file,” then choose the file.</p></li>
+</ol>
+
+<p>If your home folder is in the “Folders to read repositories in” list, you don’t need to specify the file, because CotEditor finds it automatically.</p>
+</section>
+
+
+<section>
+<h2>View changes in a document</h2>
+
+<p>When you open a document in a Git repository, CotEditor marks the lines you changed since the last commit in the line number view:</p>
+
+<ul>
+	<li><p><em>Added or modified lines:</em> A bar appears beside the lines.</p></li>
+	<li><p><em>Removed lines:</em> A dot appears where the lines were.</p></li>
+</ul>
+
+<p>Unstaged changes are marked lighter than staged changes. The marks are updated when you edit the document, and when you return to CotEditor after changing the repository in another app.</p>
+
+<p>To show or hide the marks, choose CotEditor &gt; Settings, click Window, then select or deselect “Git changes.” The marks appear only when line numbers are shown.</p>
+</section>
+
+
+<section>
+<h2>Go to the next or previous change</h2>
+
+<p>In a document in a Git repository, do one of the following:</p>
+
+<ul>
+	<li><p><em>Go to the next change:</em> Choose Find &gt; Jump to Next Git Change, or press <kbd>Control</kbd>-<kbd>\</kbd>.</p></li>
+	<li><p><em>Go to the previous change:</em> Choose Find &gt; Jump to Previous Git Change, or press <kbd>Control</kbd>-<kbd>Shift</kbd>-<kbd>\</kbd>.</p></li>
+</ul>
+</section>
+
+
+<section>
+<h2>View the status of files in a folder</h2>
+
+<p>When you <a href="howto_open_folder.html">open a folder</a> in a Git repository, the file browser marks the items that have changes since the last commit:</p>
+
+<table>
+	<thead>
+		<tr><th>Mark</th><th>Status</th></tr>
+	</thead>
+	
+	<tbody>
+		<tr><th>M</th><td>Modified</td></tr>
+		<tr><th>A</th><td>Added as a new file to commit</td></tr>
+		<tr><th>R</th><td>Renamed</td></tr>
+		<tr><th>?</th><td>Untracked</td></tr>
+		<tr><th>C</th><td>Conflicted</td></tr>
+	</tbody>
+</table>
+
+<p>To show only the items with marks, click <object type="image/svg+xml" class="symbol" data="../../Shared/gfx/plusminus.circle.svg">the Git changes button</object> in the filter field at the bottom of the file browser.</p>
+
+<p>The status isn’t shown for repositories in the subfolders of the folder you open. To see their status, open each repository as a folder document.</p>
+</section>
+
+
+<section>
+<h2>If the changes don’t appear</h2>
+
+<ul>
+	<li><p>Check that Integration settings shows the Git to use. If “Git was not found” appears, install Xcode or Command Line Tools.</p></li>
+	<li><p>Check that the folder that contains the repository is in the “Folders to read repositories in” list in Integration settings, or open the repository as a folder document.</p></li>
+	<li><p>Check that “Git changes” is selected in Window settings and that line numbers are shown.</p></li>
+	<li><p>Documents that aren’t included in the last commit, such as new files, have no marks in the line number view.</p></li>
+	<li><p>Documents that Git converts on checkout, such as files managed by Git LFS, have no marks in the line number view.</p></li>
+</ul>
+</section>
+
+
+<section id="cf">
+<h2>See also</h2>
+<ul>
+	<li><a href="settings_window.html">Change Window settings in CotEditor on Mac</a></li>
+	<li><a href="settings_integration.html">Change Integration settings in CotEditor on Mac</a></li>
+	<li><a href="howto_open_folder.html">Open folders in CotEditor on Mac</a></li>
+</ul>
+</section>
+
+</body>
+</html>

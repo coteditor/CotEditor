@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="keywords" content="Git, リポジトリ, コミット, 変更, バージョン管理, ソース管理, サンドボックス">
+	<link rel="stylesheet" href="../../Shared/sty/standard.css">
+	<script defer src="../../Shared/js/toc.js"></script>
+
+	<title>MacのCotEditorでGitリポジトリと連携する</title>
+</head>
+
+<body>
+
+<h1>MacのCotEditorでGitリポジトリと連携する</h1>
+
+<p>CotEditorで開いた書類やフォルダがGitリポジトリの中にある場合は、最後のコミットから変更した箇所を確認できます。変更した行はエディタに、変更のあるファイルはファイルブラウザにマークが付きます。CotEditorはリポジトリを読み取るだけで、変更することはありません。</p>
+
+
+<section>
+<h2>Gitとの連携を設定する</h2>
+
+<h3>使用するGitを設定する</h3>
+
+<p>CotEditorは、XcodeまたはCommand Line Toolsに含まれるGitだけを使用します。どちらもMacにインストールされていない場合は、ターミナルで以下のコマンドを実行してCommand Line Toolsをインストールします:</p>
+
+<pre class="shell"><code>xcode-select --install</code></pre>
+
+<p>複数のGitがMacにインストールされている場合は、「CotEditor」＞「設定」と選択し、「連携」をクリックしてから、「Git」ポップアップメニューをクリックし、使用するものを選択します。</p>
+
+
+<h3>リポジトリの読み取りを許可する</h3>
+
+<p>CotEditorはサンドボックス化されているため、読み取りを許可したフォルダにあるリポジトリだけを読み取ります。リポジトリを<a href="howto_open_folder.html">フォルダ書類</a>として開いた場合は、そのまま読み取れます。個別に開いた書類の変更箇所を表示するには、リポジトリのあるフォルダをあらかじめ「連携」設定に追加しておきます。</p>
+
+<p>リポジトリの読み取りを許可するフォルダを指定するには、以下のようにします:</p>
+
+<ol>
+	<li><p>MacのCotEditorで「CotEditor」＞「設定」と選択してから、「連携」をクリックします。</p></li>
+	<li><p>「リポジトリを読み取るフォルダ」リストの下にある「追加」（+）ボタンをクリックし、フォルダを選択してから、「追加」をクリックします。</p></li>
+</ol>
+
+<p><em class="tip">ヒント:</em> ホームフォルダの「Developer」フォルダのように、リポジトリをまとめて置いているフォルダを追加しておくと、その中のすべてのリポジトリを読み取れます。</p>
+
+
+<h3>グローバルなignoreファイルを指定する</h3>
+
+<p><code>~/.config/git/ignore</code>や<code>.gitignore_global</code>などのグローバルなignoreファイルを使っている場合は、そのファイルをCotEditorにも指定しておくと、ファイルブラウザにその設定が反映されます。</p>
+
+<ol>
+	<li><p>MacのCotEditorで「CotEditor」＞「設定」と選択してから、「連携」をクリックします。</p></li>
+	<li><p>「グローバルなignoreファイル」の横にある「選択」をクリックしてから、ファイルを選択します。</p></li>
+</ol>
+
+<p>「リポジトリを読み取るフォルダ」リストにホームフォルダが含まれている場合は、CotEditorが自動で見つけるので指定する必要はありません。</p>
+</section>
+
+
+<section>
+<h2>書類の変更箇所を表示する</h2>
+
+<p>Gitリポジトリにある書類を開くと、最後のコミットから変更した行に、行番号ビューでマークが付きます:</p>
+
+<ul>
+	<li><p><em>追加または変更した行:</em> 行の横にバーが表示されます。</p></li>
+	<li><p><em>削除した行:</em> 行があった位置に点が表示されます。</p></li>
+</ul>
+
+<p>ステージされていない変更は、ステージ済みの変更よりも薄く表示されます。マークは、書類を編集したときと、ほかのアプリでリポジトリを変更してからCotEditorに戻ったときに更新されます。</p>
+
+<p>マークを表示するかどうかを変更するには、「CotEditor」＞「設定」と選択し、「ウインドウ」をクリックしてから、「Gitの変更箇所」をオンまたはオフにします。マークは、行番号を表示しているときだけ表示されます。</p>
+</section>
+
+
+<section>
+<h2>次または前の変更箇所に移動する</h2>
+
+<p>Gitリポジトリにある書類で、以下のいずれかの操作を行います:</p>
+
+<ul>
+	<li><p><em>次の変更箇所に移動する:</em> 「検索」＞「次のGitの変更箇所へジャンプ」と選択するか、<kbd>Control</kbd>+<kbd>\</kbd>を押します。</p></li>
+	<li><p><em>前の変更箇所に移動する:</em> 「検索」＞「前のGitの変更箇所へジャンプ」と選択するか、<kbd>Control</kbd>+<kbd>Shift</kbd>+<kbd>\</kbd>を押します。</p></li>
+</ul>
+</section>
+
+
+<section>
+<h2>フォルダ内のファイルの状態を表示する</h2>
+
+<p>Gitリポジトリにある<a href="howto_open_folder.html">フォルダを開く</a>と、最後のコミットから変更のある項目に、ファイルブラウザでマークが付きます:</p>
+
+<table>
+	<thead>
+		<tr><th>マーク</th><th>状態</th></tr>
+	</thead>
+	
+	<tbody>
+		<tr><th>M</th><td>変更あり</td></tr>
+		<tr><th>A</th><td>コミットする新規ファイルとして追加済み</td></tr>
+		<tr><th>R</th><td>名前変更</td></tr>
+		<tr><th>?</th><td>未追跡</td></tr>
+		<tr><th>C</th><td>競合</td></tr>
+	</tbody>
+</table>
+
+<p>マークの付いた項目だけを表示するには、ファイルブラウザ下部のフィルタフィールドにある<object type="image/svg+xml" class="symbol" data="../../Shared/gfx/plusminus.circle.svg">Gitの変更ボタン</object>をクリックします。</p>
+
+<p>開いたフォルダのサブフォルダにあるリポジトリの状態は表示されません。状態を表示するには、そのリポジトリをフォルダ書類として開きます。</p>
+</section>
+
+
+<section>
+<h2>変更箇所が表示されない場合</h2>
+
+<ul>
+	<li><p>「連携」設定に使用するGitが表示されていることを確認してください。「Gitが見つかりません」と表示される場合は、XcodeまたはCommand Line Toolsをインストールしてください。</p></li>
+	<li><p>リポジトリのあるフォルダが「連携」設定の「リポジトリを読み取るフォルダ」リストにあることを確認するか、リポジトリをフォルダ書類として開いてください。</p></li>
+	<li><p>「ウインドウ」設定の「Gitの変更箇所」が選択されていて、行番号が表示されていることを確認してください。</p></li>
+	<li><p>新規ファイルなど、最後のコミットに含まれていない書類には、行番号ビューのマークは表示されません。</p></li>
+	<li><p>Git LFSで管理しているファイルなど、チェックアウト時にGitが内容を変換する書類には、行番号ビューのマークは表示されません。</p></li>
+</ul>
+</section>
+
+
+<section id="cf">
+<h2>関連項目</h2>
+<ul>
+	<li><a href="settings_window.html">MacのCotEditorで「ウインドウ」設定を変更する</a></li>
+	<li><a href="settings_integration.html">MacのCotEditorで「連携」設定を変更する</a></li>
+	<li><a href="howto_open_folder.html">MacのCotEditorでフォルダを開く</a></li>
+</ul>
+</section>
+
+</body>
+</html>
