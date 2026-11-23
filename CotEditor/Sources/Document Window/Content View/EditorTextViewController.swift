@@ -235,6 +235,12 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
                     textView.applyMode(setting)
                 }
             },
+            Task { [scrollView, document] in
+                for await changes in Observations({ document.gitChangeScanner.changes }) {
+                    (scrollView.verticalRulerView as? LineNumberView)?.lineChanges = changes
+                    (scrollView.horizontalRulerView as? LineNumberView)?.lineChanges = changes
+                }
+            },
         ]
     }
     
