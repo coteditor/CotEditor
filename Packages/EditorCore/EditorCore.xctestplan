@@ -116,6 +116,13 @@
         "identifier" : "RMateTests",
         "name" : "RMateTests"
       }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:",
+        "identifier" : "LineDiffTests",
+        "name" : "LineDiffTests"
+      }
     }
   ],
   "version" : 1

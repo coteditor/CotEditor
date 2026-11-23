@@ -16,6 +16,7 @@ let package = Package(
             "FileEncoding",
             "FolderFind",
             "Invisible",
+            "LineDiff",
             "LineEnding",
             "LineSort",
             "RMate",
@@ -48,6 +49,9 @@ let package = Package(
         .testTarget(name: "FolderFindTests", dependencies: ["FolderFind"]),
         
         .target(name: "Invisible"),
+        
+        .target(name: "LineDiff", dependencies: ["StringUtils"]),
+        .testTarget(name: "LineDiffTests", dependencies: ["LineDiff"]),
         
         .target(name: "LineEnding", dependencies: ["StringUtils", "ValueRange"]),
         .testTarget(name: "LineEndingTests", dependencies: ["LineEnding", "StringUtils"]),
