@@ -86,7 +86,8 @@ extension NSTextView: EditorCounter.Source { }
     let syntaxController: SyntaxController
     let lineEndingScanner: LineEndingScanner
     let counter: EditorCounter
-    private(set) var fileEncoding: FileEncoding
+    let gitChangeScanner: GitChangeScanner
+    private(set) var fileEncoding: FileEncoding  { didSet { self.gitChangeScanner.invalidate() } }
     private(set) var lineEnding: LineEnding  { didSet { self.lineEndingScanner.baseLineEnding = lineEnding } }
     private(set) var syntaxName: String
     private(set) var mode: Mode
@@ -133,10 +134,16 @@ extension NSTextView: EditorCounter.Source { }
         self.syntaxController = SyntaxController(textStorage: self.textStorage, syntax: Syntax.none, name: SyntaxName.none)
         self.lineEndingScanner = LineEndingScanner(textStorage: self.textStorage, lineEnding: lineEnding)
         self.counter = EditorCounter(lineRangeCalculator: self.lineEndingScanner)
+        self.gitChangeScanner = GitChangeScanner(textStorage: self.textStorage)
         
         super.init()
         
         self.counter.source = { [weak self] in self?.textView }
+        self.gitChangeScanner.source = { [weak self] in
+            guard let self, let fileURL = self.fileURL else { return nil }
+            
+            return (fileURL, self.fileEncoding.encoding)
+        }
         
         self.defaultObservers = [
             UserDefaults.standard.publisher(for: .autoLinkDetection, initial: true)
@@ -249,6 +256,7 @@ extension NSTextView: EditorCounter.Source { }
         didSet {
             Task { @MainActor in
                 self.synchronizeFileType()
+                self.gitChangeScanner.invalidate()
                 NotificationCenter.default.post(NSDocument.DidChangeFileURLMessage(), subject: self)
             }
         }
@@ -697,6 +705,7 @@ extension NSTextView: EditorCounter.Source { }
         self.textStorageObserver?.cancel()
         self.defaultObservers.removeAll()
         self.counter.cancel()
+        self.gitChangeScanner.cancel()
         self.syntaxController.cancel()
         self.urlDetector?.cancel()
         self.lineEndingScanner.cancel()
