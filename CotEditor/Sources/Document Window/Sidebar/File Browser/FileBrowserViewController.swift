@@ -41,8 +41,10 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
     @ViewLoading private(set) var outlineView: NSOutlineView
     @ViewLoading private var bottomSeparator: NSView
     @ViewLoading private var messageField: NSTextField
-    @ViewLoading private var filterField: NSSearchField
+    @ViewLoading private var filterField: FilterSearchField
     @ViewLoading private var filterProgressIndicator: NSProgressIndicator
+    @ViewLoading private var gitFilterButton: NSButton
+    @ViewLoading private var gitFilterButtonWidthConstraint: NSLayoutConstraint
     
     private var showsHiddenFiles: Bool
     private var expandedItems: [Any]?
@@ -149,17 +151,38 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         filterProgressIndicator.setAccessibilityLabel(String(localized: "Searching in folder…", table: "Document"))
         filterProgressIndicator.translatesAutoresizingMaskIntoConstraints = false
         
-        filterField.addSubview(filterProgressIndicator)
-        NSLayoutConstraint.activate([
-            filterProgressIndicator.centerYAnchor.constraint(equalTo: filterField.centerYAnchor),
-            filterProgressIndicator.trailingAnchor.constraint(equalTo: filterField.trailingAnchor, constant: -24),
-            filterProgressIndicator.heightAnchor.constraint(equalTo: filterField.heightAnchor, multiplier: 0.6),
-        ])
+        let gitFilterLabel = String(localized: "Show only files with Git changes", table: "Document", comment: "tooltip")
+        let gitFilterButton = NSButton()
+        gitFilterButton.setButtonType(.toggle)
+        gitFilterButton.image = NSImage(systemSymbolName: "plusminus.circle", accessibilityDescription: nil)
+        gitFilterButton.alternateImage = NSImage(systemSymbolName: "plusminus.circle.fill", accessibilityDescription: nil)?
+            .tinted(with: .controlAccentColor)
+        gitFilterButton.isBordered = false
+        gitFilterButton.contentTintColor = .secondaryLabelColor
+        gitFilterButton.target = self
+        gitFilterButton.action = #selector(gitFilterDidChange)
+        gitFilterButton.toolTip = gitFilterLabel
+        gitFilterButton.setAccessibilityLabel(gitFilterLabel)
+        gitFilterButton.isHidden = true
+        gitFilterButton.translatesAutoresizingMaskIntoConstraints = false
+        let gitFilterButtonWidthConstraint = gitFilterButton.widthAnchor.constraint(equalToConstant: 0)
         
         let footerView = NSStackView(views: [addButton, filterField])
         footerView.setHuggingPriority(.required, for: .vertical)
         footerView.edgeInsets = NSEdgeInsets(top: 6, left: 7, bottom: 6, right: 7)
         footerView.alignment = .centerY
+        
+        filterField.addSubview(filterProgressIndicator)
+        footerView.addSubview(gitFilterButton)
+        NSLayoutConstraint.activate([
+            filterProgressIndicator.centerYAnchor.constraint(equalTo: filterField.centerYAnchor),
+            filterProgressIndicator.trailingAnchor.constraint(equalTo: gitFilterButton.leadingAnchor, constant: -20),
+            filterProgressIndicator.heightAnchor.constraint(equalTo: filterField.heightAnchor, multiplier: 0.6),
+            gitFilterButton.centerYAnchor.constraint(equalTo: filterField.centerYAnchor),
+            gitFilterButton.trailingAnchor.constraint(equalTo: filterField.trailingAnchor, constant: -4),
+            gitFilterButtonWidthConstraint,
+        ])
+        
         let footerContainer = NSGlassEffectContainerView()
         footerContainer.contentView = footerView
         
@@ -174,6 +197,8 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         self.messageField = messageField
         self.filterField = filterField
         self.filterProgressIndicator = filterProgressIndicator
+        self.gitFilterButton = gitFilterButton
+        self.gitFilterButtonWidthConstraint = gitFilterButtonWidthConstraint
     }
     
     
@@ -266,7 +291,7 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         self.gitStatusObserver?.cancel()
         self.gitStatusObserver = Task { [weak self, scanner = self.document.gitStatusScanner] in
             for await _ in Observations({ scanner.workingTreeStatus }) {
-                self?.updateGitMarks()
+                self?.invalidateGitStatus()
             }
         }
         
@@ -683,6 +708,13 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
     }
     
     
+    @objc private func gitFilterDidChange(_ sender: NSButton) {
+        
+        self.needsFilterExpansion = true
+        self.invalidateFilter()
+    }
+    
+    
     // MARK: Private Methods
     
     /// The text in the filter field.
@@ -692,19 +724,40 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
     }
     
     
-    /// Whether the file browser is currently in the filtering mode.
-    private var isFiltering: Bool {
+    /// Whether the file browser shows only the items with changes in the Git repository.
+    private var filtersGitChanges: Bool {
         
-        !self.filterQuery.isEmpty
+        self.gitFilterButton.state == .on
     }
     
     
-    /// Immediately clears the filter query and cancels current filtering.
+    /// Whether the file browser is currently in the filtering mode.
+    private var isFiltering: Bool {
+        
+        !self.filterQuery.isEmpty || self.filtersGitChanges
+    }
+    
+    
+    /// Immediately clears the filter conditions and cancels current filtering.
     private func clearFilter() {
         
         self.filterField.stringValue = ""
+        self.gitFilterButton.state = .off
         self.filterTask?.cancel()
         self.endFilter()
+    }
+    
+    
+    /// Immediately applies the current filter conditions to the outline view.
+    private func invalidateFilter() {
+        
+        self.filterTask?.cancel()
+        
+        if self.isFiltering {
+            self.filterTask = Task { try await self.updateFilter() }
+        } else {
+            self.endFilter()
+        }
     }
     
     
@@ -716,6 +769,7 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         assert(self.isFiltering)
         
         let filterQuery = self.filterQuery
+        let filtersGitChanges = self.filtersGitChanges
         let showsHiddenFiles = self.showsHiddenFiles
         
         guard let rootNode = self.document.fileNode else { return assertionFailure() }
@@ -736,7 +790,7 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         // filter
         let matchedNodes: [FileNode]
         do throws(CancellationError) {
-            matchedNodes = try await rootNode.filter(with: filterQuery, includesHiddenFiles: showsHiddenFiles)
+            matchedNodes = try await rootNode.filter(with: filterQuery, includesHiddenFiles: showsHiddenFiles, isIncluded: { !filtersGitChanges || self.gitMark(for: $0) != nil })
                 .filter { $0 != rootNode }
             guard !Task.isCancelled else { throw CancellationError() }
         } catch {
@@ -748,6 +802,7 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         
         guard
             self.filterQuery == filterQuery,
+            self.filtersGitChanges == filtersGitChanges,
             self.showsHiddenFiles == showsHiddenFiles
         else { return }
         
@@ -958,6 +1013,26 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         let showsSeparator = (clipView.documentVisibleRect.maxY < clipView.documentRect.maxY)
         
         self.bottomSeparator.animator().alphaValue = showsSeparator ? 1 : 0
+    }
+    
+    
+    /// Reflects the current status of the Git repository to the outline view and the filter.
+    private func invalidateGitStatus() {
+        
+        self.updateGitMarks()
+        
+        // -> The filter by the changes makes sense only for a folder in a Git repository.
+        let isAvailable = (self.document.gitStatusScanner.workingTreeStatus != nil)
+        self.gitFilterButton.isHidden = !isAvailable
+        self.gitFilterButtonWidthConstraint.constant = isAvailable ? 20 : 0
+        self.filterField.trailingAccessoryWidth = isAvailable ? 20 : 0
+        
+        guard self.filtersGitChanges else { return }
+        
+        if !isAvailable {
+            self.gitFilterButton.state = .off
+        }
+        self.invalidateFilter()
     }
     
     
@@ -1271,7 +1346,7 @@ extension FileBrowserViewController: NSOutlineViewDelegate {
         cellView.textField!.stringValue = node.file.name
         cellView.textField!.textColor = if node.file.isHidden {
             .tertiaryLabelColor
-        } else if node.filterState != nil {
+        } else if node.filterState != nil, !self.filterQuery.isEmpty {
             .secondaryLabelColor
         } else {
             .labelColor

@@ -16588,6 +16588,23 @@
         }
       }
     },
+    "Show only files with Git changes" : {
+      "comment" : "tooltip",
+      "localizations" : {
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show only files with Git changes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gitの変更があるファイルのみを表示"
+          }
+        }
+      }
+    },
     "Sidebar" : {
       "comment" : "accessibility label",
       "localizations" : {

@@ -33,6 +33,7 @@ final class FileNode {
     
     struct FilterState {
         
+        var isMatched: Bool
         var matchedRange: NSRange?
         var hasMatchedDescendant: Bool
     }
@@ -123,11 +124,15 @@ final class FileNode {
         
         guard
             let children, !children.isEmpty,
-            self.filterState != nil,
-            !sequence(first: self, next: \.parent).contains(where: { $0.filterState?.matchedRange != nil })
+            self.filterState != nil
         else { return children }
         
-        return children.filter { $0.filterState.map { $0.hasMatchedDescendant || $0.matchedRange != nil } ?? false }
+        // -> A matched folder shows all its children but the ones excluded from the filter.
+        guard !sequence(first: self, next: \.parent).contains(where: { $0.filterState?.isMatched == true }) else {
+            return children.filter { $0.filterState != nil }
+        }
+        
+        return children.filter { $0.filterState.map { $0.isMatched || $0.hasMatchedDescendant } ?? false }
     }
     
     
@@ -390,7 +395,7 @@ extension FileNode {
     /// Updates this node’s filter state based on a search string and whether any descendant matched.
     ///
     /// - Parameters:
-    ///   - searchString: The text to search for within the file name.
+    ///   - searchString: The text to search for within the file name, or an empty string to match any name.
     ///   - hasMatchedDescendant: `true` if any descendant of this node matched the search string; otherwise, `false`.
     /// - Returns: `true` if this node’s name directly matches `searchString`; otherwise, `false`.
     @discardableResult func updateFilter(with searchString: String, hasMatchedDescendant: Bool) -> Bool {
@@ -402,9 +407,10 @@ extension FileNode {
         if !match.isNotFound && match.isEmpty {
             match = (self.file.name as NSString).range(of: searchString, options: .literal)
         }
-        let isMatched = !match.isNotFound
+        let isMatched = (self.parent != nil) && (searchString.isEmpty || !match.isNotFound)
         
-        self.filterState = FilterState(matchedRange: isMatched ? match : nil,
+        self.filterState = FilterState(isMatched: isMatched,
+                                       matchedRange: match.isNotFound ? nil : match,
                                        hasMatchedDescendant: hasMatchedDescendant)
         
         return isMatched
@@ -416,13 +422,12 @@ extension FileNode {
     /// - Note: This method updates the `filterState` property of each visited node.
     ///
     /// - Parameters:
-    ///   - searchString: The text to search for within the file name.
+    ///   - searchString: The text to search for within the file name, or an empty string to match any name.
     ///   - includesHiddenFiles: If `true`, includes hidden files and folders in the search.
+    ///   - isIncluded: A closure that returns whether to search the given node and its descendants.
     /// - Returns: An array of nodes that match the search string within this subtree.
     /// - Throws: `CancellationError`.
-    @discardableResult func filter(with searchString: String, includesHiddenFiles: Bool) async throws(CancellationError) -> [FileNode] {
-        
-        assert(!searchString.isEmpty)
+    @discardableResult func filter(with searchString: String, includesHiddenFiles: Bool, isIncluded: (FileNode) -> Bool = { _ in true }) async throws(CancellationError) -> [FileNode] {
         
         guard !Task.isCancelled else { throw CancellationError() }
         
@@ -446,7 +451,12 @@ extension FileNode {
             
             if let children = self.cachedChildren {
                 for child in children where includesHiddenFiles || !child.file.isHidden {
-                    matchedDescendants += try await child.filter(with: searchString, includesHiddenFiles: includesHiddenFiles)
+                    guard isIncluded(child) else {
+                        child.removeFilterStates()
+                        continue
+                    }
+                    
+                    matchedDescendants += try await child.filter(with: searchString, includesHiddenFiles: includesHiddenFiles, isIncluded: isIncluded)
                 }
             }
         }

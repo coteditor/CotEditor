@@ -274,6 +274,19 @@ struct FileNodeTests {
     }
     
     
+    @Test func filteringShowsOnlyIncludedNodes() async throws {
+        
+        let urls = try self.makeDirectoryTree()
+        defer { try? FileManager.default.removeItem(at: urls.rootURL) }
+        
+        let rootNode = FileNode(file: try File(at: urls.rootURL))
+        let matchedNodes = try await rootNode.filter(with: "", includesHiddenFiles: false) { $0.file.name != "destination" }
+        
+        #expect(matchedNodes.map(\.file.name) == ["folder", "child", "leaf.txt"])
+        #expect(rootNode.filteredChildren(includesHiddenNodes: false)?.map(\.file.name) == ["folder"])
+    }
+    
+    
     @Test func filteringDoesNotMatchCombiningMarkFoundAsEmptyRange() throws {
         
         let urls = try self.makeDirectoryTree()

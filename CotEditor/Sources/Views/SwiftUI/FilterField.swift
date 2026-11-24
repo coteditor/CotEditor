@@ -98,6 +98,11 @@ struct FilterField: NSViewRepresentable {
 
 class FilterSearchField: NSSearchField {
     
+    // MARK: Public Properties
+    
+    @Invalidating(.display) var trailingAccessoryWidth: CGFloat = 0
+    
+    
     // MARK: Lifecycle
     
     required init() {
@@ -125,6 +130,13 @@ class FilterSearchField: NSSearchField {
     
     
     // MARK: Text Field Methods
+    
+    override class var cellClass: AnyClass? {
+        
+        get { FilterSearchFieldCell.self }
+        set { super.cellClass = newValue }
+    }
+    
     
     override var recentsAutosaveName: NSSearchField.RecentsAutosaveName? {
         
@@ -179,6 +191,36 @@ class FilterSearchField: NSSearchField {
             .tag = NSSearchField.noRecentsMenuItemTag
         
         self.searchMenuTemplate = searchMenu
+    }
+}
+
+
+private final class FilterSearchFieldCell: NSSearchFieldCell {
+    
+    override func searchTextRect(forBounds rect: NSRect) -> NSRect {
+        
+        let textRect = super.searchTextRect(forBounds: rect)
+        let width = self.trailingAccessoryWidth
+        
+        return (self.userInterfaceLayoutDirection == .rightToLeft)
+            ? NSRect(x: textRect.minX + width, y: textRect.minY, width: textRect.width - width, height: textRect.height)
+            : NSRect(x: textRect.minX, y: textRect.minY, width: textRect.width - width, height: textRect.height)
+    }
+    
+    
+    override func cancelButtonRect(forBounds rect: NSRect) -> NSRect {
+        
+        let width = self.trailingAccessoryWidth
+        
+        return super.cancelButtonRect(forBounds: rect)
+            .offsetBy(dx: (self.userInterfaceLayoutDirection == .rightToLeft) ? width : -width, dy: 0)
+    }
+    
+    
+    /// The width to keep clear at the trailing edge for the view placed over the field.
+    private var trailingAccessoryWidth: CGFloat {
+        
+        (self.controlView as? FilterSearchField)?.trailingAccessoryWidth ?? 0
     }
 }
 

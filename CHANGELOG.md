@@ -6,6 +6,7 @@
 ### New Features
 
 - Show changes in Git repositories by marking the lines and files changed since the last commit in the line number view and the file browser.
+- Add a button to the filter field in the file browser to show only the files with Git changes.
 
 
 
