@@ -144,8 +144,9 @@ private struct GitSettingsView: View {
     var accessibility: Namespace.ID
     
     @State private var manager: GitManager = .shared
-    @State private var selection: Set<GitManager.Folder.ID> = []
+    @State private var selection: Set<GitManager.Location.ID> = []
     @State private var isImporterPresented = false
+    @State private var isIgnoreFileImporterPresented = false
     @State private var error: (any Error)?
     
     
@@ -233,8 +234,58 @@ private struct GitSettingsView: View {
                 .foregroundStyle(.secondary)
                 .controlSize(.small)
                 .fixedSize(horizontal: false, vertical: true)
+            
+            HStack(alignment: .firstTextBaseline) {
+                Text("Global ignore file:", tableName: "IntegrationSettings", comment: "label; “ignore file” is a Git term, as in .gitignore")
+                    .accessibilityLabeledPair(role: .label, id: "gitIgnoreFile", in: self.accessibility)
+                
+                if let file = manager.globalIgnoreFile {
+                    Label {
+                        Text(URL(filePath: file.lastKnownPath).pathAbbreviatingWithTilde)
+                    } icon: {
+                        if file.securityScopedURL == nil {
+                            Image(.questionmarkDocument)
+                                .foregroundStyle(.red)
+                        } else {
+                            Image(systemName: "document")
+                        }
+                    }
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                    .foregroundStyle(.secondary)
+                    .labelIconToTitleSpacing(6)
+                    .help((file.securityScopedURL == nil)
+                          ? String(localized: "The file cannot be found.", table: "IntegrationSettings", comment: "tooltip")
+                          : file.lastKnownPath)
+                    
+                    Button(.init("Clear", table: "IntegrationSettings", comment: "verb; button"), systemImage: "xmark") {
+                        try? self.manager.setGlobalIgnoreFile(at: nil)
+                    }
+                    .symbolVariant(.circle.fill)
+                    .labelStyle(.iconOnly)
+                    .buttonStyle(.borderless)
+                }
+                
+                Button(.init("Action.select.ellipsis.label", defaultValue: "Select…")) {
+                    self.isIgnoreFileImporterPresented = true
+                }
+                .accessibilityLabeledPair(role: .content, id: "gitIgnoreFile", in: self.accessibility)
+                .fileImporter(isPresented: $isIgnoreFileImporterPresented, allowedContentTypes: [.item]) { result in
+                    do {
+                        try self.manager.setGlobalIgnoreFile(at: try result.get())
+                    } catch {
+                        self.error = error
+                    }
+                }
+                .fileDialogBrowserOptions(.includeHiddenFiles)
+                .fileDialogDefaultDirectory(.userHomeDirectory)
+                .fileDialogMessage(.init("Choose the file that lists the files for Git to ignore in all repositories.", table: "IntegrationSettings"))
+                .fileDialogConfirmationLabel(.init("Action.select.label", defaultValue: "Select"))
+            }
+            .padding(.top, 1)
         }
         .task {
+            self.manager.resolveMissingLocations()
             await self.manager.findExecutables()
         }
         .alert(error: $error)

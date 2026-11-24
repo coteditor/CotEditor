@@ -3,6 +3,10 @@
 7.3.0 (unreleased)
 --------------------------
 
+### New Features
+
+- Show changes in Git repositories by marking the lines and files changed since the last commit in the line number view and the file browser.
+
 
 
 7.2.1 (2026-12-10)

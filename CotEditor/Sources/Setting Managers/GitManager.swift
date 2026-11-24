@@ -31,7 +31,7 @@ import URLUtils
 
 @MainActor @Observable final class GitManager {
     
-    struct Folder: Identifiable, Equatable {
+    struct Location: Identifiable, Equatable {
         
         var lastKnownPath: String
         var securityScopedURL: URL?
@@ -45,7 +45,8 @@ import URLUtils
     static let shared = GitManager(defaults: .standard)
     
     private(set) var executables: [GitExecutable] = []
-    private(set) var allowedFolders: [Folder] = []
+    private(set) var allowedFolders: [Location] = []
+    private(set) var globalIgnoreFile: Location?
     
     
     // MARK: Private Properties
@@ -63,6 +64,7 @@ import URLUtils
         self.executablePath = defaults[.gitExecutablePath]
         
         self.loadFolders()
+        self.loadGlobalIgnoreFile()
         
         Task {
             await self.findExecutables()
@@ -108,7 +110,7 @@ import URLUtils
         let bookmarkData = try Self.bookmarkData(for: url)
         var isStale = false
         let scopedURL = try URL(resolvingBookmarkData: bookmarkData, options: .withSecurityScope, bookmarkDataIsStale: &isStale)
-        let folder = Folder(securityScopedURL: scopedURL)
+        let folder = Location(securityScopedURL: scopedURL)
         
         self.defaults[.gitFolderBookmarks][folder.lastKnownPath] = bookmarkData
         
@@ -122,12 +124,34 @@ import URLUtils
     ///
     /// - Parameters:
     ///   - ids: The identifiers of the folders to remove.
-    func removeFolders(ids: Set<Folder.ID>) {
+    func removeFolders(ids: Set<Location.ID>) {
         
         for id in ids {
             self.defaults[.gitFolderBookmarks][id] = nil
         }
         self.allowedFolders.removeAll { ids.contains($0.id) }
+    }
+    
+    
+    /// Sets the file that lists the files for Git to ignore in all repositories.
+    ///
+    /// - Parameters:
+    ///   - url: The file URL the user selected, or `nil` to stop using the file.
+    /// - Throws: An error if the bookmark cannot be created.
+    func setGlobalIgnoreFile(at url: URL?) throws {
+        
+        guard let url else {
+            self.defaults[.gitGlobalIgnoreFileBookmark] = nil
+            self.globalIgnoreFile = nil
+            return
+        }
+        
+        let bookmarkData = try Self.bookmarkData(for: url)
+        var isStale = false
+        let scopedURL = try URL(resolvingBookmarkData: bookmarkData, options: .withSecurityScope, bookmarkDataIsStale: &isStale)
+        
+        self.defaults[.gitGlobalIgnoreFileBookmark] = bookmarkData
+        self.globalIgnoreFile = Location(securityScopedURL: scopedURL)
     }
     
     
@@ -140,11 +164,48 @@ import URLUtils
         
         guard let executable else { return nil }
         
-        let scopeURLs = self.allowedFolders
-            .compactMap(\.securityScopedURL)
-            .filter { $0.isAncestor(of: fileURL) }
+        return await Self.read(in: fileURL.deletingLastPathComponent(), scopeURLs: self.scopeURLs(for: fileURL)) {
+            try await executable.revisions(of: fileURL)
+        }
+    }
+    
+    
+    /// Reads the statuses of the changed files in the given folder in a Git repository.
+    ///
+    /// - Parameters:
+    ///   - directoryURL: The location of the folder.
+    /// - Returns: The status, or `nil` if not available.
+    func workingTreeStatus(in directoryURL: URL) async -> GitWorkingTreeStatus? {
         
-        return await Self.revisions(of: fileURL, executable: executable, scopeURLs: scopeURLs)
+        guard let executable else { return nil }
+        
+        // -> Without the file the user chose, the one in the user's Git settings is available if the home folder is allowed to read.
+        let ignoreFileURL = self.globalIgnoreFile?.securityScopedURL
+        let homeScopeURLs = (ignoreFileURL == nil) ? self.scopeURLs(for: URL.userHomeDirectory.appending(component: ".gitconfig")) : []
+        let scopeURLs = self.scopeURLs(for: directoryURL) + homeScopeURLs + [ignoreFileURL].compactMap(\.self)
+        let ignoreFile: GitGlobalIgnoreFile? = if let ignoreFileURL {
+            .file(ignoreFileURL)
+        } else if !homeScopeURLs.isEmpty {
+            .userSettings(homeDirectoryURL: .userHomeDirectory)
+        } else {
+            nil
+        }
+        
+        return await Self.read(in: directoryURL, scopeURLs: scopeURLs) {
+            try await executable.workingTreeStatus(in: directoryURL, globalIgnoreFile: ignoreFile)
+        }
+    }
+    
+    
+    /// Resolves the stored bookmarks again if any of the folders or the file was not found.
+    func resolveMissingLocations() {
+        
+        if self.allowedFolders.contains(where: { $0.securityScopedURL == nil }) {
+            self.loadFolders()
+        }
+        if let file = self.globalIgnoreFile, file.securityScopedURL == nil {
+            self.loadGlobalIgnoreFile()
+        }
     }
     
     
@@ -154,17 +215,17 @@ import URLUtils
     private func loadFolders() {
         
         var bookmarks = self.defaults[.gitFolderBookmarks]
-        var folders: [Folder] = []
+        var folders: [Location] = []
         
         for (path, bookmarkData) in bookmarks {
             var isStale = false
             // -> Resolving at launch must neither wait for a volume nor ask the user to connect to a server.
             guard let url = try? URL(resolvingBookmarkData: bookmarkData, options: [.withSecurityScope, .withoutUI, .withoutMounting], bookmarkDataIsStale: &isStale) else {
-                folders.append(Folder(lastKnownPath: path))
+                folders.append(Location(lastKnownPath: path))
                 continue
             }
             
-            let folder = Folder(securityScopedURL: url)
+            let folder = Location(securityScopedURL: url)
             if isStale || folder.lastKnownPath != path {
                 bookmarks[path] = nil
                 bookmarks[folder.lastKnownPath] = (try? Self.bookmarkData(for: url)) ?? bookmarkData
@@ -179,10 +240,33 @@ import URLUtils
     }
     
     
-    /// Creates a bookmark to read the given folder across launches.
+    /// Resolves the stored bookmark of the file that lists the files for Git to ignore.
+    private func loadGlobalIgnoreFile() {
+        
+        guard let bookmarkData = self.defaults[.gitGlobalIgnoreFileBookmark] else { return }
+        
+        var isStale = false
+        guard let url = try? URL(resolvingBookmarkData: bookmarkData, options: [.withSecurityScope, .withoutUI, .withoutMounting], bookmarkDataIsStale: &isStale) else {
+            // -> The path stored in the bookmark lets the user know which file is missing.
+            if let path = URL.resourceValues(forKeys: [.pathKey], fromBookmarkData: bookmarkData)?.path {
+                self.globalIgnoreFile = Location(lastKnownPath: path)
+            } else {
+                self.defaults[.gitGlobalIgnoreFileBookmark] = nil
+            }
+            return
+        }
+        
+        if isStale, let bookmarkData = try? Self.bookmarkData(for: url) {
+            self.defaults[.gitGlobalIgnoreFileBookmark] = bookmarkData
+        }
+        self.globalIgnoreFile = Location(securityScopedURL: url)
+    }
+    
+    
+    /// Creates a bookmark to read the given item across launches.
     ///
     /// - Parameters:
-    ///   - url: The folder URL that the app currently has permission to access.
+    ///   - url: The URL of the file or folder that the app currently has permission to access.
     /// - Returns: The bookmark data.
     private static func bookmarkData(for url: URL) throws -> Data {
         
@@ -195,14 +279,27 @@ import URLUtils
     }
     
     
-    /// Reads the contents of the given file stored in its Git repository by accessing the given folders.
+    /// Returns the security-scoped URLs of the folders that contain the given item.
     ///
     /// - Parameters:
-    ///   - fileURL: The location of the file.
-    ///   - executable: The Git executable to run.
+    ///   - url: The location of an item in a working tree.
+    /// - Returns: The security-scoped URLs.
+    private func scopeURLs(for url: URL) -> [URL] {
+        
+        self.allowedFolders
+            .compactMap(\.securityScopedURL)
+            .filter { $0.isAncestor(of: url) }
+    }
+    
+    
+    /// Reads a Git repository by accessing the given folders.
+    ///
+    /// - Parameters:
+    ///   - directoryURL: The location of the folder where Git runs.
     ///   - scopeURLs: The security-scoped URLs of the folders to access.
-    /// - Returns: The contents, or `nil` if not available.
-    @concurrent private static func revisions(of fileURL: URL, executable: GitExecutable, scopeURLs: [URL]) async -> GitFileRevisions? {
+    ///   - operation: The work that reads the repository by running Git.
+    /// - Returns: The result of the operation, or `nil` if not available.
+    @concurrent private static func read<Value: Sendable>(in directoryURL: URL, scopeURLs: [URL], operation: @Sendable () async throws -> Value?) async -> Value? {
         
         let accessingURLs = scopeURLs.filter { $0.startAccessingSecurityScopedResource() }
         defer {
@@ -212,19 +309,19 @@ import URLUtils
         }
         
         // -> Git cannot read the repository where the sandbox doesn't allow.
-        guard (try? fileURL.deletingLastPathComponent().isReadable) == true else { return nil }
+        guard (try? directoryURL.isReadable) == true else { return nil }
         
-        return try? await executable.revisions(of: fileURL)
+        return try? await operation()
     }
 }
 
 
-private extension GitManager.Folder {
+private extension GitManager.Location {
     
-    /// Creates a folder with the given security-scoped URL.
+    /// Creates a location with the given security-scoped URL.
     ///
     /// - Parameters:
-    ///   - url: The security-scoped URL of the folder.
+    ///   - url: The security-scoped URL of the file or folder.
     init(securityScopedURL url: URL) {
         
         let path = url.path(percentEncoded: false)

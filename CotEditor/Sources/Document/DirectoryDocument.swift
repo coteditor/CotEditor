@@ -46,6 +46,8 @@ final class DirectoryDocument: NSDocument {
     
     weak var fileBrowserViewController: FileBrowserViewController?
     
+    private(set) lazy var gitStatusScanner = GitStatusScanner { [weak self] in self?.fileURL }
+    
     
     // MARK: Private Properties
     
@@ -67,6 +69,7 @@ final class DirectoryDocument: NSDocument {
         
         didSet {
             Task { @MainActor in
+                self.gitStatusScanner.invalidate()
                 NotificationCenter.default.post(NSDocument.DidChangeFileURLMessage(), subject: self)
                 
                 // workaround the issue that subitem changes are notified only for the location where the presenter was registered (2026-11, macOS 27.2, FB25612177)
@@ -137,6 +140,7 @@ final class DirectoryDocument: NSDocument {
         MainActor.assumeIsolated {
             self.fileNode = FileNode(file: file)
             self.windowController?.synchronizeWindowTitleWithDocumentName()
+            self.gitStatusScanner.invalidate()
         }
     }
     
@@ -193,6 +197,7 @@ final class DirectoryDocument: NSDocument {
         }
         
         self.documentObserver = nil
+        self.gitStatusScanner.cancel()
     }
     
     
@@ -206,6 +211,8 @@ final class DirectoryDocument: NSDocument {
         
         // remake node tree if needed
         Task { @MainActor in
+            self.gitStatusScanner.invalidate()
+            
             guard let node = self.fileNode?.invalidateChildren(at: url) else { return }
             
             self.notifyNodeUpdate(at: node)

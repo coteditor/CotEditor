@@ -31,6 +31,7 @@ import AudioToolbox
 import Defaults
 import DocumentFile
 import ControlUI
+import GitClient
 import URLUtils
 
 final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
@@ -54,6 +55,7 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
     private var needsFilterExpansion = false
     
     private var filterTask: Task<Void, any Error>?
+    private var gitStatusObserver: Task<Void, Never>?
     private var defaultObservers: Set<AnyCancellable> = []
     private var scrollObservers: [any NSObjectProtocol] = []
     
@@ -261,6 +263,13 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         ]
         self.invalidateSeparatorVisibility()
         
+        self.gitStatusObserver?.cancel()
+        self.gitStatusObserver = Task { [weak self, scanner = self.document.gitStatusScanner] in
+            for await _ in Observations({ scanner.workingTreeStatus }) {
+                self?.updateGitMarks()
+            }
+        }
+        
         let scrollView = self.outlineView.enclosingScrollView!
         self.scrollObservers.forEach(NotificationCenter.default.removeObserver)
         self.scrollObservers = [
@@ -283,6 +292,7 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         super.viewDidDisappear()
         
         self.defaultObservers.removeAll()
+        self.gitStatusObserver?.cancel()
         
         self.scrollObservers.forEach(NotificationCenter.default.removeObserver)
         self.scrollObservers.removeAll()
@@ -949,6 +959,64 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         
         self.bottomSeparator.animator().alphaValue = showsSeparator ? 1 : 0
     }
+    
+    
+    /// Updates the marks for the changes in the Git repository in the existing rows.
+    private func updateGitMarks() {
+        
+        self.outlineView.enumerateAvailableRowViews { rowView, row in
+            guard
+                let node = self.outlineView.item(atRow: row) as? FileNode,
+                let cellView = rowView.view(atColumn: 0) as? FileBrowserTableCellView
+            else { return }
+            
+            cellView.gitMark = self.rowGitMark(for: node)
+        }
+    }
+    
+    
+    /// Updates the mark for the changes in the Git repository in the row of the given node.
+    ///
+    /// - Parameters:
+    ///   - node: The file node.
+    private func updateGitMark(for node: FileNode) {
+        
+        let row = self.outlineView.row(forItem: node)
+        
+        guard
+            row >= 0,
+            let cellView = self.outlineView.view(atColumn: 0, row: row, makeIfNecessary: false) as? FileBrowserTableCellView
+        else { return }
+        
+        cellView.gitMark = self.rowGitMark(for: node)
+    }
+    
+    
+    /// Returns the mark for the changes of the given node in the Git repository.
+    ///
+    /// - Parameters:
+    ///   - node: The file node.
+    /// - Returns: The mark, or `nil` if the node has no changes.
+    private func gitMark(for node: FileNode) -> GitWorkingTreeStatus.Mark? {
+        
+        self.document.gitStatusScanner.workingTreeStatus?.mark(forItemAt: node.pathFromRoot, isDirectory: node.file.isDirectory)
+    }
+    
+    
+    /// Returns the mark to display in the row of the given node.
+    ///
+    /// - Parameters:
+    ///   - node: The file node.
+    /// - Returns: The mark, or `nil` if the row needs no mark.
+    private func rowGitMark(for node: FileNode) -> GitWorkingTreeStatus.Mark? {
+        
+        let mark = self.gitMark(for: node)
+        
+        // -> A folder has the mark only while its contents are hidden.
+        if mark == .containsChanges, self.outlineView.isItemExpanded(node) { return nil }
+        
+        return mark
+    }
 }
 
 
@@ -1198,6 +1266,7 @@ extension FileBrowserViewController: NSOutlineViewDelegate {
         cellView.imageView!.alphaValue = node.file.isHidden ? 0.5 : 1
         cellView.isAlias = node.file.isAlias
         cellView.tags = node.file.tags
+        cellView.gitMark = self.rowGitMark(for: node)
         
         cellView.textField!.stringValue = node.file.name
         cellView.textField!.textColor = if node.file.isHidden {
@@ -1251,9 +1320,19 @@ extension FileBrowserViewController: NSOutlineViewDelegate {
     func outlineViewItemDidExpand(_ notification: Notification) {
         
         if let node = notification.userInfo?["NSObject"] as? FileNode {
+            self.updateGitMark(for: node)
+            
             Task {
                 self.expandingNodes[node] = nil
             }
+        }
+    }
+    
+    
+    func outlineViewItemDidCollapse(_ notification: Notification) {
+        
+        if let node = notification.userInfo?["NSObject"] as? FileNode {
+            self.updateGitMark(for: node)
         }
     }
 }
@@ -1404,12 +1483,15 @@ private final class FileBrowserTableCellView: NSTableCellView {
     
     var isAlias: Bool = false  { didSet { self.aliasArrowView?.isHidden = !isAlias } }
     var tags: [FinderTag] = []  { didSet { self.updateTagsView() } }
+    var gitMark: GitWorkingTreeStatus.Mark?  { didSet { self.updateGitMarkField() } }
     var isSelected = false  { didSet { self.updateTagsView() } }
     var matchedRange: NSRange?  { didSet { self.needsDisplay = true } }
     
     private var aliasArrowView: NSImageView?
     private var tagsView: NSHostingView<TagsView>?
     private var tagsLayoutConstraint: NSLayoutConstraint?
+    private var gitMarkField: NSTextField?
+    private var gitMarkWidthConstraint: NSLayoutConstraint?
     
     
     override init(frame frameRect: NSRect) {
@@ -1485,34 +1567,48 @@ private final class FileBrowserTableCellView: NSTableCellView {
         let tagsView = NSHostingView(rootView: TagsView(tags: self.tags))
         tagsView.setContentCompressionResistancePriority(.defaultHigh, for: .horizontal)
         
+        let gitMarkField = NSTextField(labelWithString: "")
+        gitMarkField.font = .systemFont(ofSize: NSFont.smallSystemFontSize, weight: .semibold)
+        gitMarkField.textColor = .secondaryLabelColor
+        gitMarkField.alignment = .center
+        
         textField.translatesAutoresizingMaskIntoConstraints = false
         imageView.translatesAutoresizingMaskIntoConstraints = false
         aliasArrowView.translatesAutoresizingMaskIntoConstraints = false
         tagsView.translatesAutoresizingMaskIntoConstraints = false
+        gitMarkField.translatesAutoresizingMaskIntoConstraints = false
         self.addSubview(textField)
         self.addSubview(imageView)
         self.addSubview(aliasArrowView)
         self.addSubview(tagsView)
+        self.addSubview(gitMarkField)
         self.textField = textField
         self.imageView = imageView
         self.aliasArrowView = aliasArrowView
         self.tagsView = tagsView
+        self.gitMarkField = gitMarkField
         
         let textFieldTrailingAnchor = textField.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -2)
         textFieldTrailingAnchor.priority = .defaultLow
         self.tagsLayoutConstraint = tagsView.leadingAnchor.constraint(equalToSystemSpacingAfter: textField.trailingAnchor, multiplier: 1)
+        let gitMarkWidthConstraint = gitMarkField.widthAnchor.constraint(equalToConstant: 0)
+        self.gitMarkWidthConstraint = gitMarkWidthConstraint
         
         NSLayoutConstraint.activate([
             imageView.firstBaselineAnchor.constraint(equalTo: textField.firstBaselineAnchor),
             aliasArrowView.firstBaselineAnchor.constraint(equalTo: textField.firstBaselineAnchor),
             textField.centerYAnchor.constraint(equalTo: self.centerYAnchor),
             tagsView.centerYAnchor.constraint(equalTo: self.centerYAnchor),
+            gitMarkField.centerYAnchor.constraint(equalTo: self.centerYAnchor),
             imageView.leadingAnchor.constraint(equalTo: self.leadingAnchor, constant: 2),
             imageView.widthAnchor.constraint(equalToConstant: 17),  // the value used in a sample code by Apple
             aliasArrowView.centerXAnchor.constraint(equalTo: imageView.centerXAnchor),
             textField.leadingAnchor.constraint(equalToSystemSpacingAfter: imageView.trailingAnchor, multiplier: 1),
             textFieldTrailingAnchor,
-            tagsView.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -2),
+            textField.trailingAnchor.constraint(lessThanOrEqualTo: gitMarkField.leadingAnchor),
+            tagsView.trailingAnchor.constraint(equalTo: gitMarkField.leadingAnchor),
+            gitMarkField.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -2),
+            gitMarkWidthConstraint,
             
             // fix the height for the case when the file name contains line breaks
             textField.heightAnchor.constraint(lessThanOrEqualToConstant: textField.fittingSize.height),
@@ -1526,6 +1622,50 @@ private final class FileBrowserTableCellView: NSTableCellView {
         self.tagsView?.rootView = TagsView(tags: self.tags, isSelected: self.isSelected)
         self.tagsLayoutConstraint?.isActive = !self.tags.isEmpty
         self.imageView?.contentTintColor = self.tags.last?.color.color
+    }
+    
+    
+    /// Updates the mark for the changes in the Git repository.
+    private func updateGitMarkField() {
+        
+        self.gitMarkField?.stringValue = self.gitMark?.symbol ?? ""
+        self.gitMarkField?.toolTip = self.gitMark?.label
+        self.gitMarkField?.setAccessibilityLabel(self.gitMark?.label)
+        self.gitMarkWidthConstraint?.constant = (self.gitMark == nil) ? 0 : 16
+    }
+}
+
+
+private extension GitWorkingTreeStatus.Mark {
+    
+    var symbol: String {
+        
+        switch self {
+            case .modified, .containsChanges: "M"
+            case .added: "A"
+            case .renamed: "R"
+            case .untracked: "?"
+            case .conflicted: "C"
+        }
+    }
+    
+    
+    var label: String {
+        
+        switch self {
+            case .modified:
+                String(localized: "GitWorkingTreeStatus.Mark.modified.label", defaultValue: "Modified", table: "Document")
+            case .added:
+                String(localized: "GitWorkingTreeStatus.Mark.added.label", defaultValue: "Added", table: "Document")
+            case .renamed:
+                String(localized: "GitWorkingTreeStatus.Mark.renamed.label", defaultValue: "Renamed", table: "Document")
+            case .untracked:
+                String(localized: "GitWorkingTreeStatus.Mark.untracked.label", defaultValue: "Untracked", table: "Document")
+            case .conflicted:
+                String(localized: "GitWorkingTreeStatus.Mark.conflicted.label", defaultValue: "Conflicted", table: "Document")
+            case .containsChanges:
+                String(localized: "GitWorkingTreeStatus.Mark.containsChanges.label", defaultValue: "Contains changes", table: "Document")
+        }
     }
 }
 

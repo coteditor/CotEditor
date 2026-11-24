@@ -68,6 +68,17 @@ final class FileNode {
     }
     
     
+    /// The path from the root node, which is empty for the root node itself.
+    var pathFromRoot: String {
+        
+        ([self] + self.parents)
+            .dropLast()
+            .reversed()
+            .map(\.file.name)
+            .joined(separator: "/")
+    }
+    
+    
     /// Whether the file can be renamed.
     var isRenamable: Bool {
         
