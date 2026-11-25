@@ -952,16 +952,40 @@
     "Git changes" : {
       "comment" : "noun; checkbox; changes since last git commit",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git-Änderungen"
+          }
+        },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Git changes"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambios de Git"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modifications Git"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gitの変更箇所"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Git-wijzigingen"
           }
         }
       }

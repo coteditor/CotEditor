@@ -240,10 +240,28 @@
     },
     "Choose a folder that contains your Git repositories." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle einen Ordner, der deine Git-Repositorys enthält."
+          }
+        },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choose a folder that contains your Git repositories."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Selecciona una carpeta que contenga tus repositorios de Git."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Choisissez un dossier contenant vos dépôts Git."
           }
         },
         "ja" : {
@@ -251,21 +269,51 @@
             "state" : "translated",
             "value" : "Gitリポジトリのあるフォルダを選択してください。"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kies een map die je Git-repository’s bevat."
+          }
         }
       }
     },
     "Choose the file that lists the files for Git to ignore in all repositories." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle die Datei, die auflistet, welche Dateien Git in allen Repositorys ignorieren soll."
+          }
+        },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choose the file that lists the files for Git to ignore in all repositories."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Selecciona el archivo que enumera los archivos que Git debe ignorar en todos los repositorios."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Choisissez le fichier qui répertorie les fichiers que Git doit ignorer dans tous les dépôts."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "すべてのリポジトリに適用するignoreファイルを選択してください。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kies het bestand waarin staat welke bestanden Git in alle repository’s moet negeren."
           }
         }
       }
@@ -759,10 +807,28 @@
     },
     "CotEditor reads Git repositories only in these folders and the folders opened in the file browser. Add a folder that contains your repositories, such as the Developer folder." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CotEditor liest Git-Repositorys nur in diesen Ordnern und in den Ordnern, die in der Dateiübersicht geöffnet sind. Füge einen Ordner hinzu, der deine Repositorys enthält, wie etwa den Ordner „Developer“."
+          }
+        },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "CotEditor reads Git repositories only in these folders and the folders opened in the file browser. Add a folder that contains your repositories, such as the Developer folder."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "CotEditor solo lee los repositorios de Git de estas carpetas y de las carpetas abiertas en el explorador de archivos. Añade una carpeta que contenga tus repositorios, como la carpeta Developer."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "CotEditor lit les dépôts Git uniquement dans ces dossiers et dans les dossiers ouverts dans le navigateur de fichiers. Ajoutez un dossier contenant vos dépôts, comme le dossier Developer."
           }
         },
         "ja" : {
@@ -770,15 +836,39 @@
             "state" : "translated",
             "value" : "CotEditorは、これらのフォルダとファイルブラウザで開いたフォルダにあるGitリポジトリだけを読み取ります。“Developer”フォルダのように、リポジトリをまとめて置いているフォルダを追加してください。"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "CotEditor leest Git-repository’s alleen in deze mappen en in de mappen die in de bestandskiezer zijn geopend. Voeg een map toe die je repository’s bevat, zoals de map 'Developer'."
+          }
         }
       }
     },
     "Folders to read repositories in:" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordner, in denen Repositorys gelesen werden:"
+          }
+        },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Folders to read repositories in:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Carpetas en las que se leen los repositorios:"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dossiers dans lesquels lire les dépôts :"
           }
         },
         "ja" : {
@@ -786,21 +876,51 @@
             "state" : "translated",
             "value" : "リポジトリを読み取るフォルダ:"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mappen waarin repository’s worden gelezen:"
+          }
         }
       }
     },
     "Git was not found." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git wurde nicht gefunden."
+          }
+        },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Git was not found."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se ha encontrado Git."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Git est introuvable."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gitが見つかりません。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Git is niet gevonden."
           }
         }
       }
@@ -926,10 +1046,28 @@
     "Global ignore file:" : {
       "comment" : "label; “ignore file” is a Git term, as in .gitignore",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Globale Ignore-Datei:"
+          }
+        },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Global ignore file:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Archivo ignore global:"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fichier ignore global :"
           }
         },
         "ja" : {
@@ -937,21 +1075,51 @@
             "state" : "translated",
             "value" : "グローバルなignoreファイル:"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Globaal ignore-bestand:"
+          }
         }
       }
     },
     "Install Xcode or Command Line Tools to use this feature." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installiere Xcode oder die Command Line Tools, um diese Funktion zu verwenden."
+          }
+        },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Install Xcode or Command Line Tools to use this feature."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Instala Xcode o las Herramientas de Línea de Comandos para usar esta función."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Installez Xcode ou les outils de ligne de commande pour utiliser cette fonctionnalité."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "この機能を使うには、XcodeまたはCommand Line Toolsをインストールしてください。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Installeer Xcode of de commandoregeltools om deze functie te gebruiken."
           }
         }
       }
@@ -1551,16 +1719,40 @@
     "The folder cannot be found." : {
       "comment" : "tooltip",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Ordner wurde nicht gefunden."
+          }
+        },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The folder cannot be found."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se encuentra la carpeta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le dossier est introuvable."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "フォルダが見つかりません。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De map kan niet worden gevonden."
           }
         }
       }

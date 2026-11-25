@@ -9097,6 +9097,12 @@
     "GitWorkingTreeStatus.Mark.added.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinzugefügt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -9107,6 +9113,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Added"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Añadido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajouté"
           }
         },
         "ja" : {
@@ -9114,12 +9132,24 @@
             "state" : "translated",
             "value" : "追加"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toegevoegd"
+          }
         }
       }
     },
     "GitWorkingTreeStatus.Mark.conflicted.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konflikt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -9130,6 +9160,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conflicted"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En conflicto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En conflit"
           }
         },
         "ja" : {
@@ -9137,12 +9179,24 @@
             "state" : "translated",
             "value" : "競合"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Conflict"
+          }
         }
       }
     },
     "GitWorkingTreeStatus.Mark.containsChanges.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enthält Änderungen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -9153,6 +9207,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Contains changes"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Contiene cambios"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Contient des modifications"
           }
         },
         "ja" : {
@@ -9160,12 +9226,24 @@
             "state" : "translated",
             "value" : "変更を含む"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bevat wijzigingen"
+          }
         }
       }
     },
     "GitWorkingTreeStatus.Mark.modified.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geändert"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -9176,6 +9254,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modified"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modificado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modifié"
           }
         },
         "ja" : {
@@ -9183,12 +9273,24 @@
             "state" : "translated",
             "value" : "変更あり"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gewijzigd"
+          }
         }
       }
     },
     "GitWorkingTreeStatus.Mark.renamed.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umbenannt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -9199,6 +9301,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Renamed"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Renombrado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Renommé"
           }
         },
         "ja" : {
@@ -9206,12 +9320,24 @@
             "state" : "translated",
             "value" : "名前変更"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hernoemd"
+          }
         }
       }
     },
     "GitWorkingTreeStatus.Mark.untracked.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unversioniert"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -9224,10 +9350,28 @@
             "value" : "Untracked"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sin seguimiento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Non suivi"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "未追跡"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Niet gevolgd"
           }
         }
       }
@@ -16591,16 +16735,40 @@
     "Show only files with Git changes" : {
       "comment" : "tooltip",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur Dateien mit Git-Änderungen anzeigen"
+          }
+        },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Show only files with Git changes"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mostrar solo los archivos con cambios de Git"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Afficher uniquement les fichiers avec des modifications Git"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gitの変更があるファイルのみを表示"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toon alleen bestanden met Git-wijzigingen"
           }
         }
       }
