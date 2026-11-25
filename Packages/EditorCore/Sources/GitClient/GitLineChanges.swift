@@ -83,3 +83,53 @@ public extension GitFileRevisions.Lines {
         return GitLineChanges(unstaged: unstaged, staged: staged)
     }
 }
+
+
+public extension GitLineChanges {
+    
+    /// Finds the block of the changed lines after the one the given line is in.
+    ///
+    /// - Parameters:
+    ///   - line: The 0-based index of the line to search from.
+    /// - Returns: The 0-based index of the first line of the block, or `nil` if no changes follow.
+    func nextChangedLine(after line: Int) -> Int? {
+        
+        self.blockStarts.integerGreaterThan(line)
+    }
+    
+    
+    /// Finds the block of the changed lines before the one the given line is in.
+    ///
+    /// - Parameters:
+    ///   - line: The 0-based index of the line to search from.
+    /// - Returns: The 0-based index of the first line of the block, or `nil` if no changes precede.
+    func previousChangedLine(before line: Int) -> Int? {
+        
+        let starts = self.blockStarts
+        
+        guard let start = starts.integerLessThanOrEqualTo(line) else { return nil }
+        
+        // -> The block the line is in is not the previous one.
+        let isInBlock = (start == line) || self.changedLines.contains(integersIn: start...line)
+        
+        return isInBlock ? starts.integerLessThan(start) : start
+    }
+}
+
+
+private extension GitLineChanges {
+    
+    var changedLines: IndexSet  { self.unstaged.changedLines.union(self.staged.changedLines) }
+    
+    
+    /// The first lines of the blocks of the changed lines, where removed lines also make a block at the line that follows them.
+    var blockStarts: IndexSet {
+        
+        let changedLines = self.changedLines
+        // -> The lines removed next to the changed ones belong to the same block.
+        let removalBoundaries = self.unstaged.removalBoundaries.union(self.staged.removalBoundaries)
+            .filter { !changedLines.contains($0) && !changedLines.contains($0 - 1) }
+        
+        return IndexSet(changedLines.rangeView.map(\.lowerBound) + removalBoundaries)
+    }
+}

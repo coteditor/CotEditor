@@ -1167,6 +1167,19 @@ CA
                                                 <action selector="selectNextItemOfOutlineMenu:" target="Ady-hI-5gd" id="Izc-Ci-voj"/>
                                             </connections>
                                         </menuItem>
+                                        <menuItem isSeparatorItem="YES" id="hTc-B8-L7l"/>
+                                        <menuItem title="Jump to Previous Git Change" secondaryImage="plusminus.circle" catalog="system" keyEquivalent="\" id="cyz-6S-uQy">
+                                            <modifierMask key="keyEquivalentModifierMask" shift="YES" control="YES"/>
+                                            <connections>
+                                                <action selector="jumpToPreviousGitChange:" target="Ady-hI-5gd" id="VWs-2Z-dHX"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Jump to Next Git Change" keyEquivalent="\" id="fQO-D3-JGj">
+                                            <modifierMask key="keyEquivalentModifierMask" control="YES"/>
+                                            <connections>
+                                                <action selector="jumpToNextGitChange:" target="Ady-hI-5gd" id="NXy-2Q-Lvr"/>
+                                            </connections>
+                                        </menuItem>
                                         <menuItem isSeparatorItem="YES" id="4p1-Xh-XxQ"/>
                                         <menuItem title="Go to Line…" secondaryImage="number" catalog="system" keyEquivalent="l" id="eIc-Sj-2mO">
                                             <connections>
@@ -1456,6 +1469,7 @@ AAAAFBk
         <image name="pin" catalog="system" width="15" height="17"/>
         <image name="plus.square.dashed" catalog="system" width="15" height="14"/>
         <image name="plus.square.on.square" catalog="system" width="17" height="16"/>
+        <image name="plusminus.circle" catalog="system" width="15" height="15"/>
         <image name="rectangle" catalog="system" width="18" height="14"/>
         <image name="rectangle.split.1x2" catalog="system" width="18" height="14"/>
         <image name="rectangle.split.2x1" catalog="system" width="18" height="14"/>

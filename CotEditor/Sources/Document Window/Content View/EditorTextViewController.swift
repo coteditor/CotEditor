@@ -30,6 +30,7 @@ import SwiftUI
 import ControlUI
 import CharacterInfo
 import Defaults
+import GitClient
 import Invisible
 import LineEnding
 import StringUtils
@@ -377,6 +378,24 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
     }
     
     
+    /// Moves the insertion point to the previous block of the lines changed from the Git repository.
+    @IBAction func jumpToPreviousGitChange(_ sender: Any?) {
+        
+        guard let location = self.adjacentGitChangeLocation(forward: false) else { return }
+        
+        self.textView.select(range: NSRange(location: location, length: 0))
+    }
+    
+    
+    /// Moves the insertion point to the next block of the lines changed from the Git repository.
+    @IBAction func jumpToNextGitChange(_ sender: Any?) {
+        
+        guard let location = self.adjacentGitChangeLocation(forward: true) else { return }
+        
+        self.textView.select(range: NSRange(location: location, length: 0))
+    }
+    
+    
     /// Shows the Unicode input view.
     @IBAction func showUnicodeInputPanel(_ sender: Any?) {
         
@@ -506,6 +525,27 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
         
         self.invalidateRestorableState()
     }
+    
+    
+    /// Finds the block of the lines changed from the Git repository next to the one the insertion point is in.
+    ///
+    /// - Parameters:
+    ///   - forward: Whether to search after the insertion point; otherwise, before it.
+    /// - Returns: The character index where the block starts, or `nil` if not found.
+    private func adjacentGitChangeLocation(forward: Bool) -> Int? {
+        
+        guard let changes = self.document.gitChangeScanner.changes else { return nil }
+        
+        let scanner = self.document.lineEndingScanner
+        let line = scanner.lineNumber(at: self.textView.selectedRange.location) - 1
+        let lastLine = scanner.lineNumber(at: scanner.length) - 1
+        let changedLine = forward ? changes.nextChangedLine(after: line) : changes.previousChangedLine(before: line)
+        
+        // -> The lines removed at the end of the text have no line that follows them.
+        return changedLine
+            .map { min($0, lastLine) }
+            .flatMap { ($0 == line) ? nil : scanner.lineRange(for: $0 + 1)?.location }
+    }
 }
 
 
@@ -524,6 +564,12 @@ extension EditorTextViewController: NSUserInterfaceValidations {
                 
             case #selector(showSelectionInfo):
                 return self.textView.selectsSingleCharacter
+                
+            case #selector(jumpToPreviousGitChange):
+                return self.adjacentGitChangeLocation(forward: false) != nil
+                
+            case #selector(jumpToNextGitChange):
+                return self.adjacentGitChangeLocation(forward: true) != nil
                 
             case nil:
                 return false

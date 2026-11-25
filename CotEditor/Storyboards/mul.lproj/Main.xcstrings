@@ -16759,6 +16759,54 @@
         }
       }
     },
+    "cyz-6S-uQy.title" : {
+      "comment" : "Class = \"NSMenuItem\"; title = \"Jump to Previous Git Change\"; ObjectID = \"cyz-6S-uQy\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zur vorherigen Git-Änderung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Jump to Previous Git Change"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jump to Previous Git Change"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ir al cambio de Git anterior"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aller à la modification Git précédente"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前のGitの変更箇所へジャンプ"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ga naar vorige Git-wijziging"
+          }
+        }
+      }
+    },
     "DCW-Ij-540.title" : {
       "comment" : "Class = \"NSMenuItem\"; title = \"What’s New in CotEditor\"; ObjectID = \"DCW-Ij-540\";",
       "extractionState" : "extracted_with_value",
@@ -18141,6 +18189,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "內文註解"
+          }
+        }
+      }
+    },
+    "fQO-D3-JGj.title" : {
+      "comment" : "Class = \"NSMenuItem\"; title = \"Jump to Next Git Change\"; ObjectID = \"fQO-D3-JGj\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zur nächsten Git-Änderung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Jump to Next Git Change"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jump to Next Git Change"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ir al cambio de Git siguiente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aller à la modification Git suivante"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次のGitの変更箇所へジャンプ"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ga naar volgende Git-wijziging"
           }
         }
       }

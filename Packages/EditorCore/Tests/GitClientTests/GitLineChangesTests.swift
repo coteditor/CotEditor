@@ -68,4 +68,31 @@ struct GitLineChangesTests {
         #expect(unstagedLines.changes(in: "a\nb\nc\n") == GitLineChanges(unstaged: LineDifference(), staged: LineDifference()))
         #expect(unstagedLines.changes(in: "a\nB\nc\n") == GitLineChanges(unstaged: LineDifference(changedLines: [1]), staged: LineDifference()))
     }
+    
+    
+    @Test func findAdjacentChanges() {
+        
+        // blocks at 2..<5 with the removal after it, 7 (removal), 9, and 12 (removal)
+        let changes = GitLineChanges(unstaged: LineDifference(changedLines: [2, 3, 9], removalBoundaries: [5, 7]),
+                                     staged: LineDifference(changedLines: [3, 4], removalBoundaries: [12]))
+        
+        #expect(changes.nextChangedLine(after: 0) == 2)
+        #expect(changes.nextChangedLine(after: 2) == 7)
+        #expect(changes.nextChangedLine(after: 5) == 7)
+        #expect(changes.nextChangedLine(after: 7) == 9)
+        #expect(changes.nextChangedLine(after: 9) == 12)
+        #expect(changes.nextChangedLine(after: 12) == nil)
+        
+        #expect(changes.previousChangedLine(before: 1) == nil)
+        #expect(changes.previousChangedLine(before: 4) == nil)
+        #expect(changes.previousChangedLine(before: 5) == 2)
+        #expect(changes.previousChangedLine(before: 7) == 2)
+        #expect(changes.previousChangedLine(before: 8) == 7)
+        #expect(changes.previousChangedLine(before: 20) == 12)
+        
+        let noChanges = GitLineChanges(unstaged: LineDifference(), staged: LineDifference())
+        
+        #expect(noChanges.nextChangedLine(after: 0) == nil)
+        #expect(noChanges.previousChangedLine(before: 9) == nil)
+    }
 }
