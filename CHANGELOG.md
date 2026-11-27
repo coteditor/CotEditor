@@ -10,6 +10,11 @@
 - Add the Jump to Next Git Change and Jump to Previous Git Change commands to the Find menu to move between the lines changed since the last commit.
 
 
+### Improvements
+
+- Introduce the new features in all the updates since the last launch in the What’s New window, and make the features in earlier versions viewable by switching pages.
+
+
 
 7.2.1 (2026-12-10)
 --------------------------

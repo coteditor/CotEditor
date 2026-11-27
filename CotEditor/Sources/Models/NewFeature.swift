@@ -1,0 +1,120 @@
+//
+//  NewFeature.swift
+//
+//  CotEditor
+//  https://coteditor.com
+//
+//  Created by 1024jp on 2026-11-27.
+//
+//  ---------------------------------------------------------------------------
+//
+//  © 2026 1024jp
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at
+//
+//  https://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//  limitations under the License.
+//
+
+import SwiftUI
+import SemanticVersioning
+
+struct FeatureRelease: Identifiable {
+    
+    // the latest first
+    static let all: [Self] = [
+        Self(version: Version(7, 3, 0), buildNumber: 870,
+             features: []),
+        Self(version: Version(7, 2, 0), buildNumber: 860,
+             features: [.remoteEditing, .copySettingsIniCloud, .textKeyBinding]),
+    ]
+    
+    var version: Version
+    var buildNumber: Int
+    var features: [NewFeature]
+    
+    var id: Int  { self.buildNumber }
+}
+
+
+enum NewFeature {
+    
+    // 7.2.0
+    case remoteEditing
+    case copySettingsIniCloud
+    case textKeyBinding
+}
+
+
+extension NewFeature {
+    
+    var image: Image {
+        
+        switch self {
+            case .remoteEditing:
+                Image(systemName: "server.rack")
+            case .copySettingsIniCloud:
+                Image(systemName: "icloud.and.arrow.up")
+            case .textKeyBinding:
+                Image(systemName: "keyboard")
+        }
+    }
+    
+    
+    var label: LocalizedStringResource {
+        
+        switch self {
+            case .remoteEditing:
+                .init("NewFeature.remoteEditing.label",
+                      defaultValue: "Edit remote files right on your Mac",
+                      table: "NewFeature")
+            case .copySettingsIniCloud:
+                .init("NewFeature.copySettingsIniCloud.label",
+                      defaultValue: "Your settings, one import away",
+                      table: "NewFeature")
+            case .textKeyBinding:
+                .init("NewFeature.textKeyBinding.label",
+                      defaultValue: "Your keys, your rules",
+                      table: "NewFeature")
+        }
+    }
+    
+    
+    var description: LocalizedStringResource {
+        
+        switch self {
+            case .remoteEditing:
+                .init("NewFeature.remoteEditing.description",
+                      defaultValue: "Open files on a remote computer using `rmate` over SSH, and save your changes straight back.",
+                      table: "NewFeature")
+            case .copySettingsIniCloud:
+                .init("NewFeature.copySettingsIniCloud.description",
+                      defaultValue: "Keep an up-to-date copy of your settings in iCloud to import on your other Macs anytime.",
+                      table: "NewFeature")
+            case .textKeyBinding:
+                .init("NewFeature.textKeyBinding.description",
+                      defaultValue: "Customize shortcuts for moving the insertion point, selecting, and deleting text, so your fingers feel right at home.",
+                      table: "NewFeature")
+        }
+    }
+    
+    
+    var helpAnchor: String? {
+        
+        switch self {
+            case .remoteEditing:
+                "howto_edit_remote"
+            case .copySettingsIniCloud:
+                "howto_store_settings_in_icloud"
+            default:
+                nil
+        }
+    }
+}

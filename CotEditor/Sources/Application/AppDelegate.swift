@@ -175,9 +175,12 @@ extension Logger {
         
         let lastVersion = UserDefaults.standard[.lastVersion].flatMap(Int.init)
         
-        // show What's New panel for the latest minor update
-        if let lastVersion, lastVersion < NewFeature.buildNumber {
-            self.showWhatsNew(nil)
+        // show What's New panel for the new features since the last launch
+        if let lastVersion {
+            let releases = FeatureRelease.all.filter { $0.buildNumber > lastVersion }
+            if !releases.isEmpty {
+                self.showWhatsNew(releases: releases)
+            }
         }
         
         // store the latest version
@@ -327,10 +330,7 @@ extension Logger {
     /// Shows the What's New panel.
     @IBAction func showWhatsNew(_ sender: Any?) {
         
-        let panel = self.whatsNewPanel ?? NSPanel(view: WhatsNewView(), title: String(localized: "What’s New in CotEditor", table: "WhatsNew", comment: "window title"))
-        self.whatsNewPanel = panel
-        
-        panel.makeKeyAndOrderFront(sender)
+        self.showWhatsNew(releases: FeatureRelease.all)
     }
     
     
@@ -541,6 +541,19 @@ extension Logger {
             item.toolTip = form.localizedDescription
             return item
         }
+    }
+    
+    
+    /// Shows the What's New panel introducing the given releases.
+    ///
+    /// - Parameters:
+    ///   - releases: The releases to introduce, the latest first.
+    private func showWhatsNew(releases: [FeatureRelease]) {
+        
+        let panel = self.whatsNewPanel ?? NSPanel(view: WhatsNewView(releases: releases), title: String(localized: "What’s New in CotEditor", table: "WhatsNew", comment: "window title"))
+        self.whatsNewPanel = panel
+        
+        panel.makeKeyAndOrderFront(nil)
     }
 }
 
