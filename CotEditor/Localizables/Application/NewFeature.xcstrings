@@ -251,6 +251,100 @@
         }
       }
     },
+    "NewFeature.git.description" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sieh direkt im Editor und in der Dateiübersicht, welche Zeilen und Dateien du seit dem letzten Commit geändert hast."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "See the lines and files you changed since the last commit right in the editor and the file browser."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See the lines and files you changed since the last commit right in the editor and the file browser."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Consulta directamente en el editor y en el explorador de archivos las líneas y los archivos que has cambiado desde la última confirmación."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Repérez directement dans l’éditeur et le navigateur de fichiers les lignes et les fichiers modifiés depuis le dernier commit."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最後のコミットから変更した行やファイルに、エディタとファイルブラウザでマークが付くようになりました。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zie direct in de bewerker en de bestandskiezer welke regels en bestanden je sinds de laatste commit hebt gewijzigd."
+          }
+        }
+      }
+    },
+    "NewFeature.git.label" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git-Änderungen auf einen Blick"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Git changes at a glance"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git changes at a glance"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus cambios de Git, de un vistazo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vos modifications Git en un coup d’œil"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gitの変更箇所をひと目で"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Je Git-wijzigingen in één oogopslag"
+          }
+        }
+      }
+    },
     "NewFeature.remoteEditing.description" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {

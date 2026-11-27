@@ -31,7 +31,7 @@ struct FeatureRelease: Identifiable {
     // the latest first
     static let all: [Self] = [
         Self(version: Version(7, 3, 0), buildNumber: 870,
-             features: []),
+             features: [.git]),
         Self(version: Version(7, 2, 0), buildNumber: 860,
              features: [.remoteEditing, .copySettingsIniCloud, .textKeyBinding]),
     ]
@@ -46,6 +46,9 @@ struct FeatureRelease: Identifiable {
 
 enum NewFeature {
     
+    // 7.3.0
+    case git
+    
     // 7.2.0
     case remoteEditing
     case copySettingsIniCloud
@@ -58,6 +61,9 @@ extension NewFeature {
     var image: Image {
         
         switch self {
+            case .git:
+                Image(systemName: "plusminus.circle")
+                
             case .remoteEditing:
                 Image(systemName: "server.rack")
             case .copySettingsIniCloud:
@@ -71,6 +77,11 @@ extension NewFeature {
     var label: LocalizedStringResource {
         
         switch self {
+            case .git:
+                .init("NewFeature.git.label",
+                      defaultValue: "Git changes at a glance",
+                      table: "NewFeature")
+                
             case .remoteEditing:
                 .init("NewFeature.remoteEditing.label",
                       defaultValue: "Edit remote files right on your Mac",
@@ -90,6 +101,11 @@ extension NewFeature {
     var description: LocalizedStringResource {
         
         switch self {
+            case .git:
+                .init("NewFeature.git.description",
+                      defaultValue: "See the lines and files you changed since the last commit right in the editor and the file browser.",
+                      table: "NewFeature")
+                
             case .remoteEditing:
                 .init("NewFeature.remoteEditing.description",
                       defaultValue: "Open files on a remote computer using `rmate` over SSH, and save your changes straight back.",
@@ -109,10 +125,14 @@ extension NewFeature {
     var helpAnchor: String? {
         
         switch self {
+            case .git:
+                "about_git"
+                
             case .remoteEditing:
                 "howto_edit_remote"
             case .copySettingsIniCloud:
                 "howto_store_settings_in_icloud"
+                
             default:
                 nil
         }
