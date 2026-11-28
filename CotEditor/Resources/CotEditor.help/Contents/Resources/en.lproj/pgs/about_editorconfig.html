@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="keywords" content="EditorConfig, .editorconfig, indent, line ending, text encoding, whitespace, project, sandbox">
+	<link rel="stylesheet" href="../../Shared/sty/standard.css">
+	<script defer src="../../Shared/js/toc.js"></script>
+
+	<title>Respect EditorConfig settings in CotEditor on Mac</title>
+</head>
+
+<body>
+<a name="about_editorconfig"></a>
+
+<h1>Respect EditorConfig settings in CotEditor on Mac</h1>
+
+<p>An EditorConfig file (<code>.editorconfig</code>) defines editor settings, such as the indentation and line endings, for the files in a project. When you open a document, CotEditor applies the settings in the EditorConfig files in the document’s folder and its parent folders to the editor.</p>
+
+
+<section>
+<h2>Allow CotEditor to read EditorConfig files</h2>
+
+<p>Because CotEditor is sandboxed, it reads EditorConfig files only in the folders you allow. A project you open as a <a href="howto_open_folder.html">folder document</a> is readable as it is. To apply the settings to documents you open individually, first add a folder that contains your projects in Integration settings.</p>
+
+<ol>
+	<li><p>In CotEditor on your Mac, choose CotEditor &gt; Settings, then click Integration.</p></li>
+	<li><p>Click the Add (+) button below the “Folder access” list, choose a folder, then click Add.</p></li>
+</ol>
+</section>
+
+
+<section>
+<h2>Supported settings</h2>
+
+<table>
+	<thead>
+		<tr><th>Property</th><th>Setting in CotEditor</th></tr>
+	</thead>
+
+	<tbody>
+		<tr><th><code>indent_style</code></th><td>Whether to indent with spaces or tabs</td></tr>
+		<tr><th><code>indent_size</code>, <code>tab_width</code></th><td>Indent width</td></tr>
+		<tr><th><code>end_of_line</code></th><td>Line ending of a document that has no line endings yet</td></tr>
+		<tr><th><code>charset</code></th><td>Text encoding of an empty document</td></tr>
+		<tr><th><code>trim_trailing_whitespace</code></th><td>Whether to trim trailing whitespace automatically, including whitespace-only lines</td></tr>
+		<tr><th><code>insert_final_newline</code></th><td>Whether to add a line ending to the end of the file on save</td></tr>
+		<tr><th><code>max_line_length</code></th><td>Column of the page guide</td></tr>
+	</tbody>
+</table>
+
+<p>If a document’s line endings or text encoding differ from the settings in EditorConfig files, CotEditor keeps those of the document.</p>
+
+<p><em class="tip">Tip:</em> For details about EditorConfig, see the <a href="https://editorconfig.org" rel="external">EditorConfig website</a>.</p>
+</section>
+
+
+<section>
+<h2>Ignore EditorConfig files</h2>
+
+<p>Choose CotEditor &gt; Settings, click Integration, then deselect “Prefer settings from .editorconfig files.” The change applies to the documents you open afterward.</p>
+</section>
+
+
+<section id="cf">
+<h2>See also</h2>
+<ul>
+	<li><a href="settings_integration.html">Change Integration settings in CotEditor on Mac</a></li>
+	<li><a href="howto_indent.html">Indent text in CotEditor on Mac</a></li>
+</ul>
+</section>
+
+</body>
+</html>

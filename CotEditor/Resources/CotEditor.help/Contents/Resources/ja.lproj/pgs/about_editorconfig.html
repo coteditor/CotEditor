@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="keywords" content="EditorConfig, .editorconfig, インデント, 改行コード, テキストエンコーディング, 空白, プロジェクト, サンドボックス">
+	<link rel="stylesheet" href="../../Shared/sty/standard.css">
+	<script defer src="../../Shared/js/toc.js"></script>
+
+	<title>MacのCotEditorでEditorConfigファイルの設定を尊重する</title>
+</head>
+
+<body>
+<a name="about_editorconfig"></a>
+
+<h1>MacのCotEditorでEditorConfigファイルの設定を尊重する</h1>
+
+<p>EditorConfigファイル（<code>.editorconfig</code>）は、インデントや改行コードなどのエディタの設定をプロジェクトのファイルに対して定義するファイルです。書類を開くと、CotEditorは書類のあるフォルダとその親フォルダにあるEditorConfigファイルの設定をエディタに適用します。</p>
+
+
+<section>
+<h2>EditorConfigファイルの読み取りを許可する</h2>
+
+<p>CotEditorはサンドボックス化されているため、読み取りを許可したフォルダにあるEditorConfigファイルだけを読み取ります。プロジェクトを<a href="howto_open_folder.html">フォルダ書類</a>として開いた場合はそのまま読み取れます。個別に開いた書類に設定を適用するには、プロジェクトのあるフォルダをあらかじめ「連携」設定に追加しておきます。</p>
+
+<ol>
+	<li><p>MacのCotEditorで「CotEditor」＞「設定」と選択してから、「連携」をクリックします。</p></li>
+	<li><p>「フォルダアクセス」リストの下にある「追加」（+）ボタンをクリックし、フォルダを選択してから、「追加」をクリックします。</p></li>
+</ol>
+</section>
+
+
+<section>
+<h2>対応している設定</h2>
+
+<table>
+	<thead>
+		<tr><th>プロパティ</th><th>CotEditorの設定</th></tr>
+	</thead>
+
+	<tbody>
+		<tr><th><code>indent_style</code></th><td>スペースとタブのどちらでインデントするか</td></tr>
+		<tr><th><code>indent_size</code>、<code>tab_width</code></th><td>インデント幅</td></tr>
+		<tr><th><code>end_of_line</code></th><td>まだ改行のない書類の改行コード</td></tr>
+		<tr><th><code>charset</code></th><td>空の書類のテキストエンコーディング</td></tr>
+		<tr><th><code>trim_trailing_whitespace</code></th><td>行末の空白を自動的に削除するか（空白のみの行を含む）</td></tr>
+		<tr><th><code>insert_final_newline</code></th><td>保存時にファイルの末尾に改行を追加するか</td></tr>
+		<tr><th><code>max_line_length</code></th><td>ページガイドの位置</td></tr>
+	</tbody>
+</table>
+
+<p>CotEditorは、書類の改行コードやテキストエンコーディングがEditorConfigファイルの設定と異なるときは、書類の中身を優先します。</p>
+
+<p><em class="tip">ヒント:</em> EditorConfigについて詳しくは<a href="https://editorconfig.org" rel="external">EditorConfigのウェブサイト</a>を参照してください。</p>
+</section>
+
+
+<section>
+<h2>EditorConfigファイルを無視する</h2>
+
+<p>「CotEditor」＞「設定」と選択し、「連携」をクリックしてから、「.editorconfigファイルの設定を優先」の選択を解除します。変更はそのあとに開いた書類に適用されます。</p>
+</section>
+
+
+<section id="cf">
+<h2>関連項目</h2>
+<ul>
+	<li><a href="settings_integration.html">MacのCotEditorで「連携」設定を変更する</a></li>
+	<li><a href="howto_indent.html">MacのCotEditorでテキストをインデントする</a></li>
+</ul>
+</section>
+
+</body>
+</html>
