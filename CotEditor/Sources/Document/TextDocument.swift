@@ -126,7 +126,7 @@ extension NSTextView: EditorCounter.Source { }
         
         let lineEnding = LineEnding.allCases[safe: UserDefaults.standard[.lineEndCharCode]] ?? .lf
         
-        self.fileEncoding = EncodingManager.shared.defaultEncoding
+        self.fileEncoding = UserDefaults.standard.defaultEncoding
         self.lineEnding = lineEnding
         self.syntaxName = SyntaxName.none
         self.mode = .kind(.general)
@@ -374,7 +374,7 @@ extension NSTextView: EditorCounter.Source { }
                 return .specific(encoding)
             }
             
-            var encodingCandidates = EncodingManager.shared.fileEncodingCandidates
+            var encodingCandidates = UserDefaults.standard.fileEncodingCandidates
             if isInitialized {  // prioritize the current encoding
                 let currentEncoding = DispatchQueue.syncOnMain { self.fileEncoding.encoding }
                 encodingCandidates.insert(currentEncoding, at: 0)

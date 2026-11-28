@@ -134,7 +134,7 @@ struct FormatSettingsView: View {
                         self.isEncodingListPresented.toggle()
                     }
                     .sheet(isPresented: $isEncodingListPresented) {
-                        EncodingListView(defaultEncoding: self.encodingManager.defaultEncoding)
+                        EncodingListView(defaultEncoding: UserDefaults.standard.defaultEncoding)
                             .scenePadding()
                             .presentationSizing(.fitted)
                     }

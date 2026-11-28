@@ -29,11 +29,11 @@ import Observation
 import Defaults
 import FileEncoding
 
-@Observable final class EncodingManager {
+@MainActor @Observable final class EncodingManager {
     
     // MARK: Public Properties
     
-    nonisolated(unsafe) static let shared = EncodingManager(defaults: .standard)
+    static let shared = EncodingManager(defaults: .standard)
     
     private(set) var fileEncodings: [FileEncoding?] = []
     
@@ -57,44 +57,9 @@ import FileEncoding
             self.sanitizeEncodingListSetting()
         }
         
-        // -> Apply the initial setting directly, as the shared instance can be initialized on a background thread.
-        self.fileEncodings = Self.fileEncodings(from: defaults[.encodingList])
-        self.defaultObserver = defaults.observe(.encodingList) { [weak self] in
+        self.defaultObserver = defaults.observe(.encodingList, initial: true) { [weak self] in
             self?.fileEncodings = Self.fileEncodings(from: $0)
         }
-    }
-    
-    
-    // MARK: Public Methods
-    
-    /// User text encoding.
-    var defaultEncoding: FileEncoding {
-        
-        get {
-            let rawValue = self.defaults[.encoding]
-            let encoding = (rawValue >= 0) ? String.Encoding(rawValue: UInt(rawValue)) : .utf8
-            let availableEncoding = String.availableStringEncodings.contains(encoding) ? encoding : .utf8
-            let withBOM = (availableEncoding == .utf8) && self.defaults[.saveUTF8BOM]
-            
-            return FileEncoding(encoding: availableEncoding, withUTF8BOM: withBOM)
-        }
-        
-        set {
-            self.defaults[.encoding] = Int(newValue.encoding.rawValue)
-            self.defaults[.saveUTF8BOM] = newValue.withUTF8BOM
-        }
-    }
-    
-    
-    /// Returns a snapshot of file encodings for document decoding.
-    ///
-    /// This avoids reading the observable `fileEncodings` cache from background.
-    var fileEncodingCandidates: [String.Encoding] {
-        
-        self.defaults[.encodingList]
-            .filter { $0 != kCFStringEncodingInvalidId }
-            .compactMap(String.Encoding.init(cfEncoding:))
-            .filter(String.availableStringEncodings.contains)
     }
     
     
@@ -130,5 +95,39 @@ import FileEncoding
         }
         
         self.defaults[.encodingList] = list.map { CFStringEncoding(exactly: $0) ?? kCFStringEncodingInvalidId }
+    }
+}
+
+
+extension UserDefaults {
+    
+    /// User text encoding.
+    var defaultEncoding: FileEncoding {
+        
+        get {
+            let rawValue = self[.encoding]
+            let encoding = (rawValue >= 0) ? String.Encoding(rawValue: UInt(rawValue)) : .utf8
+            let availableEncoding = String.availableStringEncodings.contains(encoding) ? encoding : .utf8
+            let withBOM = (availableEncoding == .utf8) && self[.saveUTF8BOM]
+            
+            return FileEncoding(encoding: availableEncoding, withUTF8BOM: withBOM)
+        }
+        
+        set {
+            self[.encoding] = Int(newValue.encoding.rawValue)
+            self[.saveUTF8BOM] = newValue.withUTF8BOM
+        }
+    }
+    
+    
+    /// Returns a snapshot of file encodings for document decoding.
+    ///
+    /// Unlike `EncodingManager.fileEncodings`, this can be read from any thread.
+    var fileEncodingCandidates: [String.Encoding] {
+        
+        self[.encodingList]
+            .filter { $0 != kCFStringEncodingInvalidId }
+            .compactMap(String.Encoding.init(cfEncoding:))
+            .filter(String.availableStringEncodings.contains)
     }
 }

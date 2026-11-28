@@ -165,7 +165,7 @@ import TextFind
             includesOtherFileTypes: includesOtherFileTypes,
             includesHiddenFiles: includesHiddenFiles,
             fileScope: fileScope,
-            decodingOptions: .init(candidates: EncodingManager.shared.fileEncodingCandidates)
+            decodingOptions: .init(candidates: UserDefaults.standard.fileEncodingCandidates)
         )
         let syntaxMappingTable = SyntaxManager.shared.fileMappingTable
         let progress = FolderFindProgress(findString: findString)
