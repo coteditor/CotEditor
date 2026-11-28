@@ -80,7 +80,7 @@ public class DefaultKey<Value>: DefaultKeys, @unchecked Sendable {
 }
 
 
-// Specialize RawRepresentable types to use them for UserDefaults observation using UserDefaults.Publisher.
+// Specialize RawRepresentable types to use them for UserDefaults observation using DefaultsObservation.
 // Otherwise, the type inference for RawRepresentable doesn't work unfortunately.
 public final class RawRepresentableDefaultKey<Value>: DefaultKey<Value>, @unchecked Sendable where Value: RawRepresentable {
     
