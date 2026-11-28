@@ -35,6 +35,7 @@ import FolderFind
     
     private var scopesData: [String: Data] = [:]
     private let defaults: UserDefaults
+    private var defaultsObserver: DefaultsObservation?
     
     
     /// Initializes saved scope storage.
@@ -43,6 +44,9 @@ import FolderFind
     init(defaults: UserDefaults = .standard) {
         
         self.defaults = defaults
+        self.defaultsObserver = defaults.observe(.folderFindSavedScopes, initial: true) { [weak self] in
+            self?.update($0)
+        }
     }
     
     

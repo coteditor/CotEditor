@@ -115,7 +115,7 @@ extension NSTextView: EditorCounter.Source { }
     
     private var syntaxUpdateObserver: NotificationCenter.ObservationToken?
     private var textStorageObserver: AnyCancellable?
-    private var defaultObservers: Set<AnyCancellable> = []
+    private var defaultObservers: Set<DefaultsObservation> = []
     
     
     // MARK: Lifecycle
@@ -145,15 +145,17 @@ extension NSTextView: EditorCounter.Source { }
             return (fileURL, self.fileEncoding.encoding)
         }
         
+        // -> Apply the initial settings directly, as the document can be initialized on a background thread.
+        self.urlDetector = UserDefaults.standard[.autoLinkDetection] ? URLDetector(textStorage: self.textStorage) : nil
+        self.invalidateMode()
         self.defaultObservers = [
-            UserDefaults.standard.publisher(for: .autoLinkDetection, initial: true)
-                .removeDuplicates()
-                .sink { [unowned self] enabled in
-                    self.urlDetector?.cancel()
-                    self.urlDetector = enabled ? URLDetector(textStorage: self.textStorage) : nil
-                },
-            UserDefaults.standard.publisher(for: .modes, initial: true)
-                .sink { [weak self] _ in self?.invalidateMode() },
+            UserDefaults.standard.observe(.autoLinkDetection) { [unowned self] enabled in
+                self.urlDetector?.cancel()
+                self.urlDetector = enabled ? URLDetector(textStorage: self.textStorage) : nil
+            },
+            UserDefaults.standard.observe([.modes]) { [weak self] in
+                self?.invalidateMode()
+            },
         ]
         
         self.syntaxUpdateObserver = NotificationCenter.default.addObserver(of: SyntaxManager.shared, for: DidManagerUpdateSettingMessage.self) { [weak self] message in

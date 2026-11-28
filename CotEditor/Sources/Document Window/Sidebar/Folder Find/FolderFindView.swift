@@ -284,11 +284,9 @@ private struct FileScopeMenu: View {
             .scenePadding()
             .presentationSizing(.fitted)
         }
-        .onReceive(UserDefaults.standard.publisher(for: .folderFindSavedScopes, initial: true)) { scopesData in
-            self.savedScopes.update(scopesData)
-            
+        .onChange(of: self.savedScopes.scopes, initial: true) { _, scopes in
             if let name = self.selection.name {
-                if let fileScope = self.savedScopes.scopes[name] {
+                if let fileScope = scopes[name] {
                     self.selection.fileScope = fileScope
                 } else {
                     self.selection.name = nil

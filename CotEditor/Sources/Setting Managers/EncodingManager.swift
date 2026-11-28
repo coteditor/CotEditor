@@ -26,7 +26,6 @@
 
 import Foundation
 import Observation
-import Combine
 import Defaults
 import FileEncoding
 
@@ -43,7 +42,7 @@ import FileEncoding
     
     private let defaults: UserDefaults
     
-    private var defaultObserver: AnyCancellable?
+    private var defaultObserver: DefaultsObservation?
     
     
     // MARK: Lifecycle
@@ -58,9 +57,11 @@ import FileEncoding
             self.sanitizeEncodingListSetting()
         }
         
-        self.defaultObserver = defaults.publisher(for: .encodingList, initial: true)
-            .map(Self.fileEncodings(from:))
-            .sink { [weak self] in self?.fileEncodings = $0 }
+        // -> Apply the initial setting directly, as the shared instance can be initialized on a background thread.
+        self.fileEncodings = Self.fileEncodings(from: defaults[.encodingList])
+        self.defaultObserver = defaults.observe(.encodingList) { [weak self] in
+            self?.fileEncodings = Self.fileEncodings(from: $0)
+        }
     }
     
     

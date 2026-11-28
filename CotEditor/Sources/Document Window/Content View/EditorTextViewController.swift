@@ -62,6 +62,7 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
     private weak var advancedCounterView: NSView?
     
     private var documentObservers: [Task<Void, Never>] = []
+    private var defaultsObservers: Set<DefaultsObservation> = []
     private var observers: Set<AnyCancellable> = []
     
     
@@ -139,63 +140,82 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
         
         // -> Apply only when the indent options of the document's mode change, as `.modes` holds the settings of all modes.
         var indentOptions = ModeManager.shared.setting(for: self.document.mode).indentOptions
+        self.textView.applyIndentOptions(indentOptions)
+        
+        self.defaultsObservers = [
+            // apply user settings to the text view
+            defaults.observe(.lineHeight, initial: true) { [textView] in
+                textView.lineHeight = $0
+            },
+            defaults.observe(.tabWidth, initial: true) { [textView, document] in
+                guard ModeManager.shared.setting(for: document.mode).indentOptions == nil else { return }
+                textView.tabWidth = $0
+            },
+            
+            defaults.observe(.autoExpandTab, initial: true) { [textView, document] in
+                guard ModeManager.shared.setting(for: document.mode).indentOptions == nil else { return }
+                textView.isAutomaticTabExpansionEnabled = $0
+            },
+            defaults.observe([.modes]) { [textView, document] in
+                let options = ModeManager.shared.setting(for: document.mode).indentOptions
+                guard options != indentOptions else { return }
+                indentOptions = options
+                textView.applyIndentOptions(options)
+            },
+            defaults.observe(.autoIndent, initial: true) { [textView] in
+                textView.isAutomaticIndentEnabled = $0
+            },
+            defaults.observe(.trimsWhitespaceOnlyLines, initial: true) { [textView] in
+                textView.trimsWhitespaceOnlyLines = $0
+            },
+            defaults.observe(.indentWithTabKey, initial: true) { [textView] in
+                textView.indentsWithTabKey = $0
+            },
+            defaults.observe(.autoTrimsTrailingWhitespace, initial: true) { [textView] in
+                textView.isAutomaticWhitespaceTrimmingEnabled = $0
+            },
+            
+            defaults.observe(Invisible.allCases.map(\.visibilityDefaultKey).uniqued, initial: true) { [textView] in
+                textView.shownInvisibles = defaults.shownInvisible
+            },
+            defaults.observe(.showIndentGuides, initial: true) { [textView] in
+                textView.showsIndentGuides = $0
+            },
+            defaults.observe(.enablesHangingIndent, initial: true) { [textView] in
+                textView.isHangingIndentEnabled = $0
+            },
+            defaults.observe(.hangingIndentWidth, initial: true) { [textView] in
+                textView.hangingIndentWidth = $0
+            },
+            
+            defaults.observe(.insertsCommentDelimitersAfterIndent, initial: true) { [textView] in
+                textView.commentsOutAfterIndent = $0
+            },
+            defaults.observe(.appendsCommentSpacer, initial: true) { [textView] in
+                textView.appendsCommentSpacer = $0
+            },
+            
+            defaults.observe(.pageGuideColumn, initial: true) { [textView] in
+                textView.pageGuideColumn = $0
+            },
+            defaults.observe(.overscrollRate, initial: true) { [textView] in
+                textView.overscrollRate = $0
+            },
+            defaults.observe(.highlightCurrentLine, initial: true) { [textView] in
+                textView.highlightsCurrentLines = $0
+            },
+            defaults.observe(.highlightBraces, initial: true) { [textView] in
+                textView.highlightsBraces = $0
+            },
+            defaults.observe(.highlightSelectionInstance, initial: true) { [textView] in
+                textView.highlightsSelectionInstance = $0
+            },
+            defaults.observe(.selectionInstanceHighlightDelay, initial: true) { [textView] in
+                textView.selectionInstanceHighlightDelay = $0
+            },
+        ]
         
         self.observers = [
-            // apply user settings to the text view
-            defaults.publisher(for: .lineHeight, initial: true)
-                .assign(to: \.lineHeight, on: self.textView),
-            defaults.publisher(for: .tabWidth, initial: true)
-                .filter { [document] _ in ModeManager.shared.setting(for: document.mode).indentOptions == nil }
-                .assign(to: \.tabWidth, on: self.textView),
-            
-            defaults.publisher(for: .autoExpandTab, initial: true)
-                .filter { [document] _ in ModeManager.shared.setting(for: document.mode).indentOptions == nil }
-                .assign(to: \.isAutomaticTabExpansionEnabled, on: self.textView),
-            defaults.publisher(for: .modes)
-                .map { [document] _ in ModeManager.shared.setting(for: document.mode).indentOptions }
-                .sink { [textView] options in
-                    guard options != indentOptions else { return }
-                    indentOptions = options
-                    textView.applyIndentOptions(options)
-                },
-            defaults.publisher(for: .autoIndent, initial: true)
-                .assign(to: \.isAutomaticIndentEnabled, on: self.textView),
-            defaults.publisher(for: .trimsWhitespaceOnlyLines, initial: true)
-                .assign(to: \.trimsWhitespaceOnlyLines, on: self.textView),
-            defaults.publisher(for: .indentWithTabKey, initial: true)
-                .assign(to: \.indentsWithTabKey, on: self.textView),
-            defaults.publisher(for: .autoTrimsTrailingWhitespace, initial: true)
-                .assign(to: \.isAutomaticWhitespaceTrimmingEnabled, on: self.textView),
-            
-            Publishers.MergeMany(Invisible.allCases.map(\.visibilityDefaultKey).uniqued.map { defaults.publisher(for: $0) })
-                .merge(with: Just(true))  // initial setting
-                .map { _ in defaults.shownInvisible }
-                .assign(to: \.shownInvisibles, on: self.textView),
-            defaults.publisher(for: .showIndentGuides, initial: true)
-                .assign(to: \.showsIndentGuides, on: self.textView),
-            defaults.publisher(for: .enablesHangingIndent, initial: true)
-                .assign(to: \.isHangingIndentEnabled, on: self.textView),
-            defaults.publisher(for: .hangingIndentWidth, initial: true)
-                .assign(to: \.hangingIndentWidth, on: self.textView),
-            
-            defaults.publisher(for: .insertsCommentDelimitersAfterIndent, initial: true)
-                .assign(to: \.commentsOutAfterIndent, on: self.textView),
-            defaults.publisher(for: .appendsCommentSpacer, initial: true)
-                .assign(to: \.appendsCommentSpacer, on: self.textView),
-            
-            defaults.publisher(for: .pageGuideColumn, initial: true)
-                .assign(to: \.pageGuideColumn, on: self.textView),
-            defaults.publisher(for: .overscrollRate, initial: true)
-                .assign(to: \.overscrollRate, on: self.textView),
-            defaults.publisher(for: .highlightCurrentLine, initial: true)
-                .assign(to: \.highlightsCurrentLines, on: self.textView),
-            defaults.publisher(for: .highlightBraces, initial: true)
-                .assign(to: \.highlightsBraces, on: self.textView),
-            defaults.publisher(for: .highlightSelectionInstance, initial: true)
-                .assign(to: \.highlightsSelectionInstance, on: self.textView),
-            defaults.publisher(for: .selectionInstanceHighlightDelay, initial: true)
-                .assign(to: \.selectionInstanceHighlightDelay, on: self.textView),
-            
             // observe text orientation for line number view
             self.textView.publisher(for: \.layoutOrientation, options: .initial)
                 .sink { [weak scrollView] orientation in

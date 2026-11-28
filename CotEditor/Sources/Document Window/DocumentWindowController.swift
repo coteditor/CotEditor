@@ -74,14 +74,14 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
     
     private lazy var editedIndicator: NSView = NSHostingView(rootView: EditedIndicator())
     
-    private var opacityObserver: AnyCancellable?
-    private var appearanceModeObserver: AnyCancellable?
+    private var opacityObserver: DefaultsObservation?
+    private var appearanceModeObserver: DefaultsObservation?
     private var fileDocumentNameObserver: AnyCancellable?
     private var documentObservers: [NotificationCenter.ObservationToken] = []
     
     private var documentSyntaxObserver: Task<Void, Never>?
     private var syntaxNamesObserver: Task<Void, Never>?
-    private var syntaxDefaultsObserver: AnyCancellable?
+    private var syntaxDefaultsObserver: DefaultsObservation?
     private weak var syntaxPopUpButton: NSPopUpButton?
     
     
@@ -143,20 +143,19 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
         // observe opacity setting change
         // -> Keep opaque when the window was created as a browsing window (the right side ones in the browsing mode).
         if document?.isInViewingMode != true {
-            self.opacityObserver = UserDefaults.standard.publisher(for: .windowAlpha, initial: true)
-                .assign(to: \.backgroundAlpha, on: window)
+            self.opacityObserver = UserDefaults.standard.observe(.windowAlpha, initial: true) { [window] in
+                window.backgroundAlpha = $0
+            }
         }
         
         // observe appearance setting change
-        self.appearanceModeObserver = UserDefaults.standard.publisher(for: .documentAppearance, initial: true)
-            .map { value in
-                switch value {
-                    case .default: nil
-                    case .light: NSAppearance(named: .aqua)
-                    case .dark: NSAppearance(named: .darkAqua)
-                }
+        self.appearanceModeObserver = UserDefaults.standard.observe(.documentAppearance, initial: true) { [window] value in
+            window.appearance = switch value {
+                case .default: nil
+                case .light: NSAppearance(named: .aqua)
+                case .dark: NSAppearance(named: .darkAqua)
             }
-            .assign(to: \.appearance, on: window)
+        }
         
         // observe for syntax line-up change
         self.syntaxNamesObserver = Task { [weak self] in
@@ -164,9 +163,9 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
                 self?.buildSyntaxPopUpButton()
             }
         }
-        self.syntaxDefaultsObserver = Publishers.Merge(UserDefaults.standard.publisher(for: .recentSyntaxNames),
-                                                       UserDefaults.standard.publisher(for: .hiddenSyntaxes))
-            .sink { [weak self] _ in self?.buildSyntaxPopUpButton() }
+        self.syntaxDefaultsObserver = UserDefaults.standard.observe([.recentSyntaxNames, .hiddenSyntaxes]) { [weak self] in
+            self?.buildSyntaxPopUpButton()
+        }
         
         // observe documents to update window title
         self.documentObservers = [

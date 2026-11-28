@@ -43,6 +43,7 @@ import StringUtils
     
     private var editorObservers: Set<NotificationCenter.ObservationToken> = []
     private var observers: Set<AnyCancellable> = []
+    private var defaultsObserver: DefaultsObservation?
     private var entireCountTask: Task<Void, any Error>?
     private var selectionCountTask: Task<Void, any Error>?
     
@@ -60,6 +61,7 @@ import StringUtils
     func stopObservation() {
         
         self.observers.removeAll()
+        self.defaultsObserver = nil
         self.entireCountTask?.cancel()
         self.entireCountTask = nil
         self.selectionCountTask?.cancel()
@@ -86,19 +88,21 @@ import StringUtils
         self.observers = [
             NotificationCenter.default.publisher(for: NSText.didChangeNotification, object: textView)
                 .sink { [unowned self] _ in self.countEntire() },
-            Publishers.Merge7(UserDefaults.standard.publisher(for: .countUnit).map { _ in },
-                              UserDefaults.standard.publisher(for: .countNormalizationForm).map { _ in },
-                              UserDefaults.standard.publisher(for: .countNormalizes).map { _ in },
-                              UserDefaults.standard.publisher(for: .countIgnoresNewlines).map { _ in },
-                              UserDefaults.standard.publisher(for: .countIgnoresWhitespaces).map { _ in },
-                              UserDefaults.standard.publisher(for: .countTreatsConsecutiveWhitespaceAsSingle).map { _ in },
-                              UserDefaults.standard.publisher(for: .countEncoding).map { _ in })
-            .debounce(for: 0, scheduler: RunLoop.main)
-            .sink { [unowned self] _ in
-                self.countEntire()
-                self.countSelection()
-            },
         ]
+        
+        let debouncer = Debouncer { [unowned self] in
+            self.countEntire()
+            self.countSelection()
+        }
+        self.defaultsObserver = UserDefaults.standard.observe([
+            .countUnit,
+            .countNormalizationForm,
+            .countNormalizes,
+            .countIgnoresNewlines,
+            .countIgnoresWhitespaces,
+            .countTreatsConsecutiveWhitespaceAsSingle,
+            .countEncoding,
+        ]) { debouncer.schedule() }
     }
     
     

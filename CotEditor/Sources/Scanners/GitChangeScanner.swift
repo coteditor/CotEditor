@@ -55,6 +55,7 @@ import StringUtils
     private var base: Base?
     
     private var observers: Set<AnyCancellable> = []
+    private var defaultsObserver: DefaultsObservation?
     private var settingsObserver: Task<Void, Never>?
     private var baseTask: Task<Void, Never>?
     private var changesTask: Task<Void, any Error>?
@@ -75,10 +76,11 @@ import StringUtils
             // -> The repository can be changed while the user works in other apps.
             NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)
                 .sink { [weak self] _ in self?.invalidate() },
-            
-            UserDefaults.standard.publisher(for: .showsGitChanges)
-                .sink { [weak self] _ in self?.invalidate() },
         ]
+        
+        self.defaultsObserver = UserDefaults.standard.observe(.showsGitChanges) { [weak self] _ in
+            self?.invalidate()
+        }
         
         self.settingsObserver = Task { [weak self] in
             let manager = GitManager.shared
@@ -95,6 +97,7 @@ import StringUtils
     func cancel() {
         
         self.observers.removeAll()
+        self.defaultsObserver?.cancel()
         self.settingsObserver?.cancel()
         self.baseTask?.cancel()
         self.changesTask?.cancel()

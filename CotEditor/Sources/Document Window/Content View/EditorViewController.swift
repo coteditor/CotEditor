@@ -26,7 +26,6 @@
 
 import AppKit
 import SwiftUI
-import Combine
 import Defaults
 
 final class EditorViewController: NSSplitViewController {
@@ -46,7 +45,7 @@ final class EditorViewController: NSSplitViewController {
     @ViewLoading private var navigationBarItem: NSSplitViewItem
     
     private var outlineObserver: Task<Void, Never>?
-    private var defaultObservers: Set<AnyCancellable> = []
+    private var defaultObservers: Set<DefaultsObservation> = []
     
     
     // MARK: Lifecycle
@@ -79,8 +78,9 @@ final class EditorViewController: NSSplitViewController {
         self.navigationBarItem.isCollapsed = !UserDefaults.standard[.showNavigationBar]
         self.addSplitViewItem(self.navigationBarItem)
         self.defaultObservers = [
-            UserDefaults.standard.publisher(for: .showNavigationBar)
-                .sink { [weak self] in self?.navigationBarItem.animator().isCollapsed = !$0 },
+            UserDefaults.standard.observe(.showNavigationBar) { [weak self] in
+                self?.navigationBarItem.animator().isCollapsed = !$0
+            },
         ]
         
         // setup text view controller

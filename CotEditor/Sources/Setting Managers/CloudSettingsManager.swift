@@ -25,7 +25,6 @@
 
 import Foundation
 import AppKit.NSApplication
-import Combine
 import Observation
 import OSLog
 import Synchronization
@@ -94,7 +93,8 @@ enum CloudSettingsError: LocalizedError {
     private var hostUUID: UUID?
     private let fileQueue = OperationQueue()
     
-    private var enabledObserver: AnyCancellable?
+    private var enabledObserver: DefaultsObservation?
+    private var activationObserver: Task<Void, Never>?
     private var ubiquityIdentityObserver: NotificationCenter.ObservationToken?
     private var changeObservers: [NotificationCenter.ObservationToken] = []
     private var lastDefaults: [String: PropertyListValue] = [:]
@@ -128,6 +128,7 @@ enum CloudSettingsError: LocalizedError {
     
     isolated deinit {
         
+        self.activationObserver?.cancel()
         self.saveTask?.cancel()
         if let savingActivity {
             ProcessInfo.processInfo.endActivity(savingActivity)
@@ -153,19 +154,20 @@ enum CloudSettingsError: LocalizedError {
         }
         self.ubiquityIdentityToken = FileManager.default.ubiquityIdentityToken
         
-        let activation = NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)
-            .map { [defaults] _ in defaults[.syncsSettings] }
-        self.enabledObserver = self.defaults.publisher(for: .syncsSettings)
-            .merge(with: activation)
-            .receive(on: RunLoop.main)
-            .sink { [weak self] _ in
-                guard let self else { return }
-                
-                self.updateObservation()
-                if self.error != nil, !self.hasPendingSave {
-                    self.scheduleSave(immediately: true)
-                }
+        let update: @MainActor () -> Void = { [weak self] in
+            guard let self else { return }
+            
+            self.updateObservation()
+            if self.error != nil, !self.hasPendingSave {
+                self.scheduleSave(immediately: true)
             }
+        }
+        self.enabledObserver = self.defaults.observe(.syncsSettings) { _ in update() }
+        self.activationObserver = Task {
+            for await _ in NotificationCenter.default.notifications(named: NSApplication.didBecomeActiveNotification) {
+                update()
+            }
+        }
         self.updateObservation()
     }
     

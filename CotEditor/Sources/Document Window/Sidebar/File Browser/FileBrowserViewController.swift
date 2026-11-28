@@ -26,7 +26,6 @@
 import AppKit
 import SwiftUI
 import QuickLookUI
-import Combine
 import AudioToolbox
 import Defaults
 import DocumentFile
@@ -58,7 +57,7 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
     
     private var filterTask: Task<Void, any Error>?
     private var gitStatusObserver: Task<Void, Never>?
-    private var defaultObservers: Set<AnyCancellable> = []
+    private var defaultObservers: Set<DefaultsObservation> = []
     private var scrollObservers: [any NSObjectProtocol] = []
     
     
@@ -274,17 +273,16 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         
         // apply the changes also while the view was hidden
         self.defaultObservers = [
-            UserDefaults.standard.publisher(for: .fileBrowserShowsHiddenFiles, initial: true)
-                .sink { [unowned self] showsHiddenFiles in
-                    self.showsHiddenFiles = showsHiddenFiles
-                    if self.isFiltering {
-                        self.filterTask?.cancel()
-                        self.filterTask = Task { try await self.updateFilter() }
-                    } else {
-                        // -> Keep the pending task that ends filtering after the filter field was cleared.
-                        self.outlineView.reloadData()
-                    }
-                },
+            UserDefaults.standard.observe(.fileBrowserShowsHiddenFiles, initial: true) { [unowned self] showsHiddenFiles in
+                self.showsHiddenFiles = showsHiddenFiles
+                if self.isFiltering {
+                    self.filterTask?.cancel()
+                    self.filterTask = Task { try await self.updateFilter() }
+                } else {
+                    // -> Keep the pending task that ends filtering after the filter field was cleared.
+                    self.outlineView.reloadData()
+                }
+            },
         ]
         self.invalidateSeparatorVisibility()
         

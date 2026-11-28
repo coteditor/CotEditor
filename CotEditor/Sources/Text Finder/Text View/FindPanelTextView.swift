@@ -24,7 +24,6 @@
 //
 
 import AppKit
-import Combine
 import Defaults
 import Invisible
 import StringUtils
@@ -39,7 +38,7 @@ final class FindPanelTextView: RegexTextView {
     
     // MARK: Private Properties
     
-    private var defaultObservers: Set<AnyCancellable> = []
+    private var defaultObservers: Set<DefaultsObservation> = []
     
     
     // MARK: Lifecycle
@@ -86,15 +85,13 @@ final class FindPanelTextView: RegexTextView {
         self.smartInsertDeleteEnabled = false
         
         // observe user defaults
-        let publishers = Invisible.allCases.map(\.visibilityDefaultKey).uniqued
-            .map { UserDefaults.standard.publisher(for: $0) }
         self.defaultObservers = [
-            Publishers.MergeMany(publishers)
-                .merge(with: Just(true))
-                .map { _ in UserDefaults.standard.shownInvisible }
-                .assign(to: \.shownInvisibles, on: layoutManager),
-            UserDefaults.standard.publisher(for: .showInvisibles, initial: true)
-                .assign(to: \.showsInvisibles, on: layoutManager),
+            UserDefaults.standard.observe(Invisible.allCases.map(\.visibilityDefaultKey).uniqued, initial: true) { [layoutManager] in
+                layoutManager.shownInvisibles = UserDefaults.standard.shownInvisible
+            },
+            UserDefaults.standard.observe(.showInvisibles, initial: true) { [layoutManager] in
+                layoutManager.showsInvisibles = $0
+            },
         ]
     }
     

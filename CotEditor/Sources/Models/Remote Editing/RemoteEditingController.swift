@@ -26,7 +26,6 @@
 public import Foundation
 public import RMate
 import AppKit
-import Combine
 import Network
 import OSLog
 import UniformTypeIdentifiers
@@ -48,7 +47,7 @@ import LineEnding
     // MARK: Private Properties
     
     private let server = RMateServer(applicationName: Bundle.main.bundleName, onOpen: RemoteEditingController.open, onError: RemoteEditingController.presentError)
-    private var settingsObserver: AnyCancellable?
+    private var settingsObserver: DefaultsObservation?
     private var preservedWorkingCopyURLs: [URL] = []
     private var terminationActivity: (any NSObjectProtocol)?
     
@@ -78,13 +77,11 @@ import LineEnding
         }
         
         let defaults = UserDefaults.standard
-        self.settingsObserver = defaults.publisher(for: .enablesRemoteEditing)
-            .prepend(defaults[.enablesRemoteEditing])
-            .combineLatest(defaults.publisher(for: .remoteEditingPort).prepend(defaults[.remoteEditingPort]))
-            .sink { [weak self] enabled, port in
-                self?.server.listen(port: enabled ? port : nil)
-                self?.updateTerminationActivity(enabled: enabled)
-            }
+        self.settingsObserver = defaults.observe([.enablesRemoteEditing, .remoteEditingPort], initial: true) { [weak self] in
+            let enabled = defaults[.enablesRemoteEditing]
+            self?.server.listen(port: enabled ? defaults[.remoteEditingPort] : nil)
+            self?.updateTerminationActivity(enabled: enabled)
+        }
     }
     
     

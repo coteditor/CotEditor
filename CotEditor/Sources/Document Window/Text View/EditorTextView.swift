@@ -25,7 +25,6 @@
 //
 
 import AppKit
-import Combine
 import Defaults
 import Invisible
 import LineEnding
@@ -173,7 +172,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         self.trimTrailingWhitespace(keepingEditingPoint: true)
     }
     
-    private var fontObservers: Set<AnyCancellable> = []
+    private var fontObservers: Set<DefaultsObservation> = []
     private var windowOpacityObserver: NSKeyValueObservation?
     private var keyStateObservers: [any NSObjectProtocol] = []
     private var undoObserver: any NSObjectProtocol?
@@ -1409,12 +1408,15 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     func setFont(type: FontType, defaults: UserDefaults = .standard) {
         
         self.fontObservers = [
-            defaults.publisher(for: .fontKey(for: type), initial: true)
-                .sink { [unowned self] _ in self.font = defaults.font(for: type) },
-            defaults.publisher(for: .ligature(for: type), initial: true)
-                .sink { [unowned self] in self.ligature = $0 ? .standard : .none },
-            defaults.publisher(for: .antialias(for: type), initial: true)
-                .sink { [unowned self] in self.usesAntialias = $0 },
+            defaults.observe(.fontKey(for: type), initial: true) { [unowned self] _ in
+                self.font = defaults.font(for: type)
+            },
+            defaults.observe(.ligature(for: type), initial: true) { [unowned self] in
+                self.ligature = $0 ? .standard : .none
+            },
+            defaults.observe(.antialias(for: type), initial: true) { [unowned self] in
+                self.usesAntialias = $0
+            },
         ]
     }
     
