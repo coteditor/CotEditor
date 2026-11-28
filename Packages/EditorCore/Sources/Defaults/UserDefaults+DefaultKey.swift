@@ -94,7 +94,7 @@ public extension UserDefaults {
     
     subscript(key: DefaultKey<Double?>) -> Double? {
         
-        get { self.double(forKey: key.rawValue) }
+        get { self.object(forKey: key.rawValue) as? Double }
         set { self.set(newValue, forKey: key.rawValue) }
     }
     

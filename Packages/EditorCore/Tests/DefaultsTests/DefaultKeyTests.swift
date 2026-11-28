@@ -104,6 +104,21 @@ struct DefaultKeyTests {
     }
     
     
+    @Test func optionalDoubleSubscript() {
+        
+        let key = DefaultKey<Double?>("Optional Double Test Key")
+        defer { UserDefaults.standard.restore(key: key) }
+        
+        #expect(UserDefaults.standard[key] == nil)
+        
+        UserDefaults.standard[key] = 1.5
+        #expect(UserDefaults.standard[key] == 1.5)
+        
+        UserDefaults.standard[key] = nil
+        #expect(UserDefaults.standard[key] == nil)
+    }
+    
+    
     @Test func defaultInitializable() {
         
         enum Drink: String, DefaultInitializable {

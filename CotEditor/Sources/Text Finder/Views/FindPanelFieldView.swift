@@ -294,7 +294,7 @@ private struct HistoryMenu: View {
                 }
             }
             Button(self.clearTitleResource, systemImage: "trash") {
-                UserDefaults.standard.removeObject(forKey: self.defaultKey.rawValue)
+                UserDefaults.standard.restore(key: self.defaultKey)
             }.disabled(histories.isEmpty)
         } label: {
             Label(self.titleResource, systemImage: self.systemImage)
