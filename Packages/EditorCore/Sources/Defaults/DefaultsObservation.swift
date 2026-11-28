@@ -93,7 +93,6 @@ public final class DefaultsObservation: NSObject {
     private var userDefaults: UserDefaults?
     private let keys: [String]
     private let handler: @Sendable (Any?) -> Void
-    private var lastValues: [String: Any] = [:]
     
     
     // MARK: Lifecycle
@@ -116,7 +115,6 @@ public final class DefaultsObservation: NSObject {
         super.init()
         
         for key in self.keys {
-            self.lastValues[key] = userDefaults.object(forKey: key)
             unsafe userDefaults.addObserver(self, forKeyPath: key, options: .new, context: nil)
         }
         
@@ -153,12 +151,6 @@ public final class DefaultsObservation: NSObject {
             object as? NSObject == self.userDefaults
         else { return unsafe super.observeValue(forKeyPath: keyPath, of: object, change: change, context: context) }
         
-        let newValue = change?[.newKey].flatMap { $0 is NSNull ? nil : $0 }
-        
-        // -> KVO can be invoked multiple times with UserDefaults even if the value doesn't change.
-        guard (newValue as? NSObject) != (self.lastValues[keyPath] as? NSObject) else { return }
-        
-        self.lastValues[keyPath] = newValue
-        self.handler(newValue)
+        self.handler(change?[.newKey])
     }
 }
