@@ -29,6 +29,7 @@ import Combine
 import SwiftUI
 import ControlUI
 import Defaults
+import EditorConfig
 import StringUtils
 import TextEditing
 
@@ -127,8 +128,9 @@ final class DocumentViewController: NSSplitViewController, ThemeChanging, NSTool
         let themeName = ThemeManager.shared.userDefaultSettingName(inDarkMode: isDark)
         self.setTheme(name: themeName)
         
-        // detect indent style
+        // detect indent style unless EditorConfig files specify it
         if UserDefaults.standard[.detectsIndentStyle],
+           self.document.editorConfig?.indentStyle == nil,
            let indentStyle = self.document.textStorage.string.detectedIndentStyle
         {
             self.isAutoTabExpandEnabled = switch indentStyle {

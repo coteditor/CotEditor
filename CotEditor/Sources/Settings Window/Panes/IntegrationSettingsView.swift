@@ -34,6 +34,7 @@ struct IntegrationSettingsView: View {
     
     @Namespace private var accessibility
     
+    @AppStorage(.prefersEditorConfig) private var prefersEditorConfig: Bool
     @AppStorage(.enablesRemoteEditing) private var enablesRemoteEditing: Bool
     @AppStorage(.remoteEditingPort) private var remoteEditingPort: Int
     
@@ -73,6 +74,16 @@ struct IntegrationSettingsView: View {
                         .controlSize(.small)
                         .lineLimit(10)
                         .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            
+            GridRow {
+                Text("EditorConfig:", tableName: "IntegrationSettings", comment: "label; EditorConfig is a file format name")
+                    .gridColumnAlignment(.trailing)
+                
+                Toggle(isOn: $prefersEditorConfig) {
+                    Text("Prefer settings from .editorconfig files", tableName: "IntegrationSettings", comment: "verb; checkbox")
+                    Text("Use editor settings defined for each project when available.", tableName: "IntegrationSettings")
                 }
             }
             

@@ -234,4 +234,16 @@ extension EditorTextView {
         
         self.edit(with: context, actionName: String(localized: "Trim Trailing Whitespace", table: "MainMenu", comment: "verb; undo action name"))
     }
+    
+    
+    /// Adds a line ending to the end of the text unless the text is empty or already ends with one.
+    final func insertFinalLineEnding() {
+        
+        guard let lastCharacter = self.string.last, !lastCharacter.isNewline else { return }
+        
+        // -> Keep the insertion points at the end of the text on the last line.
+        let selectedRanges = (self.rangesForUserTextChange ?? self.selectedRanges).map(\.rangeValue)
+        
+        self.replace(with: [self.lineEnding.string], ranges: [NSRange(location: self.string.length, length: 0)], selectedRanges: selectedRanges)
+    }
 }

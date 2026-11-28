@@ -132,6 +132,7 @@ struct DefaultSettings {
             
             // Integration
             .enablesRemoteEditing: false,
+            .prefersEditorConfig: true,
             .folderAccessBookmarks: [:],
             .remoteEditingPort: RMateServer.defaultPort,
             

@@ -30,6 +30,7 @@ import SwiftUI
 import ControlUI
 import CharacterInfo
 import Defaults
+import EditorConfig
 import GitClient
 import Invisible
 import LineEnding
@@ -140,7 +141,7 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
         
         // -> Apply only when the indent options of the document's mode change, as `.modes` holds the settings of all modes.
         var indentOptions = ModeManager.shared.setting(for: self.document.mode).indentOptions
-        self.textView.applyIndentOptions(indentOptions)
+        self.textView.applyIndentOptions(indentOptions, editorConfig: self.document.editorConfig)
         
         self.defaultsObservers = [
             // apply user settings to the text view
@@ -148,31 +149,37 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
                 textView.lineHeight = $0
             },
             defaults.observe(.tabWidth, initial: true) { [textView, document] in
-                guard ModeManager.shared.setting(for: document.mode).indentOptions == nil else { return }
+                guard
+                    ModeManager.shared.setting(for: document.mode).indentOptions == nil,
+                    document.editorConfig?.indentWidth == nil
+                else { return }
                 textView.tabWidth = $0
             },
             
             defaults.observe(.autoExpandTab, initial: true) { [textView, document] in
-                guard ModeManager.shared.setting(for: document.mode).indentOptions == nil else { return }
+                guard
+                    ModeManager.shared.setting(for: document.mode).indentOptions == nil,
+                    document.editorConfig?.indentStyle == nil
+                else { return }
                 textView.isAutomaticTabExpansionEnabled = $0
             },
             defaults.observe([.modes]) { [textView, document] in
                 let options = ModeManager.shared.setting(for: document.mode).indentOptions
                 guard options != indentOptions else { return }
                 indentOptions = options
-                textView.applyIndentOptions(options)
+                textView.applyIndentOptions(options, editorConfig: document.editorConfig)
             },
             defaults.observe(.autoIndent, initial: true) { [textView] in
                 textView.isAutomaticIndentEnabled = $0
             },
-            defaults.observe(.trimsWhitespaceOnlyLines, initial: true) { [textView] in
-                textView.trimsWhitespaceOnlyLines = $0
+            defaults.observe(.trimsWhitespaceOnlyLines, initial: true) { [textView, document] in
+                textView.trimsWhitespaceOnlyLines = (document.editorConfig?.trimTrailingWhitespace == true) || $0
             },
             defaults.observe(.indentWithTabKey, initial: true) { [textView] in
                 textView.indentsWithTabKey = $0
             },
-            defaults.observe(.autoTrimsTrailingWhitespace, initial: true) { [textView] in
-                textView.isAutomaticWhitespaceTrimmingEnabled = $0
+            defaults.observe(.autoTrimsTrailingWhitespace, initial: true) { [textView, document] in
+                textView.isAutomaticWhitespaceTrimmingEnabled = document.editorConfig?.trimTrailingWhitespace ?? $0
             },
             
             defaults.observe(Invisible.allCases.map(\.visibilityDefaultKey).uniqued, initial: true) { [textView] in
@@ -195,8 +202,8 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
                 textView.appendsCommentSpacer = $0
             },
             
-            defaults.observe(.pageGuideColumn, initial: true) { [textView] in
-                textView.pageGuideColumn = $0
+            defaults.observe(.pageGuideColumn, initial: true) { [textView, document] in
+                textView.pageGuideColumn = document.editorConfig?.maxLineLength ?? $0
             },
             defaults.observe(.overscrollRate, initial: true) { [textView] in
                 textView.overscrollRate = $0
@@ -232,9 +239,10 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
         
         // apply initial document settings immediately
         let mode = self.document.mode
+        let editorConfig = self.document.editorConfig
         self.textView.applySyntax(self.document.syntaxController.syntax)
         self.textView.lineEnding = self.document.lineEnding
-        self.textView.applyMode(ModeManager.shared.setting(for: mode))
+        self.textView.applyMode(ModeManager.shared.setting(for: mode), editorConfig: editorConfig)
         
         // observe document setting changes
         self.documentObservers = [
@@ -253,7 +261,21 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
                 for await modeName in Observations({ document.mode }).drop(while: { $0 == mode }) {
                     let setting = ModeManager.shared.setting(for: modeName)
                     indentOptions = setting.indentOptions
-                    textView.applyMode(setting)
+                    textView.applyMode(setting, editorConfig: document.editorConfig)
+                }
+            },
+            Task { [textView, document] in
+                var previous = editorConfig
+                for await editorConfig in Observations({ document.editorConfig }) {
+                    guard editorConfig != previous else { continue }
+                    
+                    // -> Keep per-document indentation choices for settings the EditorConfig change doesn't affect.
+                    textView.applyIndentOptions(ModeManager.shared.setting(for: document.mode).indentOptions,
+                                                editorConfig: editorConfig,
+                                                updatesStyle: editorConfig?.indentStyle != previous?.indentStyle,
+                                                updatesWidth: editorConfig?.indentWidth != previous?.indentWidth)
+                    textView.applyEditorConfig(editorConfig)
+                    previous = editorConfig
                 }
             },
             Task { [scrollView, document] in
@@ -682,12 +704,14 @@ private extension EditorTextView {
     
     /// Updates the settings for the given mode.
     ///
-    /// - Parameter mode: The mode options to apply.
-    func applyMode(_ mode: ModeOptions) {
+    /// - Parameters:
+    ///   - mode: The mode options to apply.
+    ///   - editorConfig: The settings in EditorConfig files that take precedence over the mode.
+    func applyMode(_ mode: ModeOptions, editorConfig: EditorConfig?) {
         
         self.setFont(type: mode.fontType)
         
-        self.applyIndentOptions(mode.indentOptions)
+        self.applyIndentOptions(mode.indentOptions, editorConfig: editorConfig)
         
         self.smartInsertDeleteEnabled = mode.smartInsertDelete
         self.isAutomaticDashSubstitutionEnabled = mode.automaticDashSubstitution
@@ -707,16 +731,38 @@ private extension EditorTextView {
     
     /// Applies the given indentation settings, falling back to the default settings.
     ///
-    /// - Parameter options: The indentation settings to apply.
-    func applyIndentOptions(_ options: ModeOptions.IndentOptions?) {
+    /// - Parameters:
+    ///   - options: The indentation settings to apply.
+    ///   - editorConfig: The settings in EditorConfig files that take precedence over the options.
+    ///   - updatesStyle: Whether to update the indentation style.
+    ///   - updatesWidth: Whether to update the indentation width.
+    func applyIndentOptions(_ options: ModeOptions.IndentOptions?, editorConfig: EditorConfig?, updatesStyle: Bool = true, updatesWidth: Bool = true) {
         
-        if let options {
-            self.isAutomaticTabExpansionEnabled = options.expandsTab
-            self.tabWidth = options.width
-        } else {
-            self.isAutomaticTabExpansionEnabled = UserDefaults.standard[.autoExpandTab]
-            self.tabWidth = UserDefaults.standard[.tabWidth]
+        if updatesStyle {
+            self.isAutomaticTabExpansionEnabled = editorConfig?.indentStyle.map { $0 == .space }
+                ?? options?.expandsTab
+                ?? UserDefaults.standard[.autoExpandTab]
         }
+        
+        if updatesWidth {
+            self.tabWidth = editorConfig?.indentWidth
+                ?? options?.width
+                ?? UserDefaults.standard[.tabWidth]
+        }
+    }
+    
+    
+    /// Applies the settings in EditorConfig files other than the indentation, falling back to the default settings.
+    ///
+    /// - Parameters:
+    ///   - editorConfig: The settings in EditorConfig files to apply.
+    func applyEditorConfig(_ editorConfig: EditorConfig?) {
+        
+        let defaults = UserDefaults.standard
+        
+        self.isAutomaticWhitespaceTrimmingEnabled = editorConfig?.trimTrailingWhitespace ?? defaults[.autoTrimsTrailingWhitespace]
+        self.trimsWhitespaceOnlyLines = (editorConfig?.trimTrailingWhitespace == true) || defaults[.trimsWhitespaceOnlyLines]
+        self.pageGuideColumn = editorConfig?.maxLineLength ?? defaults[.pageGuideColumn]
     }
 }
 

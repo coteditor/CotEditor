@@ -33,6 +33,7 @@ import OSLog
 import ControlUI
 import Defaults
 import DocumentFile
+import EditorConfig
 import FileEncoding
 import LineEnding
 import StringUtils
@@ -91,6 +92,7 @@ extension NSTextView: EditorCounter.Source { }
     private(set) var lineEnding: LineEnding  { didSet { self.lineEndingScanner.baseLineEnding = lineEnding } }
     private(set) var syntaxName: String
     private(set) var mode: Mode
+    private(set) var editorConfig: EditorConfig?
     
     
     // MARK: Private Properties
@@ -368,9 +370,11 @@ extension NSTextView: EditorCounter.Source { }
         let extendedAttributes = ExtendedFileAttributes(dictionary: attributes)
         let isInitialized = self.isInitialized.withLock(\.self)
         let openOptions = PendingOpenOptions.options(for: url)
+        let editorConfig = self.fileURL.flatMap(Self.editorConfig(for:))
+        let specifiedEncoding = self.readingEncoding.withLock(\.self) ?? openOptions?.encoding
         
         let strategy: String.DecodingStrategy = {
-            if let encoding = self.readingEncoding.withLock(\.self) ?? openOptions?.encoding {
+            if let encoding = specifiedEncoding {
                 return .specific(encoding)
             }
             
@@ -389,6 +393,10 @@ extension NSTextView: EditorCounter.Source { }
         self.readingEncoding.withLock { $0 = nil }
         
         let (string, fileEncoding) = try String.string(data: data, decodingStrategy: strategy)
+        
+        let configEncoding = (data.isEmpty && specifiedEncoding == nil && extendedAttributes.encoding == nil)
+            ? editorConfig?.charset?.fileEncoding
+            : nil
         
         // store file data in order to check the file content identity in `presentedItemDidChange()`
         self.fileData.withLock { $0 = data }
@@ -429,8 +437,10 @@ extension NSTextView: EditorCounter.Source { }
             }
             self.textStorage.replaceCharacters(in: self.textStorage.range, with: string)
             
-            self.fileEncoding = fileEncoding
-            self.lineEnding = self.lineEndingScanner.lineEndings.majorValue() ?? self.lineEnding  // keep default if no line endings are found
+            // -> The settings in EditorConfig files apply only when the contents cannot tell.
+            self.editorConfig = editorConfig
+            self.fileEncoding = configEncoding ?? fileEncoding
+            self.lineEnding = self.lineEndingScanner.lineEndings.majorValue() ?? editorConfig?.endOfLine?.lineEnding ?? self.lineEnding  // keep default if no line endings are found
             
             // determine syntax (only on the first file open)
             if !isInitialized {
@@ -508,9 +518,15 @@ extension NSTextView: EditorCounter.Source { }
             textView.breakUndoCoalescing()
         }
         
-        // trim trailing whitespace if needed
-        if self.isEditable, !saveOperation.isAutosave, let textView = self.textView as? EditorTextView, textView.isAutomaticWhitespaceTrimmingEnabled {
-            textView.trimTrailingWhitespace()
+        // format text if needed
+        if self.isEditable, let textView = self.textView as? EditorTextView {
+            if !saveOperation.isAutosave, textView.isAutomaticWhitespaceTrimmingEnabled {
+                textView.trimTrailingWhitespace()
+            }
+            
+            if self.editorConfig?.insertFinalNewline == true {
+                textView.insertFinalLineEnding()
+            }
         }
         
         // apply save panel options
@@ -541,6 +557,11 @@ extension NSTextView: EditorCounter.Source { }
             if saveOperation.updatesDocumentFile {
                 assert(data != nil)
                 self.fileData.withLock { $0 = data }
+            }
+            
+            // read the EditorConfig files for the new location
+            if saveOperation == .saveAsOperation {
+                self.editorConfig = Self.editorConfig(for: url)
             }
             
             // apply syntax that is inferred from the filename or the shebang
@@ -1301,6 +1322,28 @@ extension NSTextView: EditorCounter.Source { }
         guard self.fileType != type.identifier else { return }
         
         self.fileType = type.identifier
+    }
+    
+    
+    /// Reads the EditorConfig files that apply to the given file.
+    ///
+    /// - Parameters:
+    ///   - fileURL: The location of the document file.
+    /// - Returns: The settings, or `nil` if the user doesn’t apply them.
+    private nonisolated static func editorConfig(for fileURL: URL) -> EditorConfig? {
+        
+        guard UserDefaults.standard[.prefersEditorConfig] else { return nil }
+        
+        // -> The sandbox allows reading the files only in the folders the user allowed or opened.
+        let scopeURLs = DispatchQueue.syncOnMain { FolderAccessManager.shared.scopeURLs(for: fileURL) }
+        let accessingURLs = scopeURLs.filter { $0.startAccessingSecurityScopedResource() }
+        defer {
+            for url in accessingURLs {
+                url.stopAccessingSecurityScopedResource()
+            }
+        }
+        
+        return EditorConfig(for: fileURL)
     }
     
     

@@ -726,6 +726,47 @@
         }
       }
     },
+    "EditorConfig:" : {
+      "comment" : "label; EditorConfig is a file format name",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EditorConfig:"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EditorConfig:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EditorConfig:"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EditorConfig :"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EditorConfig:"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EditorConfig:"
+          }
+        }
+      }
+    },
     "Folder access:" : {
       "localizations" : {
         "de" : {
@@ -1479,6 +1520,47 @@
         }
       }
     },
+    "Prefer settings from .editorconfig files" : {
+      "comment" : "verb; checkbox",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen aus .editorconfig-Dateien bevorzugen"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prefer settings from .editorconfig files"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preferir los ajustes de los archivos .editorconfig"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Préférer les réglages des fichiers .editorconfig"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ".editorconfigファイルの設定を優先"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Geef voorkeur aan instellingen uit .editorconfig-bestanden"
+          }
+        }
+      }
+    },
     "Remote editing:" : {
       "localizations" : {
         "cs" : {
@@ -1753,6 +1835,46 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "De map kan niet worden gevonden."
+          }
+        }
+      }
+    },
+    "Use editor settings defined for each project when available." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwende die für das jeweilige Projekt festgelegten Editoreinstellungen, sofern vorhanden."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use editor settings defined for each project when available."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Utiliza los ajustes del editor definidos para cada proyecto cuando estén disponibles."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Utilise les réglages d’éditeur définis pour chaque projet lorsqu’ils sont disponibles."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロジェクトごとに定義されたエディタの設定がある場合はその設定を使用します。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gebruik editorinstellingen die per project zijn vastgelegd, indien beschikbaar."
           }
         }
       }

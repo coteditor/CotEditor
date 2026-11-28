@@ -106,5 +106,8 @@ extension DefaultSettings {
         // Snippet
         .snippets,
         .fileDropArray,
+        
+        // Integration
+        .prefersEditorConfig,
     ]
 }
