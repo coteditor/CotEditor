@@ -13,6 +13,7 @@ let package = Package(
             "CharacterInfo",
             "Defaults",
             "DocumentFile",
+            "EditorConfig",
             "FileEncoding",
             "FolderFind",
             "GitClient",
@@ -42,6 +43,9 @@ let package = Package(
         
         .target(name: "DocumentFile", dependencies: ["FileEncoding", "URLUtils"]),
         .testTarget(name: "DocumentFileTests", dependencies: ["DocumentFile"]),
+        
+        .target(name: "EditorConfig"),
+        .testTarget(name: "EditorConfigTests", dependencies: ["EditorConfig"]),
         
         .target(name: "FileEncoding", dependencies: ["ValueRange"]),
         .testTarget(name: "FileEncodingTests", dependencies: ["FileEncoding"], resources: [.process("Resources")]),
