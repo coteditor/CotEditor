@@ -251,6 +251,100 @@
         }
       }
     },
+    "NewFeature.editorConfig.description" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einrückung, Zeilenenden und mehr richten sich nach den .editorconfig-Dateien in deinen Projekten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Indentation, line endings, and more follow the .editorconfig files in your projects."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indentation, line endings, and more follow the .editorconfig files in your projects."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La sangría, los finales de línea y mucho más siguen los archivos .editorconfig de tus proyectos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’indentation, les fins de ligne et plus encore suivent les fichiers .editorconfig de vos projets."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インデントや改行コードなどをプロジェクトの.editorconfigファイルに合わせられるようになりました。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Inspringing, regeleinden en meer volgen de .editorconfig-bestanden in je projecten."
+          }
+        }
+      }
+    },
+    "NewFeature.editorConfig.label" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jedes Projekt mit eigenem Stil"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Each project, its own style"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each project, its own style"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cada proyecto, con su propio estilo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "À chaque projet son style"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロジェクトごとのスタイルで"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elk project zijn eigen stijl"
+          }
+        }
+      }
+    },
     "NewFeature.git.description" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {

@@ -31,7 +31,7 @@ struct FeatureRelease: Identifiable {
     // the latest first
     static let all: [Self] = [
         Self(version: Version(7, 3, 0), buildNumber: 870,
-             features: [.git]),
+             features: [.git, .editorConfig]),
         Self(version: Version(7, 2, 0), buildNumber: 860,
              features: [.remoteEditing, .copySettingsIniCloud, .textKeyBinding]),
     ]
@@ -48,6 +48,7 @@ enum NewFeature {
     
     // 7.3.0
     case git
+    case editorConfig
     
     // 7.2.0
     case remoteEditing
@@ -63,6 +64,8 @@ extension NewFeature {
         switch self {
             case .git:
                 Image(systemName: "plusminus.circle")
+            case .editorConfig:
+                Image(systemName: "doc.badge.gearshape")
                 
             case .remoteEditing:
                 Image(systemName: "server.rack")
@@ -80,6 +83,10 @@ extension NewFeature {
             case .git:
                 .init("NewFeature.git.label",
                       defaultValue: "Git changes at a glance",
+                      table: "NewFeature")
+            case .editorConfig:
+                .init("NewFeature.editorConfig.label",
+                      defaultValue: "Each project, its own style",
                       table: "NewFeature")
                 
             case .remoteEditing:
@@ -105,6 +112,10 @@ extension NewFeature {
                 .init("NewFeature.git.description",
                       defaultValue: "See the lines and files you changed since the last commit right in the editor and the file browser.",
                       table: "NewFeature")
+            case .editorConfig:
+                .init("NewFeature.editorConfig.description",
+                      defaultValue: "Indentation, line endings, and more follow the .editorconfig files in your projects.",
+                      table: "NewFeature")
                 
             case .remoteEditing:
                 .init("NewFeature.remoteEditing.description",
@@ -127,6 +138,8 @@ extension NewFeature {
         switch self {
             case .git:
                 "about_git"
+            case .editorConfig:
+                "about_editorconfig"
                 
             case .remoteEditing:
                 "howto_edit_remote"
