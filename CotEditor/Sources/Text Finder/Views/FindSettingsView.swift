@@ -178,7 +178,7 @@ struct FindRegularExpressionOptionsView: View {
                              table: "TextFind", comment: "verb; checkbox"),
                        isOn: $usesUnicodeBoundaries)
                 .help(.init("FindSettings.usesUnicodeBoundaries.description",
-                            defaultValue: "Use Unicode TR#29 to specify word boundaries",
+                            defaultValue: "Use Unicode Standard Annex #29 to determine word boundaries.",
                             table: "TextFind", comment: "tooltip"))
                 
                 Toggle(.init("FindSettings.unescapesReplacementString.label",
@@ -186,7 +186,7 @@ struct FindRegularExpressionOptionsView: View {
                              table: "TextFind", comment: "verb; checkbox"),
                        isOn: $unescapesReplacementString)
                 .help(.init("FindSettings.unescapesReplacementString.description",
-                            defaultValue: "Unescape metacharacters with backslash in replacement text.",
+                            defaultValue: "Interpret backslash escape sequences in the replacement text.",
                             table: "TextFind", comment: "tooltip"))
             } header: {
                 Text("Regular Expression Search", tableName: "TextFind", comment: "heading")

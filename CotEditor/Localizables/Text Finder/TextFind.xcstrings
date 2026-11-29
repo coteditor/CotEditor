@@ -1468,7 +1468,7 @@
         }
       }
     },
-    "Close find result." : {
+    "Close the find results." : {
       "comment" : "tooltip",
       "localizations" : {
         "cs" : {
@@ -1486,7 +1486,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Close find result."
+            "value" : "Close the find results."
           }
         },
         "es" : {
@@ -1534,7 +1534,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sluit zoekresultaat."
+            "value" : "Sluit de zoekresultaten."
           }
         },
         "pl" : {
@@ -5787,37 +5787,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Entfernt mit Backslash eingeleitete Escape-Sequenzen im Ersetzungstext."
+            "value" : "Interpretiert mit Backslash eingeleitete Escape-Sequenzen im Ersetzungstext."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Unescape metacharacters with backslash in replacement text."
+            "value" : "Interpret backslash escape sequences in the replacement text."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unescape metacharacters with backslash in replacement text."
+            "value" : "Interpret backslash escape sequences in the replacement text."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eliminar los escapes de los metacaracteres precedidos por una barra invertida en el texto de reemplazo."
+            "value" : "Interpretar las secuencias de escape con barra invertida en el texto de reemplazo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Annulez l’échappement des métacaractères précédés d’un antislash dans le texte de remplacement."
+            "value" : "Interprétez les séquences d’échappement avec antislash dans le texte de remplacement."
           }
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "प्रतिस्थापन टेक्स्ट में बैकस्लैश के साथ मेटावर्णों को अनएस्केप करें।"
+            "state" : "needs_review",
+            "value" : "प्रतिस्थापन टेक्स्ट में बैकस्लैश वाले एस्केप अनुक्रमों की व्याख्या करें।"
           }
         },
         "hu" : {
@@ -5847,7 +5847,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unescape meta-tekens met backslash in vervangende tekst."
+            "value" : "Interpreteer escapereeksen met backslash in de vervangende tekst."
           }
         },
         "pl" : {
@@ -5864,8 +5864,8 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Убрать экранирование метасимволов с обратной косой чертой в тексте замены."
+            "state" : "needs_review",
+            "value" : "Интерпретировать escape-последовательности с обратной косой чертой в тексте замены."
           }
         },
         "tr" : {
@@ -5882,20 +5882,20 @@
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消在替换文本中带有反斜杠元字符的转义。"
+            "state" : "needs_review",
+            "value" : "解释替换文本中以反斜杠开头的转义序列。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消取代字串中反斜線中繼字元（\\\\）的跳脫。"
+            "state" : "needs_review",
+            "value" : "解譯取代字串中以反斜線開頭的跳脫序列。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "在取代文字中使用反斜線取消跳脫元字元。"
+            "state" : "needs_review",
+            "value" : "解讀取代文字中以反斜線開頭的跳脫序列。"
           }
         }
       }
@@ -6033,121 +6033,121 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Určit hranice slov podle Unicode TR#29"
+            "value" : "Určit hranice slov podle Unicode UAX #29"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Legt Wortgrenzen nach Unicode TR#29 fest."
+            "value" : "Legt Wortgrenzen nach Unicode UAX #29 fest."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Use Unicode TR#29 to specify word boundaries"
+            "value" : "Use Unicode Standard Annex #29 to determine word boundaries."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use Unicode TR#29 to specify word boundaries"
+            "value" : "Use Unicode Standard Annex #29 to determine word boundaries."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usar Unicode TR#29 para especificar los límites de las palabras."
+            "value" : "Usar Unicode UAX #29 para determinar los límites de las palabras."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Utilise Unicode TR#29 pour spécifier les extrémités de mots."
+            "value" : "Utilise Unicode UAX #29 pour déterminer les limites de mots."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "शब्द सीमाएँ निर्दिष्ट करने के लिए Unicode TR#29 उपयोग करें"
+            "value" : "शब्द सीमाएँ निर्दिष्ट करने के लिए Unicode UAX #29 उपयोग करें"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Szóhatárok meghatározása a Unicode TR#29 szerint"
+            "value" : "Szóhatárok meghatározása a Unicode UAX #29 szerint"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usa Unicode TR#29 per definire i limiti di parola"
+            "value" : "Usa Unicode UAX #29 per definire i limiti di parola"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "単語の区切りにUnicode TR#29定義を使用"
+            "value" : "単語の区切りにUnicode UAX #29の定義を使用"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "유니코드 TR#29를 사용하여 단어 경계를 지정합니다."
+            "value" : "유니코드 UAX #29를 사용하여 단어 경계를 지정합니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gebruik Unicode TR#29 om woordgrenzen op te geven."
+            "value" : "Gebruik Unicode UAX #29 om woordgrenzen te bepalen."
           }
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Określ granice wyrazów zgodnie z Raportem technicznym Unicode #29"
+            "state" : "needs_review",
+            "value" : "Określ granice wyrazów zgodnie z Załącznikiem standardu Unicode #29"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use o TR#29 do Unicode para definir os limites de palavras"
+            "value" : "Use o UAX #29 do Unicode para definir os limites de palavras"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Использовать Unicode TR#29 для определения границ слов"
+            "value" : "Использовать Unicode UAX #29 для определения границ слов"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sözcük sınırlarını belirtmek için Unicode TR#29 kullan"
+            "value" : "Sözcük sınırlarını belirtmek için Unicode UAX #29 kullan"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Використовувати Unicode TR#29 для визначення меж слів"
+            "value" : "Використовувати Unicode UAX #29 для визначення меж слів"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用Unicode TR#29指定字词边界"
+            "value" : "使用Unicode UAX #29指定字词边界"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用Unicode TR#29指定字詞邊界"
+            "value" : "使用Unicode UAX #29指定字詞邊界"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用Unicode TR#29來指定字詞邊界"
+            "value" : "使用Unicode UAX #29來指定字詞邊界"
           }
         }
       }
@@ -8791,7 +8791,7 @@
         }
       }
     },
-    "Select to ignore character case on search." : {
+    "Select to ignore case when searching." : {
       "comment" : "tooltip",
       "localizations" : {
         "cs" : {
@@ -8809,7 +8809,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Select to ignore character case on search."
+            "value" : "Select to ignore case when searching."
           }
         },
         "es" : {
@@ -8910,7 +8910,7 @@
         }
       }
     },
-    "Select to search text only from selection." : {
+    "Select to search only in the selection." : {
       "comment" : "tooltip",
       "localizations" : {
         "cs" : {
@@ -8928,7 +8928,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Select to search text only from selection."
+            "value" : "Select to search only in the selection."
           }
         },
         "es" : {
@@ -8945,8 +8945,8 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "केवल चयन से टेक्स्ट खोजने के लिए चुनें।"
+            "state" : "needs_review",
+            "value" : "केवल चयन में खोजने के लिए चुनें।"
           }
         },
         "hu" : {
@@ -8976,7 +8976,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selecteer om alleen tekst uit de selectie te zoeken."
+            "value" : "Selecteer om alleen in de selectie te zoeken."
           }
         },
         "pl" : {
@@ -9029,7 +9029,7 @@
         }
       }
     },
-    "Select to search with regular expression." : {
+    "Select to search using regular expressions." : {
       "comment" : "tooltip",
       "localizations" : {
         "cs" : {
@@ -9047,7 +9047,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Select to search with regular expression."
+            "value" : "Select to search using regular expressions."
           }
         },
         "es" : {
@@ -9095,7 +9095,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selecteer om te zoeken met reguliere expressie."
+            "value" : "Selecteer om te zoeken met reguliere expressies."
           }
         },
         "pl" : {
@@ -9144,6 +9144,125 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "選擇以使用常規表示式搜尋。"
+          }
+        }
+      }
+    },
+    "Show a quick reference for regular expression syntax." : {
+      "comment" : "tooltip",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobrazit stručný přehled syntaxe regulárního výrazu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeige die Kurzreferenz für die Syntax regulärer Ausdrücke an."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show a quick reference for regular expression syntax."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar referencia rápida para la sintaxis de expresiones regulares."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affichez un pense-bête pour les expressions régulières."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रेगुलर एक्सप्रेशन सिंटैक्स के लिए त्वरित संदर्भ दिखाएँ।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A reguláris kifejezések rövid szintaxisleírásának megjelenítése."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra un riferimento rapido per la sintassi delle espressioni regolari."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正規表現文法の簡易用語集を表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정규 표현식 구문에 대한 참고 자료를 표시합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toon een snelle referentie voor de syntaxis van reguliere expressies."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokaż skrócony podręcznik składni wyrażeń regularnych"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostre a referência rápida da sintaxe de expressões regulares."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать краткий справочник по синтаксису регулярных выражений."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Düzenli ifade sözdizimi için hızlı başvuruyu göster"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показати коротку довідку із синтаксису регулярних виразів."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示正则表达式快速参考。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顯示常規表示式快速參考。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顯示常規表示式語法的快速參考。"
           }
         }
       }
@@ -9263,125 +9382,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "顯示進階選項"
-          }
-        }
-      }
-    },
-    "Show quick reference for regular expression syntax." : {
-      "comment" : "tooltip",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zobrazit stručný přehled syntaxe regulárního výrazu."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zeige die Kurzreferenz für die Syntax regulärer Ausdrücke an."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show quick reference for regular expression syntax."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostrar referencia rápida para la sintaxis de expresiones regulares."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Affichez un pense-bête pour les expressions régulières."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "रेगुलर एक्सप्रेशन सिंटैक्स के लिए त्वरित संदर्भ दिखाएँ।"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A reguláris kifejezések rövid szintaxisleírásának megjelenítése."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostra un riferimento rapido per la sintassi delle espressioni regolari."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正規表現文法の簡易用語集を表示"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "정규 표현식 구문에 대한 참고 자료를 표시합니다."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toon snelle referentie voor syntaxis van reguliere uitdrukkingen."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pokaż skrócony podręcznik składni wyrażeń regularnych"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostre a referência rápida da sintaxe de expressões regulares."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Показать краткий справочник по синтаксису регулярных выражений."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Düzenli ifade sözdizimi için hızlı başvuruyu göster"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Показати коротку довідку із синтаксису регулярних виразів."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "显示正则表达式快速参考。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "顯示常規表示式快速參考。"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "顯示常規表示式語法的快速參考。"
           }
         }
       }
@@ -9516,31 +9516,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leerer Suchbegriff"
+            "value" : "Der Suchbegriff ist leer."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Empty find text"
+            "value" : "The search text is empty."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Empty find text"
+            "value" : "The search text is empty."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cadena de búsqueda vacía"
+            "value" : "El texto de búsqueda está vacío."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Texte de recherche vide"
+            "value" : "Le texte de recherche est vide."
           }
         },
         "hi" : {
@@ -9576,7 +9576,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lege zoektekst"
+            "value" : "De zoektekst is leeg."
           }
         },
         "pl" : {
@@ -9759,32 +9759,32 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Je vybrána volba „Ve výběru“, ačkoli není nic vybráno."
+            "state" : "needs_review",
+            "value" : "Volba „Ve výběru“ je zapnutá, ale není nic vybráno."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Option „In Auswahl“ ist aktiviert, obwohl nichts ausgewählt ist."
+            "value" : "Die Option „In der Auswahl“ ist aktiviert, aber es ist nichts ausgewählt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "The option “in selection” is selected, although nothing is selected."
+            "value" : "The “In Selection” option is on, but nothing is selected."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The option “in selection” is selected, although nothing is selected."
+            "value" : "The “In Selection” option is on, but nothing is selected."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La opción “en la selección” está activada, aunque no hay nada seleccionado."
+            "value" : "La opción “En la selección” está activada, pero no hay nada seleccionado."
           }
         },
         "fr" : {
@@ -9795,8 +9795,8 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "“चयन में” विकल्प चयनित है, हालाँकि कुछ भी चयनित नहीं है।"
+            "state" : "needs_review",
+            "value" : "“चयन में” विकल्प चालू है, लेकिन कुछ भी चयनित नहीं है।"
           }
         },
         "hu" : {
@@ -9826,7 +9826,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De optie 'in selectie' is geselecteerd, hoewel er niets is geselecteerd."
+            "value" : "De optie 'In selectie' is ingeschakeld, maar er is niets geselecteerd."
           }
         },
         "pl" : {
@@ -9891,31 +9891,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wähle den Suchbereich im Dokument oder deaktiviere die Option „In Auswahl“."
+            "value" : "Wähle den zu durchsuchenden Text im Dokument aus oder deaktiviere die Option „In der Auswahl“."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Select the search scope in the document or deselect the “in selection” option."
+            "value" : "Select the text to search in the document, or turn off the “In Selection” option."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Select the search scope in the document or deselect the “in selection” option."
+            "value" : "Select the text to search in the document, or turn off the “In Selection” option."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selecciona el ámbito de búsqueda en el documento o desactiva la opción “en la selección”."
+            "value" : "Selecciona el texto en el que buscar en el documento o desactiva la opción “En la selección”."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sélectionnez le périmètre de recherche dans le document ou désactivez l’option « dans la sélection »."
+            "value" : "Sélectionnez le texte à rechercher dans le document ou désactivez l’option « Dans la sélection »."
           }
         },
         "hi" : {
@@ -9939,7 +9939,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "検索範囲を選択するか、“選択範囲のみ”オプションを無効にしてください。"
+            "value" : "書類内で検索するテキストを選択するか、“選択範囲のみ”オプションを無効にしてください。"
           }
         },
         "ko" : {
@@ -9951,7 +9951,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selecteer het zoekbereik in het document of schakel de optie 'in selectie' uit."
+            "value" : "Selecteer de tekst om in te zoeken in het document of schakel de optie 'In selectie' uit."
           }
         },
         "pl" : {

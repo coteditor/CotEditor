@@ -38,14 +38,14 @@ extension Definition {
     
     static let characters = [
         Self(term: ".", description: .init("any character", table: "RegexReference")),
-        Self(term: "\\R", description: .init("new line character", table: "RegexReference")),
+        Self(term: "\\R", description: .init("line break", table: "RegexReference")),
         Self(term: "\\t", description: .init("tab character", table: "RegexReference")),
         Self(term: "\\w", description: .init("word character", table: "RegexReference")),
         Self(term: "\\s", description: .init("whitespace character", table: "RegexReference")),
         Self(term: "\\S", description: .init("non-whitespace character", table: "RegexReference")),
-        Self(term: "\\d", description: .init("decimal number", table: "RegexReference")),
-        Self(term: "[A-Z]", description: .init("any character in range A to Z", table: "RegexReference")),
-        Self(term: "[^A-Z]", description: .init("any character not in range A to Z", table: "RegexReference")),
+        Self(term: "\\d", description: .init("decimal digit", table: "RegexReference")),
+        Self(term: "[A-Z]", description: .init("any character in the range A to Z", table: "RegexReference")),
+        Self(term: "[^A-Z]", description: .init("any character not in the range A to Z", table: "RegexReference")),
     ]
     
     static let anchors = [
@@ -55,7 +55,7 @@ extension Definition {
     ]
     
     static let quantifiers = [
-        Self(term: "?", description: .init("1 or 0 times", table: "RegexReference")),
+        Self(term: "?", description: .init("0 or 1 time", table: "RegexReference")),
         Self(term: "*", description: .init("0 or more times", table: "RegexReference")),
         Self(term: "+", description: .init("1 or more times", table: "RegexReference")),
         Self(term: "{n,m}", description: .init("at least n but not more than m times", table: "RegexReference")),
@@ -70,7 +70,7 @@ extension Definition {
     ]
     
     static let backReference = [
-        Self(term: "$1", description: .init("first match", table: "RegexReference")),
+        Self(term: "$1", description: .init("first capture group", table: "RegexReference")),
     ]
 }
 

@@ -1,6 +1,124 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "0 or 1 time" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0 nebo 1 opakování"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "null- oder einmal"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0 or 1 time"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0 o 1 vez"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0 ou 1 fois"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0 या 1 बार"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0 vagy 1 alkalommal"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zero o una volta"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0回または1回"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0 또는 1회"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0 of 1 keer"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0 lub 1 raz"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0 ou 1 vez"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0 или 1 раз"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0 veya 1 kez"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0 або 1 раз"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0次或1次"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0次或1次"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0次或1次"
+          }
+        }
+      }
+    },
     "0 or more times" : {
       "localizations" : {
         "cs" : {
@@ -115,124 +233,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "0次或多次"
-          }
-        }
-      }
-    },
-    "1 or 0 times" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "0 nebo 1 opakování"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "null- oder einmal"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 or 0 times"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 o 0 veces"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 fois ou 0"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 या 0 बार"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 vagy 0 alkalommal"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Una o zero volte"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1回または0回"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 또는 0회"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 of 0 keer"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 lub 0 razy"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 ou 0 vez"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 или 0 раз"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 veya 0 kez"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 або 0 разів"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1次或0次"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1次或0次"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1次或0次"
           }
         }
       }
@@ -592,7 +592,7 @@
         }
       }
     },
-    "any character in range A to Z" : {
+    "any character in the range A to Z" : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -609,7 +609,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "any character in range A to Z"
+            "value" : "any character in the range A to Z"
           }
         },
         "es" : {
@@ -657,7 +657,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "elk teken in bereik van A tot Z"
+            "value" : "elk teken in het bereik van A tot Z"
           }
         },
         "pl" : {
@@ -710,7 +710,7 @@
         }
       }
     },
-    "any character not in range A to Z" : {
+    "any character not in the range A to Z" : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -727,7 +727,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "any character not in range A to Z"
+            "value" : "any character not in the range A to Z"
           }
         },
         "es" : {
@@ -775,7 +775,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "elk teken buiten bereik van A tot Z"
+            "value" : "elk teken buiten het bereik van A tot Z"
           }
         },
         "pl" : {
@@ -1657,7 +1657,7 @@
         }
       }
     },
-    "decimal number" : {
+    "decimal digit" : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -1674,7 +1674,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "decimal number"
+            "value" : "decimal digit"
           }
         },
         "es" : {
@@ -1691,8 +1691,8 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "दशमलव संख्या"
+            "state" : "needs_review",
+            "value" : "दशमलव अंक"
           }
         },
         "hu" : {
@@ -1751,8 +1751,8 @@
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "десяткове число"
+            "state" : "needs_review",
+            "value" : "десяткова цифра"
           }
         },
         "zh-Hans" : {
@@ -2012,42 +2012,42 @@
         }
       }
     },
-    "first match" : {
+    "first capture group" : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "První shoda"
+            "state" : "needs_review",
+            "value" : "První zachytávací skupina"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "erster Treffer"
+            "value" : "erste Erfassungsgruppe"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "first match"
+            "value" : "first capture group"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Primera coincidencia"
+            "value" : "Primer grupo de captura"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Première correspondance"
+            "value" : "Premier groupe de capture"
           }
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "पहला मिलान"
+            "state" : "needs_review",
+            "value" : "पहला कैप्चर समूह"
           }
         },
         "hu" : {
@@ -2058,74 +2058,74 @@
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "primo risultato"
+            "state" : "needs_review",
+            "value" : "primo gruppo di acquisizione"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "最初の一致"
+            "value" : "最初のキャプチャグループ"
           }
         },
         "ko" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "첫 번째 일치"
+            "state" : "needs_review",
+            "value" : "첫 번째 캡처 그룹"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "eerste overeenkomst"
+            "value" : "eerste capturegroep"
           }
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "pierwsze dopasowanie"
+            "state" : "needs_review",
+            "value" : "pierwsza grupa przechwytująca"
           }
         },
         "pt" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "primeira ocorrência"
+            "state" : "needs_review",
+            "value" : "primeiro grupo de captura"
           }
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "первое совпадение"
+            "state" : "needs_review",
+            "value" : "первая группа захвата"
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "ilk eşleşme"
+            "state" : "needs_review",
+            "value" : "ilk yakalama grubu"
           }
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "перший збіг"
+            "state" : "needs_review",
+            "value" : "перша група захоплення"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "首字匹配"
+            "state" : "needs_review",
+            "value" : "第一个捕获组"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "首字匹配"
+            "state" : "needs_review",
+            "value" : "第一個捕獲組"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "第一個符合"
+            "state" : "needs_review",
+            "value" : "第一個捕捉組"
           }
         }
       }
@@ -2244,6 +2244,124 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ICU常規表示式"
+          }
+        }
+      }
+    },
+    "line break" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odřádkování"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeilenumbruch"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "line break"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salto de línea"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saut de ligne"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "लाइन ब्रेक"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sortörés"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Interruzione di riga"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "改行"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "줄 바꿈"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "regeleinde"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "podział wiersza"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "quebra de linha"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "разрыв строки"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "satır sonu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "розрив рядка"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "换行符"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "換行符"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "換行字元"
           }
         }
       }
@@ -2598,124 +2716,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "n次"
-          }
-        }
-      }
-    },
-    "new line character" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Odřádkování"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zeilenende (New Line)"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "new line character"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Carácter de nueva línea"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nouvelle ligne"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "न्यूलाइन वर्ण"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "sortörés"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Carattere a capo (nuova riga)"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "改行"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "개행 문자"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "regeleindeteken"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "znak nowego wiersza"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "caractere de nova linha"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "символ новой строки"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "yeni satır karakteri"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "символ нового рядка"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "换行符"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "換行符"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "換行字元"
           }
         }
       }

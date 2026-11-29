@@ -116,12 +116,12 @@ struct FindPanelFieldView: View {
             HStack(alignment: .firstTextBaseline, spacing: 12) {
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
                     Toggle(.init("Regular Expression", table: "TextFind", comment: "toggle button"), isOn: $usesRegularExpression)
-                        .help(.init("Select to search with regular expression.", table: "TextFind", comment: "tooltip"))
+                        .help(.init("Select to search using regular expressions.", table: "TextFind", comment: "tooltip"))
                         .fixedSize()
                     HelpLink {
                         self.isRegexReferencePresented.toggle()
                     }
-                    .help(.init("Show quick reference for regular expression syntax.", table: "TextFind", comment: "tooltip"))
+                    .help(.init("Show a quick reference for regular expression syntax.", table: "TextFind", comment: "tooltip"))
                     .controlSize(.mini)
                     .detachablePopover(isPresented: $isRegexReferencePresented, arrowEdge: .bottom) {
                         RegularExpressionReferenceView()
@@ -129,10 +129,10 @@ struct FindPanelFieldView: View {
                     }
                 }
                 Toggle(.init("Ignore Case", table: "TextFind", comment: "toggle button"), isOn: $ignoresCase)
-                    .help(.init("Select to ignore character case on search.", table: "TextFind", comment: "tooltip"))
+                    .help(.init("Select to ignore case when searching.", table: "TextFind", comment: "tooltip"))
                     .fixedSize()
                 Toggle(.init("In Selection", table: "TextFind", comment: "toggle button"), isOn: $inSelection)
-                    .help(.init("Select to search text only from selection.", table: "TextFind", comment: "tooltip"))
+                    .help(.init("Select to search only in the selection.", table: "TextFind", comment: "tooltip"))
                     .fixedSize()
                 
                 Spacer()

@@ -62,7 +62,7 @@ struct FindPanelResultView: View {
                 .fontWeight(.medium)
                 .imageScale(.small)
                 .labelStyle(.iconOnly)
-                .help(.init("Close find result.", table: "TextFind", comment: "tooltip"))
+                .help(.init("Close the find results.", table: "TextFind", comment: "tooltip"))
                 
                 Text("Found \(self.model.matches.count) matches in “\(self.documentName ?? String(localized: .unknown)).”",
                      tableName: "TextFind", comment: "message in the Find All result view (“%2$@” is filename)")

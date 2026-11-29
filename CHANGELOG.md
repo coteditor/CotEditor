@@ -14,7 +14,7 @@
 ### Improvements
 
 - Introduce the new features in all the updates since the last launch in the What’s New window, and make the features in earlier versions viewable by switching pages.
-- Polish the wording of labels and messages in the Settings window and document windows.
+- Polish the wording of labels and messages in the Settings window, document windows, and Find window.
 
 
 
