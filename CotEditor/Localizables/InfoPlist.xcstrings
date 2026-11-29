@@ -827,124 +827,6 @@
         }
       }
     },
-    "Cascading Style Sheet" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CSS"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CSS"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cascading Style Sheet"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hoja de estilo en cascada (CSS)"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Feuille de style CSS"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "कैस्केडिंग स्टाइल शीट"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CSS-stíluslap"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CSS"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CSS"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CSS"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cascading Style Sheet"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "kaskadowy arkusz stylów"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CSS"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Каскадная таблица стилей"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CSS"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Каскадна таблиця стилів CSS"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CSS文件"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CSS檔案"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CSS樣式表"
-          }
-        }
-      }
-    },
     "CFBundleName" : {
       "comment" : "Bundle name",
       "extractionState" : "extracted_with_value",
@@ -1758,6 +1640,124 @@
         }
       }
     },
+    "CSS" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS"
+          }
+        }
+      }
+    },
     "D source" : {
       "localizations" : {
         "cs" : {
@@ -2230,120 +2230,120 @@
         }
       }
     },
-    "Go script" : {
+    "Go source" : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Go skript"
+            "value" : "Zdrojový kód Go"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Go-Skript"
+            "value" : "Go-Quellcode"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Go script"
+            "value" : "Go source"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Script Go"
+            "value" : "Fuente de Go"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Script Go"
+            "value" : "Source Go"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Go स्क्रिप्ट"
+            "value" : "Go सोर्स"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Go-szkript"
+            "value" : "Go-forráskód"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Script Go"
+            "value" : "Codice Go"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Goスクリプト"
+            "value" : "Goソース"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Go 스크립트"
+            "value" : "Go 소스"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Go-script"
+            "value" : "Go-bron"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "skrypt Go"
+            "value" : "kod źródłowy Go"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Script Go"
+            "value" : "Fonte Go"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Скрипт Go"
+            "value" : "Исходный код Go"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Go betiği"
+            "value" : "Go kaynağı"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Скрипт Go"
+            "value" : "Вихідний код Go"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Go脚本"
+            "value" : "Go源码"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Go腳本"
+            "value" : "Go源碼"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Go程式碼"
+            "value" : "Go原始碼"
           }
         }
       }
@@ -2584,120 +2584,120 @@
         }
       }
     },
-    "INI" : {
+    "INI file" : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "INI"
+            "value" : "Soubor INI"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "INI"
+            "value" : "INI-Datei"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "INI"
+            "value" : "INI file"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "INI"
+            "value" : "Archivo INI"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "INI"
+            "value" : "Fichier INI"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "INI"
+            "value" : "INI फ़ाइल"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "INI"
+            "value" : "INI-fájl"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "INI"
+            "value" : "File INI"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "INI"
+            "value" : "INIファイル"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "INI"
+            "value" : "INI 파일"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "INI"
+            "value" : "INI-bestand"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "konfiguracja INI"
+            "value" : "plik INI"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "INI"
+            "value" : "Arquivo INI"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "INI"
+            "value" : "Файл INI"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "INI"
+            "value" : "INI dosyası"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "INI"
+            "value" : "Файл INI"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "INI"
+            "value" : "INI文件"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "INI"
+            "value" : "INI檔案"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "INI"
+            "value" : "INI檔案"
           }
         }
       }
@@ -3174,120 +3174,120 @@
         }
       }
     },
-    "Kotlin script" : {
+    "Kotlin source" : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kotlin skript"
+            "value" : "Zdrojový kód Kotlin"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kotlin-Skript"
+            "value" : "Kotlin-Quellcode"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kotlin script"
+            "value" : "Kotlin source"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Script Kotlin"
+            "value" : "Fuente de Kotlin"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Script Kotlin"
+            "value" : "Source Kotlin"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kotlin स्क्रिप्ट"
+            "value" : "Kotlin सोर्स"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kotlin-szkript"
+            "value" : "Kotlin-forráskód"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Script Kotlin"
+            "value" : "Codice Kotlin"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kotlinスクリプト"
+            "value" : "Kotlinソース"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kotlin 스크립트"
+            "value" : "Kotlin 소스"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kotlin-script"
+            "value" : "Kotlin-bron"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "skrypt Kotlin"
+            "value" : "kod źródłowy Kotlin"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Script Kotlin"
+            "value" : "Fonte Kotlin"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Скрипт Kotlin"
+            "value" : "Исходный код Kotlin"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kotlin betiği"
+            "value" : "Kotlin kaynağı"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Скрипт Kotlin"
+            "value" : "Вихідний код Kotlin"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kotlin脚本"
+            "value" : "Kotlin源码"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kotlin腳本"
+            "value" : "Kotlin源碼"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kotlin程式碼"
+            "value" : "Kotlin原始碼"
           }
         }
       }
@@ -3777,31 +3777,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CotEditor benötigt deine Erlaubnis, um andere Programme mit AppleScript zu steuern."
+            "value" : "CotEditor benötigt deine Erlaubnis, um andere Apps mit AppleScript zu steuern."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "CotEditor needs your approval to control other applications with AppleScript."
+            "value" : "CotEditor needs your approval to control other apps with AppleScript."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CotEditor needs your approval to control other applications with AppleScript."
+            "value" : "CotEditor needs your approval to control other apps with AppleScript."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CotEditor necesita tu aprobación para controlar otras aplicaciones con AppleScript."
+            "value" : "CotEditor necesita tu aprobación para controlar otras apps con AppleScript."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CotEditor a besoin de votre autorisation pour contrôler les autres applications avec AppleScript."
+            "value" : "CotEditor a besoin de votre autorisation pour contrôler les autres apps avec AppleScript."
           }
         },
         "hi" : {
@@ -4375,24 +4375,24 @@
         }
       }
     },
-    "reStructured Text document" : {
+    "reStructuredText document" : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "reStructured Text dokument"
+            "value" : "reStructuredText dokument"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "reStructured-Text-Dokument"
+            "value" : "reStructuredText-Dokument"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "reStructured Text document"
+            "value" : "reStructuredText document"
           }
         },
         "es" : {
@@ -4404,13 +4404,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Document reStructured"
+            "value" : "Document reStructuredText"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "reStructured Text दस्तावेज़"
+            "value" : "reStructuredText दस्तावेज़"
           }
         },
         "hu" : {
@@ -4428,25 +4428,25 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "reStructured Text書類"
+            "value" : "reStructuredText書類"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "reStructured Text 문서"
+            "value" : "reStructuredText 문서"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "reStructured-tekstdocument"
+            "value" : "reStructuredText-document"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "dokument reStructured Text"
+            "value" : "dokument reStructuredText"
           }
         },
         "pt" : {
@@ -4464,31 +4464,31 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "reStructured Text belgesi"
+            "value" : "reStructuredText belgesi"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Документ reStructured Text"
+            "value" : "Документ reStructuredText"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "reStructured文本文稿"
+            "value" : "reStructuredText文稿"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "reStructured文字文件"
+            "value" : "reStructuredText文件"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "reStructured文字文件"
+            "value" : "reStructuredText文件"
           }
         }
       }
@@ -4611,120 +4611,120 @@
         }
       }
     },
-    "Rust script" : {
+    "Rust source" : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rust skript"
+            "value" : "Zdrojový kód Rust"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rust-Skript"
+            "value" : "Rust-Quellcode"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rust script"
+            "value" : "Rust source"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Script Rust"
+            "value" : "Fuente de Rust"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Script Rust"
+            "value" : "Source Rust"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rust स्क्रिप्ट"
+            "value" : "Rust सोर्स"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rust-szkript"
+            "value" : "Rust-forráskód"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Script Rust"
+            "value" : "Codice Rust"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rustスクリプト"
+            "value" : "Rustソース"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rust 스크립트"
+            "value" : "Rust 소스"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rust-script"
+            "value" : "Rust-bron"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "skrypt Rust"
+            "value" : "kod źródłowy Rust"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Script Rust"
+            "value" : "Fonte Rust"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Скрипт Rust"
+            "value" : "Исходный код Rust"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rust betiği"
+            "value" : "Rust kaynağı"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Скрипт Rust"
+            "value" : "Вихідний код Rust"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rust脚本"
+            "value" : "Rust源码"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rust腳本"
+            "value" : "Rust源碼"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rust程式碼"
+            "value" : "Rust原始碼"
           }
         }
       }
@@ -4843,124 +4843,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scala原始碼"
-          }
-        }
-      }
-    },
-    "Scalable Vector Graphics" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SVG"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SVG"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scalable Vector Graphics"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gráficos vectoriales escalables"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SVG"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "स्केलेबल वेक्टर ग्राफ़िक्स"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SVG-kép"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SVG"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SVG"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SVG"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scalable Vector Graphics"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "skalowalna grafika wektorowa"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SVG"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Масштабируемая векторная графика"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SVG"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SVG-файл"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "矢量图"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "矢量圖"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "可變式向量圖形"
           }
         }
       }
@@ -5315,6 +5197,124 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "SQL原始碼"
+          }
+        }
+      }
+    },
+    "SVG image" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obrázek SVG"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SVG-Bild"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SVG image"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imagen SVG"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image SVG"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SVG इमेज"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SVG-kép"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Immagine SVG"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SVG画像"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SVG 이미지"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SVG-afbeelding"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "obrazek SVG"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imagem SVG"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изображение SVG"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SVG görüntüsü"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SVG-зображення"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SVG图像"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SVG影像"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SVG影像"
           }
         }
       }
