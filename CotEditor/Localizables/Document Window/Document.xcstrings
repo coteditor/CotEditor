@@ -4347,7 +4347,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "UNIX excecutable"
+            "value" : "Unix executable"
           }
         },
         "en-GB" : {
@@ -4383,7 +4383,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eseguibile UNIX"
+            "value" : "Eseguibile Unix"
           }
         },
         "ja" : {
@@ -4407,7 +4407,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plik wykonywalny UNIX"
+            "value" : "Plik wykonywalny Unix"
           }
         },
         "pt" : {
@@ -4431,7 +4431,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Виконуваний файл UNIX"
+            "value" : "Виконуваний файл Unix"
           }
         },
         "zh-Hans" : {
@@ -6589,7 +6589,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%#@maches@ v %#@files@"
+            "value" : "%#@matches@ v %#@files@"
           },
           "substitutions" : {
             "files" : {
@@ -6624,7 +6624,7 @@
                 }
               }
             },
-            "maches" : {
+            "matches" : {
               "argNum" : 1,
               "formatSpecifier" : "lld",
               "variations" : {
@@ -6661,7 +6661,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%#@maches@ in %#@files@"
+            "value" : "%#@matches@ in %#@files@"
           },
           "substitutions" : {
             "files" : {
@@ -6684,7 +6684,7 @@
                 }
               }
             },
-            "maches" : {
+            "matches" : {
               "argNum" : 1,
               "formatSpecifier" : "lld",
               "variations" : {
@@ -6709,7 +6709,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%#@maches@ in %#@files@"
+            "value" : "%#@matches@ in %#@files@"
           },
           "substitutions" : {
             "files" : {
@@ -6732,7 +6732,7 @@
                 }
               }
             },
-            "maches" : {
+            "matches" : {
               "argNum" : 1,
               "formatSpecifier" : "lld",
               "variations" : {
@@ -6757,7 +6757,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%#@maches@ in %#@files@"
+            "value" : "%#@matches@ in %#@files@"
           },
           "substitutions" : {
             "files" : {
@@ -6780,7 +6780,7 @@
                 }
               }
             },
-            "maches" : {
+            "matches" : {
               "argNum" : 1,
               "formatSpecifier" : "lld",
               "variations" : {
@@ -6805,7 +6805,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%#@maches@ en %#@files@"
+            "value" : "%#@matches@ en %#@files@"
           },
           "substitutions" : {
             "files" : {
@@ -6828,7 +6828,7 @@
                 }
               }
             },
-            "maches" : {
+            "matches" : {
               "argNum" : 1,
               "formatSpecifier" : "lld",
               "variations" : {
@@ -6853,7 +6853,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%#@maches@ dans %#@files@"
+            "value" : "%#@matches@ dans %#@files@"
           },
           "substitutions" : {
             "files" : {
@@ -6876,7 +6876,7 @@
                 }
               }
             },
-            "maches" : {
+            "matches" : {
               "argNum" : 1,
               "formatSpecifier" : "lld",
               "variations" : {
@@ -6901,7 +6901,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%#@files@ में %#@maches@"
+            "value" : "%#@files@ में %#@matches@"
           },
           "substitutions" : {
             "files" : {
@@ -6924,7 +6924,7 @@
                 }
               }
             },
-            "maches" : {
+            "matches" : {
               "argNum" : 1,
               "formatSpecifier" : "lld",
               "variations" : {
@@ -6949,7 +6949,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%#@maches@ %#@files@"
+            "value" : "%#@matches@ %#@files@"
           },
           "substitutions" : {
             "files" : {
@@ -6972,7 +6972,7 @@
                 }
               }
             },
-            "maches" : {
+            "matches" : {
               "argNum" : 1,
               "formatSpecifier" : "lld",
               "variations" : {
@@ -6997,7 +6997,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%#@maches@ in %#@files@"
+            "value" : "%#@matches@ in %#@files@"
           },
           "substitutions" : {
             "files" : {
@@ -7020,7 +7020,7 @@
                 }
               }
             },
-            "maches" : {
+            "matches" : {
               "argNum" : 1,
               "formatSpecifier" : "lld",
               "variations" : {
@@ -7045,7 +7045,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%#@files@で%#@maches@一致"
+            "value" : "%#@files@で%#@matches@一致"
           },
           "substitutions" : {
             "files" : {
@@ -7062,7 +7062,7 @@
                 }
               }
             },
-            "maches" : {
+            "matches" : {
               "argNum" : 1,
               "formatSpecifier" : "lld",
               "variations" : {
@@ -7081,7 +7081,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%#@files@에서 %#@maches@"
+            "value" : "%#@files@에서 %#@matches@"
           },
           "substitutions" : {
             "files" : {
@@ -7098,7 +7098,7 @@
                 }
               }
             },
-            "maches" : {
+            "matches" : {
               "argNum" : 1,
               "formatSpecifier" : "lld",
               "variations" : {
@@ -7117,7 +7117,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%#@maches@ in %#@files@"
+            "value" : "%#@matches@ in %#@files@"
           },
           "substitutions" : {
             "files" : {
@@ -7140,7 +7140,7 @@
                 }
               }
             },
-            "maches" : {
+            "matches" : {
               "argNum" : 1,
               "formatSpecifier" : "lld",
               "variations" : {
@@ -7165,7 +7165,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%#@maches@ w %#@files@"
+            "value" : "%#@matches@ w %#@files@"
           },
           "substitutions" : {
             "files" : {
@@ -7200,7 +7200,7 @@
                 }
               }
             },
-            "maches" : {
+            "matches" : {
               "argNum" : 1,
               "formatSpecifier" : "lld",
               "variations" : {
@@ -7237,7 +7237,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%#@maches@ em %#@files@"
+            "value" : "%#@matches@ em %#@files@"
           },
           "substitutions" : {
             "files" : {
@@ -7260,7 +7260,7 @@
                 }
               }
             },
-            "maches" : {
+            "matches" : {
               "argNum" : 1,
               "formatSpecifier" : "lld",
               "variations" : {
@@ -7285,7 +7285,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%#@maches@ в %#@files@"
+            "value" : "%#@matches@ в %#@files@"
           },
           "substitutions" : {
             "files" : {
@@ -7320,7 +7320,7 @@
                 }
               }
             },
-            "maches" : {
+            "matches" : {
               "argNum" : 1,
               "formatSpecifier" : "lld",
               "variations" : {
@@ -7357,7 +7357,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%#@files@ içinde %#@maches@"
+            "value" : "%#@files@ içinde %#@matches@"
           },
           "substitutions" : {
             "files" : {
@@ -7380,7 +7380,7 @@
                 }
               }
             },
-            "maches" : {
+            "matches" : {
               "argNum" : 1,
               "formatSpecifier" : "lld",
               "variations" : {
@@ -7405,7 +7405,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%#@maches@ у %#@files@"
+            "value" : "%#@matches@ у %#@files@"
           },
           "substitutions" : {
             "files" : {
@@ -7440,7 +7440,7 @@
                 }
               }
             },
-            "maches" : {
+            "matches" : {
               "argNum" : 1,
               "formatSpecifier" : "lld",
               "variations" : {
@@ -7477,7 +7477,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%#@files@中的%#@maches@"
+            "value" : "%#@files@中的%#@matches@"
           },
           "substitutions" : {
             "files" : {
@@ -7494,7 +7494,7 @@
                 }
               }
             },
-            "maches" : {
+            "matches" : {
               "argNum" : 1,
               "formatSpecifier" : "lld",
               "variations" : {
@@ -7513,7 +7513,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在%#@files@中找到%#@maches@"
+            "value" : "在%#@files@中找到%#@matches@"
           },
           "substitutions" : {
             "files" : {
@@ -7530,7 +7530,7 @@
                 }
               }
             },
-            "maches" : {
+            "matches" : {
               "argNum" : 1,
               "formatSpecifier" : "lld",
               "variations" : {
@@ -7549,7 +7549,7 @@
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%#@files@中的%#@maches@"
+            "value" : "%#@files@中的%#@matches@"
           },
           "substitutions" : {
             "files" : {
@@ -7566,7 +7566,7 @@
                 }
               }
             },
-            "maches" : {
+            "matches" : {
               "argNum" : 1,
               "formatSpecifier" : "lld",
               "variations" : {
@@ -15546,7 +15546,7 @@
       }
     },
     "Saved Scopes" : {
-      "comment" : "verb; menu item",
+      "comment" : "noun; menu item",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -15782,7 +15782,7 @@
         }
       }
     },
-    "Scanning incompatible characters…" : {
+    "Scanning for incompatible characters…" : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -15793,13 +15793,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inkompatible Zeichen scannen …"
+            "value" : "Nach inkompatiblen Zeichen suchen …"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scanning incompatible characters…"
+            "value" : "Scanning for incompatible characters…"
           }
         },
         "es" : {
@@ -15816,8 +15816,8 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "असंगत वर्ण स्कैन किए जा रहे हैं…"
+            "state" : "needs_review",
+            "value" : "असंगत वर्णों की खोज की जा रही है…"
           }
         },
         "hu" : {
@@ -15847,7 +15847,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Niet-compatibele tekens scannen…"
+            "value" : "Zoeken naar niet-compatibele tekens…"
           }
         },
         "pl" : {
@@ -18358,13 +18358,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Comment-out or uncomment selection"
+            "value" : "Comment out or uncomment selection"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comment-out or uncomment selection"
+            "value" : "Comment out or uncomment selection"
           }
         },
         "es" : {
@@ -20734,13 +20734,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Change Font"
+            "value" : "Change font"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Change Font"
+            "value" : "Change font"
           }
         },
         "es" : {

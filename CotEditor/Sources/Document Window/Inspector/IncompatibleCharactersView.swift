@@ -76,7 +76,7 @@ struct IncompatibleCharactersView: View {
                 .accessibilityRemoveTraits(.isHeader)
             
             if self.model.state == .scanning(initial: true) {
-                Text("Scanning incompatible characters…", tableName: "Document")
+                Text("Scanning for incompatible characters…", tableName: "Document")
             } else if !self.model.items.isEmpty {
                 Text("Found \(self.model.items.count) incompatible characters.", tableName: "Document",
                      comment: "%lld is the number of characters.")

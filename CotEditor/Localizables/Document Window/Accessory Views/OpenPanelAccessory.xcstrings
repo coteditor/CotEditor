@@ -239,25 +239,25 @@
         }
       }
     },
-    "Show invisible files" : {
+    "Show hidden files" : {
       "comment" : "verb; checkbox",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zobrazit neviditelné soubory"
+            "value" : "Zobrazit skryté soubory"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unsichtbare Dateien anzeigen"
+            "value" : "Versteckte Dateien einblenden"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show invisible files"
+            "value" : "Show hidden files"
           }
         },
         "es" : {
@@ -275,7 +275,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "अदृश्य फ़ाइलें दिखाएँ"
+            "value" : "छिपी हुई फ़ाइलें दिखाएँ"
           }
         },
         "hu" : {
@@ -299,13 +299,13 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "보이지 않는 파일 표시"
+            "value" : "숨겨진 파일 보기"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toon onzichtbare bestanden"
+            "value" : "Toon verborgen bestanden"
           }
         },
         "pl" : {
@@ -335,13 +335,13 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Показувати невидимі файли"
+            "value" : "Показувати приховані файли"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "显示不可见的文件"
+            "value" : "显示隐藏文件"
           }
         },
         "zh-Hant" : {

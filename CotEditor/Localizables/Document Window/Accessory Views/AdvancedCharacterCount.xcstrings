@@ -522,13 +522,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Count bytes of the text encoded with the specified encoding."
+            "value" : "Count the bytes of the text encoded in the specified encoding."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Count bytes of the text encoded with the specified encoding."
+            "value" : "Count the bytes of the text encoded in the specified encoding."
           }
         },
         "es" : {
@@ -761,56 +761,56 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Počítat intuitivním způsobem definovaným v Unicode. Znak složený z více kódových bodů Unicode, například emotikony, se počítá jako jeden znak."
+            "state" : "needs_review",
+            "value" : "Počítat znaky tak, jak je vnímají lidé, podle definice v Unicode. Znak složený z více kódových bodů Unicode, například emotikony, se počítá jako jeden znak."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zählt auf die in Unicode definierte intuitive Weise. Ein Zeichen, das aus mehreren Unicode-Codepunkten besteht, etwa ein Emoji, wird als ein Zeichen gezählt."
+            "value" : "Zählt Zeichen so, wie Menschen sie wahrnehmen, gemäß der Definition in Unicode. Ein Zeichen, das aus mehreren Unicode-Codepunkten besteht, etwa ein Emoji, wird als ein Zeichen gezählt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Count in the intuitive way defined in Unicode. A character consisting of multiple Unicode code points, such as emojis, is counted as one character."
+            "value" : "Count characters the way people perceive them, as defined in Unicode. A character consisting of multiple Unicode code points, such as emojis, is counted as one character."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Count in the intuitive way defined in Unicode. A character consisting of multiple Unicode code points, such as emojis, is counted as one character."
+            "value" : "Count characters the way people perceive them, as defined in Unicode. A character consisting of multiple Unicode code points, such as emojis, is counted as one character."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cuenta de la manera intuitiva definida en Unicode. Un carácter que consta de múltiples puntos de código Unicode, como emojis, se cuenta como un carácter."
+            "value" : "Cuenta los caracteres tal como los perciben las personas, según se define en Unicode. Un carácter que consta de múltiples puntos de código Unicode, como emojis, se cuenta como un carácter."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comptage intuitif tel que défini par Unicode. Un caractère comprenant plusieurs points de code Unicode, par exemple un emoji, est compté comme un seul caractère."
+            "value" : "Comptage des caractères tels qu’on les perçoit, selon la définition d’Unicode. Un caractère comprenant plusieurs points de code Unicode, par exemple un emoji, est compté comme un seul caractère."
           }
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "यूनिकोड में परिभाषित सहज तरीके से गिनें। कई यूनिकोड कोड पॉइंट से बना वर्ण, जैसे इमोजी, एक वर्ण के रूप में गिना जाता है।"
+            "state" : "needs_review",
+            "value" : "वर्णों को उसी तरह गिनें जैसे लोग उन्हें समझते हैं, जैसा कि यूनिकोड में परिभाषित है। कई यूनिकोड कोड पॉइंट से बना वर्ण, जैसे इमोजी, एक वर्ण के रूप में गिना जाता है।"
           }
         },
         "hu" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "A Unicode által meghatározott, természetes módon számol: a több Unicode-kódpontból álló karakter, például egy emoji, egy karakternek számít."
+            "state" : "needs_review",
+            "value" : "A karaktereket úgy számolja, ahogyan az emberek érzékelik őket, a Unicode meghatározása szerint: a több Unicode-kódpontból álló karakter, például egy emoji, egy karakternek számít."
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conta secondo la definizione intuitiva di Unicode. Un carattere composto da più punti di codice Unicode, come un emoji, viene contato come un solo carattere."
+            "state" : "needs_review",
+            "value" : "Conta i caratteri come vengono percepiti dalle persone, secondo la definizione di Unicode. Un carattere composto da più punti di codice Unicode, come un emoji, viene contato come un solo carattere."
           }
         },
         "ja" : {
@@ -821,62 +821,62 @@
         },
         "ko" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "유니코드에 정의된 직관적인 방식으로 문자를 셉니다. 이모지처럼 여러 유니코드 코드 포인트로 구성된 문자도 한 문자로 셉니다."
+            "state" : "needs_review",
+            "value" : "유니코드의 정의에 따라 사람이 인식하는 방식으로 문자를 셉니다. 이모지처럼 여러 유니코드 코드 포인트로 구성된 문자도 한 문자로 셉니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tel op de intuïtieve manier zoals gedefinieerd in Unicode. Een teken dat uit meerdere Unicode-codepunten bestaat, zoals emoji’s, wordt als één teken geteld."
+            "value" : "Tel tekens zoals mensen ze waarnemen, volgens de definitie in Unicode. Een teken dat uit meerdere Unicode-codepunten bestaat, zoals emoji’s, wordt als één teken geteld."
           }
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zliczaj w intuicyjny sposób zdefiniowany w Unikodzie. Znak składający się z wielu punktów kodowych Unikodu, taki jak emoji, jest liczony jako jeden znak."
+            "state" : "needs_review",
+            "value" : "Zliczaj znaki tak, jak postrzegają je ludzie, zgodnie z definicją w Unikodzie. Znak składający się z wielu punktów kodowych Unikodu, taki jak emoji, jest liczony jako jeden znak."
           }
         },
         "pt" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conte da maneira intuitiva definida em Unicode. Um caractere que consiste em vários pontos de código Unicode, como emojis, é contado como um caractere."
+            "state" : "needs_review",
+            "value" : "Conte os caracteres da forma como as pessoas os percebem, conforme definido em Unicode. Um caractere que consiste em vários pontos de código Unicode, como emojis, é contado como um caractere."
           }
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Подсчет символов интуитивно понятным способом, определенным в Unicode. Символ, состоящий из нескольких кодовых точек Unicode, например эмодзи, считается одним символом."
+            "state" : "needs_review",
+            "value" : "Подсчет символов так, как их воспринимает человек, согласно определению в Unicode. Символ, состоящий из нескольких кодовых точек Unicode, например эмодзи, считается одним символом."
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unicode’da tanımlanan sezgisel yöntemle sayın. Emoji gibi birden çok Unicode kod noktasından oluşan karakterler tek karakter olarak sayılır."
+            "state" : "needs_review",
+            "value" : "Karakterleri insanların algıladığı biçimde, Unicode’da tanımlandığı şekilde sayın. Emoji gibi birden çok Unicode kod noktasından oluşan karakterler tek karakter olarak sayılır."
           }
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Підраховує символи у звичний спосіб, визначений Unicode. Символ, що складається з кількох кодових точок Unicode, наприклад емодзі, рахується як один символ."
+            "state" : "needs_review",
+            "value" : "Підраховує символи так, як їх сприймають люди, відповідно до визначення Unicode. Символ, що складається з кількох кодових точок Unicode, наприклад емодзі, рахується як один символ."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "以Unicode定义的直观方式计数。由多个Unicode码点组成的字符（例如表情符号）计为一个字符。"
+            "state" : "needs_review",
+            "value" : "按照Unicode的定义，以人们感知的方式计数字符。由多个Unicode码点组成的字符（例如表情符号）计为一个字符。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "依照Unicode定義的直觀方式計數。由多個Unicode碼點組成的字元（例如表情符號）計為一個字元。"
+            "state" : "needs_review",
+            "value" : "依照Unicode的定義，以人們感知的方式計算字元。由多個Unicode碼點組成的字元（例如表情符號）計為一個字元。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "以Unicode中定義的直覺方式計數。由多個Unicode碼位組成的字元（如表情符號）計為一個字元。"
+            "state" : "needs_review",
+            "value" : "按Unicode的定義，以人們感知的方式計算字元。由多個Unicode碼位組成的字元（如表情符號）計為一個字元。"
           }
         }
       }
@@ -1278,19 +1278,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Count Unicode code points but a surrogate pair as two characters."
+            "value" : "Count Unicode code points, but count each surrogate pair as two characters."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Count Unicode code points but a surrogate pair as two characters."
+            "value" : "Count Unicode code points, but count each surrogate pair as two characters."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cuenta los puntos de código Unicode, pero un par sustituto como dos caracteres."
+            "value" : "Cuenta los puntos de código Unicode, pero cuenta cada par sustituto como dos caracteres."
           }
         },
         "fr" : {
@@ -1301,8 +1301,8 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "यूनिकोड कोड पॉइंट गिनें लेकिन एक सरोगेट जोड़ी को दो वर्णों के रूप में।"
+            "state" : "needs_review",
+            "value" : "यूनिकोड कोड पॉइंट गिनें, लेकिन हर सरोगेट जोड़ी को दो वर्णों के रूप में गिनें।"
           }
         },
         "hu" : {
@@ -1320,7 +1320,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unicodeコードポイント単位でカウントしますがサロゲートペアは2文字でカウントします。"
+            "value" : "Unicodeコードポイント単位でカウントしますが、サロゲートペアは2文字としてカウントします。"
           }
         },
         "ko" : {
@@ -1332,13 +1332,13 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tel Unicode-codepunten maar een surrogaatpaar als twee tekens."
+            "value" : "Tel Unicode-codepunten, maar tel elk surrogaatpaar als twee tekens."
           }
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zliczaj punkty kodowe Unikodu, jednak parę zastępczą jako dwa znaki."
+            "state" : "needs_review",
+            "value" : "Zliczaj punkty kodowe Unikodu, ale każdą parę zastępczą licz jako dwa znaki."
           }
         },
         "pt" : {

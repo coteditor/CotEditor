@@ -298,10 +298,10 @@ struct RegularExpressionSortPatternView: View {
         }
         
         HStack(alignment: .firstTextBaseline) {
-            Toggle(.init("Use captured group:", table: "PatternSort"), isOn: $pattern.usesCaptureGroup)
+            Toggle(.init("Use capture group:", table: "PatternSort"), isOn: $pattern.usesCaptureGroup)
             StepperNumberField(value: $pattern.group, default: 1, in: 0...self.pattern.numberOfCaptureGroups)
                 .disabled(!self.pattern.usesCaptureGroup)
-                .accessibilityLabel(.init("Use captured group:", table: "PatternSort"))
+                .accessibilityLabel(.init("Use capture group:", table: "PatternSort"))
         }
     }
     

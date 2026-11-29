@@ -880,7 +880,7 @@ extension DocumentWindowController: NSToolbarDelegate {
                                     defaultValue: "Comment", table: "Document",
                                     comment: "verb, toggle commenting of the selection")
                 item.toolTip = String(localized: "Toolbar.comment.tooltip",
-                                      defaultValue: "Comment-out or uncomment selection", table: "Document")
+                                      defaultValue: "Comment out or uncomment selection", table: "Document")
                 item.image = NSImage(resource: .textCommentout)
                 item.action = #selector(EditorTextView.toggleComment)
                 return item
@@ -999,7 +999,7 @@ extension DocumentWindowController: NSToolbarDelegate {
                 item.label = String(localized: "Toolbar.fonts.label",
                                     defaultValue: "Fonts", table: "Document")
                 item.toolTip = String(localized: "Toolbar.fonts.tooltip",
-                                      defaultValue: "Change Font", table: "Document")
+                                      defaultValue: "Change font", table: "Document")
                 item.image = NSImage(systemSymbolName: "textformat", accessibilityDescription: item.label)
                 item.showsIndicator = false
                 item.menu.items = [

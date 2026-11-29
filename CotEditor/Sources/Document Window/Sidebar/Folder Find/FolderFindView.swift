@@ -243,7 +243,7 @@ private struct FileScopeMenu: View {
             .disabled(self.selection.fileScope.isEmpty)
             
             if !self.savedScopes.scopes.isEmpty {
-                Picker(.init("Saved Scopes", table: "Document", comment: "verb; menu item"), selection: $selection.name) {
+                Picker(.init("Saved Scopes", table: "Document", comment: "noun; menu item"), selection: $selection.name) {
                     ForEach(self.savedScopes.sortedNames, id: \.self) { name in
                         Label(name, systemImage: "text.magnifyingglass")
                             .tag(name)

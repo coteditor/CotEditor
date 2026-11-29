@@ -1795,7 +1795,7 @@ private extension File.Kind {
             case .audio:
                 String(localized: "File.Kind.audio.label", defaultValue: "Audio", table: "Document")
             case .executable:
-                String(localized: "File.Kind.executable.label", defaultValue: "UNIX excecutable", table: "Document")
+                String(localized: "File.Kind.executable.label", defaultValue: "Unix executable", table: "Document")
         }
     }
 }

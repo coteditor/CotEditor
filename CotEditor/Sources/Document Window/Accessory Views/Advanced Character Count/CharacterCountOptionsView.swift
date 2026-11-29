@@ -176,7 +176,7 @@ private extension CharacterCountOptions.CharacterUnit {
         switch self {
             case .graphemeCluster:
                 .init("CharacterUnit.graphemeCluster.description",
-                      defaultValue: "Count in the intuitive way defined in Unicode. A character consisting of multiple Unicode code points, such as emojis, is counted as one character.",
+                      defaultValue: "Count characters the way people perceive them, as defined in Unicode. A character consisting of multiple Unicode code points, such as emojis, is counted as one character.",
                       table: "AdvancedCharacterCount",
                       comment: "description for grapheme cluster")
             case .unicodeScalar:
@@ -186,12 +186,12 @@ private extension CharacterCountOptions.CharacterUnit {
                       comment: "description for unicode scalar")
             case .utf16:
                 .init("CharacterUnit.utf16.description",
-                      defaultValue: "Count Unicode code points but a surrogate pair as two characters.",
+                      defaultValue: "Count Unicode code points, but count each surrogate pair as two characters.",
                       table: "AdvancedCharacterCount",
                       comment: "description for UTF-16")
             case .byte:
                 .init("CharacterUnit.byte.description",
-                      defaultValue: "Count bytes of the text encoded with the specified encoding.",
+                      defaultValue: "Count the bytes of the text encoded in the specified encoding.",
                       table: "AdvancedCharacterCount",
                       comment: "description for byte")
         }

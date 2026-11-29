@@ -65,7 +65,7 @@ struct OpenPanelAccessory: View {
     var body: some View {
         
         Form {
-            Toggle(.init("Show invisible files", table: "OpenPanelAccessory", comment: "verb; checkbox"), isOn: $showsHiddenFiles)
+            Toggle(.init("Show hidden files", table: "OpenPanelAccessory", comment: "verb; checkbox"), isOn: $showsHiddenFiles)
                 .onChange(of: self.showsHiddenFiles) { _, newValue in
                     guard let openPanel = self.openPanel else { return }
                     
