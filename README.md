@@ -3,7 +3,7 @@
 CotEditor is a lightweight plain text editor designed for macOS. The project aims to provide a general plain text editor for everyone with an intuitive macOS-native user interface.
 
 - __Requirement__: macOS Tahoe 26 or later
-- __Web Site__: <https://coteditor.com>
+- __Website__: <https://coteditor.com>
 - __Mac App Store__: <https://apps.apple.com/app/coteditor/id1024640650>
 - __Languages__: 
     English,
