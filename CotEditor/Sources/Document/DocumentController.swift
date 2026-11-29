@@ -595,7 +595,7 @@ private struct DocumentOpeningError: LocalizedError, RecoverableError {
                 
             case .tooLarge:
                 return String(localized: "DocumentOpeningError.tooLarge.recoverySuggestion",
-                              defaultValue: "Opening such a large file can make the application slow or unresponsive.\n\nDo you really want to open the file?")
+                              defaultValue: "Opening such a large file can make the app slow or unresponsive.\n\nDo you really want to open the file?")
         }
     }
     

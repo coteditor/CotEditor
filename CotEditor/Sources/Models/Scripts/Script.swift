@@ -117,7 +117,7 @@ struct ScriptFileError: LocalizedError {
         switch self.code {
             case .permission:
                 String(localized: "ScriptFileError.permission.recoverySuggestion",
-                       defaultValue: "Check the permission of the script file.")
+                       defaultValue: "Check the script file’s permissions.")
             default:
                 String(localized: "ScriptFileError.recoverySuggestion",
                        defaultValue: "Check the script file.")

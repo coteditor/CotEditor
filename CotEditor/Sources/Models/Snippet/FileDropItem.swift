@@ -149,7 +149,7 @@ extension FileDropItem {
                           defaultValue: "The dropped file’s name including the extension, if any.")
                 case .filenameWithoutExtension:
                     .init("FileDropItem.Variable.filenameWithoutExtension.description",
-                          defaultValue: "The dropped file’s name without extension.")
+                          defaultValue: "The dropped file’s name without the extension.")
                 case .fileExtension:
                     .init("FileDropItem.Variable.fileExtension.description",
                           defaultValue: "The dropped file’s extension.")
@@ -161,10 +161,10 @@ extension FileDropItem {
                           defaultValue: "The dropped file’s extension (converted to uppercase).")
                 case .directory:
                     .init("FileDropItem.Variable.directory.description",
-                          defaultValue: "The parent directory name of the dropped file.")
+                          defaultValue: "The name of the dropped file’s parent folder.")
                 case .fileContent:
                     .init("FileDropItem.Variable.fileContent.description",
-                          defaultValue: "The file content.")
+                          defaultValue: "The content of the dropped file.")
                 case .imageWidth:
                     .init("FileDropItem.Variable.imageWidth.description",
                           defaultValue: "The image width.")

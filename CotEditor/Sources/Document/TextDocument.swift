@@ -680,7 +680,7 @@ extension NSTextView: EditorCounter.Source { }
             ) + "\n" + LossyEncodingError(encoding: self.fileEncoding).localizedDescription
             alert.informativeText = String(
                 localized: "DocumentClosingAlert.lossyEncoding.informativeText",
-                defaultValue: "Your changes will be lost if you don’t save them. Incompatible characters are either substituted or removed in saving.",
+                defaultValue: "Your changes will be lost if you don’t save them. Incompatible characters will be replaced or removed when you save.",
                 comment: "For the first sentence, refer the same expression in AppKit.framework by Apple. For the latter one, refer the DocumentSavingError.lossyEncoding.recoverySuggestion.")
             alert.addButton(withTitle: String(
                 localized: "DocumentSavingError.lossyEncoding.recoveryOption.save",
@@ -1854,7 +1854,7 @@ enum ReinterpretationError: LocalizedError {
                 
             case .reinterpretationFailed(let encoding):
                 String(localized: "ReinterpretationError.reinterpretationFailed.description",
-                       defaultValue: "The document could not be reinterpreted using text encoding “\(String.localizedName(of: encoding)).”")
+                       defaultValue: "The document couldn’t be reinterpreted using the text encoding “\(String.localizedName(of: encoding)).”")
         }
     }
     
@@ -1888,7 +1888,7 @@ struct LossyEncodingError: LocalizedError, RecoverableError {
     var recoverySuggestion: String? {
         
         String(localized: "LossyEncodingError.recoverySuggestion",
-               defaultValue: "Incompatible characters are either substituted or removed in saving. Do you want to change the text encoding and review the incompatible characters?")
+               defaultValue: "Incompatible characters will be replaced or removed when you save. Do you want to change the text encoding and review the incompatible characters?")
     }
     
     
@@ -1946,7 +1946,7 @@ private struct DocumentSavingError: LocalizedError, CustomNSError {
     var recoverySuggestion: String? {
         
         String(localized: "DocumentSavingError.lossyEncoding.recoverySuggestion",
-               defaultValue: "Incompatible characters are either substituted or removed in saving. Do you want to save anyway?",
+               defaultValue: "Incompatible characters will be replaced or removed when you save. Do you want to save anyway?",
                comment: "“save anyway” is the standard phrase in macOS. Refer the Apple's translation.")
     }
     

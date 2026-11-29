@@ -131,7 +131,7 @@ import RMate
         
         let alert = NSAlert()
         alert.messageText = String(localized: "RemoteDocumentDisconnectAlert.messageText",
-                                   defaultValue: "The remote connection for “\(self.file.metadata.displayName)” was disconnected.")
+                                   defaultValue: "The remote connection for “\(self.file.metadata.displayName)” was lost.")
         alert.informativeText = String(localized: "RemoteDocumentDisconnectAlert.informativeText",
                                        defaultValue: "Changes can no longer be saved remotely. To keep your changes, save the document on this Mac.")
         alert.addButton(withTitle: String(localized: "Action.saveAs.label",

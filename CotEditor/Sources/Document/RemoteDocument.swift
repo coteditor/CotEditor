@@ -509,7 +509,7 @@ import RMate
         alert.messageText = String(localized: "RemoteDocumentClosingAlert.messageText",
                                    defaultValue: "Save the changes to “\(self.displayName!)” on this Mac?")
         alert.informativeText = String(localized: "RemoteDocumentClosingAlert.informativeText",
-                                       defaultValue: "The remote connection is disconnected. Your changes have not been sent.")
+                                       defaultValue: "The remote connection was lost. Your changes have not been sent.")
         alert.addButton(withTitle: String(localized: "Action.saveAs.label",
                                           defaultValue: "Save As…"))
         alert.addButton(withTitle: String(localized: .cancel))

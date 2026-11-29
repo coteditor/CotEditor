@@ -41,20 +41,20 @@ enum InvalidNameError: LocalizedError {
         switch self {
             case .empty:
                 String(localized: "InvalidNameError.empty.description",
-                       defaultValue: "Name can’t be empty.")
+                       defaultValue: "The name can’t be empty.")
             case .tooLong:
                 String(localized: "InvalidNameError.tooLong.description",
                        defaultValue: "The name is too long.")
             case .invalidCharacter(let string):
                 String(localized: "InvalidNameError.invalidCharacter.description",
-                       defaultValue: "Name can’t contain “\(string)”.",
+                       defaultValue: "The name can’t contain “\(string)”.",
                        comment: "%@ is the character invalid for filename")
             case .newLine:
                 String(localized: "InvalidNameError.newLine.description",
-                       defaultValue: "Name can’t contain new lines.")
+                       defaultValue: "The name can’t contain line breaks.")
             case .startWithDot:
                 String(localized: "InvalidNameError.startWithDot.description",
-                       defaultValue: "Name can’t begin with a dot “.”.")
+                       defaultValue: "The name can’t begin with a dot “.”.")
             case .duplicated(let name):
                 String(localized: "InvalidNameError.duplicated.description",
                        defaultValue: "The name “\(name)” is already taken.",

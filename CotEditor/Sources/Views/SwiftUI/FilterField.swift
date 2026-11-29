@@ -186,7 +186,7 @@ class FilterSearchField: NSSearchField {
                            action: nil, keyEquivalent: "")
             .tag = NSSearchField.clearRecentsMenuItemTag
         searchMenu.addItem(withTitle: String(localized: "FilterField.recentMenu.noItem.label", defaultValue: "No Recent Filters",
-                                             comment: "verb; menu item; Refer to the localization for “No Recent Searches” by Apple"),
+                                             comment: "noun; menu item; Refer to the localization for “No Recent Searches” by Apple"),
                            action: nil, keyEquivalent: "")
             .tag = NSSearchField.noRecentsMenuItemTag
         

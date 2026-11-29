@@ -5629,13 +5629,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Your changes will be lost if you don’t save them. Incompatible characters are either substituted or removed in saving."
+            "value" : "Your changes will be lost if you don’t save them. Incompatible characters will be replaced or removed when you save."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your changes will be lost if you don’t save them. Incompatible characters are either substituted or removed in saving."
+            "value" : "Your changes will be lost if you don’t save them. Incompatible characters will be replaced or removed when you save."
           }
         },
         "es" : {
@@ -6758,13 +6758,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Opening such a large file can make the application slow or unresponsive.\n\nDo you really want to open the file?"
+            "value" : "Opening such a large file can make the app slow or unresponsive.\n\nDo you really want to open the file?"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opening such a large file can make the application slow or unresponsive.\n\nDo you really want to open the file?"
+            "value" : "Opening such a large file can make the app slow or unresponsive.\n\nDo you really want to open the file?"
           }
         },
         "es" : {
@@ -6812,7 +6812,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het openen van zo’n groot bestand kan de applicatie traag of onresponsief maken.\n\nWil je het bestand echt openen?"
+            "value" : "Het openen van zo’n groot bestand kan de app traag of onresponsief maken.\n\nWil je het bestand echt openen?"
           }
         },
         "pl" : {
@@ -7136,13 +7136,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Incompatible characters are either substituted or removed in saving. Do you want to save anyway?"
+            "value" : "Incompatible characters will be replaced or removed when you save. Do you want to save anyway?"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Incompatible characters are either substituted or removed in saving. Save anyway?"
+            "value" : "Incompatible characters will be replaced or removed when you save. Save anyway?"
           }
         },
         "es" : {
@@ -8253,8 +8253,8 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Název nadřazeného adresáře přetaženého souboru."
+            "state" : "needs_review",
+            "value" : "Název nadřazené složky přetaženého souboru."
           }
         },
         "de" : {
@@ -8266,19 +8266,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "The parent directory name of the dropped file."
+            "value" : "The name of the dropped file’s parent folder."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The parent directory name of the dropped file."
+            "value" : "The name of the dropped file’s parent folder."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El nombre del directorio padre del archivo soltado."
+            "value" : "El nombre de la carpeta superior del archivo soltado."
           }
         },
         "fr" : {
@@ -8289,8 +8289,8 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "ड्रॉप की गई फ़ाइल की मूल डायरेक्टरी का नाम।"
+            "state" : "needs_review",
+            "value" : "ड्रॉप की गई फ़ाइल के मूल फ़ोल्डर का नाम।"
           }
         },
         "hu" : {
@@ -8308,13 +8308,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ドロップ元ファイルのあるディレクトリ名"
+            "value" : "ドロップ元ファイルのあるフォルダの名前"
           }
         },
         "ko" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "드롭한 파일의 상위 디렉토리 이름"
+            "state" : "needs_review",
+            "value" : "드롭한 파일의 상위 폴더 이름"
           }
         },
         "nl" : {
@@ -8325,26 +8325,26 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nazwa katalogu nadrzędnego upuszczonego pliku."
+            "state" : "needs_review",
+            "value" : "Nazwa folderu nadrzędnego upuszczonego pliku."
           }
         },
         "pt" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "O nome do diretório pai do arquivo solto."
+            "state" : "needs_review",
+            "value" : "O nome da pasta que contém o arquivo solto."
           }
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Имя родительского каталога перетаскиваемого файла."
+            "state" : "needs_review",
+            "value" : "Имя родительской папки перетаскиваемого файла."
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bırakılan dosyanın üst dizininin adı."
+            "state" : "needs_review",
+            "value" : "Bırakılan dosyanın üst klasörünün adı."
           }
         },
         "uk" : {
@@ -8355,20 +8355,20 @@
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "拖拽的文件的上级目录"
+            "state" : "needs_review",
+            "value" : "拖拽的文件所在文件夹的名称"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "拖拽的檔案的上級目錄"
+            "state" : "needs_review",
+            "value" : "拖拽的檔案所在資料夾的名稱"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "拖放檔案的上層目錄名稱。"
+            "state" : "needs_review",
+            "value" : "拖放檔案所在資料夾的名稱。"
           }
         }
       }
@@ -8379,121 +8379,121 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Obsah souboru."
+            "value" : "Obsah přetaženého souboru."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Dateiinhalt."
+            "value" : "Der Inhalt der abgelegten Datei."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "The file content."
+            "value" : "The content of the dropped file."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The file content."
+            "value" : "The content of the dropped file."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El contenido del archivo."
+            "value" : "El contenido del archivo soltado."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le contenu du fichier."
+            "value" : "Le contenu du fichier déposé."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "फ़ाइल की सामग्री।"
+            "value" : "ड्रॉप की गई फ़ाइल की सामग्री।"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A fájl tartalma."
+            "value" : "A behúzott fájl tartalma."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il contenuto del file."
+            "value" : "Il contenuto del file trascinato."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ファイル内容"
+            "value" : "ドロップ元ファイルの内容"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "파일 내용"
+            "value" : "드롭한 파일의 내용"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De bestandsinhoud."
+            "value" : "De inhoud van het geplaatste bestand."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zawartość pliku."
+            "value" : "Zawartość upuszczonego pliku."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O conteúdo do arquivo."
+            "value" : "O conteúdo do arquivo solto."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Содержимое файла."
+            "value" : "Содержимое перетаскиваемого файла."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dosya içeriği."
+            "value" : "Bırakılan dosyanın içeriği."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вміст файлу."
+            "value" : "Вміст перетягнутого файлу."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "文件内容"
+            "value" : "拖拽的文件的内容"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "檔案內容"
+            "value" : "拖拽的檔案的內容"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "檔案內容"
+            "value" : "拖放檔案的內容"
           }
         }
       }
@@ -9016,13 +9016,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "The dropped file’s name without extension."
+            "value" : "The dropped file’s name without the extension."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The dropped file’s name without extension."
+            "value" : "The dropped file’s name without the extension."
           }
         },
         "es" : {
@@ -9876,7 +9876,7 @@
       }
     },
     "FilterField.recentMenu.noItem.label" : {
-      "comment" : "verb; menu item; Refer to the localization for “No Recent Searches” by Apple",
+      "comment" : "noun; menu item; Refer to the localization for “No Recent Searches” by Apple",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -11396,19 +11396,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Name darf nicht leer sein."
+            "value" : "Der Name darf nicht leer sein."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Name can’t be empty."
+            "value" : "The name can’t be empty."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Name can’t be empty."
+            "value" : "The name can’t be empty."
           }
         },
         "es" : {
@@ -11456,7 +11456,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Naam mag niet leeg zijn."
+            "value" : "De naam mag niet leeg zijn."
           }
         },
         "pl" : {
@@ -11468,7 +11468,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nome não pode estar vazio."
+            "value" : "O nome não pode estar vazio."
           }
         },
         "ru" : {
@@ -11522,19 +11522,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Name darf kein „%@“ enthalten."
+            "value" : "Der Name darf kein „%@“ enthalten."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Name can’t contain “%@”."
+            "value" : "The name can’t contain “%@”."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Name can’t contain “%@”."
+            "value" : "The name can’t contain “%@”."
           }
         },
         "es" : {
@@ -11582,7 +11582,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Naam mag geen '%@' bevatten."
+            "value" : "De naam mag geen '%@' bevatten."
           }
         },
         "pl" : {
@@ -11594,7 +11594,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nome não pode conter “%@”."
+            "value" : "O nome não pode conter “%@”."
           }
         },
         "ru" : {
@@ -11647,19 +11647,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Name darf keine neuen Zeilen enthalten."
+            "value" : "Der Name darf keine Zeilenumbrüche enthalten."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Name can’t contain new lines."
+            "value" : "The name can’t contain line breaks."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Name can’t contain new lines."
+            "value" : "The name can’t contain line breaks."
           }
         },
         "es" : {
@@ -11676,8 +11676,8 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "नाम में नई पंक्तियाँ नहीं हो सकतीं।"
+            "state" : "needs_review",
+            "value" : "नाम में लाइन ब्रेक नहीं हो सकते।"
           }
         },
         "hu" : {
@@ -11707,7 +11707,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Naam kan geen nieuwe regels bevatten."
+            "value" : "De naam mag geen regeleinden bevatten."
           }
         },
         "pl" : {
@@ -11718,8 +11718,8 @@
         },
         "pt" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "O nome não pode conter novas linhas."
+            "state" : "needs_review",
+            "value" : "O nome não pode conter quebras de linha."
           }
         },
         "ru" : {
@@ -11730,8 +11730,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ad yeni satırlar içeremez."
+            "state" : "needs_review",
+            "value" : "Ad satır sonu içeremez."
           }
         },
         "uk" : {
@@ -12023,19 +12023,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Name darf nicht mit einem Punkt „.“ beginnen."
+            "value" : "Der Name darf nicht mit einem Punkt „.“ beginnen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Name can’t begin with a dot “.”."
+            "value" : "The name can’t begin with a dot “.”."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Name can’t begin with a dot “.”."
+            "value" : "The name can’t begin with a dot “.”."
           }
         },
         "es" : {
@@ -12083,7 +12083,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Naam kan niet beginnen met een punt (.)."
+            "value" : "De naam mag niet met een punt (.) beginnen."
           }
         },
         "pl" : {
@@ -12095,7 +12095,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nome não pode começar com um ponto “.”."
+            "value" : "O nome não pode começar com um ponto “.”."
           }
         },
         "ru" : {
@@ -12268,25 +12268,25 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vyplňte následující šablonu a odešlete ji na %1$@, nebo ji odešlete na %2$@. Upozorňujeme, že obsah odeslaného e-mailu může být sdílen na stránce problému (Issue page). Obsah napište buď v angličtině nebo v japonštině."
+            "value" : "Vyplňte následující šablonu a odešlete ji na %1$@, nebo ji odešlete na %2$@. Upozorňujeme, že obsah odeslaného e-mailu může být sdílen na stránce problému (Issues page). Obsah napište buď v angličtině nebo v japonštině."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fülle die folgende Vorlage aus und poste sie auf %1$@ oder sende sie an %2$@. Beachte, dass der Inhalt deiner E-Mail auf der Issue-Seite geteilt werden kann. Bitte schreibe deine Nachricht auf Englisch oder Japanisch."
+            "value" : "Fülle die folgende Vorlage aus und poste sie auf %1$@ oder sende sie an %2$@. Beachte, dass der Inhalt deiner E-Mail auf der Issues-Seite geteilt werden kann. Bitte schreibe deine Nachricht auf Englisch oder Japanisch."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Fill in the following template, then post it on %1$@ or send it to %2$@. Note that the content of your email may be shared on the Issue page. Write your message in either English or Japanese."
+            "value" : "Fill in the following template, then post it on %1$@ or send it to %2$@. Note that the content of your email may be shared on the Issues page. Write your message in either English or Japanese."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fill in the following template, then post it on %1$@ or send it to %2$@. Note that the content of your email may be shared on the Issue page. Write your message in either English or Japanese."
+            "value" : "Fill in the following template, then post it on %1$@ or send it to %2$@. Note that the content of your email may be shared on the Issues page. Write your message in either English or Japanese."
           }
         },
         "es" : {
@@ -12304,7 +12304,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "निम्नलिखित टेम्पलेट भरें, फिर इसे %1$@ पर पोस्ट करें या %2$@ पर भेजें। ध्यान दें कि आपके ईमेल की सामग्री Issue पेज पर साझा की जा सकती है। अपना संदेश अंग्रेज़ी या जापानी में लिखें।"
+            "value" : "निम्नलिखित टेम्पलेट भरें, फिर इसे %1$@ पर पोस्ट करें या %2$@ पर भेजें। ध्यान दें कि आपके ईमेल की सामग्री Issues पेज पर साझा की जा सकती है। अपना संदेश अंग्रेज़ी या जापानी में लिखें।"
           }
         },
         "hu" : {
@@ -12322,7 +12322,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "以下のテンプレートに記入して%1$@に投稿するか%2$@にメールを送ってください。送られたメールの内容はIssueページで公開される可能性があります。本文は英語か日本語、どちらかでお書きください。"
+            "value" : "以下のテンプレートに記入して%1$@に投稿するか%2$@にメールを送ってください。送られたメールの内容はIssuesページで公開される可能性があります。本文は英語か日本語、どちらかでお書きください。"
           }
         },
         "ko" : {
@@ -12370,13 +12370,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "按照示例进行填写，并将它发布到%1$@上或是通过邮件发送到%2$@。请注意，通过邮件发送的内容也会被共享至Issue页面。请使用英文或者日文书写报告内容。"
+            "value" : "按照示例进行填写，并将它发布到%1$@上或是通过邮件发送到%2$@。请注意，通过邮件发送的内容也会被共享至Issues页面。请使用英文或者日文书写报告内容。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "按照示例進行填寫，並將它釋出到%1$@上或是透過郵件傳送到%2$@。請注意，透過郵件傳送的內容也會被共享至Issue頁面。請使用英文或者日文書寫報告內容。"
+            "value" : "按照示例進行填寫，並將它釋出到%1$@上或是透過郵件傳送到%2$@。請注意，透過郵件傳送的內容也會被共享至Issues頁面。請使用英文或者日文書寫報告內容。"
           }
         },
         "zh-HK" : {
@@ -13777,13 +13777,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Incompatible characters are either substituted or removed in saving. Do you want to change the text encoding and review the incompatible characters?"
+            "value" : "Incompatible characters will be replaced or removed when you save. Do you want to change the text encoding and review the incompatible characters?"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Incompatible characters are either substituted or removed in saving. Do you want to change the text encoding and review the incompatible characters?"
+            "value" : "Incompatible characters will be replaced or removed when you save. Do you want to change the text encoding and review the incompatible characters?"
           }
         },
         "es" : {
@@ -15277,13 +15277,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "The document could not be reinterpreted using text encoding “%@.”"
+            "value" : "The document couldn’t be reinterpreted using the text encoding “%@.”"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The document could not be reinterpreted using text encoding “%@”."
+            "value" : "The document couldn’t be reinterpreted using the text encoding “%@”."
           }
         },
         "es" : {
@@ -15653,13 +15653,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "The remote connection is disconnected. Your changes have not been sent."
+            "value" : "The remote connection was lost. Your changes have not been sent."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The remote connection is disconnected. Your changes have not been sent."
+            "value" : "The remote connection was lost. Your changes have not been sent."
           }
         },
         "es" : {
@@ -16154,13 +16154,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "The remote connection for “%@” was disconnected."
+            "value" : "The remote connection for “%@” was lost."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The remote connection for “%@” was disconnected."
+            "value" : "The remote connection for “%@” was lost."
           }
         },
         "es" : {
@@ -18414,13 +18414,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Check the permission of the script file."
+            "value" : "Check the script file’s permissions."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Check the permission of the script file."
+            "value" : "Check the script file’s permissions."
           }
         },
         "es" : {
@@ -18438,7 +18438,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "स्क्रिप्ट फ़ाइल की अनुमति जाँचें।"
+            "value" : "स्क्रिप्ट फ़ाइल की अनुमतियाँ जाँचें।"
           }
         },
         "hu" : {
@@ -19661,7 +19661,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keine Original-Datei für „%@“ wurde gefunden."
+            "value" : "Für „%@“ wurde keine Originaldatei gefunden."
           }
         },
         "en" : {
@@ -20036,19 +20036,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Einzelne Tasten sind für einen Kurzbefehl ungültig."
+            "value" : "Eine einzelne Taste ohne Sondertaste kann nicht als Kurzbefehl verwendet werden."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Single type is invalid for a shortcut."
+            "value" : "A single key without a modifier key can’t be used as a shortcut."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Single type is invalid for a shortcut."
+            "value" : "A single key without a modifier key can’t be used as a shortcut."
           }
         },
         "es" : {
@@ -20065,8 +20065,8 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "शॉर्टकट के लिए एकल टाइप अमान्य है।"
+            "state" : "needs_review",
+            "value" : "मॉडिफ़ायर कुंजी के बिना एक अकेली कुंजी को शॉर्टकट के रूप में उपयोग नहीं किया जा सकता।"
           }
         },
         "hu" : {
@@ -20084,7 +20084,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "単体のキーはショートカットに登録できません。"
+            "value" : "修飾キーを含まない単体のキーはショートカットに登録できません。"
           }
         },
         "ko" : {
@@ -20131,20 +20131,20 @@
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "单独的按键类型不能被用作快捷键。"
+            "state" : "needs_review",
+            "value" : "不带修饰键的单个按键不能用作快捷键。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "單獨的按鍵類型不能被用作快速鍵。"
+            "state" : "needs_review",
+            "value" : "不帶修飾鍵的單一按鍵無法用作快速鍵。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "單個按鍵類型無法用作快捷鍵。"
+            "state" : "needs_review",
+            "value" : "不帶修飾鍵的單個按鍵無法用作快捷鍵。"
           }
         }
       }
@@ -20161,31 +20161,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Kombination „%@“ wird für die Anpassung des Kurzbefehls nicht unterstützt."
+            "value" : "Die Tastenkombination „%@“ kann nicht als Kurzbefehl verwendet werden."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "The combination “%@” is not supported for the shortcut customization."
+            "value" : "The key combination “%@” can’t be used as a shortcut."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The combination “%@” is not supported for the shortcut customisation."
+            "value" : "The key combination “%@” can’t be used as a shortcut."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La combinación “%@” no es compatible con la personalización del atajo de teclado."
+            "value" : "La combinación de teclas “%@” no se puede usar como atajo de teclado."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La combinaison « %@ » n’est pas supportée comme combinaison de raccourci clavier."
+            "value" : "La combinaison de touches « %@ » ne peut pas être utilisée comme raccourci clavier."
           }
         },
         "hi" : {
@@ -20209,7 +20209,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“%@”の組み合わせはショートカットのカスタマイズに対応していません。"
+            "value" : "“%@”の組み合わせはショートカットに使用できません。"
           }
         },
         "ko" : {
@@ -20221,7 +20221,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De combinatie '%@' wordt niet ondersteund voor het aanpassen van de toetscombinatie."
+            "value" : "De combinatie '%@' kan niet als toetscombinatie worden gebruikt."
           }
         },
         "pl" : {
