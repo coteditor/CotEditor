@@ -467,7 +467,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
             !self.isShowingCompletion
         else { return super.keyDown(with: event) }
         
-        switch bindings.action(for: event) {
+        switch bindings.action(for: event, layoutOrientation: self.layoutOrientation) {
             case .perform(let command):
                 self.doCommand(by: command.action)
             case .suppress:

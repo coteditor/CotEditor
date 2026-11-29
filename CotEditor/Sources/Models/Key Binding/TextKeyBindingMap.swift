@@ -125,11 +125,20 @@ struct TextKeyBindingMap: Equatable {
     
     /// Resolves a key event, giving direct character matches priority over alternative keyboard layouts.
     ///
-    /// - Parameter event: The key down event to resolve.
+    /// - Parameters:
+    ///   - event: The key down event to resolve.
+    ///   - layoutOrientation: The layout orientation of the text view that received the event.
     /// - Returns: The custom action, or `nil` to let the text system interpret the event.
-    @MainActor func action(for event: NSEvent) -> Action? {
+    @MainActor func action(for event: NSEvent, layoutOrientation: NSLayoutManager.TextLayoutOrientation) -> Action? {
         
-        guard let shortcut = Shortcut(keyDownEvent: event) else { return nil }
+        guard var shortcut = Shortcut(keyDownEvent: event) else { return nil }
+        
+        // -> The text system rotates the arrow keys in the vertical orientation before resolving them.
+        if layoutOrientation == .vertical,
+           let arrowKey = event.specialKey?.verticalOrientationArrowKey
+        {
+            shortcut = Shortcut(arrowKey, modifiers: shortcut.modifiers)
+        }
         
         if let action = self.action(for: shortcut) {
             return action
@@ -205,5 +214,21 @@ extension TextKeyBindingMap: Codable {
         }
         
         try container.encode(entries)
+    }
+}
+
+
+private extension NSEvent.SpecialKey {
+    
+    /// The arrow key the text system resolves instead of the receiver in the vertical layout orientation, or `nil` if the receiver is not an arrow key.
+    var verticalOrientationArrowKey: Self? {
+        
+        switch self {
+            case .leftArrow: .downArrow
+            case .rightArrow: .upArrow
+            case .upArrow: .leftArrow
+            case .downArrow: .rightArrow
+            default: nil
+        }
     }
 }

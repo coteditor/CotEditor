@@ -15,6 +15,7 @@
 - Fix an issue where the Copy File Path command didn’t copy the path as plain text so that it couldn’t be pasted as a path in some apps.
 - Fix an issue where editing a mode in Settings could reset the indent width of documents that had switched modes.
 - Fix an issue on CotEditor 7.2.0 where the import menu in the General settings pane could still list settings copies that had already been deleted from iCloud.
+- Fix an issue in the vertical text orientation where customizing shortcuts for text editing commands could make shortcuts with arrow keys perform a different command or stop working.
 
 
 

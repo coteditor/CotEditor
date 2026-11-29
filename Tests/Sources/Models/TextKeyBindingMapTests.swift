@@ -232,6 +232,22 @@ import Shortcut
     }
     
     
+    /// Tests that the arrow keys are rotated before being resolved in the vertical orientation, as the text system does.
+    ///
+    /// - Throws: If assigning the shortcut or creating the event fails.
+    @Test func rotatesArrowKeysInVerticalOrientation() throws {
+        
+        var map = TextKeyBindingMap()
+        try map.setShortcuts([Shortcut(.home, modifiers: [])], for: .moveToLeftEndOfLine)
+        let upArrow = String(NSEvent.SpecialKey.upArrow.unicodeScalar)
+        let event = try #require(NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: [.command, .function, .numericPad],
+                                                  timestamp: 0, windowNumber: 0, context: nil, characters: upArrow,
+                                                  charactersIgnoringModifiers: upArrow, isARepeat: false, keyCode: 126))
+        
+        #expect(map.action(for: event, layoutOrientation: .vertical) == .suppress)
+    }
+    
+    
     /// Tests preserving multiple aliases, disabled commands, and system inheritance through storage.
     ///
     /// - Throws: If configuring, encoding, or decoding the bindings fails.
