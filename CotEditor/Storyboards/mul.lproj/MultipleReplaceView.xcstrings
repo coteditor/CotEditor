@@ -128,7 +128,7 @@
       }
     },
     "5Ey-vx-5Sm.title" : {
-      "comment" : "Class = \"NSTextFieldCell\"; title = \"Perform replacement using these rules in succession from the top down:\"; ObjectID = \"5Ey-vx-5Sm\";",
+      "comment" : "Class = \"NSTextFieldCell\"; title = \"Replace using these rules in order, from top to bottom:\"; ObjectID = \"5Ey-vx-5Sm\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -140,25 +140,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ersetzungen mit den folgenden Regeln von oben nach unten durchführen:"
+            "value" : "Mit diesen Regeln der Reihe nach von oben nach unten ersetzen:"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Perform replacement using these rules in succession from the top down:"
+            "value" : "Replace using these rules in order, from top to bottom:"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Perform replacement using these rules in succession from the top down:"
+            "value" : "Replace using these rules in order, from top to bottom:"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Realiza el reemplazo utilizando estas reglas en sucesión de arriba hacia abajo:"
+            "value" : "Reemplaza usando estas reglas en orden, de arriba abajo:"
           }
         },
         "fr" : {
@@ -200,7 +200,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voer vervanging uit door deze regels opeenvolgend van boven naar beneden te gebruiken:"
+            "value" : "Vervang met deze regels, op volgorde van boven naar beneden:"
           }
         },
         "pl" : {
@@ -506,7 +506,7 @@
       }
     },
     "d3o-yf-jB4.headerToolTip" : {
-      "comment" : "Class = \"NSTableColumn\"; headerToolTip = \"Ignore Cases\"; ObjectID = \"d3o-yf-jB4\";",
+      "comment" : "Class = \"NSTableColumn\"; headerToolTip = \"Ignore Case\"; ObjectID = \"d3o-yf-jB4\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -524,13 +524,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Ignore Cases"
+            "value" : "Ignore Case"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ignore Cases"
+            "value" : "Ignore Case"
           }
         },
         "es" : {
@@ -1023,7 +1023,7 @@
       }
     },
     "I23-3I-yq5.ibShadowedToolTip" : {
-      "comment" : "Class = \"NSButton\"; ibShadowedToolTip = \"Select to ignore character case on search.\"; ObjectID = \"I23-3I-yq5\";",
+      "comment" : "Class = \"NSButton\"; ibShadowedToolTip = \"Select to ignore case when searching.\"; ObjectID = \"I23-3I-yq5\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -1041,13 +1041,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Select to ignore character case on search."
+            "value" : "Select to ignore case when searching."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Select to ignore character case on search."
+            "value" : "Select to ignore case when searching."
           }
         },
         "es" : {
@@ -1527,7 +1527,7 @@
       }
     },
     "Lk4-Ym-IrV.ibShadowedToolTip" : {
-      "comment" : "Class = \"NSButton\"; ibShadowedToolTip = \"Select to search with regular expression.\"; ObjectID = \"Lk4-Ym-IrV\";",
+      "comment" : "Class = \"NSButton\"; ibShadowedToolTip = \"Select to search using regular expressions.\"; ObjectID = \"Lk4-Ym-IrV\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -1545,13 +1545,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Select to search with regular expression."
+            "value" : "Select to search using regular expressions."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Select to search with regular expression."
+            "value" : "Select to search using regular expressions."
           }
         },
         "es" : {
@@ -1599,7 +1599,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selecteer om te zoeken met reguliere expressie."
+            "value" : "Selecteer om te zoeken met reguliere expressies."
           }
         },
         "pl" : {
@@ -1905,7 +1905,7 @@
       }
     },
     "pfM-xk-MrN.ibShadowedToolTip" : {
-      "comment" : "Class = \"NSButton\"; ibShadowedToolTip = \"Select to replace text only in selection.\"; ObjectID = \"pfM-xk-MrN\";",
+      "comment" : "Class = \"NSButton\"; ibShadowedToolTip = \"Select to replace only in the selection.\"; ObjectID = \"pfM-xk-MrN\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -1923,13 +1923,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Select to replace text only in selection."
+            "value" : "Select to replace only in the selection."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Select to replace text only in selection."
+            "value" : "Select to replace only in the selection."
           }
         },
         "es" : {
