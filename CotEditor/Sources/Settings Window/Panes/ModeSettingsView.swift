@@ -273,9 +273,9 @@ private struct ModeOptionsView: View {
                     Group {
                         Toggle(.init("CompletionWordTypes.standard.label", defaultValue: "Standard words", table: "ModeSettings"),
                                isOn: $options.completionWordTypes.bind(.standard))
-                        Toggle(.init("CompletionWordTypes.document.label", defaultValue: "Words in document", table: "ModeSettings"),
+                        Toggle(.init("CompletionWordTypes.document.label", defaultValue: "Words in the document", table: "ModeSettings"),
                                isOn: $options.completionWordTypes.bind(.document))
-                        Toggle(.init("CompletionWordTypes.syntax.label", defaultValue: "Words defined in syntax", table: "ModeSettings"),
+                        Toggle(.init("CompletionWordTypes.syntax.label", defaultValue: "Words defined in the syntax", table: "ModeSettings"),
                                isOn: $options.completionWordTypes.bind(.syntax))
                     }
                     .padding(.leading, 20)

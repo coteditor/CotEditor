@@ -381,7 +381,7 @@ private extension EncodingListView.Model.RemovalError {
                        comment: "%@ is a localized encoding name.")
             case .defaultEncoding:
                 String(localized: "EncodingListView.Model.RemovalError.defaultEncoding.description",
-                       defaultValue: "The encoding set as default can’t be removed.",
+                       defaultValue: "The default encoding can’t be removed.",
                        table: "EncodingList")
         }
     }

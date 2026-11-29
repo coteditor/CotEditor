@@ -1,78 +1,78 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "A system feature that automatically overwrites your files while editing. Even if turned off, CotEditor covertly creates a backup in case it unexpectedly quits." : {
+    "A system feature that automatically saves your documents as you edit. Even when it’s turned off, CotEditor creates a backup in the background in case it quits unexpectedly." : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Systémová funkce, která automaticky přepíše soubory během úprav. V případě, že není povolena, CotEditor vytvoří skryté zálohy pro případ neočekávaného selhání."
+            "state" : "needs_review",
+            "value" : "Systémová funkce, která automaticky ukládá dokumenty během úprav. I když je vypnutá, CotEditor na pozadí vytváří zálohu pro případ neočekávaného ukončení."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eine Systemfunktion, die deine Dateien während der Bearbeitung automatisch überschreibt. Auch wenn diese Funktion deaktiviert ist, erstellt CotEditor im Hintergrund Backups für den Fall, dass es unerwartet beendet wird."
+            "value" : "Eine Systemfunktion, die deine Dokumente während der Bearbeitung automatisch sichert. Auch wenn diese Funktion deaktiviert ist, erstellt CotEditor im Hintergrund Backups für den Fall, dass es unerwartet beendet wird."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A system feature that automatically overwrites your files while editing. Even if turned off, CotEditor covertly creates a backup in case it unexpectedly quits."
+            "value" : "A system feature that automatically saves your documents as you edit. Even when it’s turned off, CotEditor creates a backup in the background in case it quits unexpectedly."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Una función del sistema que sobrescribe automáticamente los archivos mientras los editas. Incluso si está desactivada, CotEditor crea una copia de seguridad en segundo plano por si se cierra inesperadamente."
+            "value" : "Una función del sistema que guarda automáticamente los documentos mientras los editas. Incluso si está desactivada, CotEditor crea una copia de seguridad en segundo plano por si se cierra inesperadamente."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fonctionnalité du système qui enregistre automatiquement vos fichiers pendant que vous les éditez. Si vous désactivez cette option, CotEditor créera quand même une sauvegarde en cas d’arrêt imprévu."
+            "value" : "Fonctionnalité du système qui enregistre automatiquement vos documents pendant que vous les éditez. Si vous désactivez cette option, CotEditor créera quand même une sauvegarde en arrière-plan en cas d’arrêt imprévu."
           }
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "एक सिस्टम सुविधा जो संपादन के दौरान आपकी फ़ाइलों को स्वचालित रूप से अधिलेखित करती है। बंद होने पर भी, CotEditor अप्रत्याशित रूप से बंद होने की स्थिति में गुप्त रूप से एक बैकअप बनाता है।"
+            "state" : "needs_review",
+            "value" : "एक सिस्टम सुविधा जो संपादन के दौरान आपके दस्तावेज़ों को स्वचालित रूप से सहेजती है। बंद होने पर भी, CotEditor अप्रत्याशित रूप से बंद होने की स्थिति के लिए बैकग्राउंड में एक बैकअप बनाता है।"
           }
         },
         "hu" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rendszerfunkció, amely szerkesztés közben automatikusan felülírja a fájlokat. Ha ki van kapcsolva, a CotEditor akkor is készít a háttérben biztonsági másolatot arra az esetre, ha váratlanul kilépne."
+            "state" : "needs_review",
+            "value" : "Rendszerfunkció, amely szerkesztés közben automatikusan menti a dokumentumokat. Ha ki van kapcsolva, a CotEditor akkor is készít a háttérben biztonsági másolatot arra az esetre, ha váratlanul kilépne."
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Funzione di sistema che sovrascrive automaticamente i file durante la modifica. Anche se disattivata, CotEditor crea un backup in background in caso di chiusura imprevista."
+            "state" : "needs_review",
+            "value" : "Funzione di sistema che salva automaticamente i documenti durante la modifica. Anche se disattivata, CotEditor crea un backup in background in caso di chiusura imprevista."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "書類の編集中に自動でファイルを上書きするmacOSの機能です。この機能を無効にした場合も、CotEditorは予期しない終了に備えて裏でバックアップを作成します。"
+            "value" : "編集中に書類を自動的に保存するmacOSの機能です。この機能を無効にした場合も、CotEditorは予期しない終了に備えてバックグラウンドでバックアップを作成します。"
           }
         },
         "ko" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "편집하는 동안 파일을 자동으로 덮어쓰는 시스템 기능입니다. 이 옵션을 끄더라도, CotEditor는 예상하지 못한 종료로부터 복원하기 위해 백업을 생성합니다."
+            "state" : "needs_review",
+            "value" : "편집하는 동안 문서를 자동으로 저장하는 시스템 기능입니다. 이 옵션을 끄더라도, CotEditor는 예상하지 못한 종료에 대비해 백그라운드에서 백업을 생성합니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Een systeemfunctie die automatisch je bestanden overschrijft tijdens het bewerken. Zelfs als deze functie is uitgeschakeld, maakt CotEditor op de achtergrond een back-up voor het geval het programma onverwacht wordt afgesloten."
+            "value" : "Een systeemfunctie die je documenten automatisch bewaart terwijl je ze bewerkt. Zelfs als deze functie is uitgeschakeld, maakt CotEditor op de achtergrond een back-up voor het geval het programma onverwacht wordt afgesloten."
           }
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Funkcja systemu, która automatycznie nadpisuje Twoje pliki podczas edycji. Nawet jeśli jest wyłączona, CotEditor tworzy w ukryciu kopię zapasową na wypadek nieoczekiwanego zamknięcia"
+            "state" : "needs_review",
+            "value" : "Funkcja systemu, która automatycznie zachowuje Twoje dokumenty podczas edycji. Nawet jeśli jest wyłączona, CotEditor tworzy w tle kopię zapasową na wypadek nieoczekiwanego zamknięcia."
           }
         },
         "pt" : {
@@ -83,38 +83,38 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Системная функция, которая автоматически перезаписывает файлы во время редактирования. Даже если она отключена, CotEditor незаметно создаёт резервную копию на случай неожиданного завершения работы."
+            "state" : "needs_review",
+            "value" : "Системная функция, которая автоматически сохраняет документы во время редактирования. Даже если она отключена, CotEditor в фоновом режиме создаёт резервную копию на случай неожиданного завершения работы."
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Düzenleme sırasında dosyalarınızın üzerine kendiliğinden yazan bir sistem özelliği. Kapalı olsa bile CotEditor beklenmedik çıkmalar için arka planda yedek oluşturur."
+            "state" : "needs_review",
+            "value" : "Düzenleme sırasında belgelerinizi kendiliğinden kaydeden bir sistem özelliği. Kapalı olsa bile CotEditor beklenmedik çıkmalar için arka planda yedek oluşturur."
           }
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Системна функція, яка автоматично перезаписує файли під час редагування. Навіть якщо її вимкнено, CotEditor непомітно створює резервну копію на випадок неочікуваного завершення роботи."
+            "state" : "needs_review",
+            "value" : "Системна функція, яка автоматично зберігає документи під час редагування. Навіть якщо її вимкнено, CotEditor у фоновому режимі створює резервну копію на випадок неочікуваного завершення роботи."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "编辑文件时自动覆盖保存文件的系统特性。即使关闭此功能，CotEditor仍会在后台创建备份，以防程序意外退出。"
+            "state" : "needs_review",
+            "value" : "编辑时自动存储文稿的系统特性。即使关闭此功能，CotEditor仍会在后台创建备份，以防程序意外退出。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "編輯檔案時自動覆蓋儲存檔案的系統特性。即使關閉此功能，CotEditor仍會在背景建立備份，以防程式意外結束。"
+            "state" : "needs_review",
+            "value" : "編輯時自動儲存文件的系統特性。即使關閉此功能，CotEditor仍會在背景建立備份，以防程式意外結束。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "編輯時可以自動覆寫檔案的系統功能。即使關閉此功能，CotEditor亦會秘密製作一個備份，以備程式意外結束。"
+            "state" : "needs_review",
+            "value" : "編輯時可以自動儲存文件的系統功能。即使關閉此功能，CotEditor亦會在背景製作一個備份，以備程式意外結束。"
           }
         }
       }
@@ -475,7 +475,7 @@
         }
       }
     },
-    "Document save:" : {
+    "Document saving:" : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -492,7 +492,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Document save:"
+            "value" : "Document saving:"
           }
         },
         "es" : {
@@ -1685,7 +1685,7 @@
         }
       }
     },
-    "Manage Copies on iCloud…" : {
+    "Manage Copies in iCloud…" : {
       "comment" : "verb; menu item",
       "localizations" : {
         "cs" : {
@@ -1703,13 +1703,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Manage Copies on iCloud…"
+            "value" : "Manage Copies in iCloud…"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Manage Copies on iCloud…"
+            "value" : "Manage Copies in iCloud…"
           }
         },
         "es" : {
@@ -2059,122 +2059,122 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chování aplikace se změní při příštím spuštění po tomto spuštění."
+            "state" : "needs_review",
+            "value" : "Okna se podle nového nastavení znovu otevřou až při dalším spuštění po tomto spuštění."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das Verhalten der App ändert sich ab dem nächsten Start nach diesem."
+            "value" : "Fenster werden ab dem nächsten Start nach diesem gemäß der neuen Einstellung wieder geöffnet."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "The app’s behavior will change from the next launch after that one."
+            "value" : "Windows will reopen based on the new setting starting with the launch after that."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The app’s behaviour will change from the next launch after that one."
+            "value" : "Windows will reopen based on the new setting starting with the launch after that."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El comportamiento de la app cambiará a partir del segundo inicio tras este cambio."
+            "value" : "Las ventanas se volverán a abrir según el nuevo ajuste a partir del segundo inicio tras este cambio."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le comportement de l’application changera dès le prochain lancement suivant celui-ci."
+            "value" : "Les fenêtres seront rouvertes selon le nouveau réglage dès le prochain lancement suivant celui-ci."
           }
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "ऐप का व्यवहार उसके बाद वाले लॉन्च से बदल जाएगा।"
+            "state" : "needs_review",
+            "value" : "नई सेटिंग के अनुसार विंडो उसके बाद वाले लॉन्च से फिर से खुलेंगी।"
           }
         },
         "hu" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Az app működése csak a következő utáni indítástól változik meg."
+            "state" : "needs_review",
+            "value" : "Az ablakok csak a következő utáni indítástól nyílnak meg újra az új beállítás szerint."
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il comportamento dell’app verrà modificato alla prima esecuzione dopo la prossima."
+            "state" : "needs_review",
+            "value" : "Le finestre verranno riaperte secondo la nuova impostazione a partire dalla prima esecuzione dopo la prossima."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "アプリの挙動が変わるのは、そのさらに次の起動からです。"
+            "value" : "新しい設定でウインドウが再度開かれるのは、そのさらに次の起動からです。"
           }
         },
         "ko" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "그다음부터 앱의 동작이 변경됩니다."
+            "state" : "needs_review",
+            "value" : "그다음 실행부터 새로운 설정에 따라 윈도우가 다시 열립니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Het gedrag van de app verandert vanaf de volgende start daarna."
+            "value" : "Vensters worden vanaf de volgende start daarna volgens de nieuwe instelling opnieuw geopend."
           }
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zmiana w działaniu aplikacji zacznie w pełni obowiązywać dopiero po drugim ponownym uruchomieniu aplikacji."
+            "state" : "needs_review",
+            "value" : "Okna będą ponownie otwierane zgodnie z nowym ustawieniem dopiero po drugim ponownym uruchomieniu aplikacji."
           }
         },
         "pt" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "O comportamento do aplicativo mudará a partir da próxima inicialização após esta."
+            "state" : "needs_review",
+            "value" : "As janelas serão reabertas de acordo com o novo ajuste a partir da próxima inicialização após esta."
           }
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Поведение приложения изменится только при втором следующем запуске."
+            "state" : "needs_review",
+            "value" : "Окна будут открываться заново в соответствии с новой настройкой только при втором следующем запуске."
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uygulamanın davranışı bundan sonraki başlangıçta değişecektir."
+            "state" : "needs_review",
+            "value" : "Pencereler, bundan sonraki başlangıçtan itibaren yeni ayara göre yeniden açılacaktır."
           }
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Поведінка програми зміниться з наступного запуску після цього."
+            "state" : "needs_review",
+            "value" : "Вікна відкриватимуться повторно відповідно до нового параметра з наступного запуску після цього."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "应用的行为将从之后再下一次启动时生效。"
+            "state" : "needs_review",
+            "value" : "窗口将从之后再下一次启动时起按新设置重新打开。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "App的行為將在之後的下一次啟動時生效。"
+            "state" : "needs_review",
+            "value" : "視窗將從之後的下一次啟動起依新設定重新打開。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "App的行為將在之後的下次啟動時更改。"
+            "state" : "needs_review",
+            "value" : "視窗將在之後的下次啟動起按新設定重新打開。"
           }
         }
       }
@@ -2197,13 +2197,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "The change will be applied first on the next launch."
+            "value" : "The change will take effect the next time you open CotEditor."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The change will be applied first on the next launch."
+            "value" : "The change will take effect the next time you open CotEditor."
           }
         },
         "es" : {
@@ -2220,8 +2220,8 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "बदलाव पहली बार अगले लॉन्च पर लागू होगा।"
+            "state" : "needs_review",
+            "value" : "बदलाव अगले लॉन्च पर लागू होगा।"
           }
         },
         "hu" : {
@@ -2298,8 +2298,8 @@
         },
         "zh-HK" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "更改將在下次啟動時首先套用。"
+            "state" : "needs_review",
+            "value" : "更改將在下次啟動時套用。"
           }
         }
       }
@@ -2919,7 +2919,7 @@
         }
       }
     },
-    "Regardless of this setting, new prereleases are always included while using a prerelease." : {
+    "Regardless of this setting, new prereleases are always included while you’re using a prerelease." : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -2936,7 +2936,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Regardless of this setting, new pre-releases are always included while using a pre-release."
+            "value" : "Regardless of this setting, new pre-releases are always included while you’re using a pre-release."
           }
         },
         "es" : {
@@ -3866,7 +3866,7 @@
         }
       }
     },
-    "When document is changed by another application:" : {
+    "When a document is changed by another app:" : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -3877,13 +3877,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wenn Dokument von einem anderen Programm geändert wird:"
+            "value" : "Wenn ein Dokument von einem anderen Programm geändert wird:"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "When document is changed by another application:"
+            "value" : "When a document is changed by another app:"
           }
         },
         "es" : {
@@ -3895,7 +3895,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lorsque le document est modifié par une autre application :"
+            "value" : "Lorsqu’un document est modifié par une autre application :"
           }
         },
         "hi" : {
@@ -3931,7 +3931,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wanneer een document wordt gewijzigd door een andere applicatie:"
+            "value" : "Wanneer een document wordt gewijzigd door een andere app:"
           }
         },
         "pl" : {

@@ -595,7 +595,7 @@
         }
       }
     },
-    "File extensions of dropped file (comma-separated)." : {
+    "File extensions of dropped files (comma-separated)." : {
       "comment" : "tooltip",
       "localizations" : {
         "cs" : {
@@ -607,19 +607,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dateisuffixe der abgelegten Datei (durch Kommas getrennt)."
+            "value" : "Dateisuffixe abgelegter Dateien (durch Kommas getrennt)."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "File extensions of dropped file (comma-separated)."
+            "value" : "File extensions of dropped files (comma-separated)."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Extensiones del archivo soltado (separadas por comas)."
+            "value" : "Extensiones de los archivos soltados (separadas por comas)."
           }
         },
         "fr" : {
@@ -631,7 +631,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ड्रॉप की गई फ़ाइल के एक्सटेंशन (अल्पविराम से अलग)।"
+            "value" : "ड्रॉप की गई फ़ाइलों के एक्सटेंशन (अल्पविराम से अलग)।"
           }
         },
         "hu" : {
@@ -661,7 +661,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bestandsextensies van neergezet bestand (door komma’s gescheiden)."
+            "value" : "Bestandsextensies van neergezette bestanden (door komma’s gescheiden)."
           }
         },
         "pl" : {
@@ -673,7 +673,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Extensões de arquivo do arquivo solto (separadas por vírgulas)."
+            "value" : "Extensões de arquivo dos arquivos soltos (separadas por vírgulas)."
           }
         },
         "ru" : {
@@ -685,13 +685,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bırakılan dosyanın uzantıları (virgülle ayrılmış)."
+            "value" : "Bırakılan dosyaların uzantıları (virgülle ayrılmış)."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розширення перетягнутого файлу (через кому)."
+            "value" : "Розширення перетягнутих файлів (через кому)."
           }
         },
         "zh-Hans" : {
@@ -1677,125 +1677,7 @@
         }
       }
     },
-    "Text to be inserted by a command in the menu or by keyboard shortcut:" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Text, který má být vložen pomocí příkazu v nabídce nebo klávesovou zkratkou:"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Text, der durch einen Befehl im Menü oder durch den Tastaturkurzbefehl eingefügt wird:"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Text to be inserted by a command in the menu or by keyboard shortcut:"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Texto que se insertará mediante un comando en el menú o mediante un atajo de teclado:"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Texte à insérer lors d’une commande de menu ou d’un raccourci clavier :"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "मेन्यू में किसी कमांड या कीबोर्ड शॉर्टकट द्वारा डाला जाने वाला टेक्स्ट :"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Menüparanccsal vagy billentyűparanccsal beszúrható szöveg:"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Testo da inserire con un comando di menu o un’abbreviazione da tastiera:"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "メニューコマンドやキーボードショートカットで挿入できるテキスト:"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "메뉴에서 명령을, 또는 키보드 단축키를 눌렀을 때 삽입될 텍스트:"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tekst die moet worden ingevoegd via een commando in het menu of via een sneltoets op het toetsenbord:"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tekst wstawiany z użyciem polecenia w menu lub skrótu klawiszowego:"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Texto a ser inserido por um comando no menu ou por atalho no teclado:"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Текст, вставляемый командой в меню или сочетанием клавиш:"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Menüdeki bir komut veya klavye kestirmesi ile eklenecek metin:"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Текст, який вставлятиметься командою з меню або клавіатурним скороченням:"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "通过菜单命令或键盘快捷键插入的文本："
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "欲藉由選單命令或鍵盤快速鍵插入的文字："
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "透過選單命令或鍵盤快捷鍵插入的文字："
-          }
-        }
-      }
-    },
-    "Text to be inserted by dropping files to the editor:" : {
+    "Text to insert when files are dropped onto the editor:" : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -1812,7 +1694,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Text to be inserted by dropping files to the editor:"
+            "value" : "Text to insert when files are dropped onto the editor:"
           }
         },
         "es" : {
@@ -1848,7 +1730,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ファイルをエディタにドロップして挿入できるテキスト:"
+            "value" : "ファイルをエディタにドロップして挿入するテキスト:"
           }
         },
         "ko" : {
@@ -1909,6 +1791,124 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "透過將檔案拖放至編輯器中插入的文字："
+          }
+        }
+      }
+    },
+    "Text to insert with a menu command or keyboard shortcut:" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text, který má být vložen pomocí příkazu v nabídce nebo klávesovou zkratkou:"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text, der durch einen Befehl im Menü oder durch den Tastaturkurzbefehl eingefügt wird:"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text to insert with a menu command or keyboard shortcut:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texto que se insertará mediante un comando en el menú o mediante un atajo de teclado:"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texte à insérer lors d’une commande de menu ou d’un raccourci clavier :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेन्यू में किसी कमांड या कीबोर्ड शॉर्टकट द्वारा डाला जाने वाला टेक्स्ट :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menüparanccsal vagy billentyűparanccsal beszúrható szöveg:"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testo da inserire con un comando di menu o un’abbreviazione da tastiera:"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メニューコマンドやキーボードショートカットで挿入するテキスト:"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "메뉴에서 명령을, 또는 키보드 단축키를 눌렀을 때 삽입될 텍스트:"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekst die moet worden ingevoegd via een commando in het menu of via een sneltoets op het toetsenbord:"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekst wstawiany z użyciem polecenia w menu lub skrótu klawiszowego:"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texto a ser inserido por um comando no menu ou por atalho no teclado:"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текст, вставляемый командой в меню или сочетанием клавиш:"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menüdeki bir komut veya klavye kestirmesi ile eklenecek metin:"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текст, який вставлятиметься командою з меню або клавіатурним скороченням:"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通过菜单命令或键盘快捷键插入的文本："
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "欲藉由選單命令或鍵盤快速鍵插入的文字："
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "透過選單命令或鍵盤快捷鍵插入的文字："
           }
         }
       }

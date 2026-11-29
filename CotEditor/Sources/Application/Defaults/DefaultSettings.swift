@@ -58,7 +58,7 @@ struct DefaultSettings {
             .pinsThemeAppearance: false,
             
             // Window
-            .windowTabbing: -1,  // = Respect System Setting
+            .windowTabbing: -1,  // = Use System Setting
             .showLineNumbers: true,
             .showsGitChanges: true,
             .showInvisibles: false,

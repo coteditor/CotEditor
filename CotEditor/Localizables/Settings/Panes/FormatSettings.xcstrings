@@ -948,37 +948,37 @@
         }
       }
     },
-    "Refer to encoding declaration in document" : {
+    "Refer to encoding declarations in documents" : {
       "comment" : "verb; checkbox",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zohlednit deklaraci kódování v dokumentu"
+            "value" : "Zohlednit deklarace kódování v dokumentech"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Codierungsdeklaration im Dokument nachsehen"
+            "value" : "Codierungsdeklarationen in Dokumenten nachsehen"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refer to encoding declaration in document"
+            "value" : "Refer to encoding declarations in documents"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usar la declaración de codificación del documento"
+            "value" : "Usar las declaraciones de codificación de los documentos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se référer à l’encodage déclaré dans le document"
+            "value" : "Se référer à l’encodage déclaré dans les documents"
           }
         },
         "hi" : {
@@ -990,13 +990,13 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A dokumentumban megadott kódolás követése"
+            "value" : "A dokumentumokban megadott kódolás követése"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usa la dichiarazione di codifica nel documento"
+            "value" : "Usa le dichiarazioni di codifica nei documenti"
           }
         },
         "ja" : {
@@ -1014,37 +1014,37 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gebruik de coderingsdeclaratie in het document"
+            "value" : "Gebruik coderingsdeclaraties in documenten"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uwzględniaj deklarację kodowania w dokumencie"
+            "value" : "Uwzględniaj deklaracje kodowania w dokumentach"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Consultar Declaração da Codificação no Documento"
+            "value" : "Consultar Declarações de Codificação nos Documentos"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Учитывать описание кодировки в документе"
+            "value" : "Учитывать описания кодировки в документах"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Belgedeki kodlama beyanına başvur"
+            "value" : "Belgelerdeki kodlama beyanlarına başvur"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Враховувати оголошення кодування в документі"
+            "value" : "Враховувати оголошення кодування в документах"
           }
         },
         "zh-Hans" : {

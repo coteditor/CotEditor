@@ -139,7 +139,7 @@ struct FormatSettingsView: View {
                             .presentationSizing(.fitted)
                     }
                     
-                    Toggle(.init("Refer to encoding declaration in document", table: "FormatSettings", comment: "verb; checkbox"), isOn: $referToEncodingTag)
+                    Toggle(.init("Refer to encoding declarations in documents", table: "FormatSettings", comment: "verb; checkbox"), isOn: $referToEncodingTag)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .accessibilityLabeledPair(role: .content, id: "encodingPriority", in: self.accessibility)

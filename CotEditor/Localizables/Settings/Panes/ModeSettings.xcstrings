@@ -732,13 +732,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Words in document"
+            "value" : "Words in the document"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Words in document"
+            "value" : "Words in the document"
           }
         },
         "es" : {
@@ -786,7 +786,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Woorden in document"
+            "value" : "Woorden in het document"
           }
         },
         "pl" : {
@@ -982,19 +982,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Words defined in syntax"
+            "value" : "Words defined in the syntax"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Words defined in syntax"
+            "value" : "Words defined in the syntax"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Palabras definidas en sintaxis"
+            "value" : "Palabras definidas en la sintaxis"
           }
         },
         "fr" : {
@@ -1036,7 +1036,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Woorden gedefinieerd in syntaxis"
+            "value" : "Woorden gedefinieerd in de syntaxis"
           }
         },
         "pl" : {

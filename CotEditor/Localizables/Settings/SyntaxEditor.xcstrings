@@ -277,7 +277,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Einen Fehler gefunden."
+                  "value" : "%lld Fehler gefunden."
                 }
               },
               "other" : {
@@ -295,7 +295,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "An error found."
+                  "value" : "%lld error found."
                 }
               },
               "other" : {
@@ -313,7 +313,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "An error found."
+                  "value" : "%lld error found."
                 }
               },
               "other" : {
@@ -331,7 +331,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Se ha encontrado un error."
+                  "value" : "%lld error encontrado."
                 }
               },
               "other" : {
@@ -349,7 +349,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Une erreur trouvée."
+                  "value" : "%lld erreur trouvée."
                 }
               },
               "other" : {
@@ -445,7 +445,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Er is een fout gevonden."
+                  "value" : "%lld fout gevonden."
                 }
               },
               "other" : {
@@ -6372,13 +6372,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Block comment needs both begin and end delimiters."
+            "value" : "Block comments need both begin and end delimiters."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Block comment needs both begin and end delimiters."
+            "value" : "Block comments need both begin and end delimiters."
           }
         },
         "es" : {
@@ -6616,19 +6616,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das Escape-Zeichen muss ein einzelnes Zeichen in UTF-16 Code Unit sein."
+            "value" : "Das Escape-Zeichen muss aus einer einzelnen UTF-16-Codeeinheit bestehen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "The escape character must be a single character in UTF-16 code unit."
+            "value" : "The escape character must be a single UTF-16 code unit."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The escape character must be a single character in UTF-16 code unit."
+            "value" : "The escape character must be a single UTF-16 code unit."
           }
         },
         "es" : {
@@ -6645,8 +6645,8 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "एस्केप वर्ण UTF-16 कोड यूनिट में एकल वर्ण होना चाहिए।"
+            "state" : "needs_review",
+            "value" : "एस्केप वर्ण एक ही UTF-16 कोड यूनिट होना चाहिए।"
           }
         },
         "hu" : {
@@ -6669,8 +6669,8 @@
         },
         "ko" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "이스케이프 문자는 UTF-16 코드 유닛 기준 단일 문자여야 합니다."
+            "state" : "needs_review",
+            "value" : "이스케이프 문자는 단일 UTF-16 코드 유닛이어야 합니다."
           }
         },
         "nl" : {
@@ -6681,8 +6681,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Znak ucieczki musi być pojedynczym znakiem w jednostce kodowej UTF-16."
+            "state" : "needs_review",
+            "value" : "Znak ucieczki musi być pojedynczą jednostką kodową UTF-16."
           }
         },
         "pt" : {
@@ -6693,14 +6693,14 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Символ экранирования должен представлять собой один символ в кодовой единице UTF-16."
+            "state" : "needs_review",
+            "value" : "Символ экранирования должен состоять из одной кодовой единицы UTF-16."
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kaçış karakteri, UTF-16 kod biriminde tek bir karakter olmalıdır."
+            "state" : "needs_review",
+            "value" : "Kaçış karakteri tek bir UTF-16 kod birimi olmalıdır."
           }
         },
         "uk" : {
@@ -6711,26 +6711,26 @@
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "转义字符必须是一个UTF-16码元字符。"
+            "state" : "needs_review",
+            "value" : "转义字符必须是单个UTF-16码元。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "逸出字元必須是UTF-16碼元中的單一字元。"
+            "state" : "needs_review",
+            "value" : "逸出字元必須是單一UTF-16碼元。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "跳脫字元必須是UTF-16碼元當中的單一字元。"
+            "state" : "needs_review",
+            "value" : "跳脫字元必須是單一UTF-16碼元。"
           }
         }
       }
     },
     "Syntax.Error.Code.nestableBlockComment" : {
-      "extractionState" : "manual",
+      "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -6747,13 +6747,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Nestable block comment must use different begin and end delimiters."
+            "value" : "Nestable block comments must use different begin and end delimiters."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nestable block comment must use different begin and end delimiters."
+            "value" : "Nestable block comments must use different begin and end delimiters."
           }
         },
         "es" : {

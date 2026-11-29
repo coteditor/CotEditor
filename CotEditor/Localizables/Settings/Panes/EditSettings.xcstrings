@@ -482,7 +482,7 @@
         }
       }
     },
-    "Content parse:" : {
+    "Content analysis:" : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -499,7 +499,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Content parse:"
+            "value" : "Content analysis:"
           }
         },
         "es" : {
@@ -516,8 +516,8 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "सामग्री पार्स :"
+            "state" : "needs_review",
+            "value" : "सामग्री विश्लेषण :"
           }
         },
         "hu" : {
@@ -540,14 +540,14 @@
         },
         "ko" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "내용 파싱:"
+            "state" : "needs_review",
+            "value" : "내용 분석:"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inhoudparsering:"
+            "value" : "Inhoudsanalyse:"
           }
         },
         "pl" : {
@@ -570,8 +570,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "İçerik ayrıştırma:"
+            "state" : "needs_review",
+            "value" : "İçerik analizi:"
           }
         },
         "uk" : {
@@ -718,13 +718,13 @@
         }
       }
     },
-    "Detect indent style on document opening" : {
+    "Detect indent style when opening documents" : {
       "comment" : "verb; checkbox",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zjistit styl odsazení při otevření dokumentu"
+            "value" : "Zjistit styl odsazení při otevírání dokumentů"
           }
         },
         "de" : {
@@ -736,19 +736,19 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Detect indent style on document opening"
+            "value" : "Detect indent style when opening documents"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Detectar el estilo de sangría al abrir el documento"
+            "value" : "Detectar el estilo de sangría al abrir los documentos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Détecter le style d’indentation à l’ouverture du document"
+            "value" : "Détecter le style d’indentation à l’ouverture des documents"
           }
         },
         "hi" : {
@@ -760,13 +760,13 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Behúzásstílus felismerése a dokumentum megnyitásakor"
+            "value" : "Behúzásstílus felismerése dokumentumok megnyitásakor"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rileva il tipo di rientro all’apertura del documento"
+            "value" : "Rileva il tipo di rientro all’apertura dei documenti"
           }
         },
         "ja" : {
@@ -784,13 +784,13 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Detecteer inspringstijl bij openen document"
+            "value" : "Detecteer inspringstijl bij openen van documenten"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wykrywaj styl wcięć przy otwieraniu dokumentu"
+            "value" : "Wykrywaj styl wcięć przy otwieraniu dokumentów"
           }
         },
         "pt" : {
@@ -802,19 +802,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Определить стиль отступа при открытии документа"
+            "value" : "Определить стиль отступа при открытии документов"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Belge açılışında girintileme biçemini algıla"
+            "value" : "Belgeleri açarken girintileme biçemini algıla"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Визначати стиль відступів під час відкриття документа"
+            "value" : "Визначати стиль відступів під час відкриття документів"
           }
         },
         "zh-Hans" : {
@@ -1075,7 +1075,7 @@
         }
       }
     },
-    "Including whitespace-only lines" : {
+    "Include whitespace-only lines" : {
       "comment" : "checkbox; also trim whitespace-only lines",
       "localizations" : {
         "cs" : {
@@ -1093,31 +1093,31 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Including whitespace-only lines"
+            "value" : "Include whitespace-only lines"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Incluyendo líneas con solo espacios en blanco"
+            "value" : "Incluir líneas con solo espacios en blanco"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Même les lignes composées uniquement d’espaces"
+            "value" : "Inclure les lignes composées uniquement d’espaces"
           }
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "केवल-खाली-स्थान पंक्तियाँ शामिल करके"
+            "state" : "needs_review",
+            "value" : "केवल-खाली-स्थान पंक्तियाँ शामिल करें"
           }
         },
         "hu" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "A csak térközökből álló sorokban is"
+            "state" : "needs_review",
+            "value" : "Csak térközökből álló sorok belefoglalása"
           }
         },
         "it" : {
@@ -1146,8 +1146,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Również wiersze zawierające tylko znaki odstępu"
+            "state" : "needs_review",
+            "value" : "Uwzględniaj wiersze zawierające tylko znaki odstępu"
           }
         },
         "pt" : {
@@ -1158,8 +1158,8 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Включая строки только из пробельных символов"
+            "state" : "needs_review",
+            "value" : "Включать строки только из пробельных символов"
           }
         },
         "tr" : {
@@ -1170,8 +1170,8 @@
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Включно з рядками, що містять лише пробільні символи"
+            "state" : "needs_review",
+            "value" : "Включати рядки, що містять лише пробільні символи"
           }
         },
         "zh-Hans" : {
@@ -1194,7 +1194,7 @@
         }
       }
     },
-    "Indent selection with Tab key" : {
+    "Indent selection with the Tab key" : {
       "comment" : "verb; checkbox",
       "localizations" : {
         "cs" : {
@@ -1212,7 +1212,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Indent selection with Tab key"
+            "value" : "Indent selection with the Tab key"
           }
         },
         "es" : {
@@ -1260,7 +1260,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spring selectie in met Tab-toets"
+            "value" : "Spring selectie in met de Tab-toets"
           }
         },
         "pl" : {
@@ -1668,7 +1668,7 @@
         }
       }
     },
-    "Link URLs in document" : {
+    "Link URLs in documents" : {
       "comment" : "verb; checkbox",
       "localizations" : {
         "cs" : {
@@ -1680,25 +1680,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URLs im Dokument verlinken"
+            "value" : "URLs in Dokumenten verlinken"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Link URLs in document"
+            "value" : "Link URLs in documents"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Crear enlaces para las URL del documento"
+            "value" : "Crear enlaces para las URL de los documentos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lier les URLs dans le document"
+            "value" : "Lier les URLs dans les documents"
           }
         },
         "hi" : {
@@ -1710,13 +1710,13 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL-ek linkekké alakítása a dokumentumban"
+            "value" : "URL-ek linkekké alakítása a dokumentumokban"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Crea collegamenti per gli URL nel documento"
+            "value" : "Crea collegamenti per gli URL nei documenti"
           }
         },
         "ja" : {
@@ -1734,37 +1734,37 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Koppel URL’s in document"
+            "value" : "Koppel URL’s in documenten"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Twórz łącza z adresów URL w dokumencie"
+            "value" : "Twórz łącza z adresów URL w dokumentach"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Criar Links de URLs no Documento"
+            "value" : "Criar Links de URLs nos Documentos"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Преобразовывать URL в документе в ссылки"
+            "value" : "Преобразовывать URL в документах в ссылки"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Belgedeki URL’leri bağlantıya dönüştür"
+            "value" : "Belgelerdeki URL’leri bağlantıya dönüştür"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Робити URL у документі посиланнями"
+            "value" : "Робити URL у документах посиланнями"
           }
         },
         "zh-Hans" : {
@@ -1907,7 +1907,7 @@
       }
     },
     "seconds" : {
-      "comment" : "init for delay time",
+      "comment" : "unit for delay time",
       "localizations" : {
         "cs" : {
           "stringUnit" : {

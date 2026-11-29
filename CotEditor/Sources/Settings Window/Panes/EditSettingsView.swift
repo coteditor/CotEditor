@@ -70,9 +70,9 @@ struct EditSettingsView: View {
                             .accessibilityLabeledPair(role: .content, id: "tabWidth", in: self.accessibility)
                         Text("spaces", tableName: "EditSettings", comment: "unit for indentation")
                     }
-                    Toggle(.init("Detect indent style on document opening", table: "EditSettings", comment: "verb; checkbox"), isOn: $detectsIndentStyle)
+                    Toggle(.init("Detect indent style when opening documents", table: "EditSettings", comment: "verb; checkbox"), isOn: $detectsIndentStyle)
                     Toggle(.init("Automatically indent while typing", table: "EditSettings", comment: "verb; checkbox"), isOn: $autoIndent)
-                    Toggle(.init("Indent selection with Tab key", table: "EditSettings", comment: "verb; checkbox"), isOn: $indentWithTabKey)
+                    Toggle(.init("Indent selection with the Tab key", table: "EditSettings", comment: "verb; checkbox"), isOn: $indentWithTabKey)
                 }
             }
             
@@ -82,7 +82,7 @@ struct EditSettingsView: View {
                 
                 VStack(alignment: .leading) {
                     Toggle(.init("Automatically trim trailing whitespace", table: "EditSettings", comment: "verb; checkbox"), isOn: $autoTrimsTrailingWhitespace)
-                    Toggle(.init("Including whitespace-only lines", table: "EditSettings", comment: "checkbox; also trim whitespace-only lines"), isOn: $trimsWhitespaceOnlyLines)
+                    Toggle(.init("Include whitespace-only lines", table: "EditSettings", comment: "checkbox; also trim whitespace-only lines"), isOn: $trimsWhitespaceOnlyLines)
                         .disabled(!self.autoTrimsTrailingWhitespace)
                         .padding(.leading, 20)
                 }
@@ -99,11 +99,11 @@ struct EditSettingsView: View {
             }
             
             GridRow {
-                Text("Content parse:", tableName: "EditSettings")
+                Text("Content analysis:", tableName: "EditSettings")
                     .gridColumnAlignment(.trailing)
                 
                 VStack(alignment: .leading) {
-                    Toggle(.init("Link URLs in document", table: "EditSettings", comment: "verb; checkbox"), isOn: $autoLinkDetection)
+                    Toggle(.init("Link URLs in documents", table: "EditSettings", comment: "verb; checkbox"), isOn: $autoLinkDetection)
                     Toggle(.init("Highlight matching braces", table: "EditSettings", comment: "verb; checkbox"), isOn: $highlightBraces)
                     Toggle(.init("Highlight instances of selected text", table: "EditSettings", comment: "verb; checkbox"), isOn: $highlightSelectionInstance)
                     HStack(alignment: .firstTextBaseline) {
@@ -115,7 +115,7 @@ struct EditSettingsView: View {
                             .accessibilityValue(Duration.seconds(self.selectionInstanceHighlightDelay)
                                 .formatted(.units(allowed: [.seconds], width: .wide, fractionalPart: .show(length: 2))))
                             .accessibilityLabeledPair(role: .content, id: "selectionInstanceHighlightDelay", in: self.accessibility)
-                        Text("seconds", tableName: "EditSettings", comment: "init for delay time")
+                        Text("seconds", tableName: "EditSettings", comment: "unit for delay time")
                             .accessibilityHidden(true)
                     }
                     .disabled(!self.highlightSelectionInstance)

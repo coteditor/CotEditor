@@ -73,7 +73,7 @@ struct WindowSettingsView: View {
                 
                 Picker(selection: $windowTabbing) {
                     Text(
-                        AttributedString(localized: "Respect System Setting", table: "WindowSettings", comment: "verb; menu item") +
+                        AttributedString(localized: "Use System Setting", table: "WindowSettings", comment: "verb; menu item") +
                         AttributedString(" (\(String(localized: NSWindow.userTabbingPreference.label)))",
                                          attributes: .init().foregroundColor(.secondary))
                     ).tag(-1)

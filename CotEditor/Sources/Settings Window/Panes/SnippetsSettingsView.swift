@@ -81,7 +81,7 @@ private struct CommandSnippetsView: View {
     var body: some View {
         
         VStack(alignment: .leading) {
-            Text("Text to be inserted by a command in the menu or by keyboard shortcut:", tableName: "SnippetsSettings")
+            Text("Text to insert with a menu command or keyboard shortcut:", tableName: "SnippetsSettings")
             
             Table(of: Binding<Item>.self, selection: $selection) {
                 TableColumn(.init("Syntax", table: "SnippetsSettings", comment: "table column header")) { $item in
@@ -179,7 +179,7 @@ private struct FileDropView: View {
     var body: some View {
         
         VStack(alignment: .leading) {
-            Text("Text to be inserted by dropping files to the editor:", tableName: "SnippetsSettings")
+            Text("Text to insert when files are dropped onto the editor:", tableName: "SnippetsSettings")
             
             Table(of: Binding<Item>.self, selection: $selection) {
                 TableColumn(.init("Syntax", table: "SnippetsSettings", comment: "table column header")) { $item in
@@ -190,7 +190,7 @@ private struct FileDropView: View {
                 
                 TableColumn(.init("Extensions", table: "SnippetsSettings", comment: "table column header")) { $item in
                     TextField(value: $item.extensions, format: .csv(omittingEmptyItems: true), prompt: Text("All", tableName: "SnippetsSettings"), label: EmptyView.init)
-                        .help(.init("File extensions of dropped file (comma-separated).", table: "SnippetsSettings", comment: "tooltip"))
+                        .help(.init("File extensions of dropped files (comma-separated).", table: "SnippetsSettings", comment: "tooltip"))
                 }
                 
                 TableColumn(.init("Description", table: "SnippetsSettings", comment: "table column header")) { $item in

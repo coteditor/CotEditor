@@ -126,15 +126,15 @@ extension Syntax.Error.Code {
                       table: "SyntaxEditor")
             case .blockComment:
                 .init("Syntax.Error.Code.blockComment",
-                      defaultValue: "Block comment needs both begin and end delimiters.",
+                      defaultValue: "Block comments need both begin and end delimiters.",
                       table: "SyntaxEditor")
             case .nestableBlockComment:
                 .init("Syntax.Error.Code.nestableBlockComment",
-                      defaultValue: "Nestable block comment must use different begin and end delimiters.",
+                      defaultValue: "Nestable block comments must use different begin and end delimiters.",
                       table: "SyntaxEditor")
             case .invalidEscapeCharacter:
                 .init("Syntax.Error.Code.invalidEscapeCharacter",
-                      defaultValue: "The escape character must be a single character in UTF-16 code unit.",
+                      defaultValue: "The escape character must be a single UTF-16 code unit.",
                       table: "SyntaxEditor")
         }
     }

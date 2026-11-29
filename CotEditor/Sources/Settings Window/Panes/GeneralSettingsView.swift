@@ -87,9 +87,9 @@ struct GeneralSettingsView: View {
                             self.isQuitAlwaysKeepsWindowsChangeConfirmationPresented = true
                             self.suppressesQuitAlwaysKeepsWindowsChangeConfirmation = true
                         }
-                        .confirmationDialog(.init("NextSessionApplicationConfirmation.title", defaultValue: "The change will be applied first on the next launch.", table: "GeneralSettings"), isPresented: $isQuitAlwaysKeepsWindowsChangeConfirmationPresented) {
+                        .confirmationDialog(.init("NextSessionApplicationConfirmation.title", defaultValue: "The change will take effect the next time you open CotEditor.", table: "GeneralSettings"), isPresented: $isQuitAlwaysKeepsWindowsChangeConfirmationPresented) {
                         } message: {
-                            Text(.init("NextSessionApplicationConfirmation.nextAfterNext.message", defaultValue: "The app’s behavior will change from the next launch after that one.", table: "GeneralSettings"))
+                            Text(.init("NextSessionApplicationConfirmation.nextAfterNext.message", defaultValue: "Windows will reopen based on the new setting starting with the launch after that.", table: "GeneralSettings"))
                         }
                     
                     Text("When nothing else is open:", tableName: "GeneralSettings")
@@ -109,12 +109,12 @@ struct GeneralSettingsView: View {
             }
             
             GridRow {
-                Text("Document save:", tableName: "GeneralSettings")
+                Text("Document saving:", tableName: "GeneralSettings")
                     .gridColumnAlignment(.trailing)
                 
                 Toggle(isOn: $enablesAutosaveInPlace) {
                     Text("Enable Auto Save with Versions", tableName: "GeneralSettings", comment: "verb; checkbox")
-                    Text("A system feature that automatically overwrites your files while editing. Even if turned off, CotEditor covertly creates a backup in case it unexpectedly quits.", tableName: "GeneralSettings")
+                    Text("A system feature that automatically saves your documents as you edit. Even when it’s turned off, CotEditor creates a backup in the background in case it quits unexpectedly.", tableName: "GeneralSettings")
                 }
                 .onChange(of: self.enablesAutosaveInPlace) { _, newValue in
                     if newValue != self.initialEnablesAutosaveInPlace {
@@ -124,7 +124,7 @@ struct GeneralSettingsView: View {
                 .onAppear {
                     self.initialEnablesAutosaveInPlace = self.enablesAutosaveInPlace
                 }
-                .confirmationDialog(.init("NextSessionApplicationConfirmation.title", defaultValue: "The change will be applied first on the next launch.", table: "GeneralSettings"), isPresented: $isAutosaveChangeConfirmationPresented) {
+                .confirmationDialog(.init("NextSessionApplicationConfirmation.title", defaultValue: "The change will take effect the next time you open CotEditor.", table: "GeneralSettings"), isPresented: $isAutosaveChangeConfirmationPresented) {
                     Button(.init("Restart Now", table: "GeneralSettings", comment: "verb; button")) {
                         (NSApp.delegate as? AppDelegate)?.needsRelaunch = true
                         NSApp.terminate(self)
@@ -142,7 +142,7 @@ struct GeneralSettingsView: View {
             
             
             GridRow {
-                Text("When document is changed by another application:", tableName: "GeneralSettings")
+                Text("When a document is changed by another app:", tableName: "GeneralSettings")
                     .accessibilityLabeledPair(role: .label, id: "documentConflictOption", in: self.accessibility)
                     .gridCellColumns(2)
             }.padding(.bottom, -10)
@@ -249,7 +249,7 @@ struct GeneralSettingsView: View {
     /// Whether the localized import and export label needs its own row.
     private var hasLongImportAndExportLabel: Bool {
         
-        self.locale.language.languageCode.map([.german, .french, .italian, .spanish].contains) == true
+        self.locale.language.languageCode.map([.german, .french, .hungarian, .spanish].contains) == true
     }
 }
 
@@ -366,7 +366,7 @@ private struct SettingsImportMenu: View {
         Divider()
         
         if self.cloudArchives?.isEmpty == false {
-            Button(.init("Manage Copies on iCloud…", table: "GeneralSettings", comment: "verb; menu item")) {
+            Button(.init("Manage Copies in iCloud…", table: "GeneralSettings", comment: "verb; menu item")) {
                 self.isCopiesManagerPresented = true
             }
         }
@@ -452,7 +452,7 @@ private struct UpdaterView<Updater: NSObject & GeneralSettingsView.Updater>: Vie
                            isOn: $checksUpdatesForBeta)
                     
                     if Bundle.main.version!.isPrerelease {
-                        Text("Regardless of this setting, new prereleases are always included while using a prerelease.", tableName: "GeneralSettings")
+                        Text("Regardless of this setting, new prereleases are always included while you’re using a prerelease.", tableName: "GeneralSettings")
                             .foregroundStyle(.secondary)
                             .controlSize(.small)
                             .fixedSize(horizontal: false, vertical: true)
