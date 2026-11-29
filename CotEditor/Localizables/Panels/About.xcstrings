@@ -1188,7 +1188,7 @@
         }
       }
     },
-    "only on non-AppStore version" : {
+    "only in the non-App Store version" : {
       "comment" : "annotation for the Sparkle framework license",
       "localizations" : {
         "cs" : {
@@ -1206,7 +1206,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "only on non-AppStore version"
+            "value" : "only in the non-App Store version"
           }
         },
         "es" : {
@@ -1224,7 +1224,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "केवल गैर-AppStore वर्शन पर"
+            "value" : "केवल गैर-App Store वर्शन पर"
           }
         },
         "hu" : {
@@ -1242,7 +1242,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "非AppStore版のみ"
+            "value" : "非App Store版のみ"
           }
         },
         "ko" : {

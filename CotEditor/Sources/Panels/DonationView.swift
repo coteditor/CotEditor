@@ -55,7 +55,7 @@ struct DonationView: View {
     var body: some View {
         
         VStack(alignment: .leading) {
-            Text("CotEditor provides all features for free to everyone. You can support this project by offering coffee.", tableName: "Donation")
+            Text("CotEditor provides all its features free to everyone. You can support the project by treating the developer to a coffee.", tableName: "Donation")
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.bottom, 16)
             
@@ -85,7 +85,7 @@ private struct NoAppPurchaseView: View {
                 .accessibilityHidden(true)
             
         } description: {
-            Text("The In-App donation feature is available only in CotEditor distributed in the App Store.", tableName: "Donation")
+            Text("In-app donations are available only in the App Store version of CotEditor.", tableName: "Donation")
                 .font(.body)
             
         } actions: {
@@ -160,7 +160,7 @@ private struct AppPurchaseView: View {
                         }
                     }
                     
-                    Text("As proof of your kind support, a coffee badge appears on the status bar during continuous support.", tableName: "Donation")
+                    Text("As a mark of your kind support, a coffee badge appears in the status bar while your continuous support is active.", tableName: "Donation")
                         .foregroundStyle(.secondary)
                         .controlSize(.small)
                         .fixedSize(horizontal: false, vertical: true)
@@ -237,7 +237,7 @@ private struct StoreKitErrorView: View {
     var body: some View {
         
         VStack {
-            Text("Donation is currently not available.", tableName: "Donation")
+            Text("Donations are currently unavailable.", tableName: "Donation")
             Text(self.description)
                 .foregroundStyle(.secondary)
                 .textScale(.secondary)

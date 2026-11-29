@@ -240,7 +240,7 @@
       }
     },
     "Check for Updates…" : {
-      "comment" : "verb; menu item; provided only in the non-AppStore version",
+      "comment" : "verb; menu item; provided only in the non-App Store version",
       "localizations" : {
         "cs" : {
           "stringUnit" : {

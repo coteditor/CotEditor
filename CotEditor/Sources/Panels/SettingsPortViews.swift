@@ -47,7 +47,7 @@ struct ExportSettingsView: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text("Export Settings", tableName: "SettingsPorting", comment: "view title")
                     .font(.system(size: 14, weight: .semibold))
-                Text("Export selected settings as an archive to allow importing into other computers.", tableName: "SettingsPorting")
+                Text("Export the selected settings as an archive that you can import on other Macs.", tableName: "SettingsPorting")
                     .controlSize(.small)
                     .foregroundStyle(.secondary)
             }

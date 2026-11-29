@@ -250,7 +250,7 @@ private extension ColorCodeType {
                       table: "ColorCode")
             case .cssRGBa:
                 .init("ColorCodeType.cssRGBa.label",
-                      defaultValue: "CSS RGBa",
+                      defaultValue: "CSS RGBA",
                       table: "ColorCode")
             case .cssHSL:
                 .init("ColorCodeType.cssHSL.label",
@@ -258,7 +258,7 @@ private extension ColorCodeType {
                       table: "ColorCode")
             case .cssHSLa:
                 .init("ColorCodeType.cssHSLa.label",
-                      defaultValue: "CSS HSLa",
+                      defaultValue: "CSS HSLA",
                       table: "ColorCode")
             case .cssHWB:
                 .init("ColorCodeType.cssHWB.label",

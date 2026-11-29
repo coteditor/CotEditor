@@ -622,42 +622,42 @@
         }
       }
     },
-    "As proof of your kind support, a coffee badge appears on the status bar during continuous support." : {
+    "As a mark of your kind support, a coffee badge appears in the status bar while your continuous support is active." : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jako důkaz vaší laskavosti se během kontinuální podpory zobrazí ve stavovém řádku odznak s kávou."
+            "state" : "needs_review",
+            "value" : "Jako projev vaší podpory se ve stavovém řádku zobrazí odznak s kávou, dokud je vaše kontinuální podpora aktivní."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Als Beweis für deine freundliche Unterstützung erscheint während der laufenden Unterstützung ein Kaffee-Badge in der Statusleiste."
+            "value" : "Als Zeichen deiner freundlichen Unterstützung erscheint ein Kaffee-Badge in der Statusleiste, solange deine kontinuierliche Unterstützung aktiv ist."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "As proof of your kind support, a coffee badge appears on the status bar during continuous support."
+            "value" : "As a mark of your kind support, a coffee badge appears in the status bar while your continuous support is active."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Como muestra de agradecimiento por tu apoyo, aparece una insignia de café en la barra de estado mientras mantienes el apoyo continuo."
+            "value" : "Como muestra de tu generoso apoyo, aparece una insignia de café en la barra de estado mientras mantienes el apoyo continuo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Comme preuve de votre soutien, un badge de café apparaît sur la barre d’état pendant le soutien continu."
+            "value" : "En signe de votre aimable soutien, un badge de café apparaît dans la barre d’état tant que votre soutien continu est actif."
           }
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "आपके सहयोग के प्रमाण के रूप में, निरंतर सहयोग के दौरान स्टेटस बार पर एक कॉफ़ी बैज दिखाई देता है।"
+            "state" : "needs_review",
+            "value" : "आपके सहयोग के प्रतीक के रूप में, निरंतर सहयोग सक्रिय रहने तक स्टेटस बार में एक कॉफ़ी बैज दिखाई देता है।"
           }
         },
         "hu" : {
@@ -668,74 +668,74 @@
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Come segno di ringraziamento per il tuo sostegno, un badge del caffè appare sulla barra di stato durante il sostegno continuativo."
+            "state" : "needs_review",
+            "value" : "Come segno del tuo sostegno, un badge del caffè appare nella barra di stato finché il sostegno continuativo è attivo."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "寛大なサポートの証として、継続的な寄付の期間中ステータスバーにコーヒーバッジが表示されます。"
+            "value" : "寛大なサポートの証として、継続的なサポートが有効な間はステータスバーにコーヒーバッジが表示されます。"
           }
         },
         "ko" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "후원에 보답하는 마음으로, 지속 후원을 해주시는 동안 상태 막대에 커피 배지가 나타납니다."
+            "state" : "needs_review",
+            "value" : "후원의 표시로, 지속 후원이 활성화되어 있는 동안 상태 막대에 커피 배지가 나타납니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Als bewijs van je steun verschijnt er een koffiebadge op de statusbalk tijdens voortdurende steun."
+            "value" : "Als blijk van je vriendelijke steun verschijnt er een koffiebadge in de statusbalk zolang je voortdurende steun actief is."
           }
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jako dowód Twojego wsparcia, w okresie stałego wsparcia, na pasku statusu pojawi się odznaka kawy"
+            "state" : "needs_review",
+            "value" : "Na znak Twojego wsparcia, dopóki stałe wsparcie jest aktywne, na pasku statusu wyświetla się odznaka kawy."
           }
         },
         "pt" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Como sinal de agradecimento pelo apoio, um emblema de café aparece na barra de estado durante o apoio contínuo."
+            "state" : "needs_review",
+            "value" : "Como sinal do seu apoio, um emblema de café aparece na barra de estado enquanto o apoio contínuo estiver ativo."
           }
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "В знак благодарности за Вашу поддержку во время постоянной поддержки в строке состояния отображается значок кофе."
+            "state" : "needs_review",
+            "value" : "В знак Вашей поддержки во время постоянной поддержки в строке состояния отображается значок кофе."
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nazik desteğinizin bir kanıtı olarak, sürekli destekte bulunursanız bir kahve rozeti durum çubuğunda görünür."
+            "state" : "needs_review",
+            "value" : "Desteğinizin bir simgesi olarak, sürekli desteğiniz etkin olduğu sürece durum çubuğunda bir kahve rozeti görünür."
           }
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "На знак вдячності за регулярну підтримку на панелі стану відображатиметься значок кави."
+            "state" : "needs_review",
+            "value" : "На знак вашої підтримки, поки активна постійна підтримка, на панелі стану відображатиметься значок кави."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "作为你慷慨支持的证明，在持续支持期间，状态栏中会显示咖啡徽章。"
+            "state" : "needs_review",
+            "value" : "作为你支持的标志，在持续支持有效期间，状态栏中会显示咖啡徽章。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "作為你熱心支援的證明，軟體的狀態列會在整個在持續支援期間顯示一個咖啡徽章。"
+            "state" : "needs_review",
+            "value" : "作為你支援的標誌，在持續支援有效期間，狀態列會顯示一個咖啡徽章。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "作為你有心支持的證明，在持續支持期間，狀態列上會顯示一個咖啡標記。"
+            "state" : "needs_review",
+            "value" : "作為你支持的標誌，在持續支持有效期間，狀態列上會顯示一個咖啡標記。"
           }
         }
       }
@@ -858,96 +858,96 @@
         }
       }
     },
-    "CotEditor provides all features for free to everyone. You can support this project by offering coffee." : {
+    "CotEditor provides all its features free to everyone. You can support the project by treating the developer to a coffee." : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "CotEditor poskytuje veškeré funkce zdarma. Tento projekt můžete podpořit nabídkou kávy."
+            "state" : "needs_review",
+            "value" : "CotEditor poskytuje veškeré funkce zdarma. Projekt můžete podpořit tím, že pozvete vývojáře na kávu."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CotEditor bietet alle Funktionen kostenlos für alle. Du kannst dieses Projekt unterstützen, indem du Kaffee spendest."
+            "value" : "CotEditor bietet alle Funktionen kostenlos für alle. Du kannst das Projekt unterstützen, indem du den Entwickler auf einen Kaffee einlädst."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CotEditor provides all features for free to everyone. You can support this project by offering coffee."
+            "value" : "CotEditor provides all its features free to everyone. You can support the project by treating the developer to a coffee."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CotEditor ofrece todas las funciones de forma gratuita para todo el mundo. Puedes ayudar a este proyecto ofreciendo café."
+            "value" : "CotEditor ofrece todas sus funciones de forma gratuita para todo el mundo. Puedes apoyar el proyecto invitando a un café al desarrollador."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "CotEditor fournit toutes les fonctionnalités gratuitement à tout le monde. Vous pouvez soutenir ce projet en offrant du café."
+            "value" : "CotEditor fournit toutes ses fonctionnalités gratuitement à tout le monde. Vous pouvez soutenir le projet en offrant un café au développeur."
           }
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "CotEditor सभी को सभी सुविधाएँ मुफ़्त प्रदान करता है। आप कॉफ़ी देकर इस परियोजना का समर्थन कर सकते हैं।"
+            "state" : "needs_review",
+            "value" : "CotEditor सभी को सभी सुविधाएँ मुफ़्त प्रदान करता है। आप डेवलपर को एक कॉफ़ी पिलाकर इस परियोजना का समर्थन कर सकते हैं।"
           }
         },
         "hu" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "A CotEditor minden funkciója mindenki számára ingyenes. A projektet egy kávé felajánlásával támogathatja."
+            "state" : "needs_review",
+            "value" : "A CotEditor minden funkciója mindenki számára ingyenes. A projektet úgy támogathatja, hogy meghívja a fejlesztőt egy kávéra."
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "CotEditor è completamente gratuito per chiunque. Puoi sostenere questo progetto offrendoci un caffè."
+            "state" : "needs_review",
+            "value" : "CotEditor è completamente gratuito per chiunque. Puoi sostenere il progetto offrendo un caffè allo sviluppatore."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CotEditorはすべての人に無償ですべての機能を提供しています。コーヒーを送ることでこのプロジェクトをサポートできます。"
+            "value" : "CotEditorはすべての人に無償ですべての機能を提供しています。開発者にコーヒーをごちそうすることで、このプロジェクトをサポートできます。"
           }
         },
         "ko" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "CotEditor는 모든 기능을 무료로 제공합니다. 커피를 사주시면 프로젝트를 후원할 수 있습니다."
+            "state" : "needs_review",
+            "value" : "CotEditor는 모든 기능을 무료로 제공합니다. 개발자에게 커피를 대접하여 프로젝트를 후원할 수 있습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CotEditor biedt alle functies gratis aan iedereen. Je kunt dit project steunen door koffie aan te bieden."
+            "value" : "CotEditor biedt alle functies gratis aan iedereen. Je kunt het project steunen door de ontwikkelaar op een kopje koffie te trakteren."
           }
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "CotEditor udostępnia wszystkie funkcje za darmo dla każdego.\nMożesz wesprzeć ten projekt, oferując kawę."
+            "state" : "needs_review",
+            "value" : "CotEditor udostępnia wszystkie funkcje za darmo dla każdego.\nMożesz wesprzeć ten projekt, stawiając programiście kawę."
           }
         },
         "pt" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "O CotEditor fornece todos os recursos gratuitamente para todos. Você pode apoiar este projeto oferecendo um cafezinho."
+            "state" : "needs_review",
+            "value" : "O CotEditor fornece todos os recursos gratuitamente para todos. Você pode apoiar o projeto pagando um cafezinho para o desenvolvedor."
           }
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "CotEditor предоставляет все функции бесплатно всем желающим. Вы можете поддержать этот проект, купив кофе."
+            "state" : "needs_review",
+            "value" : "CotEditor предоставляет все функции бесплатно всем желающим. Вы можете поддержать проект, угостив разработчика кофе."
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "CotEditor tüm özelliklerini herkese ücretsiz olarak sunar. Bir kahve ısmarlayarak bu projeyi destekleyebilirsiniz."
+            "state" : "needs_review",
+            "value" : "CotEditor tüm özelliklerini herkese ücretsiz olarak sunar. Geliştiriciye bir kahve ısmarlayarak bu projeyi destekleyebilirsiniz."
           }
         },
         "uk" : {
@@ -958,20 +958,20 @@
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "CotEditor向所有人免费提供所有功能。你可以通过赠送咖啡来支持这个项目。"
+            "state" : "needs_review",
+            "value" : "CotEditor向所有人免费提供所有功能。你可以请开发者喝杯咖啡来支持这个项目。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "CotEditor向所有人免費提供所有功能。你可以藉由捐贈咖啡費用的方式來聲援該專案。"
+            "state" : "needs_review",
+            "value" : "CotEditor向所有人免費提供所有功能。你可以請開發者喝杯咖啡來聲援該專案。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "CotEditor向所有人免費提供全部功能。你可以透過提供咖啡來支持這個項目。"
+            "state" : "needs_review",
+            "value" : "CotEditor向所有人免費提供全部功能。你可以請開發者喝杯咖啡來支持這個項目。"
           }
         }
       }
@@ -1101,7 +1101,7 @@
         }
       }
     },
-    "Donation is currently not available." : {
+    "Donations are currently unavailable." : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -1112,25 +1112,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spende ist derzeit nicht verfügbar."
+            "value" : "Spenden sind derzeit nicht verfügbar."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Donation is currently not available."
+            "value" : "Donations are currently unavailable."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La donación no está disponible actualmente."
+            "value" : "Las donaciones no están disponibles actualmente."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le don n’est pas disponible pour le moment."
+            "value" : "Les dons ne sont pas disponibles pour le moment."
           }
         },
         "hi" : {
@@ -1166,7 +1166,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Donatie is momenteel niet beschikbaar."
+            "value" : "Donaties zijn momenteel niet beschikbaar."
           }
         },
         "pl" : {
@@ -1215,6 +1215,124 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "現時無法使用捐贈。"
+          }
+        }
+      }
+    },
+    "In-app donations are available only in the App Store version of CotEditor." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funkce darování v aplikaci je k dispozici pouze v CotEditoru distribuovaném v App Storu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In-App-Spenden sind nur in der App Store-Version von CotEditor verfügbar."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In-app donations are available only in the App Store version of CotEditor."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las donaciones dentro de la app solo están disponibles en la versión de CotEditor de App Store."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les dons intégrés ne sont disponibles que dans la version App Store de CotEditor."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इन-ऐप दान सुविधा केवल App Store में वितरित CotEditor में उपलब्ध है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az appbeli adományozás csak az App Store-ból letöltött CotEditorban érhető el."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si può donare in-app solo tramite il CotEditor distribuito dall’App Store."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリ内寄付はApp Store版のCotEditorでのみ利用できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인앱 후원 기능은 App Store에서 배포된 CotEditor에서만 사용할 수 있습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In-app donaties zijn alleen beschikbaar in de App Store-versie van CotEditor."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funkcja darowizny w aplikacji jest dostępna wyłącznie w CotEditorze dystrybuowanym przez App Store."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O recurso de doação dentro do app está disponível apenas no CotEditor distribuído na App Store."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Функция поддержки внутри приложения доступна только в CotEditor, распространяемом в App Store."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygulama içi bağış özelliği, yalnızca App Store üzerinden dağıtılan CotEditor üzerinde kullanılabilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підтримка в програмі доступна лише у версії CotEditor, що розповсюджується через App Store."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App内捐赠功能仅在App Store分发的CotEditor中可用。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App內該捐贈功能僅可用於藉由App Store安裝的CotEditor。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有App Store發佈的CotEditor才能使用App內捐贈功能。"
           }
         }
       }
@@ -2046,124 +2164,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "服務條款"
-          }
-        }
-      }
-    },
-    "The In-App donation feature is available only in CotEditor distributed in the App Store." : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Funkce darování v aplikaci je k dispozici pouze v CotEditoru distribuovaném v App Storu."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die In-App-Spendenfunktion ist nur in der über den App Store vertriebenen Version von CotEditor verfügbar."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The In-App donation feature is available only in CotEditor distributed in the App Store."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La función de donación dentro de la app solo está disponible en CotEditor distribuido en App Store."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "La fonction de donation intégrée n’est disponible que dans CotEditor distribué dans l’App Store."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "इन-ऐप दान सुविधा केवल App Store में वितरित CotEditor में उपलब्ध है।"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Az appbeli adományozás csak az App Store-ból letöltött CotEditorban érhető el."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Si può donare in-app solo tramite il CotEditor distribuito dall’App Store."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "アプリ内寄付機能はApp Storeで配布されているCotEditorでのみ有効です。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "인앱 후원 기능은 App Store에서 배포된 CotEditor에서만 사용할 수 있습니다."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "De in-app donatiefunctie is alleen beschikbaar in CotEditor gedistribueerd in de App Store."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Funkcja darowizny w aplikacji jest dostępna wyłącznie w CotEditorze dystrybuowanym przez App Store."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O recurso de doação Dentro do App está disponível apenas no CotEditor distribuído na App Store."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Функция поддержки внутри приложения доступна только в CotEditor, распространяемом в App Store."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uygulama içi bağış özelliği, yalnızca App Store üzerinden dağıtılan CotEditor üzerinde kullanılabilir."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Підтримка в програмі доступна лише у версії CotEditor, що розповсюджується через App Store."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "App内捐赠功能仅在App Store分发的CotEditor中可用。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "App內該捐贈功能僅可用於藉由App Store安裝的CotEditor。"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "只有App Store發佈的CotEditor才能使用App內捐贈功能。"
           }
         }
       }

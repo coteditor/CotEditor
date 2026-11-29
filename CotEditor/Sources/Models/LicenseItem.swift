@@ -164,7 +164,7 @@ struct LicenseItem {
                    All rights reserved.
                    """,
         license: .custom("Sparkle"),
-        description: .init("only on non-AppStore version", table: "About",
+        description: .init("only in the non-App Store version", table: "About",
                            comment: "annotation for the Sparkle framework license")
     )
 }

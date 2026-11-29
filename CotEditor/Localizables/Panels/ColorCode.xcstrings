@@ -251,73 +251,73 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "pl" : {
@@ -329,43 +329,43 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "HSLa CSS"
+            "value" : "HSLA CSS"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         }
       }
@@ -876,73 +876,73 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "pl" : {
@@ -954,43 +954,43 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "RGBa CSS"
+            "value" : "RGBA CSS"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         }
       }
