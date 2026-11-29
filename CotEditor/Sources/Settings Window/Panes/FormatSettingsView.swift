@@ -47,6 +47,8 @@ struct FormatSettingsView: View {
     }
     
     
+    @Environment(\.locale) private var locale
+    
     @Namespace private var accessibility
     
     @AppStorage(.lineEndCharCode) private var lineEnding
@@ -140,7 +142,9 @@ struct FormatSettingsView: View {
                     }
                     
                     Toggle(.init("Refer to encoding declarations in documents", table: "FormatSettings", comment: "verb; checkbox"), isOn: $referToEncodingTag)
-                        .fixedSize(horizontal: false, vertical: true)
+                        // workaround .fixedSize() doesn't work with this label (2027-11, macOS 27.2)
+                        // .fixedSize(horizontal: false, vertical: true)
+                        .lineLimit(2, reservesSpace: self.locale.language.languageCode.map([.spanish].contains) == true)
                 }
                 .accessibilityLabeledPair(role: .content, id: "encodingPriority", in: self.accessibility)
             }
