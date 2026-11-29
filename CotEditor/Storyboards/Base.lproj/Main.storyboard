@@ -272,7 +272,7 @@ Gw
                                                 <action selector="inputBackSlash:" target="Ady-hI-5gd" id="PpN-Zj-7Zc"/>
                                             </connections>
                                         </menuItem>
-                                        <menuItem title="Insert Yen Mark" keyEquivalent="y" id="633">
+                                        <menuItem title="Insert Yen Sign" keyEquivalent="y" id="633">
                                             <connections>
                                                 <action selector="inputYenMark:" target="Ady-hI-5gd" id="4HI-qU-zlg"/>
                                             </connections>
@@ -1281,7 +1281,7 @@ CA
                                                 <action selector="reportBug:" target="Ady-hI-5gd" id="cDG-26-UaZ"/>
                                             </connections>
                                         </menuItem>
-                                        <menuItem title="CotEditor Web Site" secondaryImage="arrow.forward.circle" catalog="system" id="g34-YV-E6o">
+                                        <menuItem title="CotEditor Website" secondaryImage="arrow.forward.circle" catalog="system" id="g34-YV-E6o">
                                             <modifierMask key="keyEquivalentModifierMask"/>
                                             <connections>
                                                 <action selector="openWebSite:" target="Ady-hI-5gd" id="EVb-Xf-aoz"/>

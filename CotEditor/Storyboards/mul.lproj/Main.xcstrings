@@ -13358,7 +13358,7 @@
       }
     },
     "633.title" : {
-      "comment" : "Class = \"NSMenuItem\"; title = \"Insert Yen Mark\"; ObjectID = \"633\";",
+      "comment" : "Class = \"NSMenuItem\"; title = \"Insert Yen Sign\"; ObjectID = \"633\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -13376,13 +13376,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Insert Yen Mark"
+            "value" : "Insert Yen Sign"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Insert Yen Mark"
+            "value" : "Insert Yen Sign"
           }
         },
         "es" : {
@@ -13430,7 +13430,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voer Yen-markering in"
+            "value" : "Voer yenteken in"
           }
         },
         "pl" : {
@@ -18494,7 +18494,7 @@
       }
     },
     "g34-YV-E6o.title" : {
-      "comment" : "Class = \"NSMenuItem\"; title = \"CotEditor Web Site\"; ObjectID = \"g34-YV-E6o\";",
+      "comment" : "Class = \"NSMenuItem\"; title = \"CotEditor Website\"; ObjectID = \"g34-YV-E6o\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -18512,7 +18512,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "CotEditor Web Site"
+            "value" : "CotEditor Website"
           }
         },
         "en-GB" : {
