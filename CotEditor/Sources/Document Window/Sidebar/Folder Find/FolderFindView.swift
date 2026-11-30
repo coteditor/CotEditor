@@ -82,6 +82,10 @@ struct FolderFindView: View {
         .dragPreviewsFormation(.list)
         .onChange(of: self.model.resultRevision) {
             self.selection.removeAll()
+            
+            if let announcement = self.model.state.announcement {
+                AccessibilityNotification.Announcement(announcement).post()
+            }
         }
         .onChange(of: self.selection) { _, newValue in
             guard newValue.count == 1, let selection = newValue.first else { return }
@@ -596,6 +600,23 @@ private extension FolderFind.FileResult {
     
     /// The match rows identified by result IDs.
     var matchRows: [MatchRow]  { self.matches.map { MatchRow(id: .match(fileID: self.id, matchID: $0.id), match: $0) } }
+}
+
+
+private extension FolderFinder.SearchState {
+    
+    /// The message to announce the search result to assistive apps, if any.
+    var announcement: String? {
+        
+        switch self {
+            case .finished(let summary):
+                String(localized: summary.metrics.message(isTruncated: summary.isTruncated))
+            case .failed(let error):
+                error.localizedDescription
+            case .idle, .searching:
+                nil
+        }
+    }
 }
 
 
