@@ -192,6 +192,7 @@ private struct FolderFindControlView: View {
             .onTextChange { findString in
                 self.model.findStringDidChange(to: findString)
             }
+            .accessibilityLabel(.init("Search in Folder", table: "Document", comment: "noun; placeholder"))
             
             FileScopeMenu(selection: $fileScopeSelection,
                           includesHiddenFiles: $includesHiddenFiles,

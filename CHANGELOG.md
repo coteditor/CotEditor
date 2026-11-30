@@ -5,6 +5,7 @@
 
 ### Improvements
 
+- Improve VoiceOver support.
 - Update tree-sitter-scala to 0.26.14.
 
 

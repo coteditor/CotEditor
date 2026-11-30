@@ -48,9 +48,17 @@ struct TokenTextEditor<Variable: TokenRepresentable>: NSViewRepresentable {
     
     typealias NSViewType = NSScrollView
     
+    var titleKey: LocalizedStringResource?
     @Binding var text: String?
     
     @Environment(\.isEnabled) private var isEnabled
+    
+    
+    init(_ titleKey: LocalizedStringResource? = nil, text: Binding<String?>) {
+        
+        self.titleKey = titleKey
+        self._text = text
+    }
     
     
     func makeNSView(context: Context) -> NSScrollView {
@@ -72,6 +80,7 @@ struct TokenTextEditor<Variable: TokenRepresentable>: NSViewRepresentable {
         guard let textView = nsView.documentView as? NSTextView else { return assertionFailure() }
         
         textView.isEditable = self.isEnabled
+        textView.setAccessibilityLabel(self.titleKey.map { String(localized: $0) })
         
         guard textView.string != self.text else { return }
         

@@ -57,6 +57,7 @@ struct UnicodeInputView: View {
                 .onSubmit(self.submit)
                 .inset(.leading, 18)
                 .monospacedDigit()
+                .accessibilityLabel(.init("Unicode code point", table: "UnicodeInput", comment: "noun; accessibility label"))
                 .overlay(alignment: .leadingFirstTextBaseline) {
                     Menu {
                         let scalars = UserDefaults.standard[.unicodeHistory]

@@ -290,6 +290,7 @@ private struct DocumentStatusBar: View {
                 }
             }
             .help(.init("Text Encoding", table: "Document"))
+            .accessibilityLabel(.init("Text Encoding", table: "Document"))
             .labelsVisibility(.hidden)
             
             Divider()

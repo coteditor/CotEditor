@@ -347,7 +347,7 @@ private struct InsertionFormatView<Variable: TokenRepresentable, MenuContent: Vi
                 }
             }
             
-            TokenTextEditor<Variable>(text: $text)
+            TokenTextEditor<Variable>(.init("Insertion format:", table: "SnippetsSettings"), text: $text)
                 .accessibilityLabeledPair(role: .content, id: "insertionFormat", in: self.accessibility)
                 .clipShape(.rect(cornerRadius: 7))
                 .overlay(RoundedRectangle(cornerRadius: 7).strokeBorder(.separator))

@@ -229,6 +229,7 @@ struct OutlineInspectorView: View, HostedPaneView {
             
             FilterField(text: $model.filterString)
                 .autosaveName("OutlineSearch")
+                .accessibilityLabel(.init("Outline filter", table: "Document", comment: "accessibility label"))
                 .accessibilityAddTraits(.isSearchField)
                 .controlSize(.regular)
         }

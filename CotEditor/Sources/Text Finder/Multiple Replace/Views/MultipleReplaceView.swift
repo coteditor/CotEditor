@@ -100,6 +100,11 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
         self.tableView?.registerForDraggedTypes([.row])
         self.tableView?.setDraggingSourceOperationMask([.delete], forLocal: false)
         
+        // set accessibility label to blank or abbreviated columns
+        for column in self.tableView?.tableColumns ?? [] where column.headerToolTip != nil {
+            column.headerCell.setAccessibilityLabel(column.headerToolTip)
+        }
+        
         self.addRemoveButton?.setToolTip(String(localized: "Action.add.tooltip", defaultValue: "Add new item"), forSegment: 0)
         self.addRemoveButton?.setToolTip(String(localized: "Action.delete.tooltip", defaultValue: "Delete selected items"), forSegment: 1)
         
