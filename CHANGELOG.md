@@ -3,6 +3,11 @@
 7.2.1 (unreleased)
 --------------------------
 
+### New Features
+
+- Add the WebVTT syntax.
+
+
 ### Improvements
 
 - Improve VoiceOver support.

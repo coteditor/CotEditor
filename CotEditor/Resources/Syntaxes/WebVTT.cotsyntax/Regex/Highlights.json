@@ -1,0 +1,83 @@
+{
+  "attributes" : [
+    {
+      "begin" : "(?<![^\\t\\n\\r ])(?:align|id|lines?|position|region(?:anchor)?|scroll|size|vertical|viewportanchor|width)(?=:[^\\t\\n\\r ])",
+      "description" : "setting name",
+      "regularExpression" : true
+    }
+  ],
+  "characters" : [
+    {
+      "begin" : "&(?:[A-Za-z][A-Za-z0-9]*+|#[0-9]++|#[Xx][0-9A-Fa-f]++);",
+      "description" : "character reference",
+      "regularExpression" : true
+    }
+  ],
+  "comments" : [
+    {
+      "begin" : "^(?<![^\\r\\n]\\R)NOTE(?=[\\t ]|$)(?!.*+\\R.*-->).*+(?:\\R(?!.*-->).++)*+",
+      "description" : "comment block",
+      "regularExpression" : true
+    }
+  ],
+  "keywords" : [
+    {
+      "begin" : "(?<=[\\t ])-->(?=[\\t ])",
+      "description" : "cue timings",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "</?(?:b|c|i|lang|ruby|rt|u|v)(?:\\.[^\\t\\n\\r &.<>]++)*+(?:[\\t ][^\\n\\r<>]*+)?>",
+      "description" : "cue span tag",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "\\AWEBVTT(?=[\\t ]|$)",
+      "description" : "header",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "^(?<![^\\r\\n]\\R)(?:REGION|STYLE)(?=[\\t ]*+$)",
+      "description" : "region and style blocks",
+      "regularExpression" : true
+    }
+  ],
+  "numbers" : [
+    {
+      "begin" : "(?<=-->)[\\t ]++(?:[0-9]{2,}:)?[0-9]{2}:[0-9]{2}\\.[0-9]{3}(?=[\\t ]|$)",
+      "description" : "cue end time",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "<(?:[0-9]{2,}:)?[0-9]{2}:[0-9]{2}\\.[0-9]{3}>",
+      "description" : "timestamp tag",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "^(?:[0-9]{2,}:)?[0-9]{2}:[0-9]{2}\\.[0-9]{3}(?=[\\t ]++-->)",
+      "description" : "cue start time",
+      "regularExpression" : true
+    }
+  ],
+  "strings" : [
+    {
+      "begin" : "(?<=<v|<lang)[\\t ][^\\n\\r<>]*+(?=>)",
+      "description" : "annotation of voice and language spans",
+      "regularExpression" : true
+    }
+  ],
+  "values" : [
+    {
+      "begin" : "(?<=(?<![^\\t\\n\\r ])(?:align|id|lines?|position|region(?:anchor)?|scroll|size|vertical|viewportanchor|width)):[^\\t\\n\\r ]++",
+      "description" : "setting value",
+      "regularExpression" : true
+    }
+  ],
+  "variables" : [
+    {
+      "begin" : "^(?<=[\\r\\n])(?<![^\\r\\n]\\R)(?!.*-->).++(?=\\R(?:[0-9]{2,}:)?[0-9]{2}:[0-9]{2}\\.[0-9]{3}[\\t ]++-->)",
+      "description" : "cue identifier",
+      "regularExpression" : true
+    }
+  ]
+}
