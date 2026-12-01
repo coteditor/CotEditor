@@ -229,4 +229,14 @@ private final class FindPanelSplitView: NSSplitView {
         
         super.drawDivider(in: rect)
     }
+    
+    
+    // MARK: Accessibility
+    
+    override func accessibilityChildren() -> [Any]? {
+        
+        // ignore separators
+        super.accessibilityChildren()?
+            .filter { ($0 as? any NSAccessibilityProtocol)?.accessibilityRole() != .splitter }
+    }
 }
