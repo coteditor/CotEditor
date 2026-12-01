@@ -539,30 +539,38 @@ private func waitUntil(timeout: Duration = .seconds(10), _ condition: () throws 
 }
 
 
-/// Finds an available loopback TCP port.
+/// Finds a TCP port that no socket uses on any local address.
 ///
 /// - Returns: The port number.
 /// - Throws: `POSIXError` if no port could be assigned.
 private func availablePort() throws -> Int {
     
-    let fileDescriptor = socket(AF_INET, SOCK_STREAM, 0)
+    let fileDescriptor = socket(AF_INET6, SOCK_STREAM, 0)
     
     guard fileDescriptor >= 0 else { throw POSIXError.current }
     
     defer { close(fileDescriptor) }
     
-    var address = sockaddr_in(loopbackPort: 0)
-    var length = socklen_t(MemoryLayout<sockaddr_in>.size)
-    try withUnsafeMutablePointer(to: &address) {
-        try unsafe $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
-            guard
-                unsafe bind(fileDescriptor, $0, length) == 0,
-                unsafe getsockname(fileDescriptor, $0, &length) == 0
-            else { throw POSIXError.current }
+    // -> Network.framework cannot listen even on loopback on a port in use on another address
+    //    A dual-stack socket fails to bind to a port in use on any IPv4 or IPv6 address.
+    while true {
+        let port = Int.random(in: 49152...65535)
+        var address = sockaddr_in6()
+        address.sin6_len = UInt8(MemoryLayout<sockaddr_in6>.size)
+        address.sin6_family = sa_family_t(AF_INET6)
+        address.sin6_port = UInt16(port).bigEndian
+        let result = withUnsafePointer(to: &address) {
+            unsafe $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                unsafe bind(fileDescriptor, $0, socklen_t(MemoryLayout<sockaddr_in6>.size))
+            }
         }
+        
+        if result == 0 {
+            return port
+        }
+        
+        guard errno == EADDRINUSE else { throw POSIXError.current }
     }
-    
-    return Int(UInt16(bigEndian: address.sin_port))
 }
 
 
