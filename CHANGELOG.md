@@ -5,7 +5,7 @@
 
 ### New Features
 
-- Add the WebVTT syntax.
+- Add the WebVTT and SRT syntaxes.
 
 
 ### Improvements

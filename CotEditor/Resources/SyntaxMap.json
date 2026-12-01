@@ -408,6 +408,11 @@
       "pgsql"
     ]
   },
+  "SRT" : {
+    "extensions" : [
+      "srt"
+    ]
+  },
   "SVG" : {
     "extensions" : [
       "svg"

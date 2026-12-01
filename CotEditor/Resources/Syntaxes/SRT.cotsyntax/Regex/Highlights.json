@@ -1,0 +1,68 @@
+{
+  "attributes" : [
+    {
+      "begin" : "(?<=[\\t ])(?:color|face|size)(?==[^\\n\\r<>]{0,255}+>)",
+      "description" : "font attribute name",
+      "ignoreCase" : true,
+      "regularExpression" : true
+    },
+    {
+      "begin" : "(?<=[\\t ])[XY][12](?=:-?[0-9]++(?:[\\t ]|$))",
+      "description" : "coordinate name",
+      "regularExpression" : true
+    }
+  ],
+  "commands" : [
+    {
+      "begin" : "\\{\\\\[^\\n\\r{}]*+\\}",
+      "description" : "override tag",
+      "regularExpression" : true
+    }
+  ],
+  "keywords" : [
+    {
+      "begin" : "(?<=[0-9][\\t ])[\\t ]*+-->(?=[\\t ]++[0-9]++:[0-9]++:[0-9]++[,.][0-9]++)",
+      "description" : "timing",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "</?(?:b|br|font|i|s|u)(?:[\\t ][^\\n\\r<>]*+)?/?>",
+      "description" : "tag",
+      "ignoreCase" : true,
+      "regularExpression" : true
+    }
+  ],
+  "numbers" : [
+    {
+      "begin" : "(?<=-->)[\\t ]++[0-9]++:[0-9]++:[0-9]++[,.][0-9]++(?=[\\t ]|$)",
+      "description" : "end time",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "^[0-9]++:[0-9]++:[0-9]++[,.][0-9]++(?=[\\t ]++-->)",
+      "description" : "start time",
+      "regularExpression" : true
+    }
+  ],
+  "strings" : [
+    {
+      "begin" : "(?<==)(?:\"[^\"\\n\\r<>]*+\"|'[^'\\n\\r<>]*+'|#[0-9A-Fa-f]++)(?=[^\\n\\r<>]{0,255}+>)",
+      "description" : "font attribute value",
+      "regularExpression" : true
+    }
+  ],
+  "values" : [
+    {
+      "begin" : "(?<=[\\t ][XY][12]):-?[0-9]++(?=[\\t ]|$)",
+      "description" : "coordinate value",
+      "regularExpression" : true
+    }
+  ],
+  "variables" : [
+    {
+      "begin" : "^[0-9]++(?=[\\t ]*+\\R[0-9]++:[0-9]++:[0-9]++[,.][0-9]++[\\t ]++-->)",
+      "description" : "counter",
+      "regularExpression" : true
+    }
+  ]
+}
