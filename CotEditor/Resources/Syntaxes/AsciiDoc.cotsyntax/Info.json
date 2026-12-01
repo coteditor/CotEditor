@@ -1,0 +1,16 @@
+{
+  "fileMap" : {
+    "extensions" : [
+      "adoc",
+      "asciidoc"
+    ]
+  },
+  "kind" : "general",
+  "metadata" : {
+    "author" : "1024jp",
+    "distributionURL" : "https://coteditor.com",
+    "lastModified" : "2026-12-02",
+    "license" : "Same as CotEditor",
+    "version" : "1.0.0"
+  }
+}

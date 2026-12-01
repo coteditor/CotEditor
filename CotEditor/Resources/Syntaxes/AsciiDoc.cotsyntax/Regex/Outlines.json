@@ -1,0 +1,68 @@
+[
+  {
+    "description" : "two-line section level 1",
+    "kind" : "heading.2",
+    "pattern" : "^(?<![^\\]\\r\\n]\\R)(?=.{2,80}+\\R(-)\\1)(?![\\[./\\s])(?=.*\\p{Alnum})(.(?:.(?=.*+\\R(\\3?+\\1)))*+)\\R\\3\\1{0,2}(?=[\\t ]*+$)",
+    "template" : "$2"
+  },
+  {
+    "description" : "two-line document title",
+    "kind" : "heading.1",
+    "pattern" : "^(?<![^\\]\\r\\n]\\R)(?=.{2,80}+\\R(=)\\1)(?![\\[./\\s])(?=.*\\p{Alnum})(.(?:.(?=.*+\\R(\\3?+\\1)))*+)\\R\\3\\1{0,2}(?=[\\t ]*+$)",
+    "template" : "$2"
+  },
+  {
+    "description" : "two-line section level 4",
+    "kind" : "heading.5",
+    "pattern" : "^(?<![^\\]\\r\\n]\\R)(?=.{2,80}+\\R(\\+)\\1)(?![\\[./\\s])(?=.*\\p{Alnum})(.(?:.(?=.*+\\R(\\3?+\\1)))*+)\\R\\3\\1{0,2}(?=[\\t ]*+$)",
+    "template" : "$2"
+  },
+  {
+    "description" : "two-line section level 3",
+    "kind" : "heading.4",
+    "pattern" : "^(?<![^\\]\\r\\n]\\R)(?=.{2,80}+\\R(\\^)\\1)(?![\\[./\\s])(?=.*\\p{Alnum})(.(?:.(?=.*+\\R(\\3?+\\1)))*+)\\R\\3\\1{0,2}(?=[\\t ]*+$)",
+    "template" : "$2"
+  },
+  {
+    "description" : "two-line section level 2",
+    "kind" : "heading.3",
+    "pattern" : "^(?<![^\\]\\r\\n]\\R)(?=.{2,80}+\\R(~)\\1)(?![\\[./\\s])(?=.*\\p{Alnum})(.(?:.(?=.*+\\R(\\3?+\\1)))*+)\\R\\3\\1{0,2}(?=[\\t ]*+$)",
+    "template" : "$2"
+  },
+  {
+    "description" : "section level 5",
+    "kind" : "heading.6",
+    "pattern" : "^======[\\t ]++(\\S(?:[\\t ]*+\\S)*?)(?:[\\t ]++======)?[\\t ]*+$",
+    "template" : "$1"
+  },
+  {
+    "description" : "section level 4",
+    "kind" : "heading.5",
+    "pattern" : "^=====[\\t ]++(\\S(?:[\\t ]*+\\S)*?)(?:[\\t ]++=====)?[\\t ]*+$",
+    "template" : "$1"
+  },
+  {
+    "description" : "section level 3",
+    "kind" : "heading.4",
+    "pattern" : "^====[\\t ]++(\\S(?:[\\t ]*+\\S)*?)(?:[\\t ]++====)?[\\t ]*+$",
+    "template" : "$1"
+  },
+  {
+    "description" : "section level 2",
+    "kind" : "heading.3",
+    "pattern" : "^===[\\t ]++(\\S(?:[\\t ]*+\\S)*?)(?:[\\t ]++===)?[\\t ]*+$",
+    "template" : "$1"
+  },
+  {
+    "description" : "section level 1",
+    "kind" : "heading.2",
+    "pattern" : "^==[\\t ]++(\\S(?:[\\t ]*+\\S)*?)(?:[\\t ]++==)?[\\t ]*+$",
+    "template" : "$1"
+  },
+  {
+    "description" : "document title",
+    "kind" : "heading.1",
+    "pattern" : "^=[\\t ]++(\\S(?:[\\t ]*+\\S)*?)(?:[\\t ]++=)?[\\t ]*+$",
+    "template" : "$1"
+  }
+]

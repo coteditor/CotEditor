@@ -27,6 +27,12 @@
       "applescript"
     ]
   },
+  "AsciiDoc" : {
+    "extensions" : [
+      "adoc",
+      "asciidoc"
+    ]
+  },
   "Assembly" : {
     "extensions" : [
       "s",

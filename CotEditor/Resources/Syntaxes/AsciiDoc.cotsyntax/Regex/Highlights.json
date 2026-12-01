@@ -1,0 +1,202 @@
+{
+  "attributes" : [
+    {
+      "begin" : "(?<![\\w;:}\\\\])_(?=[^\\s_])(?:[^_\\r\\n]|\\R(?!(?:[-+.=*_/]{4,}+|--|\\+|[|,:!]={3,})?[\\t ]*+$))*+(?<=\\S)_(?!\\w)",
+      "description" : "italic",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "(?<!\\\\)__(?=[^\\s_])(?:[^_\\r\\n]|_(?!_)|\\R(?!(?:[-+.=*_/]{4,}+|--|\\+|[|,:!]={3,})?[\\t ]*+$))*+__",
+      "description" : "italic",
+      "regularExpression" : true
+    }
+  ],
+  "characters" : [
+    {
+      "begin" : "&(?:[A-Za-z][A-Za-z0-9]*+|#[0-9]++|#[Xx][0-9A-Fa-f]++);",
+      "description" : "character reference",
+      "regularExpression" : true
+    }
+  ],
+  "commands" : [
+    {
+      "begin" : "(?<![\\w;:}*\\\\])\\*(?=[^\\s*])(?:[^*\\r\\n]|\\R(?!(?:[-+.=*_/]{4,}+|--|\\+|[|,:!]={3,})?[\\t ]*+$))*+(?<=\\S)\\*(?!\\w)",
+      "description" : "bold",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "(?<!\\\\)\\*\\*(?=[^\\s*])(?:[^*\\r\\n]|\\*(?!\\*)|\\R(?!(?:[-+.=*_/]{4,}+|--|\\+|[|,:!]={3,})?[\\t ]*+$))*+\\*\\*",
+      "description" : "bold",
+      "regularExpression" : true
+    }
+  ],
+  "comments" : [
+    {
+      "begin" : "^(/{4,})[\\t ]*+$(?:\\R.*+)*?(?:\\R\\1[\\t ]*+$|\\z)",
+      "description" : "comment block",
+      "regularExpression" : true
+    }
+  ],
+  "keywords" : [
+    {
+      "begin" : "(?<![\\w&;:}\\[#\\\\])#(?=[^\\s#])(?:[^#\\r\\n]|\\R(?!(?:[-+.=*_/]{4,}+|--|\\+|[|,:!]={3,})?[\\t ]*+$))*+(?<=\\S)#(?!\\w)",
+      "description" : "highlight",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "(?<!\\\\)##(?=[^\\s#])(?:[^#\\r\\n]|#(?!#)|\\R(?!(?:[-+.=*_/]{4,}+|--|\\+|[|,:!]={3,})?[\\t ]*+$))*+##",
+      "description" : "highlight",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "(?<!\\\\)\\|",
+      "description" : "table cell separator",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "(?<!\\S)\\+(?=[\\t ]*+$)",
+      "description" : "hard line break and list continuation",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "\\b(?:kbd:|btn:|menu:[^\\s\\[]++)\\[(?:[^\\[\\]\\\\\\r\\n]|\\\\.|\\[(?:[^\\[\\]\\\\\\r\\n]|\\\\.)*+\\]|\\R(?!(?:[-+.=*_/]{4,}+|--|\\+|[|,:!]={3,})?[\\t ]*+$))*+\\]",
+      "description" : "UI macros",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "^(?:'{3,}|<{3,}|([-*_])([\\t ]*+)\\1\\2\\1)[\\t ]*+$",
+      "description" : "break",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "^(?:={4,}|\\*{4,}|_{4,}|--|[|,:!]={3,})[\\t ]*+$",
+      "description" : "block delimiter",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "^(?:ifn?def|ifeval|endif|include|toc)::.*+",
+      "description" : "directive",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "^(?:NOTE|TIP|IMPORTANT|WARNING|CAUTION):(?=[\\t ])",
+      "description" : "admonition label",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "^[\\t ]*+(?:-|\\*{1,5}|\\.{1,5}|[0-9]++\\.|[A-Za-z]\\.|[IVXivx]++\\)|<(?:[0-9]++|\\.)>)(?:[\\t ]++\\[[ *x]\\])?(?=[\\t ])",
+      "description" : "list marker",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "^[\\t ]*+[^\\t\\r\\n ].*?(?::{2,4}|;;)(?=[\\t ]|$)",
+      "description" : "description list term",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "^\\[(?:[\\w.#%{,\"'\\[].*)?\\][\\t ]*+$",
+      "description" : "block attributes",
+      "regularExpression" : true
+    }
+  ],
+  "numbers" : [
+    {
+      "begin" : "\\b(?:image|icon|video|audio)::?[^\\s\\[\\]]*+\\[(?:[^\\[\\]\\\\\\r\\n]|\\\\.|\\[(?:[^\\[\\]\\\\\\r\\n]|\\\\.)*+\\]|\\R(?!(?:[-+.=*_/]{4,}+|--|\\+|[|,:!]={3,})?[\\t ]*+$))*+\\]",
+      "description" : "image and media macros",
+      "regularExpression" : true
+    }
+  ],
+  "strings" : [
+    {
+      "begin" : "(?<![\\w;:\"'}`\\\\])`(?=[^\\s`])(?:[^`\\r\\n]|\\R(?!(?:[-+.=*_/]{4,}+|--|\\+|[|,:!]={3,})?[\\t ]*+$))*+(?<=\\S)`(?![\\w\"'`])",
+      "description" : "monospace",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "(?<![\\w;:}+\\\\])\\+(?=[^\\s+])(?:[^+\\r\\n]|\\R(?!(?:[-+.=*_/]{4,}+|--|\\+|[|,:!]={3,})?[\\t ]*+$))*+(?<=\\S)\\+(?!\\w)",
+      "description" : "passthrough",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "(?<!\\\\)(\\+{2,3})(?=[^\\s+])(?:[^+\\r\\n]|(?!\\1)\\+|\\R(?!(?:[-+.=*_/]{4,}+|--|\\+|[|,:!]={3,})?[\\t ]*+$))*+\\1",
+      "description" : "passthrough",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "(?<!\\\\)``(?=[^\\s`])(?:[^`\\r\\n]|`(?!`)|\\R(?!(?:[-+.=*_/]{4,}+|--|\\+|[|,:!]={3,})?[\\t ]*+$))*+``",
+      "description" : "monospace",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "\\b(?:pass|stem|latexmath|asciimath):[a-z,+-]*+\\[(?:[^\\[\\]\\\\\\r\\n]|\\\\.|\\[(?:[^\\[\\]\\\\\\r\\n]|\\\\.)*+\\]|\\R(?!(?:[-+.=*_/]{4,}+|--|\\+|[|,:!]={3,})?[\\t ]*+$))*+\\]",
+      "description" : "passthrough and math macros",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "^(?<![^\\r\\n]\\R)[\\t ]++(?!(?:-|\\*{1,5}|\\.{1,5}|[0-9]++\\.|[A-Za-z]\\.|[IVXivx]++\\)|<(?:[0-9]++|\\.)>)[\\t ])(?!.*?(?::{2,4}|;;)(?:[\\t ]|$))\\S.*+(?:\\R(?!(?:[-+.=*_/]{4,}+|--|\\+|[|,:!]={3,})?[\\t ]*+$).++)*+",
+      "description" : "literal paragraph",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "^(\\.{4,}|(?=[-+]{4})(?:(?<![^\\r\\n]\\R)|(?<=^(?:[-\\[.:+]|//|[a-z]{2,7}::|(?:={1,6}|#{1,6})[\\t ])[^\\r\\n]{0,100}\\R)|(?<!^[^\\r\\n]{1,100}\\R)(?=[-+]{4,99}+[\\t ]*+$))(?:-{4,}|\\+{4,}))[\\t ]*+$(?:\\R.*+)*?(?:\\R\\1[\\t ]*+$|\\z)",
+      "description" : "listing, literal, and passthrough blocks",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "^```[^`\\r\\n]*+$(?:\\R.*+)*?(?:\\R```[\\t ]*+$|\\z)",
+      "description" : "fenced code block",
+      "regularExpression" : true
+    }
+  ],
+  "types" : [
+    {
+      "begin" : "^(?:={1,6}|#{1,6})[\\t ]++\\S.*+",
+      "description" : "section title",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "^(?<![^\\]\\r\\n]\\R)(?=.{2,80}+\\R([-=~^+])\\1)(?![\\[./\\s])(?=.*\\p{Alnum})(.(?:.(?=.*+\\R(\\3?+\\1)))*+)\\R\\3\\1{0,2}(?=[\\t ]*+$)",
+      "description" : "two-line section title",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "^\\.\\.?[^\\t\\r\\n .].*+",
+      "description" : "block title",
+      "regularExpression" : true
+    }
+  ],
+  "values" : [
+    {
+      "begin" : "(?<![^\\s<>()\\[\\];\"'])(?:https?|file|ftp|irc)://[^\\s\\[\\]<>]*[^\\s\\[\\]<>.,;:!?)](?:\\[(?:[^\\[\\]\\\\\\r\\n]|\\\\.|\\[(?:[^\\[\\]\\\\\\r\\n]|\\\\.)*+\\]|\\R(?!(?:[-+.=*_/]{4,}+|--|\\+|[|,:!]={3,})?[\\t ]*+$))*+\\])?",
+      "description" : "URL",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "<<[\\w#/.:{](?:[^<>\\r\\n]|\\R(?!(?:[-+.=*_/]{4,}+|--|\\+|[|,:!]={3,})?[\\t ]*+$))*+>>",
+      "description" : "cross reference",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "\\[\\[\\[?[\\p{L}_:][\\w:.-]*+(?:,[^\\]\\r\\n]*+)?\\]\\]\\]?",
+      "description" : "anchor",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "\\b(?:link|mailto|xref|footnote(?:ref)?|anchor):[^\\s\\[]*+\\[(?:[^\\[\\]\\\\\\r\\n]|\\\\.|\\[(?:[^\\[\\]\\\\\\r\\n]|\\\\.)*+\\]|\\R(?!(?:[-+.=*_/]{4,}+|--|\\+|[|,:!]={3,})?[\\t ]*+$))*+\\]",
+      "description" : "link, cross reference, footnote, and anchor macros",
+      "regularExpression" : true
+    }
+  ],
+  "variables" : [
+    {
+      "begin" : "(?<!\\\\)\\{(?:\\w[\\w-]*+|(?:set|counter2?):[^{}\\r\\n]++)\\}",
+      "description" : "attribute reference",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "^:!?\\w[^:\\r\\n]*+:(?=[\\t ]|$)",
+      "description" : "attribute entry",
+      "regularExpression" : true
+    }
+  ]
+}

@@ -5,7 +5,7 @@
 
 ### New Features
 
-- Add the WebVTT and SRT syntaxes.
+- Add the AsciiDoc, WebVTT, and SRT syntaxes.
 
 
 ### Improvements
