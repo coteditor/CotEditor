@@ -340,7 +340,13 @@ private final class RMateClient {
             }
             guard let current = client else { return false }
             
-            try current.receive()
+            do {
+                try current.receive()
+            } catch let error as POSIXError where error.code == .ECONNRESET {
+                // a listener that stops resets the connections it has not accepted yet
+                client = nil
+                return false
+            }
             if current.isClosed {
                 client = nil
             }
