@@ -191,15 +191,16 @@ extension Logger {
     
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         
-        if UserDefaults.standard[.syncsSettings] || CloudSettingsManager.shared.hasPendingSave {
-            Task {
-                await CloudSettingsManager.shared.flush()
-                sender.reply(toApplicationShouldTerminate: true)
-            }
-            return .terminateLater
+        CloudSettingsManager.shared.savePendingChanges()
+        
+        guard CloudSettingsManager.shared.hasPendingSave else { return .terminateNow }
+        
+        Task {
+            await CloudSettingsManager.shared.flush()
+            sender.reply(toApplicationShouldTerminate: true)
         }
         
-        return .terminateNow
+        return .terminateLater
     }
     
     

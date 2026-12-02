@@ -221,6 +221,23 @@ import Defaults
     }
     
     
+    /// Verifies that a defaults change is pending right after requesting to save, even before its asynchronous notification is delivered.
+    ///
+    /// - Throws: An error if preparing the archives fails.
+    @Test func startsSavingPendingChanges() async throws {
+        
+        try await self.withManager { manager, defaults, _ in
+            await manager.flush()
+            manager.savePendingChanges()
+            #expect(!manager.hasPendingSave)
+            
+            defaults[.windowWidth] = 800
+            manager.savePendingChanges()
+            #expect(manager.hasPendingSave)
+        }
+    }
+    
+    
     /// Verifies that termination stops waiting for coordinated access and preserves the previous archive.
     ///
     /// - Throws: An error if preparing the presenter, waiting for termination, or reading the archive fails.

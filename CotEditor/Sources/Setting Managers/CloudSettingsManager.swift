@@ -170,6 +170,17 @@ enum CloudSettingsError: LocalizedError {
     }
     
     
+    /// Starts saving any pending changes without waiting for the debounce delay.
+    func savePendingChanges() {
+        
+        guard self.enabledObserver != nil else { return }
+        
+        self.updateObservation()
+        self.defaultsDidChange()
+        self.saveDebouncer.fire()
+    }
+    
+    
     /// Saves any pending changes without waiting for the debounce delay.
     ///
     /// Saving errors are retained in `error`.
@@ -177,11 +188,7 @@ enum CloudSettingsError: LocalizedError {
     /// - Parameter timeout: The duration before canceling pending writes.
     func flush(timeout: Duration = .seconds(5)) async {
         
-        guard self.enabledObserver != nil else { return }
-        
-        self.updateObservation()
-        self.defaultsDidChange()
-        self.saveDebouncer.fire()
+        self.savePendingChanges()
         
         let timeoutTask = Task {
             try await Task.sleep(for: timeout)
