@@ -977,6 +977,23 @@ extension EditorTextView {
     private static let additionalWordSeparators = CharacterSet(charactersIn: ".,:")
     
     
+    /// Returns whether the character at the given location is an additional word separator, such as `.` and `:`.
+    ///
+    /// - Parameter location: The UTF-16 based character index.
+    /// - Returns: `true` if the character is an additional word separator; otherwise, `false`.
+    func isAdditionalWordSeparator(at location: Int) -> Bool {
+        
+        let string = self.string as NSString
+        
+        guard
+            (0..<string.length).contains(location),
+            let character = Unicode.Scalar(string.character(at: location))
+        else { return false }
+        
+        return Self.additionalWordSeparators.contains(character)
+    }
+    
+    
     /// Returns the word range that includes the given location.
     ///
     /// - Parameter location: The character index to find the word range.

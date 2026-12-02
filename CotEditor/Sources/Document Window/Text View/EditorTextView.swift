@@ -1136,6 +1136,30 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     }
     
     
+    override func smartInsert(beforeStringFor pasteString: String, replacing charRangeToReplace: NSRange) -> String? {
+        
+        // keep words joined by additional word separators, such as `foo.bar` and `1,000`, when replacing a part of them
+        // -> NSTextView inserts a space after some punctuation, such as `.` and `,`, for natural language.
+        //    (2026-12, macOS 26)
+        if !charRangeToReplace.isEmpty, self.isAdditionalWordSeparator(at: charRangeToReplace.lowerBound - 1) {
+            return nil
+        }
+        
+        return super.smartInsert(beforeStringFor: pasteString, replacing: charRangeToReplace)
+    }
+    
+    
+    override func smartInsert(afterStringFor pasteString: String, replacing charRangeToReplace: NSRange) -> String? {
+        
+        // keep words joined by additional word separators when replacing a part of them (see `smartInsert(beforeStringFor:replacing:)`)
+        if !charRangeToReplace.isEmpty, self.isAdditionalWordSeparator(at: charRangeToReplace.upperBound) {
+            return nil
+        }
+        
+        return super.smartInsert(afterStringFor: pasteString, replacing: charRangeToReplace)
+    }
+    
+    
     override var baseWritingDirection: NSWritingDirection {
         
         willSet {

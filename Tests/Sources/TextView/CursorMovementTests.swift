@@ -741,6 +741,64 @@ import LineEnding
         textView.transpose(nil)
         #expect(textView.string == "😀a")
     }
+    
+    
+    /// Tests that smart insert doesn't add a space next to an additional word separator when replacing a part of a word.
+    ///
+    /// - Parameters:
+    ///   - string: The text view content.
+    ///   - range: The range to replace.
+    @Test(arguments: [
+        (".111", NSRange(1..<4)),
+        ("1,000", NSRange(2..<5)),
+        ("12:30", NSRange(3..<5)),
+        ("foo.bar", NSRange(0..<3)),
+    ])
+    func smartInsertNextToSeparator(string: String, range: NSRange) {
+        
+        let textView = makeEditorTextView(string: string)
+        textView.smartInsertDeleteEnabled = true
+        
+        var before: NSString?
+        var after: NSString?
+        textView.smartInsert(for: "222", replacing: range, before: &before, after: &after)
+        
+        #expect(before == nil)
+        #expect(after == nil)
+    }
+    
+    
+    /// Tests that smart insert keeps adding a space after a separator when inserting at an insertion point.
+    @Test func smartInsertAtInsertionPointAfterSeparator() {
+        
+        let textView = makeEditorTextView(string: "Hello.")
+        textView.smartInsertDeleteEnabled = true
+        
+        var before: NSString?
+        var after: NSString?
+        textView.smartInsert(for: "world", replacing: NSRange(6..<6), before: &before, after: &after)
+        
+        #expect(before == " ")
+    }
+    
+    
+    /// Tests that smart pasting a word to replace a word next to an additional word separator doesn't add a space.
+    @Test func smartPasteNextToSeparator() {
+        
+        let textView = makeEditorTextView(string: ".111", selectedRange: NSRange(1..<4))
+        textView.smartInsertDeleteEnabled = true
+        textView.selectionGranularity = .selectByWord
+        
+        let smartPasteType = NSPasteboard.PasteboardType("NeXT smart paste pasteboard type")
+        let pasteboard = NSPasteboard.withUniqueName()
+        defer { pasteboard.releaseGlobally() }
+        pasteboard.declareTypes([.string, smartPasteType], owner: nil)
+        pasteboard.setString("222", forType: .string)
+        pasteboard.setData(Data(), forType: smartPasteType)
+        
+        #expect(textView.readSelection(from: pasteboard, type: .string))
+        #expect(textView.string == ".222")
+    }
 }
 
 
