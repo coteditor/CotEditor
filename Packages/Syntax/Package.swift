@@ -18,7 +18,7 @@ let package = Package(
         .package(name: "EditorCore", path: "../EditorCore"),
         
         .package(url: "https://github.com/apple/swift-argument-parser", from: Version(1, 8, 0)),
-        .package(url: "https://github.com/jpsim/Yams", from: Version(6, 2, 0)),
+        .package(url: "https://github.com/jpsim/Yams", from: Version(6, 3, 0)),
         .package(url: "https://github.com/SimplyDanny/SwiftLintPlugins", from: Version(0, 65, 0)),
         .package(url: "https://github.com/tree-sitter/swift-tree-sitter", .upToNextMinor(from: Version(0, 10, 0))),
         
