@@ -66,12 +66,15 @@ struct OutlineExtractor: Sendable {
                 }
                 
                 // standard outline
-                let title = (self.template.isEmpty
-                             ? (string as NSString).substring(with: result.range)
-                             : self.regex.replacementString(for: result, in: string, offset: 0, template: self.template))
-                    .replacing(/(\S)\s+/) { "\($0.1) " }
+                let title = self.template.isEmpty
+                    ? (string as NSString).substring(with: result.range)
+                    : self.regex.replacementString(for: result, in: string, offset: 0, template: self.template)
                 
-                guard let match = title.firstMatch(of: /^(?<indent>\s*+)(?<title>.*\S)/) else { return nil }
+                guard !title.isEmpty else { return nil }
+                
+                let normalizedTitle = title.replacing(/(\S)\s+/) { "\($0.1) " }
+                
+                guard let match = normalizedTitle.firstMatch(of: /^(?<indent>\s*+)(?<title>.*\S)/) else { return nil }
                 
                 let kind: Syntax.Outline.Kind? = switch self.kind {
                     case .heading(_?): .heading(nil)
