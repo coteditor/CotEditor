@@ -40,12 +40,6 @@ public final class BidiScrollView: NSScrollView {
     }
     
     
-    // MARK: Private Properties
-    
-    /// The number of content inset changes in the current runloop turn.
-    private var insetsChangeCount = 0
-    
-    
     // MARK: Lifecycle
     
     public override init(frame frameRect: NSRect) {
@@ -74,25 +68,14 @@ public final class BidiScrollView: NSScrollView {
             // -> The automatic content inset adjustment varies insets
             //    depending on the scroll position or the document state,
             //    which can cause an infinite layout loop (2026-07, macOS 27, FB23993752).
+            //    Not required on macOS 27.2 or later (2026-12, macOS 27.2).
             var insets = newValue
-            if self.automaticallyAdjustsContentInsets {
+            if #unavailable(macOS 27.2), self.automaticallyAdjustsContentInsets {
                 insets = NSEdgeInsets(top: self.safeAreaInsets.top, left: 0,
                                       bottom: self.safeAreaInsets.bottom, right: 0)
             }
             
             guard insets != super.contentInsets else { return }
-            
-            // limit the number of inset changes per runloop turn to break an infinite layout loop
-            // -> The safe area insets themselves oscillate during the layout pass
-            //    for the first window presentation while the window chrome is being resolved
-            //    (2026-07, macOS 27, FB23993752).
-            self.insetsChangeCount += 1
-            if self.insetsChangeCount == 1 {
-                DispatchQueue.main.async { [weak self] in
-                    self?.insetsChangeCount = 0
-                }
-            }
-            guard self.insetsChangeCount <= 2 else { return }
             
             super.contentInsets = insets
         }
