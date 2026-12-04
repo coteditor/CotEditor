@@ -59,6 +59,16 @@ import LineEnding
     }
     
     
+    /// Tests that smart insert doesn't add a space after an additional word separator when replacing a part of a token.
+    @Test func smartInsertAfterWordSeparator() {
+        
+        let textView = makeEditorTextView(string: "foo.bar")
+        textView.smartInsertDeleteEnabled = true
+        
+        #expect(textView.smartInsert(beforeStringFor: "baz", replacing: NSRange(4..<7)) == nil)
+    }
+    
+    
     /// Tests that moving backward word by word with a single cursor stops at additional word separators.
     @Test func moveWordBackwardWithSingleCursor() {
         

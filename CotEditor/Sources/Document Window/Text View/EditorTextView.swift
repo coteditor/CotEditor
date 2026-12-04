@@ -864,6 +864,20 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     }
     
     
+    override func smartInsert(beforeStringFor pasteString: String, replacing charRangeToReplace: NSRange) -> String? {
+        
+        // avoid adding a space after an additional word separator when replacing a part of a token, such as `bar` in `foo.bar`
+        if !charRangeToReplace.isEmpty,
+           !(self.string as NSString).rangeOfCharacter(from: Self.additionalWordSeparators, options: [.anchored, .backwards],
+                                                       range: NSRange(0..<charRangeToReplace.lowerBound)).isNotFound
+        {
+            return nil
+        }
+        
+        return super.smartInsert(beforeStringFor: pasteString, replacing: charRangeToReplace)
+    }
+    
+    
     override func menu(for event: NSEvent) -> NSMenu? {
         
         guard let menu = super.menu(for: event) else { return nil }

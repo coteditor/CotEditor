@@ -22,6 +22,7 @@
 - Fix an issue where editing a mode in Settings could reset the indent width of documents that had switched modes.
 - Fix an issue on CotEditor 7.2.0 where the import menu in the General settings pane could still list settings copies that had already been deleted from iCloud.
 - Fix an issue in the vertical text orientation where customizing shortcuts for text editing commands could make shortcuts with arrow keys perform a different command or stop working.
+- Fix an issue where the “Smart copy/paste” option added an unwanted space after `.`, `,`, or `:` when replacing a part of a word (thanks to Ryo Okamoto-san!).
 
 
 
