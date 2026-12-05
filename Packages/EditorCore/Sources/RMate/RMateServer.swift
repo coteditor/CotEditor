@@ -135,7 +135,8 @@ public import Observation
                     .retransmitConnectionDropTime(30)
                     .persistTimeout(30)  // drop connections that stop receiving data, for example, through a stalled tunnel
             }
-            .localEndpoint(.hostPort(host: .ipv4(.loopback), port: port))
+            .localEndpoint(.hostPort(host: .ipv6(.any), port: port))
+            .requiredInterfaceType(.loopback)
             
             let listener = try NetworkListener(using: parameters)
             self.listener = listener

@@ -194,6 +194,22 @@ struct RMateServerTests {
     }
     
     
+    /// Tests accepting connections on the IPv6 loopback address.
+    ///
+    /// - Throws: An error if the client could not communicate with the server.
+    @Test func ipv6Loopback() async throws {
+        
+        let recorder = Recorder()
+        let server = recorder.makeServer()
+        let port = try availablePort()
+        server.listen(port: port)
+        
+        let client = try await RMateClient.connect(port: port, addressFamily: AF_INET6)
+        #expect(client.greeting == "Test rmate 1")
+        #expect(server.error == nil)
+    }
+    
+    
     /// Tests restarting listening on the same port while keeping the existing connection.
     ///
     /// - Throws: An error if the client could not communicate with the server.
@@ -328,15 +344,16 @@ private final class RMateClient {
     ///
     /// - Parameters:
     ///   - port: The loopback TCP port.
+    ///   - addressFamily: The address family of the loopback address, `AF_INET` or `AF_INET6`.
     ///   - timeout: The maximum duration to wait for the greeting.
     /// - Returns: A connected client.
     /// - Throws: `TimeoutError` if the server does not accept the connection in time.
-    static func connect(port: Int, timeout: Duration = .seconds(10)) async throws -> RMateClient {
+    static func connect(port: Int, addressFamily: Int32 = AF_INET, timeout: Duration = .seconds(10)) async throws -> RMateClient {
         
         var client: RMateClient?
         try await waitUntil(timeout: timeout) {
             if client == nil {
-                client = RMateClient(port: port)
+                client = RMateClient(port: port, addressFamily: addressFamily)
             }
             guard let current = client else { return false }
             
@@ -359,20 +376,32 @@ private final class RMateClient {
     
     /// Opens a connection to a loopback port.
     ///
-    /// - Parameter port: The loopback TCP port.
-    private init?(port: Int) {
+    /// - Parameters:
+    ///   - port: The loopback TCP port.
+    ///   - addressFamily: The address family of the loopback address, `AF_INET` or `AF_INET6`.
+    private init?(port: Int, addressFamily: Int32) {
         
-        let fileDescriptor = Darwin.socket(AF_INET, SOCK_STREAM, 0)
+        let fileDescriptor = Darwin.socket(addressFamily, SOCK_STREAM, 0)
         
         guard fileDescriptor >= 0 else { return nil }
         
         var noSigPipe: Int32 = 1
         _ = unsafe setsockopt(fileDescriptor, SOL_SOCKET, SO_NOSIGPIPE, &noSigPipe, socklen_t(MemoryLayout<Int32>.size))
         
-        var address = sockaddr_in(loopbackPort: port)
-        let result = withUnsafePointer(to: &address) {
-            unsafe $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
-                unsafe Darwin.connect(fileDescriptor, $0, socklen_t(MemoryLayout<sockaddr_in>.size))
+        let result: Int32
+        if addressFamily == AF_INET6 {
+            var address = sockaddr_in6(loopbackPort: port)
+            result = withUnsafePointer(to: &address) {
+                unsafe $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                    unsafe Darwin.connect(fileDescriptor, $0, socklen_t(MemoryLayout<sockaddr_in6>.size))
+                }
+            }
+        } else {
+            var address = sockaddr_in(loopbackPort: port)
+            result = withUnsafePointer(to: &address) {
+                unsafe $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                    unsafe Darwin.connect(fileDescriptor, $0, socklen_t(MemoryLayout<sockaddr_in>.size))
+                }
             }
         }
         
@@ -606,7 +635,7 @@ private extension sockaddr_in {
     
     /// Initializes an IPv4 loopback address.
     ///
-    /// - Parameter port: The TCP port, or `0` to let the system assign one.
+    /// - Parameter port: The TCP port.
     init(loopbackPort port: Int) {
         
         self.init()
@@ -614,6 +643,22 @@ private extension sockaddr_in {
         self.sin_family = sa_family_t(AF_INET)
         self.sin_port = UInt16(port).bigEndian
         self.sin_addr = in_addr(s_addr: UInt32(0x7F00_0001).bigEndian)
+    }
+}
+
+
+private extension sockaddr_in6 {
+    
+    /// Initializes an IPv6 loopback address.
+    ///
+    /// - Parameter port: The TCP port.
+    init(loopbackPort port: Int) {
+        
+        self.init()
+        self.sin6_len = UInt8(MemoryLayout<Self>.size)
+        self.sin6_family = sa_family_t(AF_INET6)
+        self.sin6_port = UInt16(port).bigEndian
+        self.sin6_addr = in6addr_loopback
     }
 }
 

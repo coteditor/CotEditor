@@ -10,6 +10,7 @@
 
 ### Improvements
 
+- Accept `rmate` connections on the IPv6 loopback address (`::1`) in addition to `127.0.0.1`.
 - Improve VoiceOver support.
 - Update tree-sitter-scala to 0.26.14.
 
