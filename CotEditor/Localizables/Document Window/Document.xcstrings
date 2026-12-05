@@ -14904,7 +14904,7 @@
       }
     },
     "Outline" : {
-      "comment" : "section title in inspector",
+      "comment" : "noun; accessibility label\nsection title in inspector",
       "localizations" : {
         "cs" : {
           "stringUnit" : {

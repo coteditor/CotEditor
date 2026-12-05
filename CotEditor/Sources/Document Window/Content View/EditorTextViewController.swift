@@ -36,6 +36,7 @@ import Invisible
 import LineEnding
 import StringUtils
 import SyntaxFormat
+import SyntaxParsers
 import TextClipping
 import TextEditing
 import ValueRange
@@ -62,6 +63,10 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
     @ViewLoading private var scrollView: BidiScrollView
     private weak var advancedCounterView: NSView?
     
+    private lazy var outlineRotor = NSAccessibilityCustomRotor(
+        label: String(localized: "Outline", table: "Document", comment: "noun; accessibility label"),
+        itemSearchDelegate: self
+    )
     private lazy var gitChangeRotor = NSAccessibilityCustomRotor(
         label: String(localized: "Git Changes", table: "Document", comment: "noun; accessibility label"),
         itemSearchDelegate: self
@@ -283,13 +288,23 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
                     previous = editorConfig
                 }
             },
-            Task { [scrollView, textView, document, gitChangeRotor] in
+            Task { [scrollView, document] in
                 for await changes in Observations({ document.gitChangeScanner.changes }) {
                     (scrollView.verticalRulerView as? LineNumberView)?.lineChanges = changes
                     (scrollView.horizontalRulerView as? LineNumberView)?.lineChanges = changes
+                }
+            },
+            Task { [textView, document, outlineRotor, gitChangeRotor] in
+                var hasOutline = false
+                for await (hasOutlineItems, hasChanges) in Observations({
+                    (document.syntaxController.outlineItems.map { $0.contains { !$0.isSeparator } },
+                     document.gitChangeScanner.changes?.isEmpty == false)
+                }) {
+                    // -> Keep the outline rotor while the outline is being parsed.
+                    hasOutline = hasOutlineItems ?? hasOutline
                     
-                    // -> Documents without changes have nothing to list in the rotor.
-                    textView.setAccessibilityCustomRotors((changes?.isEmpty == false) ? [gitChangeRotor] : [])
+                    // -> Rotors with nothing to list are hidden.
+                    textView.setAccessibilityCustomRotors((hasOutline ? [outlineRotor] : []) + (hasChanges ? [gitChangeRotor] : []))
                 }
             },
         ]
@@ -672,6 +687,34 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
         
         return nil
     }
+    
+    
+    /// Finds the outline item next to the given location for the rotor of assistive apps.
+    ///
+    /// - Parameters:
+    ///   - location: The character index to search from, or `nil` to find the first or last item.
+    ///   - forward: Whether to search after the location; otherwise, before it.
+    ///   - filter: The text the label of the item should contain, or an empty string to accept any item.
+    /// - Returns: The label and the character range of the item, or `nil` if not found.
+    private func outlineRotorItem(from location: Int?, forward: Bool, filter: String) -> (label: String, range: NSRange)? {
+        
+        guard let items = self.document.syntaxController.outlineItems else { return nil }
+        
+        let scope = switch (location, forward) {
+            case (.none, _): items[...]
+            case (.some(let location), true): items[items.partitioningIndex(where: { $0.range.location > location })...]
+            case (.some(let location), false): items[..<items.partitioningIndex(where: { $0.range.location >= location })]
+        }
+        let length = self.document.lineEndingScanner.length
+        // -> The outline can be outdated until it is parsed again after editing.
+        let candidates = scope.lazy
+            .filter { !$0.isSeparator && $0.range.upperBound <= length }
+            .filter { filter.isEmpty || $0.title.localizedStandardContains(filter) }
+        
+        guard let item = forward ? candidates.first : candidates.last else { return nil }
+        
+        return (item.title, item.range)
+    }
 }
 
 
@@ -720,6 +763,8 @@ extension EditorTextViewController: @MainActor NSAccessibilityCustomRotorItemSea
             .flatMap { ($0 == NSNotFound) ? nil : min($0, length) }
         
         let item: (label: String, range: NSRange)? = switch rotor {
+            case self.outlineRotor:
+                self.outlineRotorItem(from: location, forward: forward, filter: filter)
             case self.gitChangeRotor:
                 self.gitChangeRotorItem(from: location, forward: forward, filter: filter)
             default:
