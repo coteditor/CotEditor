@@ -21,6 +21,50 @@
 
 <article headingoffset="1">
 	<header>
+		<h1>CotEditor 7.2.1</h1>
+		<p>release: <time>2026-12-06</time></p>
+	</header>
+
+	<section>
+		<h2>New Features</h2>
+
+		<ul>
+			<li>Add the AsciiDoc, WebVTT, and SRT syntaxes.</li>
+		</ul>
+	</section>
+
+
+	<section>
+		<h2>Improvements</h2>
+
+		<ul>
+			<li>Accept <code>rmate</code> connections on the IPv6 loopback address (<code>::1</code>) in addition to <code>127.0.0.1</code>.</li>
+			<li>Improve VoiceOver support.</li>
+			<li>Update tree-sitter-scala to 0.26.14.</li>
+		</ul>
+	</section>
+
+
+	<section>
+		<h2>Fixes</h2>
+
+		<ul>
+			<li>Fix an issue in the file browser where the app could crash when a file or folder was added to a subfolder while filtering.</li>
+			<li>Fix an issue where the replacement result in the Find window did not appear when the replacement text is empty.</li>
+			<li>Fix an issue where the path copied by the Copy File Path command couldn’t be pasted as text in some apps.</li>
+			<li>Fix several issues where the window state, such as line numbers, line wrapping, or the sidebar, could change unexpectedly.</li>
+			<li>Fix an issue where editing a mode in Settings could reset the indent width of documents that had switched modes.</li>
+			<li>Fix an issue where the vertical scroll bar in the editor could extend into the toolbar area when the navigation bar was hidden.</li>
+			<li>Fix an issue on CotEditor 7.2.0 where the import menu in the General settings pane could still list settings copies that had already been deleted from iCloud.</li>
+			<li>Fix an issue in the vertical text orientation where customizing shortcuts for text editing commands could make shortcuts with arrow keys perform a different command or stop working.</li>
+			<li>Fix an issue where the “Smart copy/paste” option added an unwanted space after <code>.</code>, <code>,</code>, or <code>:</code> when replacing a part of a word (thanks to Ryo Okamoto-san!).</li>
+		</ul>
+	</section>
+</article>
+
+
+<article headingoffset="1">
+	<header>
 		<h1>CotEditor 7.2.0</h1>
 		<p>release: <time>2026-11-28</time></p>
 	</header>
