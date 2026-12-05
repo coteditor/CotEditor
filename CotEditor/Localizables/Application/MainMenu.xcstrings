@@ -121,7 +121,7 @@
       }
     },
     "Bigger" : {
-      "comment" : "menu item",
+      "comment" : "menu item; for font size change",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -5476,7 +5476,7 @@
       }
     },
     "Smaller" : {
-      "comment" : "menu item",
+      "comment" : "menu item; for font size change",
       "localizations" : {
         "cs" : {
           "stringUnit" : {

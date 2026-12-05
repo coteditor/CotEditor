@@ -115,8 +115,8 @@ struct FindPanelResultView: View {
             }
             .contextMenu {
                 Menu(.init("Text Size", table: "MainMenu", comment: "noun; menu item")) {
-                    Button(.init("Bigger", table: "MainMenu", comment: "menu item"), systemImage: "textformat.size.larger", action: self.biggerFont)
-                    Button(.init("Smaller", table: "MainMenu", comment: "menu item"), systemImage: "textformat.size.smaller", action: self.smallerFont)
+                    Button(.init("Bigger", table: "MainMenu", comment: "menu item; for font size change"), systemImage: "textformat.size.larger", action: self.biggerFont)
+                    Button(.init("Smaller", table: "MainMenu", comment: "menu item; for font size change"), systemImage: "textformat.size.smaller", action: self.smallerFont)
                     Button(.init("Reset to Default", table: "MainMenu", comment: "verb; menu item"), systemImage: "textformat.size", action: self.resetFont)
                 }
             }
