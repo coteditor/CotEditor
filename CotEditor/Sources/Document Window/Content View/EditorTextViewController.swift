@@ -62,6 +62,11 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
     @ViewLoading private var scrollView: BidiScrollView
     private weak var advancedCounterView: NSView?
     
+    private lazy var gitChangeRotor = NSAccessibilityCustomRotor(
+        label: String(localized: "Git Changes", table: "Document", comment: "noun; accessibility label"),
+        itemSearchDelegate: self
+    )
+    
     private var documentObservers: [Task<Void, Never>] = []
     private var defaultsObservers: Set<DefaultsObservation> = []
     private var observers: Set<AnyCancellable> = []
@@ -278,10 +283,13 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
                     previous = editorConfig
                 }
             },
-            Task { [scrollView, document] in
+            Task { [scrollView, textView, document, gitChangeRotor] in
                 for await changes in Observations({ document.gitChangeScanner.changes }) {
                     (scrollView.verticalRulerView as? LineNumberView)?.lineChanges = changes
                     (scrollView.horizontalRulerView as? LineNumberView)?.lineChanges = changes
+                    
+                    // -> Documents without changes have nothing to list in the rotor.
+                    textView.setAccessibilityCustomRotors((changes?.isEmpty == false) ? [gitChangeRotor] : [])
                 }
             },
         ]
@@ -423,18 +431,14 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
     /// Moves the insertion point to the previous block of the lines changed from the Git repository.
     @IBAction func jumpToPreviousGitChange(_ sender: Any?) {
         
-        guard let location = self.adjacentGitChangeLocation(forward: false) else { return }
-        
-        self.textView.select(range: NSRange(location: location, length: 0))
+        self.jumpToGitChange(forward: false)
     }
     
     
     /// Moves the insertion point to the next block of the lines changed from the Git repository.
     @IBAction func jumpToNextGitChange(_ sender: Any?) {
         
-        guard let location = self.adjacentGitChangeLocation(forward: true) else { return }
-        
-        self.textView.select(range: NSRange(location: location, length: 0))
+        self.jumpToGitChange(forward: true)
     }
     
     
@@ -569,17 +573,34 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
     }
     
     
-    /// Finds the block of the lines changed from the Git repository next to the one the insertion point is in.
+    /// Moves the insertion point to the adjacent block of the lines changed from the Git repository, and announces the kind of the change to assistive apps.
     ///
     /// - Parameters:
-    ///   - forward: Whether to search after the insertion point; otherwise, before it.
+    ///   - forward: Whether to move to the next block; otherwise, to the previous one.
+    private func jumpToGitChange(forward: Bool) {
+        
+        guard let location = self.adjacentGitChangeLocation(from: self.textView.selectedRange.location, forward: forward) else { return }
+        
+        self.textView.select(range: NSRange(location: location, length: 0))
+        
+        guard let change = self.gitChangeBlock(at: location) else { return }
+        
+        AccessibilityNotification.Announcement(change.label).post()
+    }
+    
+    
+    /// Finds the block of the lines changed from the Git repository next to the one the given location is in.
+    ///
+    /// - Parameters:
+    ///   - location: The character index to search from, or `nil` to find the first or last block.
+    ///   - forward: Whether to search after the location; otherwise, before it.
     /// - Returns: The character index where the block starts, or `nil` if not found.
-    private func adjacentGitChangeLocation(forward: Bool) -> Int? {
+    private func adjacentGitChangeLocation(from location: Int?, forward: Bool) -> Int? {
         
         guard let changes = self.document.gitChangeScanner.changes else { return nil }
         
         let scanner = self.document.lineEndingScanner
-        let line = scanner.lineNumber(at: self.textView.selectedRange.location) - 1
+        let line = location.map { scanner.lineNumber(at: $0) - 1 }
         let lastLine = scanner.lineNumber(at: scanner.length) - 1
         let changedLine = forward ? changes.nextChangedLine(after: line) : changes.previousChangedLine(before: line)
         
@@ -587,6 +608,69 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
         return changedLine
             .map { min($0, lastLine) }
             .flatMap { ($0 == line) ? nil : scanner.lineRange(for: $0 + 1)?.location }
+    }
+    
+    
+    /// Describes the block of the lines changed from the Git repository at the given location for assistive apps.
+    ///
+    /// - Parameters:
+    ///   - location: The character index where the block starts.
+    /// - Returns: The text that tells the kind of the change, the 0-based indexes of the lines in the block, and their character range, or `nil` if no changes are available.
+    private func gitChangeBlock(at location: Int) -> (label: String, lines: Range<Int>, range: NSRange)? {
+        
+        guard let changes = self.document.gitChangeScanner.changes else { return nil }
+        
+        let scanner = self.document.lineEndingScanner
+        let line = scanner.lineNumber(at: location) - 1
+        let lineRange = scanner.lineRange(at: location)
+        
+        // -> Removed lines have no characters, so the line that follows them stands for them.
+        return if let lines = changes.changedLines.rangeView.first(where: { $0.contains(line) }) {
+            (String(localized: "GitLineChanges.changedLines.announcement",
+                    defaultValue: "\(lines.count) added or modified lines", table: "Document",
+                    comment: "announced by VoiceOver when jumping to the lines changed since the last commit"),
+             lines,
+             lineRange.union(scanner.lineRange(for: lines.upperBound) ?? lineRange))
+        } else {
+            (String(localized: "GitLineChanges.removedLines.announcement",
+                    defaultValue: "Removed lines", table: "Document",
+                    comment: "announced by VoiceOver when jumping to where lines were removed since the last commit"),
+             line..<(line + 1),
+             lineRange)
+        }
+    }
+    
+    
+    /// Finds the block of the lines changed from the Git repository next to the given location for the rotor of assistive apps.
+    ///
+    /// - Parameters:
+    ///   - location: The character index to search from, or `nil` to find the first or last block.
+    ///   - forward: Whether to search after the location; otherwise, before it.
+    ///   - filter: The text the label of the block should contain, or an empty string to accept any block.
+    /// - Returns: The label and the character range of the block, or `nil` if not found.
+    private func gitChangeRotorItem(from location: Int?, forward: Bool, filter: String) -> (label: String, range: NSRange)? {
+        
+        var location = location
+        while let found = self.adjacentGitChangeLocation(from: location, forward: forward),
+              let block = self.gitChangeBlock(at: found)
+        {
+            let lineLabel = (block.lines.count > 1)
+                ? String(localized: "GitLineChanges.rotorItem.lineRange.label",
+                         defaultValue: "Lines \(block.lines.lowerBound + 1) to \(block.lines.upperBound)", table: "Document",
+                         comment: "noun; %lld are line numbers")
+                : String(localized: "GitLineChanges.rotorItem.line.label",
+                         defaultValue: "Line \(block.lines.lowerBound + 1)", table: "Document",
+                         comment: "noun; %lld is line number")
+            let label = String(localized: "\(lineLabel): \(block.label)")
+            
+            if filter.isEmpty || label.localizedStandardContains(filter) {
+                return (label, block.range)
+            }
+            
+            location = found
+        }
+        
+        return nil
     }
 }
 
@@ -608,10 +692,10 @@ extension EditorTextViewController: NSUserInterfaceValidations {
                 return self.textView.selectsSingleCharacter
                 
             case #selector(jumpToPreviousGitChange):
-                return self.adjacentGitChangeLocation(forward: false) != nil
+                return self.adjacentGitChangeLocation(from: self.textView.selectedRange.location, forward: false) != nil
                 
             case #selector(jumpToNextGitChange):
-                return self.adjacentGitChangeLocation(forward: true) != nil
+                return self.adjacentGitChangeLocation(from: self.textView.selectedRange.location, forward: true) != nil
                 
             case nil:
                 return false
@@ -619,6 +703,35 @@ extension EditorTextViewController: NSUserInterfaceValidations {
             default:
                 return true
         }
+    }
+}
+
+
+extension EditorTextViewController: @MainActor NSAccessibilityCustomRotorItemSearchDelegate {
+    
+    func rotor(_ rotor: NSAccessibilityCustomRotor, resultFor searchParameters: NSAccessibilityCustomRotor.SearchParameters) -> NSAccessibilityCustomRotor.ItemResult? {
+        
+        let forward = (searchParameters.searchDirection == .next)
+        let filter = searchParameters.filterString
+        let length = self.document.lineEndingScanner.length
+        // -> The search starts from an end of the text when no item is given.
+        let location = searchParameters.currentItem
+            .map(\.targetRange.location)
+            .flatMap { ($0 == NSNotFound) ? nil : min($0, length) }
+        
+        let item: (label: String, range: NSRange)? = switch rotor {
+            case self.gitChangeRotor:
+                self.gitChangeRotorItem(from: location, forward: forward, filter: filter)
+            default:
+                nil
+        }
+        
+        guard let item else { return nil }
+        
+        let result = NSAccessibilityCustomRotor.ItemResult(targetElement: self.textView)
+        result.targetRange = item.range
+        result.customLabel = item.label
+        return result
     }
 }
 

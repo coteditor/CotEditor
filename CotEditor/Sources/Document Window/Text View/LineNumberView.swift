@@ -287,7 +287,7 @@ final class LineNumberView: NSRulerView {
         
         guard
             let lineChanges,
-            !lineChanges.unstaged.isEmpty || !lineChanges.staged.isEmpty,
+            !lineChanges.isEmpty,
             let drawingInfo,
             let (firstIndex, positions) = self.lineEdges(in: range)
         else { return }

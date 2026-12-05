@@ -76,6 +76,7 @@ struct GitLineChangesTests {
         let changes = GitLineChanges(unstaged: LineDifference(changedLines: [2, 3, 9], removalBoundaries: [5, 7]),
                                      staged: LineDifference(changedLines: [3, 4], removalBoundaries: [12]))
         
+        #expect(changes.nextChangedLine(after: nil) == 2)
         #expect(changes.nextChangedLine(after: 0) == 2)
         #expect(changes.nextChangedLine(after: 2) == 7)
         #expect(changes.nextChangedLine(after: 5) == 7)
@@ -89,10 +90,16 @@ struct GitLineChangesTests {
         #expect(changes.previousChangedLine(before: 7) == 2)
         #expect(changes.previousChangedLine(before: 8) == 7)
         #expect(changes.previousChangedLine(before: 20) == 12)
+        #expect(changes.previousChangedLine(before: nil) == 12)
         
         let noChanges = GitLineChanges(unstaged: LineDifference(), staged: LineDifference())
         
         #expect(noChanges.nextChangedLine(after: 0) == nil)
         #expect(noChanges.previousChangedLine(before: 9) == nil)
+        
+        let distantChanges = GitLineChanges(unstaged: LineDifference(changedLines: [100]), staged: LineDifference())
+        
+        #expect(distantChanges.nextChangedLine(after: nil) == 100)
+        #expect(distantChanges.previousChangedLine(before: nil) == 100)
     }
 }
