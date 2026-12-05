@@ -1,6 +1,6 @@
 # Change Log
 
-7.2.1 (unreleased)
+7.2.1 (2026-12-06)
 --------------------------
 
 ### New Features
