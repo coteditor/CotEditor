@@ -71,7 +71,6 @@ final class DocumentViewController: NSSplitViewController, ThemeChanging, NSTool
     
     private var editableObserver: Task<Void, Never>?
     private var observers: Set<AnyCancellable> = []
-    private var defaultsObservers: Set<AnyCancellable> = []
     private var focusObserver: NotificationCenter.ObservationToken?
     private var textSelectionObservers: [ObjectIdentifier: NotificationCenter.ObservationToken] = [:]
     
@@ -160,6 +159,18 @@ final class DocumentViewController: NSSplitViewController, ThemeChanging, NSTool
         
         // observe
         self.observers = [
+            // observe user defaults
+            UserDefaults.standard.publisher(for: .showInvisibles, initial: true)
+                .sink { [weak self] in self?.showsInvisibles = $0 },
+            UserDefaults.standard.publisher(for: .showLineNumbers, initial: true)
+                .sink { [weak self] in self?.showsLineNumber = $0 },
+            UserDefaults.standard.publisher(for: .wrapLines, initial: true)
+                .sink { [weak self] in self?.wrapsLines = $0 },
+            UserDefaults.standard.publisher(for: .showPageGuide, initial: true)
+                .sink { [weak self] in self?.showsPageGuide = $0 },
+            UserDefaults.standard.publisher(for: .showIndentGuides, initial: true)
+                .sink { [weak self] in self?.showsIndentGuides = $0 },
+            
             // observe theme change
             UserDefaults.standard.publisher(for: .theme, initial: false)
                 .sink { [weak self] in self?.setTheme(name: $0) },
@@ -185,34 +196,6 @@ final class DocumentViewController: NSSplitViewController, ThemeChanging, NSTool
                     self.setTheme(name: themeName)
                 },
         ]
-    }
-    
-    
-    override func viewWillAppear() {
-        
-        super.viewWillAppear()
-        
-        // observe user defaults
-        self.defaultsObservers = [
-            UserDefaults.standard.publisher(for: .showInvisibles, initial: true)
-                .sink { [weak self] in self?.showsInvisibles = $0 },
-            UserDefaults.standard.publisher(for: .showLineNumbers, initial: true)
-                .sink { [weak self] in self?.showsLineNumber = $0 },
-            UserDefaults.standard.publisher(for: .wrapLines, initial: true)
-                .sink { [weak self] in self?.wrapsLines = $0 },
-            UserDefaults.standard.publisher(for: .showPageGuide, initial: true)
-                .sink { [weak self] in self?.showsPageGuide = $0 },
-            UserDefaults.standard.publisher(for: .showIndentGuides, initial: true)
-                .sink { [weak self] in self?.showsIndentGuides = $0 },
-        ]
-    }
-    
-    
-    override func viewDidDisappear() {
-        
-        super.viewDidDisappear()
-        
-        self.defaultsObservers.removeAll()
     }
     
     

@@ -78,6 +78,10 @@ final class EditorViewController: NSSplitViewController {
         self.navigationBarItem = NSSplitViewItem(viewController: NSHostingController(rootView: navigationBar))
         self.navigationBarItem.isCollapsed = !UserDefaults.standard[.showNavigationBar]
         self.addSplitViewItem(self.navigationBarItem)
+        self.defaultObservers = [
+            UserDefaults.standard.publisher(for: .showNavigationBar)
+                .sink { [weak self] in self?.navigationBarItem.animator().isCollapsed = !$0 },
+        ]
         
         // setup text view controller
         self.addChild(self.textViewController)
@@ -100,10 +104,6 @@ final class EditorViewController: NSSplitViewController {
                 self?.outlineNavigator.items = items
             }
         }
-        self.defaultObservers = [
-            UserDefaults.standard.publisher(for: .showNavigationBar)
-                .sink { [weak self] in self?.navigationBarItem.animator().isCollapsed = !$0 },
-        ]
     }
     
     
@@ -112,7 +112,6 @@ final class EditorViewController: NSSplitViewController {
         super.viewDidDisappear()
         
         self.outlineObserver?.cancel()
-        self.defaultObservers.removeAll()
     }
     
     

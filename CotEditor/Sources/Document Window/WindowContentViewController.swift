@@ -125,6 +125,10 @@ final class WindowContentViewController: NSSplitViewController, NSToolbarItemVal
         self.inspectorViewItem.isCollapsed = true
         self.inspectorViewItem.titlebarSeparatorStyle = .none
         self.addSplitViewItem(self.inspectorViewItem)
+        
+        // observe user defaults for status bar
+        self.defaultsObserver = UserDefaults.standard.publisher(for: .showStatusBar)
+            .sink { statusBarController.animator().isHidden = !$0 }
     }
     
     
@@ -132,15 +136,23 @@ final class WindowContentViewController: NSSplitViewController, NSToolbarItemVal
         
         super.viewWillAppear()
         
-        // -> Set the `autosaveName` first after the view is placed in the window.
-        //    Otherwise, the last state won’t be applied (2025-07, macOS 26).
-        // -> Need to set *both* identifier and autosaveName to make autosaving work.
-        let autosaveName = (self.directoryDocument == nil) ? "WindowContentSplitView" : "DirectoryWindowContentSplitView"
-        self.splitView.identifier = NSUserInterfaceItemIdentifier(autosaveName)
-        self.splitView.autosaveName = autosaveName
-        
-        // keep open sidebar at the beginning
-        self.sidebarViewItem?.isCollapsed = false
+        // set up only at the first appearance
+        if self.splitView.autosaveName == nil {
+            // -> Set the `autosaveName` first after the view is placed in the window.
+            //    Otherwise, the last state won’t be applied (2025-07, macOS 26).
+            // -> Need to set *both* identifier and autosaveName to make autosaving work.
+            let autosaveName = (self.directoryDocument == nil) ? "WindowContentSplitView" : "DirectoryWindowContentSplitView"
+            self.splitView.identifier = NSUserInterfaceItemIdentifier(autosaveName)
+            self.splitView.autosaveName = autosaveName
+            
+            // keep open sidebar at the beginning
+            self.sidebarViewItem?.isCollapsed = false
+            
+            // move focus to the editor
+            // -> The editor doesn’t automatically receive focus
+            //    when keyboard navigation is enabled in system settings. (2025-11, macOS 26)
+            self.focusEditor()
+        }
         
         // forcibly collapse sidebar while version browse
         self.versionBrowserObservers.forEach(NotificationCenter.default.removeObserver)
@@ -173,16 +185,6 @@ final class WindowContentViewController: NSSplitViewController, NSToolbarItemVal
         } else {
             []
         }
-        
-        // move focus to the editor
-        // -> The editor doesn’t automatically receive focus
-        //    when keyboard navigation is enabled in system settings. (2025-11, macOS 26)
-        self.focusEditor()
-        
-        // observe user defaults for status bar
-        let statusBarController = self.contentViewItem.bottomAlignedAccessoryViewControllers.first
-        self.defaultsObserver = UserDefaults.standard.publisher(for: .showStatusBar)
-            .sink { statusBarController?.animator().isHidden = !$0 }
     }
     
     
@@ -197,9 +199,6 @@ final class WindowContentViewController: NSSplitViewController, NSToolbarItemVal
             self.sidebarViewItem?.isCollapsed = sidebarStateCache
             self.sidebarStateCache = nil
         }
-        
-        self.defaultsObserver?.cancel()
-        self.defaultsObserver = nil
     }
     
     
