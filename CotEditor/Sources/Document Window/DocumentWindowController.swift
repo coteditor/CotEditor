@@ -158,8 +158,8 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
         }
         
         // observe for syntax line-up change
-        self.syntaxNamesObserver = Task { [weak self] in
-            for await _ in Observations({ SyntaxManager.shared.settingNames }) {
+        self.syntaxNamesObserver = Task { [weak self, syntaxNames = SyntaxManager.shared.settingNames] in
+            for await _ in Observations({ SyntaxManager.shared.settingNames }).drop(while: { $0 == syntaxNames }) {
                 self?.buildSyntaxPopUpButton()
             }
         }
@@ -355,9 +355,12 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
         // observe document's syntax change for toolbar
         self.documentSyntaxObserver?.cancel()
         if let document = document as? TextDocument {
+            let syntaxName = document.syntaxName
+            
             self.syntaxPopUpButton?.isEnabled = true
+            self.selectSyntaxPopUpItem(with: syntaxName)
             self.documentSyntaxObserver = Task { [weak self] in
-                for await syntaxName in Observations({ document.syntaxName }) {
+                for await syntaxName in Observations({ document.syntaxName }).drop(while: { $0 == syntaxName }) {
                     self?.selectSyntaxPopUpItem(with: syntaxName)
                 }
             }
