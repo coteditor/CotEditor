@@ -24,8 +24,11 @@
 //
 
 import SwiftUI
+import UniformTypeIdentifiers
 import Defaults
+import GitClient
 import RMate
+import URLUtils
 
 struct IntegrationSettingsView: View {
     
@@ -71,6 +74,14 @@ struct IntegrationSettingsView: View {
                         .lineLimit(10)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+            }
+            
+            GridRow {
+                Text("Git:", tableName: "IntegrationSettings")
+                    .accessibilityLabeledPair(role: .label, id: "git", in: self.accessibility)
+                    .gridColumnAlignment(.trailing)
+                
+                GitSettingsView(accessibility: self.accessibility)
             }
             
             GridRow {
@@ -124,6 +135,157 @@ struct IntegrationSettingsView: View {
         }
         .fixedSize(horizontal: false, vertical: true)
         .frame(width: SettingsPane.width)
+    }
+}
+
+
+private struct GitSettingsView: View {
+    
+    var accessibility: Namespace.ID
+    
+    @State private var manager: GitManager = .shared
+    @State private var selection: Set<GitManager.Folder.ID> = []
+    @State private var isImporterPresented = false
+    @State private var error: (any Error)?
+    
+    
+    var body: some View {
+        
+        @Bindable var manager = self.manager
+        
+        VStack(alignment: .leading) {
+            if manager.executables.isEmpty {
+                Label {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Git was not found.", tableName: "IntegrationSettings")
+                        Text("Install Xcode or Command Line Tools to use this feature.", tableName: "IntegrationSettings")
+                            .foregroundStyle(.secondary)
+                            .controlSize(.small)
+                    }
+                } icon: {
+                    Image(systemName: "exclamationmark.triangle")
+                }
+                .symbolVariant(.fill)
+                .labelIconToTitleSpacing(6)
+                .symbolRenderingMode(.multicolor)
+                .fixedSize(horizontal: false, vertical: true)
+            } else {
+                Picker(selection: $manager.executable) {
+                    ForEach(manager.executables, id: \.self) { executable in
+                        Text(AttributedString(executable.toolName) +
+                             AttributedString(" (\(executable.version))", attributes: .init().foregroundColor(.secondary)))
+                        .tag(executable, includeOptional: true)
+                    }
+                } label: {
+                    EmptyView()
+                }
+                .accessibilityLabeledPair(role: .content, id: "git", in: self.accessibility)
+            }
+            
+            Text("Folders to read repositories in:", tableName: "IntegrationSettings")
+                .padding(.top, 4)
+            
+            List(manager.allowedFolders, selection: $selection) { folder in
+                Label(URL(filePath: folder.lastKnownPath).pathAbbreviatingWithTilde,
+                      systemImage: (folder.securityScopedURL == nil) ? "questionmark.folder" : "folder")
+                .lineLimit(1)
+                .truncationMode(.middle)
+                .foregroundStyle((folder.securityScopedURL == nil) ? .secondary : .primary)
+                .listRowSeparator(.hidden)
+                .help((folder.securityScopedURL == nil)
+                      ? String(localized: "The folder cannot be found.", table: "IntegrationSettings", comment: "tooltip")
+                      : folder.lastKnownPath)
+            }
+            .safeAreaBar(edge: .bottom) {
+                if #available(macOS 27, *) {
+                    self.bottomAccessoryView
+                        .padding(.vertical, 4)
+                        .padding(.horizontal, 6)
+                } else {
+                    VStack(spacing: 0) {
+                        Divider()
+                        self.bottomAccessoryView
+                            .padding(.vertical, 4)
+                            .padding(.horizontal, 6)
+                    }
+                }
+            }
+            .scrollEdgeEffectStyle(.hard, for: .bottom)
+            .listStyle(.plain)
+            .clipShape(.rect(cornerRadius: 7))
+            .overlay(RoundedRectangle(cornerRadius: 7).strokeBorder(.separator))
+            .contextMenu(forSelectionType: GitManager.Location.ID.self) { ids in
+                let urls = manager.allowedFolders
+                    .filter { ids.contains($0.id) }
+                    .compactMap(\.securityScopedURL)
+                
+                if !ids.isEmpty {
+                    Button(.init("Action.revealInFinder.label", defaultValue: "Reveal in Finder"), systemImage: "finder") {
+                        NSWorkspace.shared.activateFileViewerSelecting(urls)
+                    }
+                    .disabled(urls.isEmpty)
+                }
+            }
+            .frame(height: 100)
+            .frame(maxWidth: 360)
+            
+            Text("CotEditor reads Git repositories only in these folders and the folders opened in the file browser. Add a folder that contains your repositories, such as the Developer folder.", tableName: "IntegrationSettings")
+                .foregroundStyle(.secondary)
+                .controlSize(.small)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .task {
+            await self.manager.findExecutables()
+        }
+        .alert(error: $error)
+    }
+    
+    
+    // MARK: Private Methods
+    
+    /// Removes the folders selected in the list.
+    private func removeSelectedFolders() {
+        
+        self.manager.removeFolders(ids: self.selection)
+        self.selection.removeAll()
+    }
+    
+    
+    /// The action buttons to place at the bottom of the list.
+    @ContentBuilder private var bottomAccessoryView: some View {
+        
+        HStack {
+            Button {
+                self.isImporterPresented = true
+            } label: {
+                Label(.init("Action.add.label", defaultValue: "Add"), systemImage: "plus")
+                    .frame(width: 16, height: 16)
+            }
+            
+            Button {
+                self.removeSelectedFolders()
+            } label: {
+                Label(.init("Action.delete.label", defaultValue: "Delete"), systemImage: "minus")
+                    .frame(width: 16, height: 16)
+            }
+            .disabled(self.selection.isEmpty)
+            
+            Spacer()
+        }
+        .labelStyle(.iconOnly)
+        .buttonStyle(.borderless)
+        .fileImporter(isPresented: $isImporterPresented, allowedContentTypes: [.folder], allowsMultipleSelection: true) { result in
+            do {
+                for url in try result.get() {
+                    try self.manager.addFolder(at: url)
+                }
+            } catch {
+                self.error = error
+            }
+        }
+        .fileDialogDefaultDirectory(URL.userHomeDirectory.appending(component: "Developer"))
+        .fileDialogMessage(.init("Choose a folder that contains your Git repositories.", table: "IntegrationSettings"))
+        .fileDialogConfirmationLabel(.init("Action.add.label", defaultValue: "Add"))
     }
 }
 

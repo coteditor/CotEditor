@@ -949,6 +949,23 @@
         }
       }
     },
+    "Git changes" : {
+      "comment" : "noun; checkbox; changes since last git commit",
+      "localizations" : {
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git changes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gitの変更箇所"
+          }
+        }
+      }
+    },
     "Height" : {
       "localizations" : {
         "cs" : {

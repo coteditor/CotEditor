@@ -53,6 +53,7 @@ extension DefaultSettings {
         .windowWidth,
         .windowHeight,
         .showLineNumbers,
+        .showsGitChanges,
         .showInvisibles,
         .showInvisibleNewLine,
         .showInvisibleTab,

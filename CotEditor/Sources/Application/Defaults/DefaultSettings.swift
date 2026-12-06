@@ -60,6 +60,7 @@ struct DefaultSettings {
             // Window
             .windowTabbing: -1,  // = Respect System Setting
             .showLineNumbers: true,
+            .showsGitChanges: true,
             .showInvisibles: false,
             .showInvisibleNewLine: true,
             .showInvisibleTab: true,
@@ -131,6 +132,7 @@ struct DefaultSettings {
             
             // Integration
             .enablesRemoteEditing: false,
+            .gitFolderBookmarks: [:],
             .remoteEditingPort: RMateServer.defaultPort,
             
             // Donation

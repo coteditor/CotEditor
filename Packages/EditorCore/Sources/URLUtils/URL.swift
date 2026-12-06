@@ -178,6 +178,9 @@ public extension URL {
         NSHomeDirectory()
     }
     
+    /// The user's home directory, which is not the container even in the sandbox.
+    static let userHomeDirectory = URL(filePath: Self.homeDirectory, directoryHint: .isDirectory)
+    
     /// A path string that replaces the user's home directory with a tilde (~) character.
     var pathAbbreviatingWithTilde: String {
         

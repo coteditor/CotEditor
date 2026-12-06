@@ -37,6 +37,7 @@ struct WindowSettingsView: View {
     @AppStorage(.windowHeight) private var windowHeight
     
     @AppStorage(.showLineNumbers) private var showLineNumbers
+    @AppStorage(.showsGitChanges) private var showsGitChanges
     @AppStorage(.showInvisibles) private var showInvisibles
     @AppStorage(.showInvisibleNewLine) private var showInvisibleNewLine
     @AppStorage(.showInvisibleTab) private var showInvisibleTab
@@ -140,6 +141,9 @@ struct WindowSettingsView: View {
                 
                 VStack(alignment: .leading) {
                     Toggle(.init("Line numbers", table: "WindowSettings", comment: "noun; checkbox"), isOn: $showLineNumbers)
+                    Toggle(.init("Git changes", table: "WindowSettings", comment: "noun; checkbox; changes since last git commit"), isOn: $showsGitChanges)
+                        .disabled(!self.showLineNumbers)
+                        .padding(.leading, 20)
                     
                     Toggle(.init("Invisible characters", table: "WindowSettings", comment: "noun; checkbox"), isOn: $showInvisibles)
                     Grid(alignment: .leading, horizontalSpacing: 12) {
