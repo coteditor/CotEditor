@@ -96,24 +96,27 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
         self.isDirectoryDocument = (directoryDocument != nil)
         
         // store own autosave name
-        // -> `NSWindowController.windowFrameAutosaveName` doesn't work
-        //    if multiple window instances have the same name (2024-10, macOS 15).
+        // -> `NSWindowController.windowFrameAutosaveName` doesn't work for multiple window instances (2024-10, macOS 15).
         self.windowAutosaveName = self.isDirectoryDocument ? "DirectoryDocument" : "Document"
         
-        let viewController = WindowContentViewController(document: document, directoryDocument: directoryDocument)
-        let window = DocumentWindow(contentViewController: viewController)
-        window.styleMask.update(with: .fullSizeContentView)
+        // create window
+        // -> Changing the style mask after setting the content lays out the whole content again (2026-12, macOS 27).
+        let styleMask: NSWindow.StyleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
+        let window = DocumentWindow(contentRect: .zero, styleMask: styleMask, backing: .buffered, defer: true)
+        window.isReleasedWhenClosed = false
         window.animationBehavior = .documentWindow
-        window.setFrameAutosaveName(self.windowAutosaveName)
-        window.setFrameUsingName(self.windowAutosaveName)
+        window.tabbingMode = self.isDirectoryDocument ? .disallowed : .automatic
         
-        if self.isDirectoryDocument {
-            window.tabbingMode = .disallowed
-        }
+        window.contentViewController = WindowContentViewController(document: document, directoryDocument: directoryDocument)
         
-        // set window size
+        // set window frame
+        let hasStoredFrame = window.setFrameUsingName(self.windowAutosaveName)
         if let frameSize = Self.userFrameSize(for: window) {
-            window.setFrame(NSRect(origin: window.frame.origin, size: frameSize), display: false)
+            let origin = NSPoint(x: window.frame.minX, y: window.frame.maxY - frameSize.height)
+            window.setFrame(NSRect(origin: origin, size: frameSize), display: false)
+        }
+        if !hasStoredFrame {
+            window.center()
         }
         
         // cascade window position
