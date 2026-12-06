@@ -20,24 +20,9 @@
       "internalID" : "6499507688",
       "localizations" : [
         {
-          "description" : "एक स्वादिष्ट कप",
-          "displayName" : "एस्प्रेसो",
-          "locale" : "hi"
-        },
-        {
-          "description" : "Egy finom csésze",
-          "displayName" : "Eszpresszó",
-          "locale" : "hu"
-        },
-        {
-          "description" : "Une tasse savoureuse",
+          "description" : "A tasty cup",
           "displayName" : "Espresso",
-          "locale" : "fr"
-        },
-        {
-          "description" : "Вкусная чашка",
-          "displayName" : "Экспрессо",
-          "locale" : "ru"
+          "locale" : "en_US"
         },
         {
           "description" : "Smaczna filiżanka",
@@ -50,26 +35,6 @@
           "locale" : "cs"
         },
         {
-          "description" : "Смачне горнятко",
-          "displayName" : "Еспресо",
-          "locale" : "uk"
-        },
-        {
-          "description" : "Eine köstliche Tasse",
-          "displayName" : "Espresso",
-          "locale" : "de"
-        },
-        {
-          "description" : "A tasty cup",
-          "displayName" : "Espresso",
-          "locale" : "en_US"
-        },
-        {
-          "description" : "커피 한 잔",
-          "displayName" : "에스프레소",
-          "locale" : "ko"
-        },
-        {
           "description" : "Een lekker kopje",
           "displayName" : "Espresso",
           "locale" : "nl"
@@ -80,14 +45,14 @@
           "locale" : "ja"
         },
         {
-          "description" : "Uma saborosa xícara",
-          "displayName" : "Espresso",
-          "locale" : "pt_BR"
+          "description" : "Egy finom csésze",
+          "displayName" : "Eszpresszó",
+          "locale" : "hu"
         },
         {
-          "description" : "Una gustosa tazza",
-          "displayName" : "Espresso",
-          "locale" : "it"
+          "description" : "Смачне горнятко",
+          "displayName" : "Еспресо",
+          "locale" : "uk"
         },
         {
           "description" : "一杯美味的咖啡",
@@ -95,14 +60,49 @@
           "locale" : "zh_Hans"
         },
         {
+          "description" : "Une tasse savoureuse",
+          "displayName" : "Espresso",
+          "locale" : "fr"
+        },
+        {
+          "description" : "Una gustosa tazza",
+          "displayName" : "Espresso",
+          "locale" : "it"
+        },
+        {
+          "description" : "Uma saborosa xícara",
+          "displayName" : "Espresso",
+          "locale" : "pt_BR"
+        },
+        {
+          "description" : "Вкусная чашка",
+          "displayName" : "Экспрессо",
+          "locale" : "ru"
+        },
+        {
           "description" : "一杯美味的咖啡",
           "displayName" : "濃縮咖啡",
           "locale" : "zh_Hant"
         },
         {
+          "description" : "커피 한 잔",
+          "displayName" : "에스프레소",
+          "locale" : "ko"
+        },
+        {
+          "description" : "एक स्वादिष्ट कप",
+          "displayName" : "एस्प्रेसो",
+          "locale" : "hi"
+        },
+        {
           "description" : "Lezzetli bir kupa",
           "displayName" : "Espresso",
           "locale" : "tr"
+        },
+        {
+          "description" : "Eine köstliche Tasse",
+          "displayName" : "Espresso",
+          "locale" : "de"
         }
       ],
       "productID" : "com.coteditor.CotEditor.donation.onetime",
@@ -118,7 +118,7 @@
     "_developerTeamID" : "HT3Z3A72WZ",
     "_disableDialogs" : false,
     "_failTransactionsEnabled" : false,
-    "_lastSynchronizedDate" : 816787854.58000302,
+    "_lastSynchronizedDate" : 818256020.92484105,
     "_locale" : "en_US",
     "_renewalBillingIssuesEnabled" : false,
     "_storefront" : "USA",
@@ -176,23 +176,8 @@
         },
         {
           "description" : "",
-          "displayName" : "Apoio contínuo",
-          "locale" : "pt_BR"
-        },
-        {
-          "description" : "",
           "displayName" : "Ciągłe wsparcie",
           "locale" : "pl"
-        },
-        {
-          "description" : "",
-          "displayName" : "Ciągłe wsparcie",
-          "locale" : "pl"
-        },
-        {
-          "description" : "",
-          "displayName" : "Continuous support",
-          "locale" : "en_US"
         },
         {
           "description" : "",
@@ -211,23 +196,8 @@
         },
         {
           "description" : "",
-          "displayName" : "Kontinuierliche Unterstützung",
-          "locale" : "de"
-        },
-        {
-          "description" : "",
           "displayName" : "Kontinuální podpora",
           "locale" : "cs"
-        },
-        {
-          "description" : "",
-          "displayName" : "Kontinuální podpora",
-          "locale" : "cs"
-        },
-        {
-          "description" : "",
-          "displayName" : "Sostegno permanente",
-          "locale" : "it"
         },
         {
           "description" : "",
@@ -241,23 +211,8 @@
         },
         {
           "description" : "",
-          "displayName" : "Soutien continu",
-          "locale" : "fr"
-        },
-        {
-          "description" : "",
           "displayName" : "Sürekli destek",
           "locale" : "tr"
-        },
-        {
-          "description" : "",
-          "displayName" : "Sürekli destek",
-          "locale" : "tr"
-        },
-        {
-          "description" : "",
-          "displayName" : "Постоянная поддержка",
-          "locale" : "ru"
         },
         {
           "description" : "",
@@ -271,23 +226,8 @@
         },
         {
           "description" : "",
-          "displayName" : "Постійна підтримка",
-          "locale" : "uk"
-        },
-        {
-          "description" : "",
           "displayName" : "निरंतर सहयोग",
           "locale" : "hi"
-        },
-        {
-          "description" : "",
-          "displayName" : "निरंतर सहयोग",
-          "locale" : "hi"
-        },
-        {
-          "description" : "",
-          "displayName" : "持續支援",
-          "locale" : "zh_Hant"
         },
         {
           "description" : "",
@@ -301,23 +241,8 @@
         },
         {
           "description" : "",
-          "displayName" : "持续支持",
-          "locale" : "zh_Hans"
-        },
-        {
-          "description" : "",
           "displayName" : "継続的なサポート",
           "locale" : "ja"
-        },
-        {
-          "description" : "",
-          "displayName" : "継続的なサポート",
-          "locale" : "ja"
-        },
-        {
-          "description" : "",
-          "displayName" : "지속 후원",
-          "locale" : "ko"
         },
         {
           "description" : "",
@@ -357,24 +282,9 @@
               "locale" : "it"
             },
             {
-              "description" : "Caffà per lo sviluppo quotidiano",
-              "displayName" : "Chicchi di caffè",
-              "locale" : "it"
-            },
-            {
               "description" : "Coffee for daily development",
               "displayName" : "Coffee Beans",
               "locale" : "en_US"
-            },
-            {
-              "description" : "Coffee for daily development",
-              "displayName" : "Coffee Beans",
-              "locale" : "en_US"
-            },
-            {
-              "description" : "Café pour le développement quotidien",
-              "displayName" : "Grains de café",
-              "locale" : "fr"
             },
             {
               "description" : "Café pour le développement quotidien",
@@ -387,24 +297,9 @@
               "locale" : "pt_BR"
             },
             {
-              "description" : "Café para desenvolvimento diário",
-              "displayName" : "Grãos de Café",
-              "locale" : "pt_BR"
-            },
-            {
               "description" : "Kaffee für die tägliche Entwicklung",
               "displayName" : "Kaffeebohnen",
               "locale" : "de"
-            },
-            {
-              "description" : "Kaffee für die tägliche Entwicklung",
-              "displayName" : "Kaffeebohnen",
-              "locale" : "de"
-            },
-            {
-              "description" : "Günlük geliştirme için kahve",
-              "displayName" : "Kahve Çekirdekleri",
-              "locale" : "tr"
             },
             {
               "description" : "Günlük geliştirme için kahve",
@@ -417,24 +312,9 @@
               "locale" : "pl"
             },
             {
-              "description" : "Kawa dla codziennego rozwoju",
-              "displayName" : "Kawa ziarnista",
-              "locale" : "pl"
-            },
-            {
               "description" : "Koffie voor dagelijkse ontwikkeling",
               "displayName" : "Koffiebonen",
               "locale" : "nl"
-            },
-            {
-              "description" : "Koffie voor dagelijkse ontwikkeling",
-              "displayName" : "Koffiebonen",
-              "locale" : "nl"
-            },
-            {
-              "description" : "Káva pro každodenní vývoj",
-              "displayName" : "Kávové boby",
-              "locale" : "cs"
             },
             {
               "description" : "Káva pro každodenní vývoj",
@@ -452,24 +332,9 @@
               "locale" : "uk"
             },
             {
-              "description" : "Кава для повсякденної розробки",
-              "displayName" : "Кавові зерна",
-              "locale" : "uk"
-            },
-            {
               "description" : "Кофе для ежедневной разработки",
               "displayName" : "Мешок кофе",
               "locale" : "ru"
-            },
-            {
-              "description" : "Кофе для ежедневной разработки",
-              "displayName" : "Мешок кофе",
-              "locale" : "ru"
-            },
-            {
-              "description" : "रोज़ाना विकास के लिए कॉफ़ी",
-              "displayName" : "कॉफ़ी बीन्स",
-              "locale" : "hi"
             },
             {
               "description" : "रोज़ाना विकास के लिए कॉफ़ी",
@@ -482,34 +347,14 @@
               "locale" : "ja"
             },
             {
-              "description" : "日々の開発のためのコーヒー",
-              "displayName" : "コーヒー豆",
-              "locale" : "ja"
-            },
-            {
-              "description" : "日常开发的咖啡",
-              "displayName" : "咖啡豆",
-              "locale" : "zh_Hans"
-            },
-            {
-              "description" : "日常开发的咖啡",
-              "displayName" : "咖啡豆",
-              "locale" : "zh_Hans"
-            },
-            {
               "description" : "以咖啡資助軟體研發",
               "displayName" : "咖啡豆",
               "locale" : "zh_Hant"
             },
             {
-              "description" : "以咖啡資助軟體研發",
+              "description" : "日常开发的咖啡",
               "displayName" : "咖啡豆",
-              "locale" : "zh_Hant"
-            },
-            {
-              "description" : "일일 개발을 위한 커피",
-              "displayName" : "커피 원두",
-              "locale" : "ko"
+              "locale" : "zh_Hans"
             },
             {
               "description" : "일일 개발을 위한 커피",
