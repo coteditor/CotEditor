@@ -238,42 +238,42 @@
         }
       }
     },
-    "Choose a folder that contains your Git repositories." : {
+    "Choose a folder for CotEditor to read." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wähle einen Ordner, der deine Git-Repositorys enthält."
+            "value" : "Wähle einen Ordner aus, für den du CotEditor den Lesezugriff erlaubst."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose a folder that contains your Git repositories."
+            "value" : "Choose a folder for CotEditor to read."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Selecciona una carpeta que contenga tus repositorios de Git."
+            "value" : "Selecciona una carpeta para que CotEditor la lea."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Choisissez un dossier contenant vos dépôts Git."
+            "value" : "Choisissez un dossier que CotEditor pourra lire."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gitリポジトリのあるフォルダを選択してください。"
+            "value" : "CotEditorによる読み取りを許可するフォルダを選択してください。"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kies een map die je Git-repository’s bevat."
+            "value" : "Kies een map die CotEditor mag lezen."
           }
         }
       }
@@ -314,125 +314,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Kies het bestand waarin staat welke bestanden Git in alle repository’s moet negeren."
-          }
-        }
-      }
-    },
-    "Clear" : {
-      "comment" : "verb; button",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Smazat"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Löschen"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Clear"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Limpiar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Effacer"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "साफ़ करें"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Törlés"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancella"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "消去"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "지우기"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wis"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wymaż"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Limpar"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Очистить"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Temizle"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Очистити"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "清除"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "清除"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "清除"
           }
         }
       }
@@ -805,82 +686,82 @@
         }
       }
     },
-    "CotEditor reads Git repositories only in these folders and the folders opened in the file browser. Add a folder that contains your repositories, such as the Developer folder." : {
+    "CotEditor reads Git repositories and EditorConfig files only in these folders and the folders opened in the file browser. Add a folder that contains your projects, such as the Developer folder." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CotEditor liest Git-Repositorys nur in diesen Ordnern und in den Ordnern, die in der Dateiübersicht geöffnet sind. Füge einen Ordner hinzu, der deine Repositorys enthält, wie etwa den Ordner „Developer“."
+            "value" : "CotEditor liest Git-Repositorys und EditorConfig-Dateien nur in diesen Ordnern und in den Ordnern, die in der Dateiübersicht geöffnet sind. Füge einen Ordner hinzu, der deine Projekte enthält, wie etwa den Ordner „Developer“."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CotEditor reads Git repositories only in these folders and the folders opened in the file browser. Add a folder that contains your repositories, such as the Developer folder."
+            "value" : "CotEditor reads Git repositories and EditorConfig files only in these folders and the folders opened in the file browser. Add a folder that contains your projects, such as the Developer folder."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "CotEditor solo lee los repositorios de Git de estas carpetas y de las carpetas abiertas en el explorador de archivos. Añade una carpeta que contenga tus repositorios, como la carpeta Developer."
+            "value" : "CotEditor solo lee los repositorios de Git y los archivos EditorConfig de estas carpetas y de las carpetas abiertas en el explorador de archivos. Añade una carpeta que contenga tus proyectos, como la carpeta Developer."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "CotEditor lit les dépôts Git uniquement dans ces dossiers et dans les dossiers ouverts dans le navigateur de fichiers. Ajoutez un dossier contenant vos dépôts, comme le dossier Developer."
+            "value" : "CotEditor lit les dépôts Git et les fichiers EditorConfig uniquement dans ces dossiers et dans les dossiers ouverts dans le navigateur de fichiers. Ajoutez un dossier contenant vos projets, comme le dossier Developer."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CotEditorは、これらのフォルダとファイルブラウザで開いたフォルダにあるGitリポジトリだけを読み取ります。“Developer”フォルダのように、リポジトリをまとめて置いているフォルダを追加してください。"
+            "value" : "CotEditorは、これらのフォルダとファイルブラウザで開いたフォルダにあるGitリポジトリとEditorConfigファイルだけを読み取ります。“Developer”フォルダのように、プロジェクトをまとめて置いているフォルダを追加してください。"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "CotEditor leest Git-repository’s alleen in deze mappen en in de mappen die in de bestandskiezer zijn geopend. Voeg een map toe die je repository’s bevat, zoals de map 'Developer'."
+            "value" : "CotEditor leest Git-repository’s en EditorConfig-bestanden alleen in deze mappen en in de mappen die in de bestandskiezer zijn geopend. Voeg een map toe die je projecten bevat, zoals de map 'Developer'."
           }
         }
       }
     },
-    "Folders to read repositories in:" : {
+    "Folder access:" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ordner, in denen Repositorys gelesen werden:"
+            "value" : "Ordnerzugriff:"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Folders to read repositories in:"
+            "value" : "Folder access:"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Carpetas en las que se leen los repositorios:"
+            "value" : "Acceso a carpetas:"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dossiers dans lesquels lire les dépôts :"
+            "value" : "Accès aux dossiers :"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "リポジトリを読み取るフォルダ:"
+            "value" : "フォルダアクセス:"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mappen waarin repository’s worden gelezen:"
+            "value" : "Maptoegang:"
           }
         }
       }
@@ -1043,43 +924,43 @@
         }
       }
     },
-    "Global ignore file:" : {
+    "Global Git ignore file:" : {
       "comment" : "label; “ignore file” is a Git term, as in .gitignore",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Globale Ignore-Datei:"
+            "value" : "Globale Git-Ignore-Datei:"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Global ignore file:"
+            "value" : "Global Git ignore file:"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Archivo ignore global:"
+            "value" : "Archivo ignore global de Git:"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fichier ignore global :"
+            "value" : "Fichier ignore global de Git :"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "グローバルなignoreファイル:"
+            "value" : "グローバルなGit ignoreファイル:"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Globaal ignore-bestand:"
+            "value" : "Globaal Git-ignore-bestand:"
           }
         }
       }
@@ -1357,6 +1238,125 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "進一步了解⋯"
+          }
+        }
+      }
+    },
+    "None Selected" : {
+      "comment" : "menu item; refer to the same expression in Safari.framework",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nic nevybráno"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts ausgewählt"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None Selected"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ninguno seleccionado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune sélection"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोई चयनित नहीं"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nincs kijelölve semmi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna selezione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未選択"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택된 항목 없음"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niets geselecteerd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie wybrano"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum Selecionado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не выбран"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiçbiri Seçilmemiş"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вибрано"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未选择"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "沒有選取任何項目"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "沒有選取任何項目"
           }
         }
       }
@@ -1753,6 +1753,47 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "De map kan niet worden gevonden."
+          }
+        }
+      }
+    },
+    "Use Settings in Git Config" : {
+      "comment" : "menu item; “Git Config” is a Git term, as in .gitconfig",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen aus der Git-Config verwenden"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use Settings in Git Config"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usar ajustes de git config"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Utiliser les réglages de git config"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "git configの設定を使用"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gebruik instellingen uit git config"
           }
         }
       }

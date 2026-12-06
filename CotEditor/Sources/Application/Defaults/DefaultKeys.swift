@@ -114,8 +114,8 @@ extension DefaultKeys {
     // Integration
     static let enablesRemoteEditing = DefaultKey<Bool>("enablesRemoteEditing")
     static let gitExecutablePath = DefaultKey<String?>("gitExecutablePath")
-    static let gitFolderBookmarks = DefaultKey<[String: Data]>("gitFolderBookmarks")
     static let gitGlobalIgnoreFileBookmark = DefaultKey<Data?>("gitGlobalIgnoreFileBookmark")
+    static let folderAccessBookmarks = DefaultKey<[String: Data]>("folderAccessBookmarks")
     static let remoteEditingPort = DefaultKey<Int>("remoteEditingPort")
     
     // Donation

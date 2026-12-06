@@ -84,7 +84,8 @@ import StringUtils
         
         self.settingsObserver = Task { [weak self] in
             let manager = GitManager.shared
-            for await _ in Observations({ (manager.executable, manager.allowedFolders) }).dropFirst() {
+            let folderAccessManager = FolderAccessManager.shared
+            for await _ in Observations({ (manager.executable, folderAccessManager.allowedFolders) }).dropFirst() {
                 self?.invalidate()
             }
         }

@@ -132,7 +132,7 @@ struct DefaultSettings {
             
             // Integration
             .enablesRemoteEditing: false,
-            .gitFolderBookmarks: [:],
+            .folderAccessBookmarks: [:],
             .remoteEditingPort: RMateServer.defaultPort,
             
             // Donation

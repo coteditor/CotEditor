@@ -60,7 +60,8 @@ import GitClient
         
         self.settingsObserver = Task { [weak self] in
             let manager = GitManager.shared
-            for await _ in Observations({ (manager.executable, manager.allowedFolders, manager.globalIgnoreFile) }).dropFirst() {
+            let folderAccessManager = FolderAccessManager.shared
+            for await _ in Observations({ (manager.executable, folderAccessManager.allowedFolders, manager.globalIgnoreFile) }).dropFirst() {
                 self?.invalidate()
             }
         }

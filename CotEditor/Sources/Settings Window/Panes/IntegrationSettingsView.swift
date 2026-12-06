@@ -85,6 +85,23 @@ struct IntegrationSettingsView: View {
             }
             
             GridRow {
+                Text("Global Git ignore file:", tableName: "IntegrationSettings", comment: "label; “ignore file” is a Git term, as in .gitignore")
+                    .accessibilityLabeledPair(role: .label, id: "gitIgnoreFile", in: self.accessibility)
+                    .gridColumnAlignment(.trailing)
+                
+                GitIgnoreFileSettingsView(accessibility: self.accessibility)
+            }
+            .padding(.top, -10)
+            
+            GridRow(alignment: .top) {
+                Text("Folder access:", tableName: "IntegrationSettings")
+                    .accessibilityLabeledPair(role: .label, id: "folderAccess", in: self.accessibility)
+                    .gridColumnAlignment(.trailing)
+                
+                FolderAccessSettingsView(accessibility: self.accessibility)
+            }
+            
+            GridRow {
                 Text("Remote editing:", tableName: "IntegrationSettings")
                     .gridColumnAlignment(.trailing)
                 
@@ -144,17 +161,13 @@ private struct GitSettingsView: View {
     var accessibility: Namespace.ID
     
     @State private var manager: GitManager = .shared
-    @State private var selection: Set<GitManager.Location.ID> = []
-    @State private var isImporterPresented = false
-    @State private var isIgnoreFileImporterPresented = false
-    @State private var error: (any Error)?
     
     
     var body: some View {
         
         @Bindable var manager = self.manager
         
-        VStack(alignment: .leading) {
+        Group {
             if manager.executables.isEmpty {
                 Label {
                     VStack(alignment: .leading, spacing: 2) {
@@ -182,11 +195,128 @@ private struct GitSettingsView: View {
                 }
                 .accessibilityLabeledPair(role: .content, id: "git", in: self.accessibility)
             }
-            
-            Text("Folders to read repositories in:", tableName: "IntegrationSettings")
-                .padding(.top, 4)
-            
-            List(manager.allowedFolders, selection: $selection) { folder in
+        }
+        .task {
+            await self.manager.findExecutables()
+        }
+    }
+}
+
+
+private struct GitIgnoreFileSettingsView: View {
+    
+    private enum IgnoreFileSelection: Equatable, Hashable {
+        
+        case none
+        case userSettings
+        case file(SecurityScopedLocation)
+        case select
+    }
+    
+    
+    var accessibility: Namespace.ID
+    
+    @State private var manager: GitManager = .shared
+    @State private var isIgnoreFileImporterPresented = false
+    @State private var error: (any Error)?
+    
+    
+    var body: some View {
+        
+        Picker(selection: self.ignoreFileSelection) {
+            if self.manager.readsUserSettings {
+                Text("Use Settings in Git Config", tableName: "IntegrationSettings", comment: "menu item; “Git Config” is a Git term, as in .gitconfig")
+                    .tag(IgnoreFileSelection.userSettings)
+            } else {
+                if let file = self.manager.globalIgnoreFile {
+                    Label {
+                        Text(URL(filePath: file.lastKnownPath).pathAbbreviatingWithTilde)
+                    } icon: {
+                        if file.securityScopedURL == nil {
+                            Image(.questionmarkDocument)
+                                .foregroundStyle(.red)
+                        } else {
+                            Image(systemName: "document")
+                        }
+                    }
+                    .help((file.securityScopedURL == nil)
+                          ? String(localized: "The file cannot be found.", table: "IntegrationSettings", comment: "tooltip")
+                          : file.lastKnownPath)
+                    .tag(IgnoreFileSelection.file(file))
+                    
+                    Divider()
+                }
+                
+                Text("None Selected", tableName: "IntegrationSettings", comment: "menu item; refer to the same expression in Safari.framework")
+                    .tag(IgnoreFileSelection.none)
+                
+                Divider()
+                
+                Text(.init("Action.select.ellipsis.label", defaultValue: "Select…"))
+                    .tag(IgnoreFileSelection.select)
+            }
+        } label: {
+            EmptyView()
+        }
+        .accessibilityLabeledPair(role: .content, id: "gitIgnoreFile", in: self.accessibility)
+        .disabled(self.manager.readsUserSettings)
+        .fileImporter(isPresented: $isIgnoreFileImporterPresented, allowedContentTypes: [.item]) { result in
+            do {
+                try self.manager.setGlobalIgnoreFile(at: try result.get())
+            } catch {
+                self.error = error
+            }
+        }
+        .fileDialogBrowserOptions(.includeHiddenFiles)
+        .fileDialogDefaultDirectory(.userHomeDirectory)
+        .fileDialogMessage(.init("Choose the file that lists the files for Git to ignore in all repositories.", table: "IntegrationSettings"))
+        .fileDialogConfirmationLabel(.init("Action.select.label", defaultValue: "Select"))
+        .task {
+            self.manager.resolveMissingIgnoreFile()
+        }
+        .alert(error: $error)
+    }
+    
+    
+    /// The selection in the menu for the global ignore file, which reflects the file in the manager.
+    private var ignoreFileSelection: Binding<IgnoreFileSelection> {
+        
+        Binding {
+            if self.manager.readsUserSettings {
+                .userSettings
+            } else if let file = self.manager.globalIgnoreFile {
+                .file(file)
+            } else {
+                .none
+            }
+        } set: { newValue in
+            switch newValue {
+                case .none:
+                    try? self.manager.setGlobalIgnoreFile(at: nil)
+                case .userSettings, .file:
+                    break
+                case .select:
+                    self.isIgnoreFileImporterPresented = true
+            }
+        }
+    }
+}
+
+
+private struct FolderAccessSettingsView: View {
+    
+    var accessibility: Namespace.ID
+    
+    @State private var manager: FolderAccessManager = .shared
+    @State private var selection: Set<SecurityScopedLocation.ID> = []
+    @State private var isImporterPresented = false
+    @State private var error: (any Error)?
+    
+    
+    var body: some View {
+        
+        VStack(alignment: .leading) {
+            List(self.manager.allowedFolders, selection: $selection) { folder in
                 Label(URL(filePath: folder.lastKnownPath).pathAbbreviatingWithTilde,
                       systemImage: (folder.securityScopedURL == nil) ? "questionmark.folder" : "folder")
                 .lineLimit(1)
@@ -215,8 +345,8 @@ private struct GitSettingsView: View {
             .listStyle(.plain)
             .clipShape(.rect(cornerRadius: 7))
             .overlay(RoundedRectangle(cornerRadius: 7).strokeBorder(.separator))
-            .contextMenu(forSelectionType: GitManager.Location.ID.self) { ids in
-                let urls = manager.allowedFolders
+            .contextMenu(forSelectionType: SecurityScopedLocation.ID.self) { ids in
+                let urls = self.manager.allowedFolders
                     .filter { ids.contains($0.id) }
                     .compactMap(\.securityScopedURL)
                 
@@ -229,64 +359,15 @@ private struct GitSettingsView: View {
             }
             .frame(height: 100)
             .frame(maxWidth: 360)
+            .accessibilityLabeledPair(role: .content, id: "folderAccess", in: self.accessibility)
             
-            Text("CotEditor reads Git repositories only in these folders and the folders opened in the file browser. Add a folder that contains your repositories, such as the Developer folder.", tableName: "IntegrationSettings")
+            Text("CotEditor reads Git repositories and EditorConfig files only in these folders and the folders opened in the file browser. Add a folder that contains your projects, such as the Developer folder.", tableName: "IntegrationSettings")
                 .foregroundStyle(.secondary)
                 .controlSize(.small)
                 .fixedSize(horizontal: false, vertical: true)
-            
-            HStack(alignment: .firstTextBaseline) {
-                Text("Global ignore file:", tableName: "IntegrationSettings", comment: "label; “ignore file” is a Git term, as in .gitignore")
-                    .accessibilityLabeledPair(role: .label, id: "gitIgnoreFile", in: self.accessibility)
-                
-                if let file = manager.globalIgnoreFile {
-                    Label {
-                        Text(URL(filePath: file.lastKnownPath).pathAbbreviatingWithTilde)
-                    } icon: {
-                        if file.securityScopedURL == nil {
-                            Image(.questionmarkDocument)
-                                .foregroundStyle(.red)
-                        } else {
-                            Image(systemName: "document")
-                        }
-                    }
-                    .lineLimit(1)
-                    .truncationMode(.middle)
-                    .foregroundStyle(.secondary)
-                    .labelIconToTitleSpacing(6)
-                    .help((file.securityScopedURL == nil)
-                          ? String(localized: "The file cannot be found.", table: "IntegrationSettings", comment: "tooltip")
-                          : file.lastKnownPath)
-                    
-                    Button(.init("Clear", table: "IntegrationSettings", comment: "verb; button"), systemImage: "xmark") {
-                        try? self.manager.setGlobalIgnoreFile(at: nil)
-                    }
-                    .symbolVariant(.circle.fill)
-                    .labelStyle(.iconOnly)
-                    .buttonStyle(.borderless)
-                }
-                
-                Button(.init("Action.select.ellipsis.label", defaultValue: "Select…")) {
-                    self.isIgnoreFileImporterPresented = true
-                }
-                .accessibilityLabeledPair(role: .content, id: "gitIgnoreFile", in: self.accessibility)
-                .fileImporter(isPresented: $isIgnoreFileImporterPresented, allowedContentTypes: [.item]) { result in
-                    do {
-                        try self.manager.setGlobalIgnoreFile(at: try result.get())
-                    } catch {
-                        self.error = error
-                    }
-                }
-                .fileDialogBrowserOptions(.includeHiddenFiles)
-                .fileDialogDefaultDirectory(.userHomeDirectory)
-                .fileDialogMessage(.init("Choose the file that lists the files for Git to ignore in all repositories.", table: "IntegrationSettings"))
-                .fileDialogConfirmationLabel(.init("Action.select.label", defaultValue: "Select"))
-            }
-            .padding(.top, 1)
         }
         .task {
-            self.manager.resolveMissingLocations()
-            await self.manager.findExecutables()
+            self.manager.resolveMissingFolders()
         }
         .alert(error: $error)
     }
@@ -335,7 +416,7 @@ private struct GitSettingsView: View {
             }
         }
         .fileDialogDefaultDirectory(URL.userHomeDirectory.appending(component: "Developer"))
-        .fileDialogMessage(.init("Choose a folder that contains your Git repositories.", table: "IntegrationSettings"))
+        .fileDialogMessage(.init("Choose a folder for CotEditor to read.", table: "IntegrationSettings"))
         .fileDialogConfirmationLabel(.init("Action.add.label", defaultValue: "Add"))
     }
 }
