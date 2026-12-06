@@ -88,7 +88,7 @@ extension NSTextView: EditorCounter.Source { }
     let lineEndingScanner: LineEndingScanner
     let counter: EditorCounter
     let gitChangeScanner: GitChangeScanner
-    private(set) var fileEncoding: FileEncoding  { didSet { self.gitChangeScanner.invalidate() } }
+    private(set) var fileEncoding: FileEncoding  { didSet { if fileEncoding != oldValue { self.gitChangeScanner.invalidate() } } }
     private(set) var lineEnding: LineEnding  { didSet { self.lineEndingScanner.baseLineEnding = lineEnding } }
     private(set) var syntaxName: String
     private(set) var mode: Mode

@@ -195,9 +195,6 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
             defaults.observe(Invisible.allCases.map(\.visibilityDefaultKey).uniqued, initial: true) { [textView] in
                 textView.shownInvisibles = defaults.shownInvisible
             },
-            defaults.observe(.showIndentGuides, initial: true) { [textView] in
-                textView.showsIndentGuides = $0
-            },
             defaults.observe(.enablesHangingIndent, initial: true) { [textView] in
                 textView.isHangingIndentEnabled = $0
             },
