@@ -220,6 +220,7 @@ final class LineNumberView: NSRulerView {
         context.setStrokeColor(self.foregroundColor(.stroke).cgColor)
         
         let isVerticalText = textView.layoutOrientation == .vertical
+        let numberOfLines = isVerticalText ? self.numberOfLines : nil
         let scale = textView.scale
         
         // -> The change marks are drawn along the edge opposite to the text view.
@@ -262,7 +263,7 @@ final class LineNumberView: NSRulerView {
             }
             
             // skip intermediate lines by vertical orientation
-            let drawsNumber = !isVerticalText || line.number.isMultiple(of: 5) || line.number == 1 || line.number == self.numberOfLines
+            let drawsNumber = !isVerticalText || line.number.isMultiple(of: 5) || line.number == 1 || line.number == numberOfLines
             guard line.isSelected || drawsNumber else { continue }
             
             let digits = line.number.digits
