@@ -73,6 +73,14 @@ final class LineNumberView: NSRulerView {
     }
     
     
+    private struct Line {
+        
+        var rect: NSRect
+        var number: Int
+        var isSelected: Bool
+    }
+    
+    
     // MARK: Public Properties
     
     var lineChanges: GitLineChanges?  { didSet { self.needsDisplay = true } }
@@ -231,17 +239,21 @@ final class LineNumberView: NSRulerView {
             @unknown default: fatalError()
         }
         
+        // enumerate lines once to share them between the change marks and the labels
+        let options: NSTextView.LineEnumerationOptions = isVerticalText ? .onlySelectionBoundary : []
+        var lines: [Line] = []
+        textView.enumerateLineFragments(in: range, options: options) { lines.append(Line(rect: $0, number: $1, isSelected: $2)) }
+        
         // draw change marks
-        self.drawChangeMarks(in: range, context: context)
+        self.drawChangeMarks(for: lines, context: context)
         
         // draw labels
         var glyphs: [CGGlyph] = []
         var positions: [CGPoint] = []
         var boldGlyphs: [CGGlyph] = []
         var boldPositions: [CGPoint] = []
-        let options: NSTextView.LineEnumerationOptions = isVerticalText ? .onlySelectionBoundary : []
-        textView.enumerateLineFragments(in: range, options: options) { lineRect, lineNumber, isSelected in
-            let y = (scale * -lineRect.minY) - lineOffset
+        for line in lines {
+            let y = (scale * -line.rect.minY) - lineOffset
             
             // draw tick
             if isVerticalText {
@@ -250,10 +262,10 @@ final class LineNumberView: NSRulerView {
             }
             
             // skip intermediate lines by vertical orientation
-            let drawsNumber = !isVerticalText || lineNumber.isMultiple(of: 5) || lineNumber == 1 || lineNumber == self.numberOfLines
-            guard isSelected || drawsNumber else { return }
+            let drawsNumber = !isVerticalText || line.number.isMultiple(of: 5) || line.number == 1 || line.number == self.numberOfLines
+            guard line.isSelected || drawsNumber else { continue }
             
-            let digits = lineNumber.digits
+            let digits = line.number.digits
             
             // calculate base position
             let basePosition = isVerticalText
@@ -266,7 +278,7 @@ final class LineNumberView: NSRulerView {
             let lineGlyphs: [CGGlyph] = digits
                 .map { drawingInfo.digitGlyphs[$0] }
             
-            if isSelected {
+            if line.isSelected {
                 boldGlyphs += lineGlyphs
                 boldPositions += linePositions
             } else {
@@ -290,15 +302,15 @@ final class LineNumberView: NSRulerView {
     /// - Note: The origin of the context must be at the top of the text container.
     ///
     /// - Parameters:
-    ///   - range: The character range of the lines to draw the marks for.
+    ///   - visibleLines: The lines to draw the marks for.
     ///   - context: The graphics context to draw in.
-    private func drawChangeMarks(in range: NSRange, context: CGContext) {
+    private func drawChangeMarks(for visibleLines: [Line], context: CGContext) {
         
         guard
             let lineChanges,
             !lineChanges.isEmpty,
             let drawingInfo,
-            let (firstIndex, positions) = self.lineEdges(in: range)
+            let (firstIndex, positions) = self.lineEdges(of: visibleLines)
         else { return }
         
         let lines = firstIndex..<(firstIndex + positions.count - 1)
@@ -381,43 +393,34 @@ final class LineNumberView: NSRulerView {
     }
     
     
-    /// Finds the edges of the lines in the given range along the line progression.
+    /// Finds the edges of the given lines along the line progression.
     ///
     /// - Parameters:
-    ///   - range: The character range of the lines.
+    ///   - lines: The consecutive lines.
     /// - Returns: The index of the first line and the positions of the tops of the lines from the top of the text container followed by the bottom of the last line, or `nil` if there are no lines.
-    private func lineEdges(in range: NSRange) -> (firstIndex: Int, positions: [CGFloat])? {
+    private func lineEdges(of lines: [Line]) -> (firstIndex: Int, positions: [CGFloat])? {
         
         guard
             let textView,
-            let layoutManager = textView.layoutManager as? LayoutManager
+            let layoutManager = textView.layoutManager as? LayoutManager,
+            let firstLine = lines.first,
+            let lastLine = lines.last
         else { return nil }
         
         let scale = textView.scale
         
         // collect the positions of the tops of the lines
-        var firstLineNumber = 0
-        var lastLineRect: NSRect = .zero
-        var positions: [CGFloat] = []
-        textView.enumerateLineFragments(in: range) { lineRect, lineNumber, _ in
-            if positions.isEmpty {
-                firstLineNumber = lineNumber
-            }
-            lastLineRect = lineRect
-            positions.append(scale * lineRect.minY)
-        }
-        
-        guard !positions.isEmpty else { return nil }
+        var positions = lines.map { scale * $0.rect.minY }
         
         // add the bottom of the last line that can be wrapped
         // -> The rect is empty if the end of the line is far below the visible area and not laid out yet.
-        let lineRange = layoutManager.lineEndingScanner.lineRange(for: firstLineNumber + positions.count - 1) ?? NSRange()
+        let lineRange = layoutManager.lineEndingScanner.lineRange(for: lastLine.number) ?? NSRange()
         let bottomRect = lineRange.isEmpty
-            ? lastLineRect
+            ? lastLine.rect
             : layoutManager.lineFragmentRect(forGlyphAt: layoutManager.glyphIndexForCharacter(at: lineRange.upperBound - 1), effectiveRange: nil, withoutAdditionalLayout: true)
         positions.append(scale * (bottomRect.isEmpty ? textView.visibleRect.maxY - textView.textContainerOrigin.y : bottomRect.maxY))
         
-        return (firstLineNumber - 1, positions)
+        return (firstLine.number - 1, positions)
     }
     
     
