@@ -277,8 +277,11 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     
     override var rangesForUserTextChange: [NSValue]? {
         
+        // -> Sorting is costly with a lot of selections, and this is invoked on every draw.
+        guard !self.insertionLocations.isEmpty else { return self.selectedRanges }
+        
         // use sub-insertion points also for multi-text editing
-        self.insertionRanges as [NSValue]
+        return self.insertionRanges as [NSValue]
     }
     
     
