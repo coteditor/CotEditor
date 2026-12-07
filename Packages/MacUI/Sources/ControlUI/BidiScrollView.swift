@@ -193,11 +193,20 @@ public final class BidiScrollView: NSScrollView {
         // avoid dirtying the layout by re-applying the same insets
         guard insets != self.contentView.contentInsets else { return }
         
-        self.contentView.contentInsets = insets
+        let clipView = self.contentView
+        let documentTop = clipView.documentView?.frame.minY ?? 0
+        let isAtTop = clipView.bounds.minY <= documentTop - clipView.contentInsets.top
+        
+        clipView.contentInsets = insets
         
         // constrain the scroll position within the new insets
         // -> The scroll position is not re-clamped automatically on inset changes.
-        self.contentView.scroll(to: self.contentView.constrainBoundsRect(self.contentView.bounds).origin)
+        //    Keep the document top-aligned if it was; otherwise, a larger top inset hides its beginning.
+        var bounds = clipView.bounds
+        if isAtTop {
+            bounds.origin.y = documentTop - insets.top
+        }
+        clipView.scroll(to: clipView.constrainBoundsRect(bounds).origin)
     }
     
     
