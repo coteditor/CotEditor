@@ -118,6 +118,13 @@ public final class BidiScrollView: NSScrollView {
         
         var insets = NSEdgeInsets()
         
+        // keep the clip view, and the horizontal ruler above it, out of the area under the toolbar
+        // -> Regardless of the ruler visibility; otherwise, toggling it changes the content insets
+        //    of the clip view, which the document view size doesn't follow.
+        if self.hasHorizontalRuler {
+            insets.top = self.safeAreaInsets.top
+        }
+        
         // reserve the areas for the visible ruler views
         if self.rulersVisible {
             if self.hasVerticalRuler, let rulerView = self.verticalRulerView, !rulerView.isHidden {
@@ -131,7 +138,7 @@ public final class BidiScrollView: NSScrollView {
                 }
             }
             if self.hasHorizontalRuler, let rulerView = self.horizontalRulerView, !rulerView.isHidden {
-                insets.top = rulerView.requiredThickness
+                insets.top += rulerView.requiredThickness
             }
         }
         
@@ -179,7 +186,8 @@ public final class BidiScrollView: NSScrollView {
         // -> The automatic content insets vary depending on the visible content position,
         //    and applying them to the clip view moves the content,
         //    which can cause an infinite layout loop (2026-07, macOS 27, FB23993752).
-        let insets = NSEdgeInsets(top: self.safeAreaInsets.top, left: 0,
+        //    The top one is unnecessary when the clip view frame itself avoids the area.
+        let insets = NSEdgeInsets(top: self.hasHorizontalRuler ? 0 : self.safeAreaInsets.top, left: 0,
                                   bottom: self.safeAreaInsets.bottom, right: 0)
         
         // avoid dirtying the layout by re-applying the same insets
