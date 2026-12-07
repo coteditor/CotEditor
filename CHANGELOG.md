@@ -18,6 +18,11 @@
 - Polish the wording of labels and messages throughout the app.
 
 
+### Fixes
+
+- [trivial] Fix an issue where the background of the line number view did not match the editor when the writing direction is right-to-left.
+
+
 
 7.2.1 (2026-12-10)
 --------------------------

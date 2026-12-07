@@ -154,7 +154,7 @@ final class LineNumberView: NSRulerView {
         // workaround opaque background (2026-08, macOS 27 SDK)
         if let textView, textView.isOpaque {
             textView.backgroundColor.setFill()
-            rect.intersection(self.frame).fill()
+            rect.intersection(self.bounds).fill()
         }
         
         self.drawNumbers(in: rect)
