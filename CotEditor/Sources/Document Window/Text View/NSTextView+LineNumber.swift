@@ -8,7 +8,7 @@
 //
 //  ---------------------------------------------------------------------------
 //
-//  © 2018-2025 1024jp
+//  © 2018-2026 1024jp
 //
 //  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
@@ -74,7 +74,7 @@ extension NSTextView {
         
         // enumerate visible line numbers
         while index < range.upperBound {  // process logical lines
-            let lineRange = self.lineRange(at: index)
+            let lineRange = self.lineRangeCalculating?.lineRange(for: lineNumber) ?? self.lineRange(at: index)
             let lineGlyphIndex = layoutManager.glyphIndexForCharacter(at: lineRange.lowerBound)
             let lineRect = layoutManager.lineFragmentRect(forGlyphAt: lineGlyphIndex, effectiveRange: nil, withoutAdditionalLayout: true)
             let isSelected: Bool = selectedRanges.contains {
