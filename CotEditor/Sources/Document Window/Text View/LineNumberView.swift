@@ -235,6 +235,10 @@ final class LineNumberView: NSRulerView {
         self.drawChangeMarks(in: range, context: context)
         
         // draw labels
+        var glyphs: [CGGlyph] = []
+        var positions: [CGPoint] = []
+        var boldGlyphs: [CGGlyph] = []
+        var boldPositions: [CGPoint] = []
         let options: NSTextView.LineEnumerationOptions = isVerticalText ? .onlySelectionBoundary : []
         textView.enumerateLineFragments(in: range, options: options) { lineRect, lineNumber, isSelected in
             let y = (scale * -lineRect.minY) - lineOffset
@@ -257,21 +261,26 @@ final class LineNumberView: NSRulerView {
                 : CGPoint(x: -padding, y: y)
             
             // get glyphs and positions
-            let positions: [CGPoint] = digits.indices
+            let linePositions: [CGPoint] = digits.indices
                 .map { basePosition.offsetBy(dx: -Double($0 + 1) * drawingInfo.charWidth) }
-            let glyphs: [CGGlyph] = digits
+            let lineGlyphs: [CGGlyph] = digits
                 .map { drawingInfo.digitGlyphs[$0] }
             
-            // draw number
             if isSelected {
-                context.setFillColor(self.foregroundColor(.bold).cgColor)
-                context.setFont(self.effectiveBoldLineNumberFont)
+                boldGlyphs += lineGlyphs
+                boldPositions += linePositions
+            } else {
+                glyphs += lineGlyphs
+                positions += linePositions
             }
-            context.showGlyphs(glyphs, at: positions)
-            if isSelected {
-                context.setFillColor(self.foregroundColor().cgColor)
-                context.setFont(self.lineNumberFont)
-            }
+        }
+        
+        context.showGlyphs(glyphs, at: positions)
+        
+        if !boldGlyphs.isEmpty {
+            context.setFillColor(self.foregroundColor(.bold).cgColor)
+            context.setFont(self.effectiveBoldLineNumberFont)
+            context.showGlyphs(boldGlyphs, at: boldPositions)
         }
     }
     
