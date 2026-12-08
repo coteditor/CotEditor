@@ -74,7 +74,7 @@ CotEditor is a purely macOS native application written in Swift. It adheres to C
 ### Development Environment
 
 - macOS 27
-- Xcode 27.2
+- Xcode 27.3
 - Sandbox and hardened runtime enabled
 
 
