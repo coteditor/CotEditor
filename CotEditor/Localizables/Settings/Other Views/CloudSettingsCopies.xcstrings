@@ -435,7 +435,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "コピーの保存を停止するには、保存元のMacで「iCloudにコピーを保存」をオフにしてください。"
+            "value" : "コピーの保存を停止するには、保存元のMacで“iCloudにコピーを保存”をオフにしてください。"
           }
         },
         "ko" : {

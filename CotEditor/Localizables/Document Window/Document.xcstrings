@@ -16739,7 +16739,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unicode情報を表示するには文字を1つだけ選択してください"
+            "value" : "Unicode情報を表示するには文字を1つだけ選択してください。"
           }
         },
         "ko" : {
@@ -20085,7 +20085,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“絵文字と記号”を表示します"
+            "value" : "“絵文字と記号”を表示"
           }
         },
         "ko" : {
