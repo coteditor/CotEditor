@@ -1200,7 +1200,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "और जानें…"
+            "value" : "अधिक जानें…"
           }
         },
         "hu" : {
@@ -1212,7 +1212,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Altre informazioni…"
+            "value" : "Scopri di più…"
           }
         },
         "ja" : {
@@ -1248,7 +1248,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Узнать больше…"
+            "value" : "Подробнее…"
           }
         },
         "tr" : {
@@ -1266,13 +1266,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "了解更多…"
+            "value" : "进一步了解…"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "瞭解更多⋯"
+            "value" : "更多內容⋯"
           }
         },
         "zh-HK" : {

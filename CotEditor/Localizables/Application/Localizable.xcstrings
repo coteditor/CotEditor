@@ -7902,7 +7902,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copia de %1$@ %2$lld"
+            "value" : "%1$@ copia %2$lld"
           }
         },
         "fr" : {
@@ -7932,13 +7932,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@のコピー %2$lld"
+            "value" : "%1$@のコピー%2$lld"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ 복사본 %2$lld"
+            "value" : "%1$@ 복사본 %2$lld"
           }
         },
         "nl" : {
@@ -7956,13 +7956,13 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ - cópia %2$lld"
+            "value" : "%1$@ - cópia %2$lld"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ копия %2$lld"
+            "value" : "%1$@ — копия %2$lld"
           }
         },
         "tr" : {
@@ -7980,13 +7980,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@_副本 %2$lld"
+            "value" : "%1$@_副本%2$lld"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@拷貝 %2$lld"
+            "value" : "%1$@拷貝%2$lld"
           }
         },
         "zh-HK" : {
@@ -8028,7 +8028,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copia de %@"
+            "value" : "%@ copia"
           }
         },
         "fr" : {
@@ -8064,7 +8064,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ 복사본"
+            "value" : "%@ 복사본"
           }
         },
         "nl" : {
@@ -8082,13 +8082,13 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ - cópia"
+            "value" : "%@ - cópia"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ копия"
+            "value" : "%@ — копия"
           }
         },
         "tr" : {
@@ -11265,7 +11265,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Název „%@“ je již používán."
+            "value" : "Název „%@“ je už používán."
           }
         },
         "de" : {
@@ -11289,7 +11289,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El nombre “%@” ya está tomado."
+            "value" : "El nombre “%@” ya existe."
           }
         },
         "fr" : {
@@ -11355,7 +11355,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“%@” adı hâlihazırda kullanılıyor."
+            "value" : "“%@” adı önceden kullanılmış."
           }
         },
         "uk" : {
@@ -11367,13 +11367,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“%@”已经在使用中。"
+            "value" : "名称“%@”已被占用。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「%@」已經在使用中。"
+            "value" : "名稱「%@」已被使用。"
           }
         },
         "zh-HK" : {
@@ -11815,7 +11815,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scegline uno differente."
+            "value" : "Scegline un altro."
           }
         },
         "ja" : {

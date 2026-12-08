@@ -37,7 +37,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "डबल-स्पेस से फ़ुल स्टॉप जोड़ें"
+            "value" : "डबल-स्पेस से पूर्णविराम जोड़ें"
           }
         },
         "hu" : {
@@ -2572,7 +2572,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suggerisci completamento durante l’inserimento"
+            "value" : "Suggerisci completamenti durante l’inserimento"
           }
         },
         "ja" : {
@@ -2614,7 +2614,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yazarken tamamlamaları öner"
+            "value" : "Yazarken tamamlama öner"
           }
         },
         "uk" : {
