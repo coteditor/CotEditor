@@ -105,9 +105,7 @@ final class WindowContentViewController: NSSplitViewController, NSToolbarItemVal
         let statusBarController = NSSplitViewItemAccessoryViewController()
         statusBarController.view = NSHostingView(rootView: StatusBar(model: self.statusBarModel))
         statusBarController.isHidden = !UserDefaults.standard[.showStatusBar]
-        if #unavailable(macOS 27) {
-            statusBarController.automaticallyAppliesContentInsets = false
-        }
+        statusBarController.automaticallyAppliesContentInsets = false
         self.contentViewItem.addBottomAlignedAccessoryViewController(statusBarController)
         self.addSplitViewItem(self.contentViewItem)
         

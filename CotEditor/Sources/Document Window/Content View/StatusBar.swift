@@ -59,13 +59,9 @@ struct StatusBar: View {
     
     var body: some View {
         
-        if #available(macOS 27, *) {
+        VStack(spacing: 0) {
+            Divider()
             self.contentView
-        } else {
-            VStack(spacing: 0) {
-                Divider()
-                self.contentView
-            }
         }
     }
     
@@ -127,6 +123,9 @@ struct StatusBar: View {
             if #available(macOS 27, *) {
                 container
                     .frame(height: 13)
+                    .padding(.vertical, 9)
+                    .padding(.leading)
+                    .padding(.trailing, 2)
             } else {
                 container
                     .frame(height: 18)

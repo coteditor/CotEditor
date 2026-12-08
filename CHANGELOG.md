@@ -16,6 +16,7 @@
 
 - Introduce the new features in all the updates since the last launch in the What’s New window, and make the features in earlier versions viewable by switching pages.
 - Polish the wording of labels and messages throughout the app.
+- [trivial] Tweak the status bar appearance.
 - [dev] Update the build environment to Xcode 27.3 RC.
 
 
