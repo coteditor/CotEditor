@@ -175,18 +175,18 @@ class FilterSearchField: NSSearchField {
     private func invalidateSearchMenu() {
         
         let searchMenu = NSMenu(title: String(localized: "FilterField.recentMenu.label", defaultValue: "Recent Filters",
-                                              comment: "noun; menu item header; Refer to the localization for “Recent Searches” by Apple"))
+                                              comment: "noun; menu item header; refer to Apple’s translation of “Recent Searches”"))
         searchMenu.addItem(withTitle: String(localized: "FilterField.recentMenu.label", defaultValue: "Recent Filters"), action: nil, keyEquivalent: "")
             .tag = NSSearchField.recentsTitleMenuItemTag
         searchMenu.addItem(withTitle: "", action: nil, keyEquivalent: "")
             .tag = NSSearchField.recentsMenuItemTag
         searchMenu.addItem(.separator())
         searchMenu.addItem(withTitle: String(localized: "FilterField.recentMenu.clear.label", defaultValue: "Clear Recent Filters",
-                                             comment: "verb; menu item; Refer to the localization for “Clear Recent Searches” by Apple"),
+                                             comment: "verb; menu item; refer to Apple’s translation of “Clear Recent Searches”"),
                            action: nil, keyEquivalent: "")
             .tag = NSSearchField.clearRecentsMenuItemTag
         searchMenu.addItem(withTitle: String(localized: "FilterField.recentMenu.noItem.label", defaultValue: "No Recent Filters",
-                                             comment: "noun; menu item; Refer to the localization for “No Recent Searches” by Apple"),
+                                             comment: "noun; menu item; refer to Apple’s translation of “No Recent Searches”"),
                            action: nil, keyEquivalent: "")
             .tag = NSSearchField.noRecentsMenuItemTag
         

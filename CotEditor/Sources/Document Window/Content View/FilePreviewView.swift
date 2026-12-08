@@ -67,7 +67,7 @@ struct FilePreviewView: View {
                         }
                     } else {
                         Button(.init("Open Original", table: "Document",
-                                     comment: "verb; button; “Original” refers to the target of an alias/symlink in macOS. Refer to how the Finder translates it.")) {
+                                     comment: "verb; button; “Original” refers to the target of an alias/symlink in macOS. Refer to Apple’s translation in the Finder.")) {
                             let menuItem = NSMenuItem()
                             menuItem.representedObject = self.item.previewItemURL
                             NSApp.sendAction(#selector(DirectoryDocument.openOriginalDocumentAsPlainText), to: nil, from: menuItem)
@@ -167,7 +167,7 @@ struct LinkFileAttributesView: View {
     
     var body: some View {
         
-        LabeledContent(.init("Original", table: "Document", comment: "label for the original path of alias/symlink (refer to the Finder)")) {
+        LabeledContent(.init("Original", table: "Document", comment: "label for the original path of alias/symlink; refer to Apple’s translation in the Finder")) {
             if let url = self.attributes.destinationURL {
                 Text(url, format: .url.scheme(.never))
                     .multilineTextAlignment(.leading)
@@ -188,12 +188,12 @@ struct ImageAttributesView: View {
         
         LabeledContent(.init("Dimensions", table: "Document"),
                        value: self.attributes.dimensions.formatted)
-        LabeledContent(.init("Image DPI", table: "Document", comment: "Refer the same expression by Apple."),
+        LabeledContent(.init("Image DPI", table: "Document", comment: "refer to Apple’s translation"),
                        value: String(localized: "\(self.attributes.dotsPerInch, format: .number) pixels/inch", table: "Document"))
         if let colorSpace = self.attributes.colorSpace {
-            LabeledContent(.init("Color space", table: "Document", comment: "Refer the same expression by Apple."),
+            LabeledContent(.init("Color space", table: "Document", comment: "refer to Apple’s translation"),
                            optional: colorSpace.colorSpaceModel.localizedName)
-            LabeledContent(.init("Color profile", table: "Document", comment: "Refer the same expression by Apple."),
+            LabeledContent(.init("Color profile", table: "Document", comment: "refer to Apple’s translation"),
                            optional: colorSpace.localizedName)
         }
     }

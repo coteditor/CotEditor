@@ -1165,7 +1165,7 @@
       }
     },
     "Learn More…" : {
-      "comment" : "verb; button",
+      "comment" : "verb; button; refer to Apple’s translation",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -1284,7 +1284,7 @@
       }
     },
     "None Selected" : {
-      "comment" : "menu item; refer to the same expression in Safari.framework",
+      "comment" : "menu item; refer to Apple’s translation in Safari.framework",
       "localizations" : {
         "cs" : {
           "stringUnit" : {

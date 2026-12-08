@@ -676,19 +676,19 @@ extension NSTextView: EditorCounter.Source { }
             alert.messageText = String(
                 localized: "DocumentClosingAlert.message",
                 defaultValue: "Do you want to save the changes made to the document “\(self.displayName!)”?",
-                comment: "Refer the same expression in AppKit.framework by Apple."
+                comment: "refer to Apple’s translation in AppKit.framework"
             ) + "\n" + LossyEncodingError(encoding: self.fileEncoding).localizedDescription
             alert.informativeText = String(
                 localized: "DocumentClosingAlert.lossyEncoding.informativeText",
                 defaultValue: "Your changes will be lost if you don’t save them. Incompatible characters will be replaced or removed when you save.",
-                comment: "For the first sentence, refer the same expression in AppKit.framework by Apple. For the latter one, refer the DocumentSavingError.lossyEncoding.recoverySuggestion.")
+                comment: "For the first sentence, refer to Apple’s translation in AppKit.framework. For the latter one, refer to the DocumentSavingError.lossyEncoding.recoverySuggestion.")
             alert.addButton(withTitle: String(
                 localized: "DocumentSavingError.lossyEncoding.recoveryOption.save",
                 defaultValue: "Save Available Text"))
             alert.addButton(withTitle: String(
                 localized: "DocumentClosingAlert.button.dontSave",
                 defaultValue: "Don’t Save",
-                comment: "Refer the same expression in AppKit.framework by Apple."))
+                comment: "refer to Apple’s translation in AppKit.framework"))
             alert.addButton(withTitle: String(localized: .cancel))
             alert.buttons[1].hasDestructiveAction = true
             alert.window.identifier = .contentDependentAlert
@@ -1580,7 +1580,7 @@ extension NSTextView: EditorCounter.Source { }
                             alert.addButton(withTitle: String(localized: .cancel))
                             alert.addButton(withTitle: String(localized: "UnsavedReinterpretationAlert.button.discard",
                                                               defaultValue: "Discard Changes",
-                                                              comment: "Refer the same expression by Apple."))
+                                                              comment: "refer to Apple’s translation"))
                             alert.buttons.last?.hasDestructiveAction = true
                             alert.window.identifier = .contentDependentAlert
                             
@@ -1712,7 +1712,7 @@ extension NSTextView: EditorCounter.Source { }
                          defaultValue: "The file has been changed by another application. There are also unsaved changes in CotEditor.")
                 : String(localized: "UpdatedByExternalProcessAlert.message",
                          defaultValue: "The file has been changed by another application.",
-                         comment: "Refer to the same expression by Apple.")
+                         comment: "refer to Apple’s translation")
             alert.informativeText = String(localized: "UpdatedByExternalProcessAlert.informativeText",
                                            defaultValue: "Do you want to keep CotEditor’s version or update it to the modified version?",
                                            comment: "version refers to the document’s contents")
@@ -1947,7 +1947,7 @@ private struct DocumentSavingError: LocalizedError, CustomNSError {
         
         String(localized: "DocumentSavingError.lossyEncoding.recoverySuggestion",
                defaultValue: "Incompatible characters will be replaced or removed when you save. Do you want to save anyway?",
-               comment: "“save anyway” is the standard phrase in macOS. Refer the Apple's translation.")
+               comment: "“save anyway” is the standard phrase in macOS. Refer to Apple’s translation.")
     }
     
     

@@ -2,7 +2,7 @@
   "sourceLanguage" : "en",
   "strings" : {
     "Are you sure you want to delete “%@” from iCloud?" : {
-      "comment" : "Refer to the same expression in FinderKit.framework by Apple.",
+      "comment" : "refer to Apple’s translation in FinderKit.framework",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -127,7 +127,7 @@
       }
     },
     "Delete Copy" : {
-      "comment" : "verb; button; refer to the same expression by Apple.",
+      "comment" : "verb; button; refer to Apple’s translation",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -252,7 +252,7 @@
       }
     },
     "This Mac" : {
-      "comment" : "label for the current Mac; refer to the same expression by Apple.",
+      "comment" : "label for the current Mac; refer to Apple’s translation",
       "localizations" : {
         "cs" : {
           "stringUnit" : {

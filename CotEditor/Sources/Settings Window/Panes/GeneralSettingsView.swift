@@ -188,7 +188,7 @@ struct GeneralSettingsView: View {
                 VStack(alignment: .leading) {
                     Toggle(isOn: $syncsSettings) {
                         Text("Keep a copy in iCloud", tableName: "GeneralSettings",
-                             comment: "verb; checkbox; refer to the expression for “Keep a copy” by Apple")
+                             comment: "verb; checkbox; refer to Apple’s translation of “Keep a copy”")
                         Text("Store a copy of these settings for other devices to import.", tableName: "GeneralSettings")
                     }
                     if let error = CloudSettingsManager.shared.error {
@@ -281,7 +281,7 @@ private struct SettingsImportMenu: View {
                     Button(.init("Action.import.ellipsis.label", defaultValue: "Import…")) {
                         self.isImporterPresented = true
                     }
-                    Menu(.init("Import From", table: "GeneralSettings", comment: "verb; accessibility menu title; refer to the same expression in Safari")) {
+                    Menu(.init("Import From", table: "GeneralSettings", comment: "verb; accessibility menu title")) {
                         self.menuItems
                     }
                     .menuStyle(.button)

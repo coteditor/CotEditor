@@ -133,7 +133,7 @@ Localization comments help you understand a string’s intended meaning and wher
 
 Capitalization conventions can vary depending on where text appears, so some comments identify the UI element, such as a menu item or checkbox. These conventions also differ by language. Consult the style for your language and follow it when translating.
 
-Comments may also provide other context to help with translation, so be sure to read them. If a comment says “Refer to the same expression by Apple.” or similar, consult resources such as the [Apple Localization Terms Glossary for macOS](https://applelocalization.com/macos) mentioned above and use Apple’s wording whenever possible.
+Comments may also provide other context to help with translation, so be sure to read them. If a comment says “refer to Apple’s translation” or similar, consult resources such as the [Apple Localization Terms Glossary for macOS](https://applelocalization.com/macos) mentioned above and use Apple’s wording whenever possible.
 
 
 ### Syntaxes

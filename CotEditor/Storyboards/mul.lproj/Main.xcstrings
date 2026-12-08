@@ -16004,7 +16004,7 @@
       }
     },
     "caZ-qh-5JE.title" : {
-      "comment" : "Class = \"NSMenuItem\"; title = \"Keep on Top\"; ObjectID = \"caZ-qh-5JE\";",
+      "comment" : "Class = \"NSMenuItem\"; title = \"Keep on Top\"; ObjectID = \"caZ-qh-5JE\"; Note = \"refer to Apple’s translation in Notes.app\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {

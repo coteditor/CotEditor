@@ -4609,7 +4609,7 @@
       }
     },
     "CloudSettingsError.iCloudUnavailable.description" : {
-      "comment" : "Refer to the same expression by Apple.",
+      "comment" : "refer to Apple’s translation",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -4982,7 +4982,7 @@
       }
     },
     "DeletionConfirmation.message" : {
-      "comment" : "Refer to the same expression by Apple.",
+      "comment" : "refer to Apple’s translation",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -5108,7 +5108,7 @@
       }
     },
     "DeletionConfirmation.title" : {
-      "comment" : "Refer to the same expression by Apple.",
+      "comment" : "refer to Apple’s translation",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -5485,7 +5485,7 @@
       }
     },
     "DocumentClosingAlert.button.dontSave" : {
-      "comment" : "Refer the same expression in AppKit.framework by Apple.",
+      "comment" : "refer to Apple’s translation in AppKit.framework",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -5611,7 +5611,7 @@
       }
     },
     "DocumentClosingAlert.lossyEncoding.informativeText" : {
-      "comment" : "For the first sentence, refer the same expression in AppKit.framework by Apple. For the latter one, refer the DocumentSavingError.lossyEncoding.recoverySuggestion.",
+      "comment" : "For the first sentence, refer to Apple’s translation in AppKit.framework. For the latter one, refer to the DocumentSavingError.lossyEncoding.recoverySuggestion.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -5737,7 +5737,7 @@
       }
     },
     "DocumentClosingAlert.message" : {
-      "comment" : "Refer the same expression in AppKit.framework by Apple.",
+      "comment" : "refer to Apple’s translation in AppKit.framework",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -7118,7 +7118,7 @@
       }
     },
     "DocumentSavingError.lossyEncoding.recoverySuggestion" : {
-      "comment" : "“save anyway” is the standard phrase in macOS. Refer the Apple's translation.",
+      "comment" : "“save anyway” is the standard phrase in macOS. Refer to Apple’s translation.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -7872,7 +7872,7 @@
       }
     },
     "FileCopyFormat.numbered" : {
-      "comment" : "duplicated form of filename with number",
+      "comment" : "duplicated form of filename with number; refer to Apple’s translation in the Finder",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -7998,7 +7998,7 @@
       }
     },
     "FileCopyFormat.single" : {
-      "comment" : "duplicated form of filename",
+      "comment" : "duplicated form of filename; refer to Apple’s translation in the Finder",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -9624,7 +9624,7 @@
       }
     },
     "FilterField.recentMenu.clear.label" : {
-      "comment" : "verb; menu item; Refer to the localization for “Clear Recent Searches” by Apple",
+      "comment" : "verb; menu item; refer to Apple’s translation of “Clear Recent Searches”",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -9750,7 +9750,7 @@
       }
     },
     "FilterField.recentMenu.label" : {
-      "comment" : "noun; menu item header; Refer to the localization for “Recent Searches” by Apple",
+      "comment" : "noun; menu item header; refer to Apple’s translation of “Recent Searches”",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -9876,7 +9876,7 @@
       }
     },
     "FilterField.recentMenu.noItem.label" : {
-      "comment" : "noun; menu item; Refer to the localization for “No Recent Searches” by Apple",
+      "comment" : "noun; menu item; refer to Apple’s translation of “No Recent Searches”",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -10128,7 +10128,7 @@
       }
     },
     "ImportDuplicationError.description" : {
-      "comment" : "%@ is a name of a setting. Refer to the same expression by Apple.",
+      "comment" : "%@ is a name of a setting. Refer to Apple’s translation.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -10254,7 +10254,7 @@
       }
     },
     "ImportDuplicationError.recoverySuggestion" : {
-      "comment" : "Refer to similar expressions by Apple.",
+      "comment" : "refer to Apple’s translation of similar phrases",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -11259,7 +11259,7 @@
       }
     },
     "InvalidNameError.duplicated.description" : {
-      "comment" : "Refer to the same expression by Apple.",
+      "comment" : "refer to Apple’s translation",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -11761,7 +11761,7 @@
       }
     },
     "InvalidNameError.recoverySuggestion" : {
-      "comment" : "Refer to the same expression by Apple.",
+      "comment" : "refer to Apple’s translation",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -15510,7 +15510,7 @@
       }
     },
     "RemoteDocumentClosingAlert.button.dontSave" : {
-      "comment" : "verb; button; Refer the same expression in AppKit.framework by Apple.",
+      "comment" : "verb; button; refer to Apple’s translation in AppKit.framework",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -16387,7 +16387,7 @@
       }
     },
     "RMateServer.ListenError.invalidPort.description" : {
-      "comment" : "Refer the same expression by Apple.",
+      "comment" : "refer to Apple’s translation",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -18772,7 +18772,7 @@
       }
     },
     "SearchField.recentMenu.clear.label" : {
-      "comment" : "Refer the same expression in AppKit.framework by Apple.",
+      "comment" : "refer to Apple’s translation in AppKit.framework",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -18898,7 +18898,7 @@
       }
     },
     "SearchField.recentMenu.label" : {
-      "comment" : "Refer the same expression in AppKit.framework by Apple.",
+      "comment" : "refer to Apple’s translation in AppKit.framework",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -19024,7 +19024,7 @@
       }
     },
     "SearchField.recentMenu.noItem.label" : {
-      "comment" : "Refer the same expression in AppKit.framework by Apple.",
+      "comment" : "refer to Apple’s translation in AppKit.framework",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -20776,7 +20776,7 @@
       }
     },
     "UnsavedReinterpretationAlert.button.discard" : {
-      "comment" : "Refer the same expression by Apple.",
+      "comment" : "refer to Apple’s translation",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -21769,7 +21769,7 @@
       }
     },
     "UpdatedByExternalProcessAlert.message" : {
-      "comment" : "Refer to the same expression by Apple.",
+      "comment" : "refer to Apple’s translation",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {

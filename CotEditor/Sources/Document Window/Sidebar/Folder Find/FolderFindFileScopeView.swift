@@ -223,7 +223,7 @@ private struct ScopeSaveView: View {
         VStack(alignment: .leading) {
             Form {
                 TextField(.init("ScopeSaveView.label", defaultValue: "Save as:", table: "FileScopeEditor",
-                                comment: "Refer the same expression in AppKit.framework by Apple."),
+                                comment: "refer to Apple’s translation in AppKit.framework"),
                           text: $name,
                           prompt: Text(.init("ScopeSaveView.field.label", defaultValue: "Name", table: "FileScopeEditor")))
                 .onSubmit(self.submit)

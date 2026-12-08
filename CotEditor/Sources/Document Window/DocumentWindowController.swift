@@ -960,7 +960,8 @@ extension DocumentWindowController: NSToolbarDelegate {
             case .keepOnTop:
                 let item = StatableToolbarItem(itemIdentifier: itemIdentifier)
                 item.label = String(localized: "Toolbar.keepOnTop.label",
-                                    defaultValue: "Keep on Top", table: "Document")
+                                    defaultValue: "Keep on Top", table: "Document",
+                                    comment: "refer to Apple’s translation in Notes.app")
                 item.toolTip = String(localized: "Toolbar.keepOnTop.tooltip",
                                       defaultValue: "Keep the window always on top", table: "Document")
                 item.stateImages[.on] = NSImage(systemSymbolName: "pin.slash", accessibilityDescription: item.label)

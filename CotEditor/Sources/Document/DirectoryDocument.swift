@@ -521,12 +521,12 @@ final class DirectoryDocument: NSDocument {
         
         let format = NumberingFormat { base in
             String(localized: "FileCopyFormat.single", defaultValue: "\(base) copy",
-                   comment: "duplicated form of filename")
+                   comment: "duplicated form of filename; refer to Apple’s translation in the Finder")
         } numbered: { base, count in
             // -> `NumberingFormat` reads the number only in ASCII digits without grouping separators.
             String(localized: "FileCopyFormat.numbered", defaultValue: "\(base) copy \(count)",
                    locale: Locale(identifier: "en_US_POSIX"),
-                   comment: "duplicated form of filename with number")
+                   comment: "duplicated form of filename with number; refer to Apple’s translation in the Finder")
         }
         let duplicatedURL = node.file.fileURL.appendingUniqueNumber(format: format)
         

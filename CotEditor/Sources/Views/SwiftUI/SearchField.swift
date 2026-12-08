@@ -262,7 +262,7 @@ private extension NSSearchField {
     static func searchMenuTemplate() -> sending NSMenu {
         
         let menu = NSMenu(title: String(localized: "SearchField.recentMenu.label", defaultValue: "Recent Searches",
-                                        comment: "Refer the same expression in AppKit.framework by Apple."))
+                                        comment: "refer to Apple’s translation in AppKit.framework"))
         menu.addItem(withTitle: String(localized: "SearchField.recentMenu.label", defaultValue: "Recent Searches"),
                      action: nil, keyEquivalent: "")
             .tag = NSSearchField.recentsTitleMenuItemTag
@@ -271,12 +271,12 @@ private extension NSSearchField {
         menu.addItem(.separator())
         menu.addItem(withTitle: String(localized: "SearchField.recentMenu.clear.label",
                                        defaultValue: "Clear Recent Searches",
-                                       comment: "Refer the same expression in AppKit.framework by Apple."),
+                                       comment: "refer to Apple’s translation in AppKit.framework"),
                      action: nil, keyEquivalent: "")
             .tag = NSSearchField.clearRecentsMenuItemTag
         menu.addItem(withTitle: String(localized: "SearchField.recentMenu.noItem.label",
                                        defaultValue: "No Recent Searches",
-                                       comment: "Refer the same expression in AppKit.framework by Apple."),
+                                       comment: "refer to Apple’s translation in AppKit.framework"),
                      action: nil, keyEquivalent: "")
             .tag = NSSearchField.noRecentsMenuItemTag
         

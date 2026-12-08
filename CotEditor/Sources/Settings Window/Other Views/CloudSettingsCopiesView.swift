@@ -68,7 +68,7 @@ struct CloudSettingsCopiesView: View {
                     if archive.url.standardizedFileURL.path == self.currentArchiveURL?.standardizedFileURL.path {
                         Spacer()
                         Text("This Mac", tableName: "CloudSettingsCopies",
-                             comment: "label for the current Mac; refer to the same expression by Apple.")
+                             comment: "label for the current Mac; refer to Apple’s translation")
                         .fontWeight(.medium)
                         .padding(.vertical, 2)
                         .padding(.horizontal, 4)
@@ -99,7 +99,7 @@ struct CloudSettingsCopiesView: View {
             }
             
             HStack {
-                Button(.init("Delete Copy", table: "CloudSettingsCopies", comment: "verb; button; refer to the same expression by Apple."), role: .destructive) {
+                Button(.init("Delete Copy", table: "CloudSettingsCopies", comment: "verb; button; refer to Apple’s translation"), role: .destructive) {
                     self.deletingArchive = self.selectedArchive
                 }
                 .disabled(self.selectedArchive == nil || self.loadingError != nil)
@@ -135,7 +135,7 @@ struct CloudSettingsCopiesView: View {
         }
         .confirmationDialog(.init("Are you sure you want to delete “\(self.deletingArchive?.displayName ?? String(localized: .unknown))” from iCloud?",
                                   table: "CloudSettingsCopies",
-                                  comment: "Refer to the same expression in FinderKit.framework by Apple."),
+                                  comment: "refer to Apple’s translation in FinderKit.framework"),
                             item: $deletingArchive) { archive in
             Button(.init("Action.delete.label", defaultValue: "Delete"), role: .destructive) {
                 self.deletingArchiveURL = archive.url

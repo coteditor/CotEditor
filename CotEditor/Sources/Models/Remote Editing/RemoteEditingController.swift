@@ -215,7 +215,7 @@ extension RMateServer.ListenError: @retroactive LocalizedError {
             case .invalidPort:
                 String(localized: "RMateServer.ListenError.invalidPort.description",
                        defaultValue: "The port number is invalid.",
-                       comment: "Refer the same expression by Apple.")
+                       comment: "refer to Apple’s translation")
             case .failed(NWError.posix(.EADDRINUSE)):
                 String(localized: "RMateServer.ListenError.addressInUse.description",
                        defaultValue: "The port is already in use.")

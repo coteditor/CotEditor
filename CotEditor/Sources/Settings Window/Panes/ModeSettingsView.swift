@@ -236,15 +236,15 @@ private struct ModeOptionsView: View {
             
             LabeledContent(.init("Substitution:", table: "ModeSettings")) {
                 VStack(alignment: .leading) {
-                    Toggle(.init("Smart copy/paste", table: "ModeSettings", comment: "checkbox; refer to the same expression by Apple"),
+                    Toggle(.init("Smart copy/paste", table: "ModeSettings", comment: "checkbox; refer to Apple’s translation"),
                            isOn: $options.smartInsertDelete)
-                    Toggle(.init("Smart quotes", table: "ModeSettings", comment: "checkbox; refer to the same expression by Apple"),
+                    Toggle(.init("Smart quotes", table: "ModeSettings", comment: "checkbox; refer to Apple’s translation"),
                            isOn: $options.automaticQuoteSubstitution)
-                    Toggle(.init("Smart dashes", table: "ModeSettings", comment: "checkbox; refer to the same expression by Apple"),
+                    Toggle(.init("Smart dashes", table: "ModeSettings", comment: "checkbox; refer to Apple’s translation"),
                            isOn: $options.automaticDashSubstitution)
-                    Toggle(.init("Text replacement", table: "ModeSettings", comment: "checkbox; refer to the same expression by Apple"),
+                    Toggle(.init("Text replacement", table: "ModeSettings", comment: "checkbox; refer to Apple’s translation"),
                            isOn: $options.automaticTextReplacement)
-                    Toggle(.init("Add period with double-space", table: "ModeSettings", comment: "checkbox; refer to the same expression by Apple"),
+                    Toggle(.init("Add period with double-space", table: "ModeSettings", comment: "checkbox; refer to Apple’s translation"),
                            isOn: $options.automaticPeriodSubstitution)
                     Toggle(.init("Automatically insert closing brackets and quotes", table: "ModeSettings", comment: "checkbox"),
                            isOn: $options.automaticSymbolBalancing)
@@ -255,11 +255,11 @@ private struct ModeOptionsView: View {
             
             LabeledContent(.init("Spelling:", table: "ModeSettings")) {
                 VStack(alignment: .leading) {
-                    Toggle(.init("Check spelling while typing", table: "ModeSettings", comment: "checkbox; refer to the same expression by Apple"),
+                    Toggle(.init("Check spelling while typing", table: "ModeSettings", comment: "checkbox; refer to Apple’s translation"),
                            isOn: $options.continuousSpellChecking)
-                    Toggle(.init("Check grammar with spelling", table: "ModeSettings", comment: "checkbox; refer to the same expression by Apple"),
+                    Toggle(.init("Check grammar with spelling", table: "ModeSettings", comment: "checkbox; refer to Apple’s translation"),
                            isOn: $options.grammarChecking)
-                    Toggle(.init("Correct spelling automatically", table: "ModeSettings", comment: "checkbox; refer to the same expression by Apple"),
+                    Toggle(.init("Correct spelling automatically", table: "ModeSettings", comment: "checkbox; refer to Apple’s translation"),
                            isOn: $options.automaticSpellingCorrection)
                 }
                 .fixedSize(horizontal: false, vertical: true)  // allow line break in Toggle
@@ -279,7 +279,7 @@ private struct ModeOptionsView: View {
                                isOn: $options.completionWordTypes.bind(.syntax))
                     }
                     .padding(.leading, 20)
-                    Toggle(.init("Suggest completions while typing", table: "ModeSettings", comment: "checkbox; refer to the same expression in Script Editor.app"),
+                    Toggle(.init("Suggest completions while typing", table: "ModeSettings", comment: "checkbox; refer to Apple’s translation in Script Editor.app"),
                            isOn: $options.automaticCompletion)
                     .disabled(self.options.completionWordTypes.isEmpty)
                 }

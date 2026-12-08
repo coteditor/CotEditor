@@ -1091,7 +1091,7 @@
       }
     },
     "Import From" : {
-      "comment" : "verb; accessibility menu title; refer to the same expression in Safari",
+      "comment" : "verb; accessibility menu title",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -1329,7 +1329,7 @@
       }
     },
     "Keep a copy in iCloud" : {
-      "comment" : "verb; checkbox; refer to the expression for “Keep a copy” by Apple",
+      "comment" : "verb; checkbox; refer to Apple’s translation of “Keep a copy”",
       "localizations" : {
         "cs" : {
           "stringUnit" : {

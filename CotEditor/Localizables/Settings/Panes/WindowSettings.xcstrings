@@ -1228,7 +1228,7 @@
       }
     },
     "Indent wrapped lines by" : {
-      "comment" : "Refer to the same expression in Script Editor.app",
+      "comment" : "refer to Apple’s translation in Script Editor.app",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -3246,7 +3246,7 @@
       }
     },
     "spaces" : {
-      "comment" : "unit for indentation; Refer to the same expression in Script Editor.app",
+      "comment" : "unit for indentation; refer to Apple’s translation in Script Editor.app",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -4075,7 +4075,7 @@
       }
     },
     "Wrap lines to editor width" : {
-      "comment" : "Refer to the same expression in Script Editor.app",
+      "comment" : "refer to Apple’s translation in Script Editor.app",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -4194,7 +4194,7 @@
       }
     },
     "wrapped line indent spaces" : {
-      "comment" : "accessibility label (Refer to the same expression in Script Editor.app)",
+      "comment" : "accessibility label; refer to Apple’s translation in Script Editor.app",
       "localizations" : {
         "cs" : {
           "stringUnit" : {

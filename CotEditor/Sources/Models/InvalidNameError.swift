@@ -58,7 +58,7 @@ enum InvalidNameError: LocalizedError {
             case .duplicated(let name):
                 String(localized: "InvalidNameError.duplicated.description",
                        defaultValue: "The name “\(name)” is already taken.",
-                       comment: "Refer to the same expression by Apple.")
+                       comment: "refer to Apple’s translation")
             case .reserved(let name):
                 String(localized: "InvalidNameError.reserved.description",
                        defaultValue: "The name “\(name)” is reserved.")

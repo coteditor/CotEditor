@@ -1310,7 +1310,7 @@
       }
     },
     "Color profile" : {
-      "comment" : "Refer the same expression by Apple.",
+      "comment" : "refer to Apple’s translation",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -1429,7 +1429,7 @@
       }
     },
     "Color space" : {
-      "comment" : "Refer the same expression by Apple.",
+      "comment" : "refer to Apple’s translation",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -9687,7 +9687,7 @@
       }
     },
     "Image DPI" : {
-      "comment" : "Refer the same expression by Apple.",
+      "comment" : "refer to Apple’s translation",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -12206,7 +12206,7 @@
       }
     },
     "MoveToTrashConfirmation.message" : {
-      "comment" : "Refer to the same expression by Apple.",
+      "comment" : "refer to Apple’s translation",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -14311,7 +14311,7 @@
       }
     },
     "Open Original" : {
-      "comment" : "verb; button; “Original” refers to the target of an alias/symlink in macOS. Refer to how the Finder translates it.",
+      "comment" : "verb; button; “Original” refers to the target of an alias/symlink in macOS. Refer to Apple’s translation in the Finder.",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -14667,7 +14667,7 @@
       }
     },
     "Original" : {
-      "comment" : "label for the original path of alias/symlink (refer to the Finder)",
+      "comment" : "label for the original path of alias/symlink; refer to Apple’s translation in the Finder",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -22652,6 +22652,7 @@
       }
     },
     "Toolbar.keepOnTop.label" : {
+      "comment" : "refer to Apple’s translation in Notes.app",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {

@@ -45,7 +45,7 @@ enum CloudSettingsError: LocalizedError {
             case .iCloudUnavailable:
                 String(localized: "CloudSettingsError.iCloudUnavailable.description",
                        defaultValue: "iCloud Drive is not available.",
-                       comment: "Refer to the same expression by Apple.")
+                       comment: "refer to Apple’s translation")
             case .metadataQueryFailed:
                 String(localized: "CloudSettingsError.metadataQueryFailed.description",
                        defaultValue: "Couldn’t find settings copies in iCloud.")

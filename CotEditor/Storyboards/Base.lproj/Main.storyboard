@@ -1205,6 +1205,9 @@ CA
                                         </menuItem>
                                         <menuItem title="Keep on Top" secondaryImage="pin" catalog="system" id="caZ-qh-5JE">
                                             <modifierMask key="keyEquivalentModifierMask"/>
+                                            <attributedString key="userComments">
+                                                <fragment content="refer to Apple’s translation in Notes.app"/>
+                                            </attributedString>
                                             <connections>
                                                 <action selector="toggleKeepOnTop:" target="Ady-hI-5gd" id="jT9-SB-I5W"/>
                                             </connections>

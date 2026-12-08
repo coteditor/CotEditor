@@ -2,7 +2,7 @@
   "sourceLanguage" : "en",
   "strings" : {
     "Add period with double-space" : {
-      "comment" : "checkbox; refer to the same expression by Apple",
+      "comment" : "checkbox; refer to Apple’s translation",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -240,7 +240,7 @@
       }
     },
     "Check grammar with spelling" : {
-      "comment" : "checkbox; refer to the same expression by Apple",
+      "comment" : "checkbox; refer to Apple’s translation",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -359,7 +359,7 @@
       }
     },
     "Check spelling while typing" : {
-      "comment" : "checkbox; refer to the same expression by Apple",
+      "comment" : "checkbox; refer to Apple’s translation",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -1090,7 +1090,7 @@
       }
     },
     "Correct spelling automatically" : {
-      "comment" : "checkbox; refer to the same expression by Apple",
+      "comment" : "checkbox; refer to Apple’s translation",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -1932,7 +1932,7 @@
       }
     },
     "Smart copy/paste" : {
-      "comment" : "checkbox; refer to the same expression by Apple",
+      "comment" : "checkbox; refer to Apple’s translation",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -2051,7 +2051,7 @@
       }
     },
     "Smart dashes" : {
-      "comment" : "checkbox; refer to the same expression by Apple",
+      "comment" : "checkbox; refer to Apple’s translation",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -2170,7 +2170,7 @@
       }
     },
     "Smart quotes" : {
-      "comment" : "checkbox; refer to the same expression by Apple",
+      "comment" : "checkbox; refer to Apple’s translation",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -2525,7 +2525,7 @@
       }
     },
     "Suggest completions while typing" : {
-      "comment" : "checkbox; refer to the same expression in Script Editor.app",
+      "comment" : "checkbox; refer to Apple’s translation in Script Editor.app",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -2762,7 +2762,7 @@
       }
     },
     "Text replacement" : {
-      "comment" : "checkbox; refer to the same expression by Apple",
+      "comment" : "checkbox; refer to Apple’s translation",
       "localizations" : {
         "cs" : {
           "stringUnit" : {

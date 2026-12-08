@@ -109,7 +109,7 @@ struct MultipleReplaceListView: View {
         .fileDialogConfirmationLabel(.init("Action.import.label", defaultValue: "Import"))
         .confirmationDialog(.init("ImportDuplicationError.description",
                                   defaultValue: "“\(self.importingError?.name ?? String(localized: .unknown))” already exists. Do you want to replace it?",
-                                  comment: "%@ is a name of a setting. Refer to the same expression by Apple."),
+                                  comment: "%@ is a name of a setting. Refer to Apple’s translation."),
                             item: $importingError) { item in
             Button(.init("Action.replace.label", defaultValue: "Replace")) {
                 do {

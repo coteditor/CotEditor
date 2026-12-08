@@ -2257,7 +2257,7 @@
       }
     },
     "ScopeSaveView.label" : {
-      "comment" : "Refer the same expression in AppKit.framework by Apple.",
+      "comment" : "refer to Apple’s translation in AppKit.framework",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {

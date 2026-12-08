@@ -51,7 +51,8 @@ struct IntegrationSettingsView: View {
                 
                 VStack(alignment: .leading) {
                     HStack(alignment: .firstTextBaseline) {
-                        Button(.init("Learn More…", table: "IntegrationSettings", comment: "verb; button")) {
+                        Button(.init("Learn More…", table: "IntegrationSettings",
+                                     comment: "verb; button; refer to Apple’s translation")) {
                             NSHelpManager.shared.openHelpAnchor("about_cot", inBook: nil)
                         }
                         if self.commandLineToolStatus.installed,
@@ -258,7 +259,7 @@ private struct GitIgnoreFileSettingsView: View {
                     Divider()
                 }
                 
-                Text("None Selected", tableName: "IntegrationSettings", comment: "menu item; refer to the same expression in Safari.framework")
+                Text("None Selected", tableName: "IntegrationSettings", comment: "menu item; refer to Apple’s translation in Safari.framework")
                     .tag(IgnoreFileSelection.none)
                 
                 Divider()

@@ -516,7 +516,7 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         alert.informativeText = String(localized: "MoveToTrashConfirmation.message",
                                        defaultValue: "This operation cannot be undone.",
                                        table: "Document",
-                                       comment: "Refer to the same expression by Apple.")
+                                       comment: "refer to Apple’s translation")
         alert.addButton(withTitle: String(localized: "Move to Trash", table: "Document", comment: "verb; button"))
         alert.addButton(withTitle: String(localized: .cancel))
         alert.buttons.first?.keyEquivalent = ""
