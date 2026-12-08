@@ -387,7 +387,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zie direct in de bewerker en de bestandskiezer welke regels en bestanden je sinds de laatste commit hebt gewijzigd."
+            "value" : "Zie direct in de editor en de bestandskiezer welke regels en bestanden je sinds de laatste commit hebt gewijzigd."
           }
         }
       }

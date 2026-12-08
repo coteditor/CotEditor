@@ -2486,7 +2486,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zoek vorige match."
+            "value" : "Zoek vorige overeenkomst."
           }
         },
         "pl" : {
@@ -5091,7 +5091,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sta ^ en $ toe om overeen te komen met het begin en einde van regels (meerdere regels)."
+            "value" : "Sta ^ en $ toe om overeen te komen met het begin en einde van regels (multiline)."
           }
         },
         "pl" : {
@@ -8382,7 +8382,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vervang met"
+            "value" : "Vervang door"
           }
         },
         "pl" : {

@@ -2195,7 +2195,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ICU reguliere expressie"
+            "value" : "reguliere ICU-expressies"
           }
         },
         "pl" : {
@@ -3141,7 +3141,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De syntaxis voldoet aan de %@ specificaties."
+            "value" : "De syntaxis voldoet aan de specificaties van %@."
           }
         },
         "pl" : {

@@ -1308,7 +1308,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blokcommentaar:"
+            "value" : "Blokopmerkingen:"
           }
         },
         "pl" : {
@@ -1665,7 +1665,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gebundelde syntaxen kunnen niet hernoemd worden."
+            "value" : "De naam van ingebouwde syntaxen kan niet worden gewijzigd."
           }
         },
         "pl" : {
@@ -2853,7 +2853,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gehele match"
+            "value" : "Gehele overeenkomst"
           }
         },
         "pl" : {
@@ -3804,7 +3804,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Als dit niet wordt opgegeven, worden woorden ter aanvulling van de syntaxis gegenereerd op basis van de instellingen voor markeren."
+            "value" : "Als dit niet wordt opgegeven, worden woorden ter voltooiing van de syntaxis gegenereerd op basis van de instellingen voor markeren."
           }
         },
         "pl" : {
@@ -6426,7 +6426,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blokcommentaren hebben zowel begin- als eindbegrenzers nodig."
+            "value" : "Blokopmerkingen hebben zowel begin- als eindscheidingstekens nodig."
           }
         },
         "pl" : {
@@ -6801,7 +6801,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nestbare blokcommentaren moeten verschillende begin- en eindtekens gebruiken."
+            "value" : "Nestbare blokopmerkingen moeten verschillende begin- en eindscheidingstekens gebruiken."
           }
         },
         "pl" : {
@@ -7539,7 +7539,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De scheidingstekens die hier zijn gedefinieerd, worden ook gebruikt voor syntaxmarkering."
+            "value" : "De scheidingstekens die hier zijn gedefinieerd, worden ook gebruikt voor syntaxismarkering."
           }
         },
         "pl" : {

@@ -2468,7 +2468,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toon snelle taken"
+            "value" : "Toon snelle taken…"
           }
         },
         "pl" : {
@@ -2972,7 +2972,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zet aanhalingstekens recht"
+            "value" : "Maak aanhalingstekens recht"
           }
         },
         "pl" : {
@@ -11162,7 +11162,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verplaats rechts"
+            "value" : "Verschuif naar rechts"
           }
         },
         "pl" : {
@@ -11288,7 +11288,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verplaats links"
+            "value" : "Verschuif naar links"
           }
         },
         "pl" : {
@@ -11792,7 +11792,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Standaardwaarden"
+            "value" : "Herstel standaardinstelling"
           }
         },
         "pl" : {
@@ -13178,7 +13178,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AppleScript-bibliotheek"
+            "value" : "AppleScript-woordenboek"
           }
         },
         "pl" : {
@@ -13430,7 +13430,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voer yenteken in"
+            "value" : "Voeg yenteken in"
           }
         },
         "pl" : {
@@ -13556,7 +13556,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bewerk kleurcode…"
+            "value" : "Wijzig kleurcode…"
           }
         },
         "pl" : {
@@ -14438,7 +14438,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Splits bewerker"
+            "value" : "Splits editor"
           }
         },
         "pl" : {
@@ -14564,7 +14564,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Focus op volgende bewerker"
+            "value" : "Focus op volgende editor"
           }
         },
         "pl" : {
@@ -14690,7 +14690,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Focus op vorige bewerker"
+            "value" : "Focus op vorige editor"
           }
         },
         "pl" : {
@@ -14816,7 +14816,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sluit gesplitste bewerker"
+            "value" : "Sluit gesplitste editor"
           }
         },
         "pl" : {
@@ -16076,7 +16076,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Houd boven"
+            "value" : "Houd bovenaan"
           }
         },
         "pl" : {
@@ -20456,7 +20456,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selecteer ingesloten symbolen"
+            "value" : "Selecteer omvattende symbolen"
           }
         },
         "pl" : {
@@ -22472,7 +22472,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schakel commentaar in of uit"
+            "value" : "Schakel opmerking in of uit"
           }
         },
         "pl" : {
@@ -24488,7 +24488,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bewerk knipsels…"
+            "value" : "Wijzig knipsels…"
           }
         },
         "pl" : {
@@ -28394,7 +28394,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stapel bewerkers verticaal"
+            "value" : "Stapel editors verticaal"
           }
         },
         "pl" : {

@@ -185,7 +185,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Controleer automatisch op updates"
+            "value" : "Zoek automatisch naar updates"
           }
         },
         "pl" : {
@@ -2622,7 +2622,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toon dialoogvenster open"
+            "value" : "Toon dialoogvenster 'Open'"
           }
         },
         "pl" : {

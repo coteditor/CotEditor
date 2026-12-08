@@ -305,7 +305,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Controleer op updates…"
+            "value" : "Zoek naar updates…"
           }
         },
         "pl" : {
@@ -423,8 +423,8 @@
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voeg commentaartekens toe"
+            "state" : "needs_review",
+            "value" : "Voeg opmerkingstekens toe"
           }
         },
         "pl" : {
@@ -3042,7 +3042,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open scriptmap"
+            "value" : "Open scriptsmap"
           }
         },
         "pl" : {
@@ -3161,7 +3161,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Option-klik om script in bewerker te openen."
+            "value" : "Option-klik om script in editor te openen."
           }
         },
         "pl" : {
@@ -3399,7 +3399,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Standaardwaarden"
+            "value" : "Herstel standaardinstelling"
           }
         },
         "pl" : {
@@ -4232,7 +4232,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verplaats links"
+            "value" : "Verschuif naar links"
           }
         },
         "pl" : {
@@ -4351,7 +4351,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verplaats rechts"
+            "value" : "Verschuif naar rechts"
           }
         },
         "pl" : {
@@ -5779,7 +5779,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stapel bewerkers horizontaal"
+            "value" : "Stapel editors horizontaal"
           }
         },
         "pl" : {
@@ -5898,7 +5898,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stapel bewerkers verticaal"
+            "value" : "Stapel editors verticaal"
           }
         },
         "pl" : {
@@ -6374,7 +6374,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stel de onzichtbare tekens in bij de Vensterinstellingen om ze weer te geven."
+            "value" : "Stel de onzichtbare tekens in bij de vensterinstellingen om ze weer te geven."
           }
         },
         "pl" : {

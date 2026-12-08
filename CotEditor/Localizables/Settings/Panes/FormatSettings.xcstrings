@@ -422,7 +422,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Standaard regeleinden:"
+            "value" : "Standaardregeleinden:"
           }
         },
         "pl" : {
@@ -777,7 +777,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bewerk lijst…"
+            "value" : "Wijzig lijst…"
           }
         },
         "pl" : {
@@ -1264,7 +1264,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toon conflicten bij bestandstoewijzing"
+            "value" : "Toon conflicten bij bestandskoppeling"
           }
         },
         "pl" : {

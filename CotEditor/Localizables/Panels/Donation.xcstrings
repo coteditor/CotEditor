@@ -208,7 +208,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld kop"
+                  "value" : "%lld kopje"
                 }
               },
               "other" : {

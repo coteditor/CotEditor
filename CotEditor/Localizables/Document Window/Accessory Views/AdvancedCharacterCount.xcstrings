@@ -576,7 +576,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Telt bytes van de tekst gecodeerd met de opgegeven codering."
+            "value" : "Tel bytes van de tekst gecodeerd met de opgegeven codering."
           }
         },
         "pl" : {
@@ -2408,7 +2408,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Begin"
+            "value" : "Start"
           }
         },
         "pl" : {

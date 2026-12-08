@@ -185,7 +185,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sta toe dat bestanden op afstand in CotEditor worden geopend via het `rmate`-protocol."
+            "value" : "Sta toe dat externe bestanden in CotEditor worden geopend via het `rmate`-protocol."
           }
         },
         "pl" : {
@@ -1985,7 +1985,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Met de commandoregel `cot` kun je CotEditor starten en bestanden laten openen vanaf de commandoregel."
+            "value" : "Met de commandoregeltool `cot` kun je CotEditor starten en bestanden laten openen vanaf de commandoregel."
           }
         },
         "pl" : {

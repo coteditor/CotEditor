@@ -1742,7 +1742,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tekst die kan worden ingevoegd door bestanden naar de bewerker te slepen:"
+            "value" : "Tekst die kan worden ingevoegd door bestanden naar de editor te slepen:"
           }
         },
         "pl" : {
@@ -1860,7 +1860,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tekst die moet worden ingevoegd via een commando in het menu of via een sneltoets op het toetsenbord:"
+            "value" : "Tekst die moet worden ingevoegd via een commando in het menu of via een toetscombinatie:"
           }
         },
         "pl" : {

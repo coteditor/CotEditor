@@ -899,7 +899,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sluit gesplitste bewerker"
+            "value" : "Sluit gesplitste editor"
           }
         },
         "pl" : {
@@ -1018,7 +1018,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sluit gesplitste bewerker"
+            "value" : "Sluit gesplitste editor"
           }
         },
         "pl" : {
@@ -3194,7 +3194,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lengte"
+            "value" : "Duur"
           }
         },
         "pl" : {
@@ -3432,7 +3432,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bewerker"
+            "value" : "Editor"
           }
         },
         "pl" : {
@@ -9634,7 +9634,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hernoemd"
+            "value" : "Naam gewijzigd"
           }
         }
       }
@@ -14495,7 +14495,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open met externe bewerker"
+            "value" : "Open met externe editor"
           }
         },
         "pl" : {
@@ -15445,7 +15445,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rechten"
+            "value" : "Bevoegdheden"
           }
         },
         "pl" : {
@@ -16157,7 +16157,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zoeken naar niet-compatibele tekens…"
+            "value" : "Zoeken naar incompatibele tekens…"
           }
         },
         "pl" : {
@@ -17638,7 +17638,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Splits bewerker"
+            "value" : "Splits editor"
           }
         },
         "pl" : {
@@ -17757,7 +17757,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Splits bewerker"
+            "value" : "Splits editor"
           }
         },
         "pl" : {
@@ -18721,8 +18721,8 @@
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voeg commentaartekens toe aan de selectie of verwijder ze"
+            "state" : "needs_review",
+            "value" : "Voeg opmerkingstekens toe aan de selectie of verwijder ze"
           }
         },
         "pl" : {
@@ -20347,7 +20347,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toon zoek en vervang"
+            "value" : "Toon 'Zoek en vervang'"
           }
         },
         "pl" : {
@@ -20598,7 +20598,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lettertype"
+            "value" : "Type lettertype"
           }
         },
         "pl" : {
@@ -21348,7 +21348,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verplaats links"
+            "value" : "Verschuif naar links"
           }
         },
         "pl" : {
@@ -21473,7 +21473,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verplaats regels naar links"
+            "value" : "Verschuif regels naar links"
           }
         },
         "pl" : {
@@ -21598,7 +21598,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verplaats rechts"
+            "value" : "Verschuif naar rechts"
           }
         },
         "pl" : {
@@ -21723,7 +21723,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verplaats regels naar rechts"
+            "value" : "Verschuif regels naar rechts"
           }
         },
         "pl" : {
@@ -23601,7 +23601,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Onlangs gebruikt"
+            "value" : "Recent gebruikt"
           }
         },
         "pl" : {

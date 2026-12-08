@@ -1430,7 +1430,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bewerk…"
+            "value" : "Wijzig…"
           }
         },
         "pl" : {
@@ -1555,7 +1555,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bewerk"
+            "value" : "Wijzig"
           }
         },
         "pl" : {
@@ -1680,7 +1680,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bewerk geselecteerd item"
+            "value" : "Wijzig geselecteerd item"
           }
         },
         "pl" : {
@@ -2555,7 +2555,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hernoem '%@'"
+            "value" : "Wijzig naam van '%@'"
           }
         },
         "pl" : {
@@ -4680,7 +4680,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud Drive is niet beschikbaar."
+            "value" : "iCloud Drive is niet beschikbaar."
           }
         },
         "pl" : {
@@ -4928,7 +4928,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Het zoeken naar kopieën van de instellingen in iCloud is mislukt."
+            "value" : "De kopieën van de instellingen konden niet worden gevonden in iCloud."
           }
         },
         "pl" : {
@@ -5683,7 +5683,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je wijzigingen gaan verloren als je ze niet bewaart. Incompatibele tekens worden vervangen of verwijderd tijdens het opslaan."
+            "value" : "Je wijzigingen gaan verloren als je ze niet bewaart. Incompatibele tekens worden vervangen of verwijderd tijdens het bewaren."
           }
         },
         "pl" : {
@@ -7190,7 +7190,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Incompatibele tekens worden vervangen of verwijderd tijdens het opslaan. Wil je het document toch bewaren?"
+            "value" : "Incompatibele tekens worden vervangen of verwijderd tijdens het bewaren. Wil je het document toch bewaren?"
           }
         },
         "pl" : {
@@ -8195,7 +8195,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het absolute pad van het geplaatste bestand."
+            "value" : "Het absolute pad van het neergezette bestand."
           }
         },
         "pl" : {
@@ -8320,7 +8320,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De naam van de bovenliggende map van het geplaatste bestand."
+            "value" : "De naam van de bovenliggende map van het neergezette bestand."
           }
         },
         "pl" : {
@@ -8445,7 +8445,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De inhoud van het geplaatste bestand."
+            "value" : "De inhoud van het neergezette bestand."
           }
         },
         "pl" : {
@@ -8570,7 +8570,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De extensie van het geplaatste bestand."
+            "value" : "De extensie van het neergezette bestand."
           }
         },
         "pl" : {
@@ -8695,7 +8695,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De extensie van het geplaatste bestand (geconverteerd naar kleine letters)."
+            "value" : "De extensie van het neergezette bestand (geconverteerd naar kleine letters)."
           }
         },
         "pl" : {
@@ -8820,7 +8820,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De extensie van het geplaatste bestand (geconverteerd naar hoofdletters)."
+            "value" : "De extensie van het neergezette bestand (geconverteerd naar hoofdletters)."
           }
         },
         "pl" : {
@@ -8945,7 +8945,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De naam van het geplaatste bestand, inclusief de extensie, indien aanwezig."
+            "value" : "De naam van het neergezette bestand, inclusief de extensie, indien aanwezig."
           }
         },
         "pl" : {
@@ -9070,7 +9070,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De naam van het geplaatste bestand zonder extensie."
+            "value" : "De naam van het neergezette bestand zonder extensie."
           }
         },
         "pl" : {
@@ -9445,7 +9445,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het relatieve pad tussen het geplaatste bestand en het document."
+            "value" : "Het relatieve pad tussen het neergezette bestand en het document."
           }
         },
         "pl" : {
@@ -11205,7 +11205,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vraag niet opnieuw naar dit document"
+            "value" : "Vraag niet opnieuw voor dit document"
           }
         },
         "pl" : {
@@ -12960,7 +12960,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Foutrapport"
+            "value" : "Probleemrapport"
           }
         },
         "pl" : {
@@ -13831,7 +13831,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Incompatibele tekens worden vervangen of verwijderd tijdens het opslaan. Wil je de tekstcodering wijzigen en de niet-compatibele tekens controleren?"
+            "value" : "Incompatibele tekens worden vervangen of verwijderd tijdens het bewaren. Wil je de tekstcodering wijzigen en de incompatibele tekens controleren?"
           }
         },
         "pl" : {
@@ -15081,7 +15081,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gedrukt op %@"
+            "value" : "Afgedrukt op %@"
           }
         },
         "pl" : {
@@ -15456,7 +15456,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het document kan zijn opgeslagen met een andere tekstcodering, of het is geen tekstbestand."
+            "value" : "Het document kan zijn bewaard met een andere tekstcodering, of het is geen tekstbestand."
           }
         },
         "pl" : {
@@ -15707,7 +15707,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "De verbinding op afstand is verbroken. Je wijzigingen zijn niet verstuurd."
+            "value" : "De externe verbinding is verbroken. Je wijzigingen zijn niet verstuurd."
           }
         },
         "pl" : {
@@ -16208,7 +16208,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "De verbinding op afstand voor '%@' is verbroken."
+            "value" : "De externe verbinding voor '%@' is verbroken."
           }
         },
         "pl" : {
@@ -18343,7 +18343,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het script '%@' kan niet worden uitgevoerd omdat je geen rechten hebt om het uit te voeren."
+            "value" : "Het script '%@' kan niet worden uitgevoerd omdat je geen bevoegdheden hebt om het uit te voeren."
           }
         },
         "pl" : {
@@ -18468,7 +18468,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Controleer de rechten van het scriptbestand."
+            "value" : "Controleer de bevoegdheden van het scriptbestand."
           }
         },
         "pl" : {
@@ -21099,7 +21099,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het document heeft niet-opgeslagen wijzigingen."
+            "value" : "Het document heeft niet-bewaarde wijzigingen."
           }
         },
         "pl" : {
@@ -21966,7 +21966,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het bestand is gewijzigd door een andere app. Er zijn ook niet-opgeslagen wijzigingen in CotEditor."
+            "value" : "Het bestand is gewijzigd door een andere app. Er zijn ook niet-bewaarde wijzigingen in CotEditor."
           }
         },
         "pl" : {

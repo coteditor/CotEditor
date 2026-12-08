@@ -917,7 +917,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Doorzichtigheid bewerker:"
+            "value" : "Doorzichtigheid editor:"
           }
         },
         "pl" : {
@@ -1035,7 +1035,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tekstgrootte"
+            "value" : "Lettergrootte"
           }
         },
         "pl" : {
@@ -1641,7 +1641,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het geselecteerde lettertype lijkt niet monospaced te zijn."
+            "value" : "Het geselecteerde lettertype lijkt proportioneel te zijn."
           }
         },
         "pl" : {
