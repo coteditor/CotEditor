@@ -12,7 +12,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ziehe die Codierungen, um die Reihenfolge zu ändern:"
+            "value" : "Codierungen ziehen, um die Reihenfolge zu ändern:"
           }
         },
         "en-GB" : {
@@ -382,7 +382,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Separator"
+            "value" : "Trennlinie"
           }
         },
         "en-GB" : {

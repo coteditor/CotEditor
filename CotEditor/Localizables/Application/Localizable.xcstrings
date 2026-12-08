@@ -2245,7 +2245,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hinzufügen"
+            "value" : "Einfügen"
           }
         },
         "en" : {
@@ -4620,7 +4620,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud Drive ist nicht verfügbar."
+            "value" : "iCloud Drive ist nicht verfügbar."
           }
         },
         "en" : {
@@ -5371,7 +5371,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Um sie in diesem Fenster zu öffnen, schließ zuerst das bestehende Fenster."
+            "value" : "Um sie in diesem Fenster zu öffnen, schließe zuerst das bestehende Fenster."
           }
         },
         "en" : {
@@ -16399,7 +16399,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Anschlussname ist ungültig."
+            "value" : "Die Portnummer ist ungültig."
           }
         },
         "en" : {
@@ -19911,7 +19911,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Shift-Taste kann nur mit einer anderen Modifikatortaste verwendet werden."
+            "value" : "Die Umschalttaste kann nur mit einer anderen Sondertaste verwendet werden."
           }
         },
         "en" : {

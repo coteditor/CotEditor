@@ -1254,7 +1254,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Block-Kommentar:"
+            "value" : "Blockkommentar:"
           }
         },
         "en-GB" : {
@@ -1373,7 +1373,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Block-Trennzeichen:"
+            "value" : "Blocktrennzeichen:"
           }
         },
         "en-GB" : {
@@ -1730,7 +1730,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeichen-Trennzeichen:"
+            "value" : "Zeichentrennzeichen:"
           }
         },
         "en-GB" : {
@@ -2561,7 +2561,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verteilung-URL:"
+            "value" : "Verteilungs-URL:"
           }
         },
         "en-GB" : {
@@ -6129,7 +6129,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeichenketten-Trennzeichen:"
+            "value" : "Zeichenkettentrennzeichen:"
           }
         },
         "en-GB" : {
@@ -6366,7 +6366,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Block-Kommentare brauchen sowohl Anfangs- als auch Endzeichenkette."
+            "value" : "Blockkommentare brauchen sowohl Anfangs- als auch Endzeichenkette."
           }
         },
         "en" : {
@@ -6741,7 +6741,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verschachtelbare Blockkommentare müssen unterschiedliche Start- und End-Trennzeichen verwenden."
+            "value" : "Verschachtelbare Blockkommentare müssen unterschiedliche Start- und Endtrennzeichen verwenden."
           }
         },
         "en" : {
@@ -7367,7 +7367,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Block-Trennzeichen werden während der Texteingabe für die automatische Einrückung verwendet."
+            "value" : "Die Blocktrennzeichen werden während der Texteingabe für die automatische Einrückung verwendet."
           }
         },
         "en-GB" : {

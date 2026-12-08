@@ -1176,7 +1176,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mehr Infos …"
+            "value" : "Weitere Infos …"
           }
         },
         "en-GB" : {
@@ -1931,7 +1931,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mit dem „cot“-Kommandozeilenwerkzeug kannst du CotEditor von der Kommandozeile aus starten und Dateien öffnen."
+            "value" : "Mit dem Kommandozeilenwerkzeug `cot` kannst du CotEditor von der Kommandozeile aus starten und Dateien öffnen."
           }
         },
         "en-GB" : {

@@ -619,7 +619,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zum Ändern eines Kurzbefehls klicke in die Taste-Spalte und drücke die neuen Tasten."
+            "value" : "Zum Ändern eines Kurzbefehls klicke in die Spalte „Taste“ und drücke die neuen Tasten."
           }
         },
         "en-GB" : {

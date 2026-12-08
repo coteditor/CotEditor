@@ -3542,7 +3542,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Snippet hinzufügen"
+            "value" : "Snippet einfügen"
           }
         },
         "en" : {
@@ -11606,7 +11606,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dokument-Informationen"
+            "value" : "Dokumentinformationen"
           }
         },
         "en" : {
@@ -16394,7 +16394,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eckige Klammern"
+            "value" : "Eckigen Klammern"
           }
         },
         "en" : {
@@ -17324,7 +17324,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Snippet hinzufügen"
+            "value" : "Snippet einfügen"
           }
         },
         "en" : {
@@ -18506,7 +18506,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CotEditor-Webseite"
+            "value" : "CotEditor-Website"
           }
         },
         "en" : {

@@ -10532,7 +10532,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dokument-Informationen"
+            "value" : "Dokumentinformationen"
           }
         },
         "en" : {
@@ -12098,7 +12098,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In den Papierkorb bewegen"
+            "value" : "In den Papierkorb legen"
           }
         },
         "en-GB" : {
@@ -15272,7 +15272,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eigentümer"
+            "value" : "Eigentümer:in"
           }
         },
         "en-GB" : {
@@ -20037,7 +20037,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Emojis & Symbole anzeigen"
+            "value" : "„Emoji & Symbole“ einblenden"
           }
         },
         "en" : {
