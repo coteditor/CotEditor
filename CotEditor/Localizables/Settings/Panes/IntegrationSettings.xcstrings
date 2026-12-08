@@ -597,7 +597,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il se peut que le lien symbolique `cot` pointe vers un chemin invalide."
+            "value" : "Il se peut que le lien symbolique `cot` pointe vers un chemin non valide."
           }
         },
         "hi" : {
@@ -750,7 +750,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EditorConfig :"
+            "value" : "EditorConfig :"
           }
         },
         "ja" : {
@@ -790,7 +790,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Accès aux dossiers :"
+            "value" : "Accès aux dossiers :"
           }
         },
         "ja" : {
@@ -989,7 +989,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fichier ignore global de Git :"
+            "value" : "Fichier ignore global de Git :"
           }
         },
         "ja" : {
@@ -1949,7 +1949,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avec l’outil en ligne de commande `cot`, vous pouvez lancer CotEditor et ouvrir des fichiers depuis le Terminal."
+            "value" : "Avec l’outil en ligne de commande `cot`, vous pouvez lancer CotEditor et ouvrir des fichiers depuis la ligne de commande."
           }
         },
         "hi" : {

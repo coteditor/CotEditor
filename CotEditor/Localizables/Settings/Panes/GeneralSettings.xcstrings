@@ -30,7 +30,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fonctionnalité du système qui enregistre automatiquement vos documents pendant que vous les éditez. Si vous désactivez cette option, CotEditor créera quand même une sauvegarde en arrière-plan en cas d’arrêt imprévu."
+            "value" : "Fonctionnalité du système qui enregistre automatiquement vos documents pendant que vous les modifiez. Si vous désactivez cette option, CotEditor créera quand même une sauvegarde en arrière-plan en cas d’arrêt imprévu."
           }
         },
         "hi" : {
@@ -149,7 +149,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vérifier les mises à jour automatiquement"
+            "value" : "Rechercher les mises à jour automatiquement"
           }
         },
         "hi" : {
@@ -3895,7 +3895,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lorsqu’un document est modifié par une autre application :"
+            "value" : "Lorsqu’un document est modifié par une autre app :"
           }
         },
         "hi" : {

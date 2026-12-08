@@ -863,7 +863,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Motif invalide"
+            "value" : "Motif non valide"
           }
         },
         "hi" : {

@@ -792,7 +792,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comptage des caractères tels qu’on les perçoit, selon la définition d’Unicode. Un caractère comprenant plusieurs points de code Unicode, par exemple un emoji, est compté comme un seul caractère."
+            "value" : "Comptez les caractères tels qu’on les perçoit, selon la définition d’Unicode. Un caractère comprenant plusieurs points de code Unicode, par exemple un emoji, est compté comme un seul caractère."
           }
         },
         "hi" : {
@@ -1897,7 +1897,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ignorer les fins de lignes"
+            "value" : "Ignorer les fins de ligne"
           }
         },
         "hi" : {

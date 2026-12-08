@@ -11126,7 +11126,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Indenter à droite"
+            "value" : "Décaler à droite"
           }
         },
         "hi" : {
@@ -11252,7 +11252,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Indenter à gauche"
+            "value" : "Décaler à gauche"
           }
         },
         "hi" : {
@@ -13520,7 +13520,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Éditer le code couleur…"
+            "value" : "Modifier le code couleur…"
           }
         },
         "hi" : {
@@ -23066,7 +23066,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dupliquer les lignes"
+            "value" : "Dupliquer la ligne"
           }
         },
         "hi" : {
@@ -24452,7 +24452,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Éditer les snippets…"
+            "value" : "Modifier les snippets…"
           }
         },
         "hi" : {
@@ -26720,7 +26720,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Supprimer les lignes"
+            "value" : "Supprimer la ligne"
           }
         },
         "hi" : {
@@ -27476,7 +27476,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Guillemets intelligents"
+            "value" : "Guillemets courbes"
           }
         },
         "hi" : {

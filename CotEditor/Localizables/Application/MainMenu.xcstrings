@@ -269,7 +269,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vérifier les mises à jour…"
+            "value" : "Rechercher les mises à jour…"
           }
         },
         "hi" : {
@@ -6338,7 +6338,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pour afficher les caractères invisibles, définissez-les dans les préférences de la Fenêtre."
+            "value" : "Pour afficher les caractères invisibles, définissez-les dans les réglages Fenêtre."
           }
         },
         "hi" : {

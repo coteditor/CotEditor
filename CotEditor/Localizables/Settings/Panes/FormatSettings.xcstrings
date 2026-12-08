@@ -1228,7 +1228,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Montrer les conflits d’associations de fichiers"
+            "value" : "Afficher les conflits d’associations de fichiers"
           }
         },
         "hi" : {

@@ -5184,13 +5184,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Seule la première correspondance a été trouvée."
+                  "value" : "Seul le premier résultat a été trouvé."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Seules les %lld premières correspondances ont été trouvées."
+                  "value" : "Seuls les %lld premiers résultats ont été trouvés."
                 }
               }
             }
@@ -5883,13 +5883,13 @@
                   "one" : {
                     "stringUnit" : {
                       "state" : "needs_review",
-                      "value" : "%arg correspondance"
+                      "value" : "%arg résultat"
                     }
                   },
                   "other" : {
                     "stringUnit" : {
                       "state" : "needs_review",
-                      "value" : "%arg correspondances"
+                      "value" : "%arg résultats"
                     }
                   }
                 }
@@ -6884,13 +6884,13 @@
                   "one" : {
                     "stringUnit" : {
                       "state" : "needs_review",
-                      "value" : "%arg+ correspondance"
+                      "value" : "%arg+ résultat"
                     }
                   },
                   "other" : {
                     "stringUnit" : {
                       "state" : "needs_review",
-                      "value" : "%arg+ correspondances"
+                      "value" : "%arg+ résultats"
                     }
                   }
                 }

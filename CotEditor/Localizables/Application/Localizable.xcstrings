@@ -4644,7 +4644,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud Drive n’est pas disponible."
+            "value" : "iCloud Drive n’est pas disponible."
           }
         },
         "hi" : {
@@ -4892,7 +4892,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La recherche de copies des réglages sur iCloud a échoué."
+            "value" : "Impossible de trouver des copies des réglages sur iCloud."
           }
         },
         "hi" : {
@@ -5144,7 +5144,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Souhaitez-vous vraiment supprimer « %@ » ?"
+            "value" : "Voulez-vous vraiment supprimer « %@ » ?"
           }
         },
         "hi" : {
@@ -6776,7 +6776,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En ouvrant un fichier d’aussi grande taille, il se peut que l’application ralentisse ou ne réponde plus.\n\nVoulez-vous tout de même ouvrir ce fichier ?"
+            "value" : "En ouvrant un fichier d’aussi grande taille, il se peut que l’app ralentisse ou ne réponde plus.\n\nVoulez-vous tout de même ouvrir ce fichier ?"
           }
         },
         "hi" : {
@@ -10793,7 +10793,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Souhaitez-vous convertir toutes les fins de ligne en %@, le plus courant dans le document ?"
+            "value" : "Voulez-vous convertir toutes les fins de ligne en %@, le plus courant dans le document ?"
           }
         },
         "hi" : {
@@ -15671,7 +15671,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La connexion distante est interrompue. Vos modifications n’ont pas été envoyées."
+            "value" : "La connexion distante a été interrompue. Vos modifications n’ont pas été envoyées."
           }
         },
         "hi" : {
@@ -20310,7 +20310,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La position du curseur après l’insertion du snippet."
+            "value" : "La position du point d’insertion après l’insertion du snippet."
           }
         },
         "hi" : {

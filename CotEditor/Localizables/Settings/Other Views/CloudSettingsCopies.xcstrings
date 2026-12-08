@@ -37,7 +37,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Souhaitez-vous vraiment supprimer « %@ » d’iCloud ?"
+            "value" : "Voulez-vous vraiment supprimer « %@ » d’iCloud ?"
           }
         },
         "hi" : {

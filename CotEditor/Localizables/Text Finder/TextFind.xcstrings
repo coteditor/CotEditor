@@ -112,13 +112,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld élément trouvé."
+                  "value" : "%lld résultat trouvé."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld éléments trouvés."
+                  "value" : "%lld résultats trouvés."
                 }
               }
             }
@@ -489,13 +489,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld élément remplacé."
+                  "value" : "%lld résultat remplacé."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld éléments remplacés."
+                  "value" : "%lld résultats remplacés."
                 }
               }
             }
@@ -1974,7 +1974,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recherchez et listez toutes les correspondances."
+            "value" : "Recherchez et listez tous les résultats."
           }
         },
         "hi" : {
@@ -4551,7 +4551,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ignore les différences de forme des caractères (Ex. : ａ = a)."
+            "value" : "La recherche ignore les différences de chasse des caractères (par exemple, ａ = a)."
           }
         },
         "hi" : {
@@ -6413,19 +6413,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Une occurrence trouvée dans « %2$@ »."
+                  "value" : "Un résultat trouvé dans « %2$@ »."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld occurrences trouvées dans « %2$@ »."
+                  "value" : "%1$lld résultats trouvés dans « %2$@ »."
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Aucune occurrence trouvée dans « %2$@ »."
+                  "value" : "Aucun résultat trouvé dans « %2$@ »."
                 }
               }
             }
@@ -8227,7 +8227,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Remplacez la sélection par le texte de remplacement, puis recherchez la correspondance suivante."
+            "value" : "Remplacez la sélection par le texte de remplacement, puis recherchez le résultat suivant."
           }
         },
         "hi" : {
@@ -10040,7 +10040,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Expression régulière invalide"
+            "value" : "Expression régulière non valide"
           }
         },
         "hi" : {
@@ -10278,7 +10278,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tapez le texte qui doit remplacer les résultats de recherche."
+            "value" : "Saisissez le texte qui doit remplacer les résultats de recherche."
           }
         },
         "hi" : {
@@ -10397,7 +10397,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tapez le texte à rechercher."
+            "value" : "Saisissez le texte à rechercher."
           }
         },
         "hi" : {

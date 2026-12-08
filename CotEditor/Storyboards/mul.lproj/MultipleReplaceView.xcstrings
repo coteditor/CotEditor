@@ -290,7 +290,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mettez en surbrillance toutes les correspondances des règles de remplacement."
+            "value" : "Surlignez toutes les correspondances des règles de remplacement."
           }
         },
         "hi" : {
@@ -668,7 +668,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les règles invalides seront sautées."
+            "value" : "Les règles non valides seront sautées."
           }
         },
         "hi" : {

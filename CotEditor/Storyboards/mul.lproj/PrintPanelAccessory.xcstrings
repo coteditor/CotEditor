@@ -164,7 +164,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Taille de police"
+            "value" : "Taille de la police"
           }
         },
         "hi" : {
@@ -542,7 +542,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Imprimer les numéros de lignes"
+            "value" : "Imprimer les numéros de ligne"
           }
         },
         "hi" : {

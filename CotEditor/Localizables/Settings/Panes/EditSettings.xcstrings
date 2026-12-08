@@ -37,7 +37,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ajouter un espace aux symboles de commentaire"
+            "value" : "Ajouter un espace aux délimiteurs de commentaire"
           }
         },
         "hi" : {
@@ -1698,7 +1698,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lier les URLs dans les documents"
+            "value" : "Lier les URL dans les documents"
           }
         },
         "hi" : {
