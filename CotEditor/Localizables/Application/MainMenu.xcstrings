@@ -263,7 +263,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comprobar si hay actualizaciones…"
+            "value" : "Buscar actualizaciones…"
           }
         },
         "fr" : {
@@ -501,7 +501,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Convertir sangría"
+            "value" : "convertir sangría"
           }
         },
         "fr" : {
@@ -858,7 +858,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eliminar líneas repetidas"
+            "value" : "eliminar líneas repetidas"
           }
         },
         "fr" : {
@@ -977,7 +977,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eliminar línea"
+            "value" : "eliminar línea"
           }
         },
         "fr" : {
@@ -1096,7 +1096,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duplicar línea"
+            "value" : "duplicar línea"
           }
         },
         "fr" : {
@@ -1215,7 +1215,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Codificación a “%@”"
+            "value" : "codificación a “%@”"
           }
         },
         "fr" : {
@@ -2286,7 +2286,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Insertar código de color"
+            "value" : "insertar código de color"
           }
         },
         "fr" : {
@@ -2405,7 +2405,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Insertar fragmento"
+            "value" : "insertar fragmento"
           }
         },
         "fr" : {
@@ -2643,7 +2643,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unir líneas"
+            "value" : "unir líneas"
           }
         },
         "fr" : {
@@ -2762,7 +2762,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Finales de línea a %@"
+            "value" : "finales de línea a %@"
           }
         },
         "fr" : {
@@ -2881,7 +2881,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mover línea"
+            "value" : "mover línea"
           }
         },
         "fr" : {
@@ -3476,7 +3476,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invertir líneas"
+            "value" : "invertir líneas"
           }
         },
         "fr" : {
@@ -4190,7 +4190,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desplazar a la izquierda"
+            "value" : "desplazar a la izquierda"
           }
         },
         "fr" : {
@@ -4309,7 +4309,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desplazar a la derecha"
+            "value" : "desplazar a la derecha"
           }
         },
         "fr" : {
@@ -5380,7 +5380,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Barajar líneas"
+            "value" : "barajar líneas"
           }
         },
         "fr" : {
@@ -5618,7 +5618,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ordenar líneas"
+            "value" : "ordenar líneas"
           }
         },
         "fr" : {
@@ -6213,7 +6213,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La barra lateral sólo está disponible cuando se abre una carpeta como documento."
+            "value" : "La barra lateral solo está disponible cuando se abre una carpeta como documento."
           }
         },
         "fr" : {
@@ -6451,7 +6451,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recortar espacios en blanco finales"
+            "value" : "recortar espacios en blanco finales"
           }
         },
         "fr" : {

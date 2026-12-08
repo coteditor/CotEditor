@@ -380,7 +380,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Finales de línea predeterminados:"
+            "value" : "Finales de línea por omisión:"
           }
         },
         "fr" : {
@@ -498,7 +498,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sintaxis predeterminada:"
+            "value" : "Sintaxis por omisión:"
           }
         },
         "fr" : {
@@ -616,7 +616,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Codificación de texto predeterminada:"
+            "value" : "Codificación de texto por omisión:"
           }
         },
         "fr" : {

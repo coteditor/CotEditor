@@ -3019,13 +3019,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld resultado"
+                  "value" : "%lld coincidencia"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld resultados"
+                  "value" : "%lld coincidencias"
                 }
               },
               "zero" : {
@@ -3630,13 +3630,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld reemplazada"
+                  "value" : "%lld reemplazada"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld reemplazadas"
+                  "value" : "%lld reemplazadas"
                 }
               },
               "zero" : {
@@ -6912,7 +6912,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ignorar mayúsculas"
+            "value" : "Ignorar mayúsculas y minúsculas"
           }
         },
         "fr" : {
@@ -10272,7 +10272,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escribe el texto para reemplazar el texto encontrado."
+            "value" : "Escribir el texto para reemplazar el texto encontrado."
           }
         },
         "fr" : {

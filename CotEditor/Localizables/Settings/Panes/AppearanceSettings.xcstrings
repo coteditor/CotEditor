@@ -381,7 +381,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apariencia:"
+            "value" : "Aspecto:"
           }
         },
         "fr" : {
@@ -1348,7 +1348,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fuente monoespaciada:"
+            "value" : "Tipo de letra monoespaciado:"
           }
         },
         "fr" : {
@@ -1474,7 +1474,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¿Quieres usarla para la fuente monoespaciada?"
+            "value" : "¿Quieres usarlo para el tipo de letra monoespaciado?"
           }
         },
         "fr" : {
@@ -1599,7 +1599,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La fuente seleccionada no parece ser monoespaciada."
+            "value" : "El tipo de letra seleccionado no parece ser monoespaciado."
           }
         },
         "fr" : {
@@ -2086,7 +2086,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fuente estándar:"
+            "value" : "Tipo de letra estándar:"
           }
         },
         "fr" : {

@@ -149,7 +149,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La codificación predeterminada no puede eliminarse."
+            "value" : "La codificación por omisión no puede eliminarse."
           }
         },
         "fr" : {
@@ -631,7 +631,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este orden se usa para el menú de codificación y para detectar la codificación. Durante la detección, solo se tienen en cuenta las codificaciones enumeradas aquí; los elementos situados más arriba tienen prioridad."
+            "value" : "Este orden se usa para el menú de codificación y para detectar la codificación. Durante la detección, solo se tienen en cuenta las codificaciones enumeradas aquí; los ítems situados más arriba tienen prioridad."
           }
         },
         "fr" : {

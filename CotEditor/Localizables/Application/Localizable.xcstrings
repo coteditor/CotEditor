@@ -763,7 +763,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Limpiar"
+            "value" : "Borrar"
           }
         },
         "fr" : {
@@ -1638,7 +1638,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Editar el elemento seleccionado"
+            "value" : "Editar el ítem seleccionado"
           }
         },
         "fr" : {
@@ -4638,7 +4638,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud Drive no está disponible."
+            "value" : "iCloud Drive no está disponible."
           }
         },
         "fr" : {
@@ -6770,7 +6770,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir un archivo tan grande puede hacer que la aplicación sea lenta o que no responda.\n\n¿De verdad quieres abrir el archivo?"
+            "value" : "Abrir un archivo tan grande puede hacer que la app sea lenta o que no responda.\n\n¿De verdad quieres abrir el archivo?"
           }
         },
         "fr" : {
@@ -7776,7 +7776,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cambio de codificación del texto"
+            "value" : "Cambio de codificación de texto"
           }
         },
         "fr" : {
@@ -9278,7 +9278,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El ancho de la imagen."
+            "value" : "La anchura de la imagen."
           }
         },
         "fr" : {
@@ -14543,7 +14543,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Laboratorio"
+            "value" : "Lab"
           }
         },
         "fr" : {
@@ -17168,7 +17168,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se pudieron abrir algunos archivos remotos."
+            "value" : "No se han podido abrir algunos archivos remotos."
           }
         },
         "fr" : {
@@ -17356,13 +17356,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Un solo comando rmate puede abrir hasta %lld archivo a la vez."
+                  "value" : "Un solo comando rmate puede abrir hasta %lld archivo a la vez."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Un solo comando rmate puede abrir hasta %lld archivos a la vez."
+                  "value" : "Un solo comando rmate puede abrir hasta %lld archivos a la vez."
                 }
               }
             }
@@ -21057,7 +21057,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El documento tiene cambios sin guardar."
+            "value" : "El documento tiene cambios no guardados."
           }
         },
         "fr" : {

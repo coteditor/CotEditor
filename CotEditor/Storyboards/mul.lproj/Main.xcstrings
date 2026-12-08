@@ -11372,7 +11372,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Restablecer el análisis de sintaxis"
+            "value" : "Restablecer el análisis sintáctico"
           }
         },
         "fr" : {
@@ -12128,7 +12128,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Convertir texto alfanumérico al ancho máximo"
+            "value" : "Convertir texto alfanumérico al ancho completo"
           }
         },
         "fr" : {
@@ -13766,7 +13766,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avisos"
+            "value" : "Advertencias"
           }
         },
         "fr" : {
@@ -16838,7 +16838,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Novedades en CotEditor"
+            "value" : "Novedades de CotEditor"
           }
         },
         "fr" : {
@@ -17216,7 +17216,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Convertir al ancho máximo"
+            "value" : "Convertir al ancho completo"
           }
         },
         "fr" : {
@@ -18098,7 +18098,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comentario en línea"
+            "value" : "Comentario de línea"
           }
         },
         "fr" : {

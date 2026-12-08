@@ -9198,13 +9198,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld línea añadida o modificada"
+                  "value" : "%lld línea añadida o modificada"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld líneas añadidas o modificadas"
+                  "value" : "%lld líneas añadidas o modificadas"
                 }
               }
             }
@@ -10550,7 +10550,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inspector de documentos"
+            "value" : "Inspector del documento"
           }
         },
         "fr" : {
@@ -10802,7 +10802,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avisos"
+            "value" : "Advertencias"
           }
         },
         "fr" : {
@@ -12524,7 +12524,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "¿Quieres trasladar %lld elementos seleccionados a la papelera?"
+                  "value" : "¿Quieres trasladar %lld ítems seleccionados a la papelera?"
                 }
               }
             }
@@ -21056,7 +21056,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cambiar fuente"
+            "value" : "Cambiar tipo de letra"
           }
         },
         "fr" : {

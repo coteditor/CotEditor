@@ -143,7 +143,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comprobar si hay actualizaciones automáticamente"
+            "value" : "Buscar actualizaciones automáticamente"
           }
         },
         "fr" : {
@@ -995,7 +995,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Habilitar el guardado automático con versiones"
+            "value" : "Activar el guardado automático con versiones"
           }
         },
         "fr" : {
@@ -1715,7 +1715,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Administrar copias en iCloud…"
+            "value" : "Gestionar copias en iCloud…"
           }
         },
         "fr" : {
@@ -1834,7 +1834,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Administrar advertencias…"
+            "value" : "Gestionar advertencias…"
           }
         },
         "fr" : {
@@ -3889,7 +3889,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cuando otra aplicación cambia el documento:"
+            "value" : "Cuando otra app cambia el documento:"
           }
         },
         "fr" : {

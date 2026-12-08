@@ -1336,7 +1336,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ancho de sangría:"
+            "value" : "Anchura de sangría:"
           }
         },
         "fr" : {

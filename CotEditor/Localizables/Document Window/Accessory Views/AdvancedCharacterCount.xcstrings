@@ -534,7 +534,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Contar los bytes del texto codificado con la codificación especificada."
+            "value" : "Cuenta los bytes del texto codificado con la codificación especificada."
           }
         },
         "fr" : {
@@ -1772,7 +1772,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Falló"
+            "value" : "error"
           }
         },
         "fr" : {

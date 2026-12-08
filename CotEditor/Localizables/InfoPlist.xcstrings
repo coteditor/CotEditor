@@ -378,7 +378,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fuente de C"
+            "value" : "Fuente C"
           }
         },
         "fr" : {
@@ -496,7 +496,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fuente de C#"
+            "value" : "Fuente C#"
           }
         },
         "fr" : {
@@ -732,7 +732,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fuente de C++"
+            "value" : "Fuente C++"
           }
         },
         "fr" : {
@@ -1427,7 +1427,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sintaxis CotEditor"
+            "value" : "Sintaxis de CotEditor"
           }
         },
         "fr" : {
@@ -1545,7 +1545,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tema CotEditor"
+            "value" : "Tema de CotEditor"
           }
         },
         "fr" : {
@@ -1781,7 +1781,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fuente de D"
+            "value" : "Fuente D"
           }
         },
         "fr" : {
@@ -2135,7 +2135,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fuente de Fortran"
+            "value" : "Fuente Fortran"
           }
         },
         "fr" : {
@@ -2253,7 +2253,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fuente de Go"
+            "value" : "Fuente Go"
           }
         },
         "fr" : {
@@ -2725,7 +2725,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fuente de Java"
+            "value" : "Fuente Java"
           }
         },
         "fr" : {
@@ -3197,7 +3197,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fuente de Kotlin"
+            "value" : "Fuente Kotlin"
           }
         },
         "fr" : {
@@ -4634,7 +4634,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fuente de Rust"
+            "value" : "Fuente Rust"
           }
         },
         "fr" : {
@@ -4752,7 +4752,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fuente de Scala"
+            "value" : "Fuente Scala"
           }
         },
         "fr" : {
@@ -4988,7 +4988,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Script shell"
+            "value" : "Script de shell"
           }
         },
         "fr" : {
@@ -5342,7 +5342,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fuente de Swift"
+            "value" : "Fuente Swift"
           }
         },
         "fr" : {
@@ -5932,7 +5932,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fuente de Verilog"
+            "value" : "Fuente Verilog"
           }
         },
         "fr" : {
@@ -6050,7 +6050,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fuente de VHDL"
+            "value" : "Fuente VHDL"
           }
         },
         "fr" : {
