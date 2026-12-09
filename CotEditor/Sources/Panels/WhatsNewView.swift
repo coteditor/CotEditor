@@ -58,24 +58,36 @@ struct WhatsNewView: View {
             .scrollPosition(id: $selection)
             .scrollIndicators(.never)
             .accessibilityScrollAction { edge in
-                guard let index = self.releases.firstIndex(where: { $0.id == self.current }) else { return }
-                
                 // scrolling to the next page passes `.leading`, the edge the content moves toward
-                let newIndex = switch edge {
-                    case .leading: index + 1
-                    case .trailing: index - 1
-                    default: index
+                let offset = switch edge {
+                    case .leading: 1
+                    case .trailing: -1
+                    default: 0
                 }
                 
-                guard newIndex != index, self.releases.indices.contains(newIndex) else { return }
+                guard offset != 0, let release = self.release(offset: offset) else { return }
                 
-                self.selection = self.releases[newIndex].id
+                self.selection = release.id
             }
-            
-            if self.releases.count > 1 {
-                PageIndicator(releases: self.releases,
-                              selection: Binding(get: { self.current }, set: { self.selection = $0 }))
-                .padding(.bottom, 16)
+            .overlay(alignment: .leading) {
+                if let release = self.release(offset: -1) {
+                    Button(.init("Previous", table: "WhatsNew", comment: "button"), systemImage: "chevron.compact.backward") {
+                        self.selection = release.id
+                    }
+                    .buttonStyle(PageButtonStyle())
+                    .keyboardShortcut(.leftArrow, modifiers: [])
+                    .padding(.horizontal, 10)
+                }
+            }
+            .overlay(alignment: .trailing) {
+                if let release = self.release(offset: 1) {
+                    Button(.init("Next", table: "WhatsNew", comment: "button"), systemImage: "chevron.compact.forward") {
+                        self.selection = release.id
+                    }
+                    .buttonStyle(PageButtonStyle())
+                    .keyboardShortcut(.rightArrow, modifiers: [])
+                    .padding(.horizontal, 10)
+                }
             }
             
             HStack {
@@ -113,6 +125,19 @@ struct WhatsNewView: View {
                 .background()
                 .accessibilityHidden(true)
         }
+    }
+    
+    
+    /// Returns the release at the given distance from the current page.
+    ///
+    /// - Parameters:
+    ///   - offset: The number of pages from the current page. A negative value goes backward.
+    /// - Returns: A release, or `nil` if no page exists there.
+    private func release(offset: Int) -> FeatureRelease? {
+        
+        guard let index = self.releases.firstIndex(where: { $0.id == self.current }) else { return nil }
+        
+        return self.releases[safe: index + offset]
     }
 }
 
@@ -183,41 +208,17 @@ private struct ReleaseView: View {
 }
 
 
-private struct PageIndicator: View {
+private struct PageButtonStyle: ButtonStyle {
     
-    var releases: [FeatureRelease]
-    
-    @Binding var selection: FeatureRelease.ID?
-    
-    
-    var body: some View {
+    func makeBody(configuration: Configuration) -> some View {
         
-        HStack(spacing: 8) {
-            ForEach(self.releases) { release in
-                Button {
-                    self.selection = release.id
-                } label: {
-                    Circle()
-                        .fill(release.id == self.selection ? .primary : .tertiary)
-                        .frame(width: 7, height: 7)
-                        .padding(2)
-                        .contentShape(.rect)
-                }
-                .buttonStyle(.plain)
-                .help(.init(release.version, format: .version(part: .minor)))
-            }
-        }
-        .accessibilityRepresentation {
-            Picker(.init("Version", table: "WhatsNew", comment: "noun; label"), selection: $selection) {
-                ForEach(self.releases) { release in
-                    Text(release.version, format: .version(part: .minor))
-                        .tag(release.id, includeOptional: true)
-                }
-            }
-            .pickerStyle(.radioGroup)
-            .horizontalRadioGroupLayout()
-            .labelsHidden()
-        }
+        configuration.label
+            .font(.system(size: 22))
+            .foregroundStyle(.secondary)
+            .frame(width: 16, height: 60)
+            .background(configuration.isPressed ? .quaternary : .quinary, in: .rect(cornerRadius: 6))
+            .contentShape(.rect(cornerRadius: 6))
+            .labelStyle(.iconOnly)
     }
 }
 
