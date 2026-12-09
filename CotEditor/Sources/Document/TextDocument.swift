@@ -34,6 +34,7 @@ import ControlUI
 import Defaults
 import DocumentFile
 import EditorConfig
+import ExceptionCatching
 import FileEncoding
 import LineEnding
 import StringUtils
@@ -407,7 +408,7 @@ extension NSTextView: EditorCounter.Source { }
         let fileAttributes = (self.fileURL != nil) ? FileAttributes(dictionary: attributes) : nil
         
         // set read values
-        DispatchQueue.syncOnMain {
+        try DispatchQueue.syncOnMain {
             if let fileAttributes {
                 self.fileAttributes = fileAttributes
                 self.isExecutable = fileAttributes.permissions.user.contains(.execute)
@@ -435,7 +436,12 @@ extension NSTextView: EditorCounter.Source { }
             for textView in self.textViews where textView.hasMarkedText() {
                 textView.inputContext?.discardMarkedText()
             }
-            self.textStorage.replaceCharacters(in: self.textStorage.range, with: string)
+            
+            // fail reading instead of crashing, as setting some contents can raise an exception for an unknown reason (2026-12, macOS 27.2)
+            if let exception = NSException.catching({ self.textStorage.replaceCharacters(in: self.textStorage.range, with: string) }) {
+                Logger.app.error("Failed setting the file content: \(exception.name.rawValue): \(exception.reason ?? "")")
+                throw CocoaError.error(.fileReadCorruptFile, url: url)
+            }
             
             // -> The settings in EditorConfig files apply only when the contents cannot tell.
             self.editorConfig = editorConfig

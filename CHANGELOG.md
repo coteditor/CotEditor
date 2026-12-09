@@ -24,6 +24,7 @@
 
 - Fix several issues where part of the editor was hidden behind the toolbar when the navigation bar was hidden.
 - Fix an issue where a blank space remained above the status bar when opening a document in the vertical text orientation.
+- Address a possible crash when opening some documents.
 - [trivial] Fix an issue where the background of the line number view did not match the editor when the writing direction is right-to-left.
 
 

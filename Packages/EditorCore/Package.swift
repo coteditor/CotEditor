@@ -14,6 +14,7 @@ let package = Package(
             "Defaults",
             "DocumentFile",
             "EditorConfig",
+            "ExceptionCatching",
             "FileEncoding",
             "FolderFind",
             "GitClient",
@@ -46,6 +47,9 @@ let package = Package(
         
         .target(name: "EditorConfig"),
         .testTarget(name: "EditorConfigTests", dependencies: ["EditorConfig"]),
+        
+        .target(name: "ExceptionCatching"),
+        .testTarget(name: "ExceptionCatchingTests", dependencies: ["ExceptionCatching"]),
         
         .target(name: "FileEncoding", dependencies: ["ValueRange"]),
         .testTarget(name: "FileEncodingTests", dependencies: ["FileEncoding"], resources: [.process("Resources")]),
