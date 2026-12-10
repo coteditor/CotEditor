@@ -758,6 +758,7 @@ extension DocumentWindowController: NSToolbarDelegate {
                                       defaultValue: "Change syntax", table: "Document")
                 item.view = popUpButton
                 item.visibilityPriority = .high
+                popUpButton.setAccessibilityLabel(item.label)
                 
                 let menuItem = NSMenuItem()
                 menuItem.submenu = popUpButton.menu
