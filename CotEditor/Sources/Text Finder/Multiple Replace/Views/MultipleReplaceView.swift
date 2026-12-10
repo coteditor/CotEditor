@@ -100,6 +100,18 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
         self.tableView?.registerForDraggedTypes([.row])
         self.tableView?.setDraggingSourceOperationMask([.delete], forLocal: false)
         
+        let contextMenu = NSMenu()
+        contextMenu.items = [
+            NSMenuItem(title: String(localized: "Action.moveUp.label", defaultValue: "Move Up"),
+                       action: #selector(moveRulesUp), keyEquivalent: ""),
+            NSMenuItem(title: String(localized: "Action.moveDown.label", defaultValue: "Move Down"),
+                       action: #selector(moveRulesDown), keyEquivalent: ""),
+        ]
+        for item in contextMenu.items {
+            item.target = self
+        }
+        self.tableView?.menu = contextMenu
+        
         // set accessibility label to blank or abbreviated columns
         for column in self.tableView?.tableColumns ?? [] where column.headerToolTip != nil {
             column.headerCell.setAccessibilityLabel(column.headerToolTip)
@@ -142,6 +154,10 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
         switch item.action {
             case #selector(batchReplaceAll):
                 return self.client?.isEditable == true
+            case #selector(moveRulesUp):
+                return self.canMoveRules(at: self.clickedRows, down: false)
+            case #selector(moveRulesDown):
+                return self.canMoveRules(at: self.clickedRows, down: true)
             case nil:
                 return false
             default:
@@ -195,6 +211,20 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
         if self.definition.replacements.isEmpty {
             self.add(nil)
         }
+    }
+    
+    
+    /// Moves the clicked rules up by one row.
+    @IBAction func moveRulesUp(_ sender: Any?) {
+        
+        self.moveRules(at: self.clickedRows, down: false)
+    }
+    
+    
+    /// Moves the clicked rules down by one row.
+    @IBAction func moveRulesDown(_ sender: Any?) {
+        
+        self.moveRules(at: self.clickedRows, down: true)
     }
     
     
@@ -331,6 +361,51 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
             default:
                 break
         }
+    }
+    
+    
+    /// The rows of the rules the context menu targets.
+    private var clickedRows: IndexSet {
+        
+        guard let tableView = self.tableView, tableView.clickedRow >= 0 else { return [] }
+        
+        return tableView.selectedRowIndexes.contains(tableView.clickedRow)
+            ? tableView.selectedRowIndexes
+            : [tableView.clickedRow]
+    }
+    
+    
+    /// Returns whether the rules at the given rows can be moved by one row.
+    ///
+    /// - Parameters:
+    ///   - rows: The rows of the rules to move.
+    ///   - down: Whether to move the rules down instead of up.
+    /// - Returns: `true` if the rules can be moved.
+    private func canMoveRules(at rows: IndexSet, down: Bool) -> Bool {
+        
+        guard let row = down ? rows.last : rows.first else { return false }
+        
+        return self.definition.replacements.indices.contains(down ? row + 1 : row - 1)
+    }
+    
+    
+    /// Moves the rules at the given rows by one row, keeping their order.
+    ///
+    /// - Parameters:
+    ///   - rows: The rows of the rules to move.
+    ///   - down: Whether to move the rules down instead of up.
+    private func moveRules(at rows: IndexSet, down: Bool) {
+        
+        self.endEditing()
+        
+        guard self.canMoveRules(at: rows, down: down) else { return }
+        
+        // commit the cell being edited, as the context menu doesn't end editing
+        self.view.window?.makeFirstResponder(self.tableView)
+        
+        let destinationRows = IndexSet(rows.map { down ? $0 + 1 : $0 - 1 })
+        
+        self.moveReplacements(from: rows, to: destinationRows)
     }
     
     

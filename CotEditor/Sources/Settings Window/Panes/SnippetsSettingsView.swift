@@ -117,6 +117,13 @@ private struct CommandSnippetsView: View {
                     }
                 }
             }
+            .contextMenu(forSelectionType: Item.ID.self) { ids in
+                if !ids.isEmpty {
+                    MoveButtons(items: self.items, ids: ids) { down in
+                        self.items.move(ids: ids, down: down)
+                    }
+                }
+            }
             .onChange(of: self.selection, initial: true) { _, newValue in
                 self.format = if newValue.count == 1, let id = newValue.first {
                     self.items[id: id]?.format
@@ -207,6 +214,13 @@ private struct FileDropView: View {
                     
                     withAnimation {
                         self.items.move(fromOffsets: IndexSet(indexes), toOffset: index)
+                    }
+                }
+            }
+            .contextMenu(forSelectionType: Item.ID.self) { ids in
+                if !ids.isEmpty {
+                    MoveButtons(items: self.items, ids: ids) { down in
+                        self.items.move(ids: ids, down: down)
                     }
                 }
             }

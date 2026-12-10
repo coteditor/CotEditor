@@ -108,6 +108,13 @@ struct SyntaxFileMappingEditView: View {
                         }
                     }
                 }
+                .contextMenu(forSelectionType: Item.ID.self) { ids in
+                    if !ids.isEmpty {
+                        MoveButtons(items: self.items, ids: ids) { down in
+                            self.items.move(ids: ids, down: down)
+                        }
+                    }
+                }
                 .alternatingRowBackgrounds()
                 .listStyle(.bordered)
                 .border(Color(nsColor: .gridColor))

@@ -86,16 +86,28 @@ struct EncodingListView: View {
                     VStack(alignment: .leading, spacing: 8) {
                         if item.isSeparator {
                             Divider()
+                                .accessibilityRepresentation {
+                                    Text("Separator", tableName: "EncodingList", comment: "noun; menu item")
+                                }
                         } else if item.encoding == .utf8 {
                             EncodingView(encoding: item.encoding)
                             EncodingView(encoding: item.encoding, withUTF8BOM: true)
                         } else {
                             EncodingView(encoding: item.encoding)
                         }
-                    }.listRowSeparator(.hidden)
+                    }
+                    .listRowSeparator(.hidden)
+                    .accessibilityElement(children: .combine)
                 }
                 .onMove { indexes, index in
                     self.model.move(from: indexes, to: index)
+                }
+            }
+            .contextMenu(forSelectionType: Model.Item.ID.self) { ids in
+                if !ids.isEmpty {
+                    MoveButtons(items: self.model.items, ids: ids) { down in
+                        self.model.move(ids: ids, down: down)
+                    }
                 }
             }
             .onDeleteCommand {
@@ -233,6 +245,24 @@ private extension EncodingListView.Model {
         
         var items = self.items
         items.move(fromOffsets: source, toOffset: destination)
+        
+        guard items != self.items else { return }
+        
+        self.registerUndo()
+        
+        self.items = items
+    }
+    
+    
+    /// Moves the items with the given IDs by one position, keeping their order.
+    ///
+    /// - Parameters:
+    ///   - ids: The identifiers of the items to move.
+    ///   - down: Whether to move the items down instead of up.
+    func move(ids: Set<Item.ID>, down: Bool) {
+        
+        var items = self.items
+        items.move(ids: ids, down: down)
         
         guard items != self.items else { return }
         

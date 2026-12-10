@@ -55,3 +55,40 @@ extension MutableCollection where Self: RangeReplaceableCollection, Element: Ide
         }
     }
 }
+
+
+extension MutableCollection where Self: BidirectionalCollection, Element: Identifiable {
+    
+    /// Returns whether the elements with the given IDs can be moved by one position.
+    ///
+    /// - Parameters:
+    ///   - ids: The identifiers of the elements to move.
+    ///   - down: Whether to move the elements toward the end instead of the start.
+    /// - Returns: `true` if the elements can be moved.
+    func canMove(ids: Set<Element.ID>, down: Bool) -> Bool {
+        
+        let index = down
+            ? self.lastIndex { ids.contains($0.id) }
+            : self.firstIndex { ids.contains($0.id) }
+        
+        guard let index else { return false }
+        
+        return down ? self.index(after: index) != self.endIndex : index != self.startIndex
+    }
+    
+    
+    /// Moves the elements with the given IDs by one position, keeping their order.
+    ///
+    /// - Parameters:
+    ///   - ids: The identifiers of the elements to move.
+    ///   - down: Whether to move the elements toward the end instead of the start.
+    mutating func move(ids: Set<Element.ID>, down: Bool) {
+        
+        guard self.canMove(ids: ids, down: down) else { return }
+        
+        let indexes = self.indices.filter { ids.contains(self[$0].id) }
+        for index in down ? indexes.reversed() : indexes {
+            self.swapAt(index, down ? self.index(after: index) : self.index(before: index))
+        }
+    }
+}
