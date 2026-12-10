@@ -55,7 +55,6 @@ struct CommandBarView: View {
     @State private var position = ScrollPosition(edge: .top)
     @State private var selection: ActionCommand.ID?
     @FocusState private var focus: ActionCommand.ID?
-    @AccessibilityFocusState private var accessibilityFocus: ActionCommand.ID?
     
     
     var body: some View {
@@ -83,7 +82,6 @@ struct CommandBarView: View {
                                 .focused($focus, equals: candidate.id)
                                 .id(candidate.id)
                                 .accessibilityElement(children: .combine)
-                                .accessibilityFocused($accessibilityFocus, equals: candidate.id)
                                 .accessibilityAddTraits(.isButton)
                                 .accessibilityAction {
                                     self.selection = candidate.id
@@ -147,7 +145,14 @@ struct CommandBarView: View {
         
         self.selection = candidate.id
         self.focus = candidate.id
-        self.accessibilityFocus = candidate.id
+        
+        // announce the command instead of moving the VoiceOver cursor to keep it in the search field
+        // -> Use the priority key as VoiceOver ignores the `accessibilitySpeechAnnouncementPriority` attribute (2026-12, macOS 27).
+        NSAccessibility.post(element: NSApplication.shared, notification: .announcementRequested, userInfo: [
+            .announcement: NSAttributedString(candidate.accessibilityLabel),
+            .priority: NSAccessibilityPriorityLevel.high.rawValue,
+        ])
+        
         return true
     }
     
@@ -264,6 +269,23 @@ private struct ActionCommandView: View {
                 string[range].font = font.weight(.bold)
                 string[range].foregroundColor = self.isSelected ? Color.selectedMenuItemText : nil
             }
+    }
+}
+
+
+private extension CommandBarView.Candidate {
+    
+    /// The description of the command for assistive technologies, such as VoiceOver, in the same order as the row reads.
+    var accessibilityLabel: AttributedString {
+        
+        let strings = [String(localized: self.command.kind.label)] + self.matches.map(\.string) + self.command.paths
+        var label = AttributedString(strings.joined(separator: ", "))
+        
+        if let shortcut = self.command.shortcut {
+            label += AttributedString(", ") + shortcut.accessibilityLabel
+        }
+        
+        return label
     }
 }
 
