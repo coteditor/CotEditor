@@ -126,6 +126,7 @@
                                             </menu>
                                         </popUpButtonCell>
                                         <connections>
+                                            <accessibilityConnection property="title" destination="qbD-t6-6u6" id="Mam-z0-1nJ"/>
                                             <binding destination="bU7-R8-ocO" name="selectedTag" keyPath="primaryHeaderContent" id="FUy-9z-58h"/>
                                             <binding destination="bU7-R8-ocO" name="enabled" keyPath="printsHeaderAndFooter" id="eJp-67-m1S"/>
                                         </connections>
@@ -194,6 +195,7 @@
                                             </menu>
                                         </popUpButtonCell>
                                         <connections>
+                                            <accessibilityConnection property="title" destination="qbD-t6-6u6" id="rUw-G6-x1p"/>
                                             <binding destination="bU7-R8-ocO" name="enabled" keyPath="printsHeaderAndFooter" id="nus-RK-Kl2"/>
                                             <binding destination="bU7-R8-ocO" name="selectedTag" keyPath="secondaryHeaderContent" id="6Uv-D0-NsK"/>
                                         </connections>
@@ -236,6 +238,7 @@
                                             </menu>
                                         </popUpButtonCell>
                                         <connections>
+                                            <accessibilityConnection property="title" destination="3Af-55-FYV" id="pnF-WN-JDl"/>
                                             <binding destination="bU7-R8-ocO" name="selectedTag" keyPath="primaryFooterContent" id="uyd-Cz-fNg"/>
                                             <binding destination="bU7-R8-ocO" name="enabled" keyPath="printsHeaderAndFooter" id="ceA-At-ocE"/>
                                         </connections>
@@ -252,6 +255,7 @@
                                             </menu>
                                         </popUpButtonCell>
                                         <connections>
+                                            <accessibilityConnection property="title" destination="3Af-55-FYV" id="Zue-Bd-tKL"/>
                                             <binding destination="bU7-R8-ocO" name="enabled" keyPath="printsHeaderAndFooter" id="Dli-vZ-UYd"/>
                                             <binding destination="bU7-R8-ocO" name="selectedTag" keyPath="secondaryFooterContent" id="OeH-H5-Jl6"/>
                                         </connections>

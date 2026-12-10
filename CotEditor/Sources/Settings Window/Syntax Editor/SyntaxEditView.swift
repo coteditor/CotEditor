@@ -154,6 +154,7 @@ struct SyntaxEditView: View {
                             .focused($focus, equals: .nameField)
                             .fontWeight(.medium)
                             .frame(minWidth: 80, maxWidth: 160)
+                            .accessibilityLabel(.init("Syntax name", table: "SyntaxEditor"))
                             .onChange(of: self.name) { _, newValue in
                                 self.validate(name: newValue)
                             }

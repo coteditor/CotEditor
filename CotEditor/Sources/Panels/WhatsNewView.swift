@@ -49,7 +49,8 @@ struct WhatsNewView: View {
                             .padding(30)
                             .scenePadding(.horizontal)
                             .containerRelativeFrame(.horizontal)
-                            .accessibilityHidden(release.id != self.current)
+                            // avoid unhiding the decorative images on the current page
+                            .accessibilityHidden(true, isEnabled: release.id != self.current)
                     }
                 }
                 .scrollTargetLayout()
@@ -153,6 +154,7 @@ private struct ReleaseView: View {
             HStack(alignment: .firstTextBaseline) {
                 Text("What’s New in CotEditor \(self.release.version, format: .version(part: .minor))", tableName: "WhatsNew", comment: "%@ is version number")
                     .fontWeight(.bold)
+                    .accessibilityAddTraits(.isHeader)
                     .accessibilityHeading(.h1)
                 
                 if let version = Bundle.main.version, version < self.release.version, let prerelease = version.prerelease {
@@ -182,6 +184,7 @@ private struct ReleaseView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(feature.label)
                             .font(.system(size: 13, weight: .semibold))
+                            .accessibilityAddTraits(.isHeader)
                             .accessibilityHeading(.h2)
                         
                         HStack(alignment: .bottom) {
