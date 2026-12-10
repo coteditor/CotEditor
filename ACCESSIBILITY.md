@@ -10,7 +10,7 @@ Respecting a diverse user base through accessibility is part of CotEditor’s [d
 To achieve this, CotEditor builds on what macOS already provides instead of reinventing it:
 
 - CotEditor uses standard AppKit and SwiftUI controls and the macOS text system wherever possible, so that assistive technologies work in CotEditor in the same way as in other Mac apps.
-- We follow the accessibility guidance in Apple’s [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/accessibility). Because CotEditor is a native app, web standards such as WCAG don’t apply directly.
+- We follow the accessibility guidance in Apple’s [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/accessibility).
 - When deciding how a feature should work with assistive technologies, we refer to Apple’s own apps, such as TextEdit, Pages, and Xcode.
 
 
