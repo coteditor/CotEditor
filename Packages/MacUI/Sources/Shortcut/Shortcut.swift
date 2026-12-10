@@ -214,6 +214,23 @@ public struct Shortcut: Sendable {
     }
     
     
+    /// The shortcut string for assistive technologies, such as VoiceOver.
+    ///
+    /// The string is marked to be spoken with punctuation, such as the comma key.
+    public var accessibilityLabel: AttributedString {
+        
+        let shortcut = self.normalized
+        let modifierLabels = ModifierKey.displayCases
+            .filter { shortcut.modifiers.contains($0.mask) }
+            .map(\.accessibilityLabel)
+        
+        var label = AttributedString((modifierLabels + [shortcut.keyEquivalentAccessibilityLabel]).joined(separator: " "))
+        label.accessibilitySpeechIncludesPunctuation = true
+        
+        return label
+    }
+    
+    
     /// Whether the key combination meets the basic requirements for shortcut assignment.
     public var isAssignable: Bool {
         
@@ -273,6 +290,21 @@ public struct Shortcut: Sendable {
         guard scalars.count == 1, let scalar = scalars.first else { return nil }
         
         return Self.keyEquivalentSymbolNames[scalar]
+    }
+    
+    
+    /// The key equivalent for assistive technologies.
+    private var keyEquivalentAccessibilityLabel: String {
+        
+        let scalars = self.keyEquivalent.unicodeScalars
+        
+        guard
+            scalars.count == 1,
+            let scalar = scalars.first,
+            let label = Self.keyEquivalentAccessibilityLabels[scalar]
+        else { return self.keyEquivalentSymbol }
+        
+        return label
     }
     
     
@@ -459,7 +491,8 @@ public struct Shortcut: Sendable {
         .f33: "F33",
         .f34: "F34",
         .f35: "F35",
-        .space: String(localized: "Space", bundle: .module, comment: "keyboard key name"),
+        .space: String(localized: "SpecialKey.space.label",
+                       defaultValue: "Space", bundle: .module, comment: "keyboard key name to display"),
         .mic: "🎤︎",  // U+1F3A4, U+FE0E
     ].mapKeys(\.unicodeScalar)
     
@@ -489,6 +522,71 @@ public struct Shortcut: Sendable {
         .help: "questionmark.circle",
         .escape: "escape",
         .mic: "mic",
+    ].mapKeys(\.unicodeScalar)
+    
+    
+    private static let keyEquivalentAccessibilityLabels: [Unicode.Scalar: String] = [
+        NSEvent.SpecialKey
+        .backspace:
+            String(localized: "SpecialKey.backspace.accessibilityLabel",
+                   defaultValue: "Delete", bundle: .module),
+        .carriageReturn:
+            String(localized: "SpecialKey.carriageReturn.accessibilityLabel",
+                   defaultValue: "Return", bundle: .module),
+        .newline:
+            String(localized: "SpecialKey.carriageReturn.accessibilityLabel",
+                   defaultValue: "Return", bundle: .module),
+        .enter:
+            String(localized: "SpecialKey.enter.accessibilityLabel",
+                   defaultValue: "Enter", bundle: .module),
+        .delete:
+            String(localized: "SpecialKey.deleteForward.accessibilityLabel",
+                   defaultValue: "Forward Delete", bundle: .module),
+        .deleteForward:
+            String(localized: "SpecialKey.deleteForward.accessibilityLabel",
+                   defaultValue: "Forward Delete", bundle: .module),
+        .tab:
+            String(localized: "SpecialKey.tab.accessibilityLabel",
+                   defaultValue: "Tab", bundle: .module),
+        .backTab:
+            String(localized: "SpecialKey.tab.accessibilityLabel",
+                   defaultValue: "Tab", bundle: .module),
+        .upArrow:
+            String(localized: "SpecialKey.upArrow.accessibilityLabel",
+                   defaultValue: "Up Arrow", bundle: .module),
+        .downArrow:
+            String(localized: "SpecialKey.downArrow.accessibilityLabel",
+                   defaultValue: "Down Arrow", bundle: .module),
+        .leftArrow:
+            String(localized: "SpecialKey.leftArrow.accessibilityLabel",
+                   defaultValue: "Left Arrow", bundle: .module),
+        .rightArrow:
+            String(localized: "SpecialKey.rightArrow.accessibilityLabel",
+                   defaultValue: "Right Arrow", bundle: .module),
+        .pageUp:
+            String(localized: "SpecialKey.pageUp.accessibilityLabel",
+                   defaultValue: "Page Up", bundle: .module),
+        .pageDown:
+            String(localized: "SpecialKey.pageDown.accessibilityLabel",
+                   defaultValue: "Page Down", bundle: .module),
+        .home:
+            String(localized: "SpecialKey.home.accessibilityLabel",
+                   defaultValue: "Home", bundle: .module),
+        .end:
+            String(localized: "SpecialKey.end.accessibilityLabel",
+                   defaultValue: "End", bundle: .module),
+        .clearDisplay:
+            String(localized: "SpecialKey.clearDisplay.accessibilityLabel",
+                   defaultValue: "Clear", bundle: .module),
+        .clearLine:
+            String(localized: "SpecialKey.clearDisplay.accessibilityLabel",
+                   defaultValue: "Clear", bundle: .module),
+        .help:
+            String(localized: "SpecialKey.help.accessibilityLabel",
+                   defaultValue: "Help", bundle: .module),
+        .escape:
+            String(localized: "SpecialKey.escape.accessibilityLabel",
+                   defaultValue: "Escape", bundle: .module),
     ].mapKeys(\.unicodeScalar)
 }
 

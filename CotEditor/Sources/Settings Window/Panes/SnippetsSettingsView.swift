@@ -142,6 +142,7 @@ private struct CommandSnippetsView: View {
                     Text(error.localizedDescription)
                         .foregroundStyle(.red)
                         .controlSize(.small)
+                        .accessibilityLabel(Text(error.accessibilityDescription))
                 }
             }
             .padding(.bottom)

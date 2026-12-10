@@ -108,6 +108,7 @@ struct ShortcutField: NSViewRepresentable {
                     // -> Wrap with Task to delay a bit (2024-05, macOS 14).
                     Task {
                         _ = sender.becomeFirstResponder()
+                        AccessibilityNotification.Announcement(error.accessibilityDescription).post()
                     }
                     return
                 }
@@ -127,6 +128,11 @@ private final class ShortcutTextField: NSTextField, NSTextViewDelegate {
     
     private var keyDownMonitor: Any?
     private var windowObservationTask: Task<Void, Never>?
+    
+    private var accessibilityText: NSAttributedString? {
+        
+        (self.objectValue as? Shortcut).flatMap { try? NSAttributedString($0.accessibilityLabel, including: \.accessibility) }
+    }
     
     
     // MARK: Text Field Methods
@@ -193,6 +199,58 @@ private final class ShortcutTextField: NSTextField, NSTextViewDelegate {
         self.windowObservationTask = nil
         
         super.textDidEndEditing(notification)
+    }
+    
+    
+    // MARK: Accessibility
+    
+    override func accessibilityValue() -> String? {
+        
+        self.accessibilityText?.string ?? super.accessibilityValue()
+    }
+    
+    
+    override func accessibilityNumberOfCharacters() -> Int {
+        
+        self.accessibilityText?.length ?? super.accessibilityNumberOfCharacters()
+    }
+    
+    
+    override func accessibilityVisibleCharacterRange() -> NSRange {
+        
+        guard let text = self.accessibilityText else { return super.accessibilityVisibleCharacterRange() }
+        
+        return NSRange(location: 0, length: text.length)
+    }
+    
+    
+    override func accessibilityRange(forLine line: Int) -> NSRange {
+        
+        guard let text = self.accessibilityText else { return super.accessibilityRange(forLine: line) }
+        
+        return NSRange(location: 0, length: text.length)
+    }
+    
+    
+    override func accessibilitySelectedTextRange() -> NSRange {
+        
+        (self.accessibilityText != nil) ? NSRange(location: 0, length: 0) : super.accessibilitySelectedTextRange()
+    }
+    
+    
+    override func accessibilityString(for range: NSRange) -> String? {
+        
+        guard self.accessibilityText != nil else { return super.accessibilityString(for: range) }
+        
+        return self.accessibilityAttributedString(for: range)?.string
+    }
+    
+    
+    override func accessibilityAttributedString(for range: NSRange) -> NSAttributedString? {
+        
+        guard let text = self.accessibilityText else { return super.accessibilityAttributedString(for: range) }
+        
+        return text.attributedSubstring(from: NSIntersectionRange(range, NSRange(location: 0, length: text.length)))
     }
     
     

@@ -109,6 +109,7 @@ struct ShortcutsSettingsView: View {
                     Text(error.localizedDescription)
                         .foregroundStyle(.red)
                         .controlSize(.small)
+                        .accessibilityLabel(Text(error.accessibilityDescription))
                 }
                 HelpLink(anchor: "settings_shortcuts")
             }.frame(minHeight: 20)
@@ -189,6 +190,7 @@ struct ShortcutsSettingsView: View {
                 try self.manager.checkCustomizationAvailability(for: shortcut)
             } catch {
                 self.error = error
+                AccessibilityNotification.Announcement(error.accessibilityDescription).post()
                 return
             }
         }
@@ -253,6 +255,7 @@ struct ShortcutsSettingsView: View {
             try self.manager.save(shortcuts: shortcuts, for: command)
         } catch let error as Shortcut.CustomizationError {
             self.error = error
+            AccessibilityNotification.Announcement(error.accessibilityDescription).post()
             return
         } catch {
             Logger.app.error("\(error.localizedDescription)")
@@ -306,7 +309,7 @@ private struct ShortcutTreeView: View {
         Table(of: Item.self, selection: $selection) {
             TableColumn(.init("Command", table: "ShortcutsSettings", comment: "table column header")) { node in
                 Text(node.name)
-                    .bold(node.value.map { $0.shortcut != $0.defaultShortcut } ?? false)
+                    .customized(node.value.map { $0.shortcut != $0.defaultShortcut } ?? false)
             }
             
             TableColumn(.init("Key", table: "ShortcutsSettings", comment: "table column header; keyboard shortcut")) { node in
@@ -359,7 +362,7 @@ private struct TextShortcutTable: View {
         Table(of: TextKeyBindingCommand.self, selection: $selection) {
             TableColumn(.init("Command", table: "ShortcutsSettings", comment: "table column header")) { command in
                 Text(command.label)
-                    .bold(self.model.textKeyBindings.customizations[command] != nil)
+                    .customized(self.model.textKeyBindings.customizations[command] != nil)
             }
             
             TableColumn(.init("Key", table: "ShortcutsSettings", comment: "table column header; keyboard shortcut")) { command in
@@ -502,6 +505,27 @@ private extension ShortcutsSettingsView.Category {
                 .init("Category.text.label",
                       defaultValue: "Text Editing", table: "ShortcutsSettings")
         }
+    }
+}
+
+
+private extension View {
+    
+    /// Marks the command label to indicate that its shortcut is customized.
+    ///
+    /// - Parameters:
+    ///   - isCustomized: Whether the shortcut of the command is customized.
+    /// - Returns: A view displayed in bold and described as customized for assistive technologies.
+    func customized(_ isCustomized: Bool) -> some View {
+        
+        self
+            .bold(isCustomized)
+            .accessibilityLabel { label in
+                label
+                if isCustomized {
+                    Text("Customized", tableName: "ShortcutsSettings", comment: "adjective; accessibility label")
+                }
+            }
     }
 }
 

@@ -57,6 +57,24 @@ extension Shortcut {
                            defaultValue: "The key combination “\(shortcut.symbol)” can’t be used as a shortcut.")
             }
         }
+        
+        
+        /// The error description for assistive technologies, such as VoiceOver.
+        var accessibilityDescription: AttributedString {
+            
+            var description = AttributedString(self.localizedDescription)
+            
+            switch self {
+                case .alreadyTaken(let shortcut, _), .unsupported(let shortcut):
+                    if let range = description.range(of: shortcut.symbol) {
+                        description.replaceSubrange(range, with: shortcut.accessibilityLabel)
+                    }
+                case .singleType, .shiftOnlyModifier:
+                    break
+            }
+            
+            return description
+        }
     }
     
     

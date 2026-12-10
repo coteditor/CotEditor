@@ -88,6 +88,31 @@ enum ModifierKey: CaseIterable {
     }
     
     
+    /// The localized name for assistive technologies, such as VoiceOver.
+    var accessibilityLabel: String {
+        
+        switch self {
+            case .control:
+                String(localized: "ModifierKey.control.accessibilityLabel",
+                       defaultValue: "Control", bundle: .module)
+            case .option:
+                String(localized: "ModifierKey.option.accessibilityLabel",
+                       defaultValue: "Option", bundle: .module)
+            case .shift:
+                String(localized: "ModifierKey.shift.accessibilityLabel",
+                       defaultValue: "Shift", bundle: .module)
+            case .command:
+                String(localized: "ModifierKey.command.accessibilityLabel",
+                       defaultValue: "Command", bundle: .module)
+            case .function:
+                String(localized: "ModifierKey.function.accessibilityLabel",
+                       defaultValue: "Function", bundle: .module)
+            case .numericPad:
+                preconditionFailure("The numeric keypad flag has no modifier key name.")
+        }
+    }
+    
+    
     /// The Unicode scalar used as a modifier prefix in Cocoa key-binding strings.
     ///
     ///
