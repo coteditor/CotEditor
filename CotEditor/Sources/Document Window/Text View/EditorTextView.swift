@@ -1195,6 +1195,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
                  #selector(duplicateLine),
                  #selector(deleteLine),
                  #selector(joinLines),
+                 #selector(insertNumbers),
                  #selector(trimTrailingWhitespace(_:)),
                  #selector(patternSort),
                  #selector(insertSnippet),

@@ -31,6 +31,7 @@ struct StepperNumberField: View {
     
     @Binding private var value: Int
     private var defaultValue: Int?
+    private var emptyValue: Int?
     private var bounds: ClosedRange<Int>
     private var step: Int.Stride
     private var promptText: String?
@@ -43,13 +44,15 @@ struct StepperNumberField: View {
     /// - Parameters:
     ///   - value: The underlying value to edit.
     ///   - defaultValue: The default value when the field is empty or its input is invalid.
+    ///   - emptyValue: The value shown as an empty field and used when the field is cleared without a default value.
     ///   - bounds: A closed range that describes the upper and lower bounds permitted by the stepper.
     ///   - step: The amount to increment or decrement value each time the user clicks or taps the stepper.
-    ///   - prompt: A Text which provides users with guidance on what to type into the text field.
-    init(value: Binding<Int>, default defaultValue: Int? = nil, in bounds: ClosedRange<Int>, step: Int.Stride = 1, prompt: String? = nil) {
+    ///   - prompt: The placeholder shown when the field is empty and has no default value.
+    init(value: Binding<Int>, default defaultValue: Int? = nil, emptyValue: Int? = nil, in bounds: ClosedRange<Int>, step: Int.Stride = 1, prompt: String? = nil) {
         
         self._value = value
         self.defaultValue = defaultValue
+        self.emptyValue = emptyValue
         self.bounds = bounds
         self.step = step
         self.promptText = prompt
@@ -65,18 +68,26 @@ struct StepperNumberField: View {
                 .frame(width: self.fieldWidth)
             
             Stepper(value: $value, in: self.bounds, step: self.step, label: EmptyView.init)
-                .accessibilityValue(self.value.clamped(to: self.bounds).formatted())
+                .accessibilityValue(self.fieldValue?.formatted() ?? self.promptText ?? "")
         }
-        .labelsVisibility(.hidden)
+        .labelsHidden()
         .fixedSize()
     }
     
     
-    /// The numeric field's value constrained to the permitted range, falling back to the default value for invalid input.
+    /// The value displayed in the text field.
+    private var fieldValue: Int? {
+        
+        let value = self.value.clamped(to: self.bounds)
+        return value == self.emptyValue ? nil : value
+    }
+    
+    
+    /// The numeric field's binding, constrained to the permitted range.
     private var clampedValue: Binding<Int?> {
         
-        Binding(get: { self.value.clamped(to: self.bounds) },
-                set: { self.value = ($0 ?? self.defaultValue ?? self.value).clamped(to: self.bounds) })
+        Binding(get: { self.fieldValue },
+                set: { self.value = ($0 ?? self.defaultValue ?? self.emptyValue ?? self.value).clamped(to: self.bounds) })
     }
     
     

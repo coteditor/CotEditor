@@ -28447,6 +28447,54 @@
         }
       }
     },
+    "uD0-C8-9Qq.title" : {
+      "comment" : "Class = \"NSMenuItem\"; title = \"Insert Sequential Numbers…\"; ObjectID = \"uD0-C8-9Qq\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortlaufende Nummern einfügen …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Insert Sequential Numbers…"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insert Sequential Numbers…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Insertar números consecutivos…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Insérer des numéros consécutifs…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連番を挿入…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Voeg volgnummers in…"
+          }
+        }
+      }
+    },
     "ue7-85-H8l.title" : {
       "comment" : "Class = \"NSMenuItem\"; title = \"Replace Text\"; ObjectID = \"ue7-85-H8l\";",
       "extractionState" : "extracted_with_value",

@@ -185,6 +185,26 @@ extension EditorTextView {
     }
     
     
+    /// Shows the line numbering sheet.
+    @IBAction func insertNumbers(_ sender: Any?) {
+        
+        guard self.isEditable else { return NSSound.beep() }
+        
+        self.window?.beginSheet {
+            LineNumberingView { [weak self] rule in
+                guard
+                    let self,
+                    let editingRanges = self.rangesForUserTextChange?.map(\.rangeValue),
+                    let context = rule.number(self.string, in: editingRanges)
+                else { return }
+                
+                self.edit(with: context)
+            }
+            .scenePadding()
+        }
+    }
+    
+    
     // MARK: Private Methods
     
     /// Sorts lines in the text.
