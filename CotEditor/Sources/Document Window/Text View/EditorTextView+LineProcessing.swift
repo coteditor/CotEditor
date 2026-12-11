@@ -191,9 +191,12 @@ extension EditorTextView {
         guard self.isEditable else { return NSSound.beep() }
         
         self.window?.beginSheet {
-            LineNumberingView { [weak self] rule in
+            LineNumberingView(rule: self.numberingRule) { [weak self] rule in
+                guard let self else { return }
+                
+                self.numberingRule = rule
+                
                 guard
-                    let self,
                     let editingRanges = self.rangesForUserTextChange?.map(\.rangeValue),
                     let context = rule.number(self.string, in: editingRanges)
                 else { return }

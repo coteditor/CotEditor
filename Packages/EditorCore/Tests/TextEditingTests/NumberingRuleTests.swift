@@ -48,6 +48,19 @@ struct NumberingRuleTests {
     }
     
     
+    @Test func afterIndent() throws {
+        
+        var rule = NumberingRule()
+        rule.location = .afterIndent
+        
+        let string = "a\n  b\n\t c\n"
+        let context = try #require(rule.number(string, in: [string.nsRange]))
+        
+        #expect(context.ranges == [NSRange(0..<0), NSRange(4..<4), NSRange(8..<8)])
+        #expect(context.strings == ["1. ", "2. ", "3. "])
+    }
+    
+    
     @Test func disjointSelectionsOnTheSameLine() throws {
         
         let context = try #require(NumberingRule().number("ab\nskip\ncd", in: [NSRange(9..<9), NSRange(0..<1), NSRange(1..<1)]))
@@ -104,9 +117,11 @@ struct NumberingRuleTests {
         let ranges = location == .insertionPoints
             ? [NSRange(0..<0), NSRange(3..<3), NSRange(5..<5), NSRange(7..<7), NSRange(9..<9)]
             : [string.nsRange, NSRange(9..<9)]
-        let expected = location == .lineEnd
-            ? [NSRange(1..<1), NSRange(6..<6), NSRange(8..<8)]
-            : [NSRange(0..<0), NSRange(5..<5), NSRange(7..<7)]
+        let expected = switch location {
+            case .lineStart, .insertionPoints: [NSRange(0..<0), NSRange(5..<5), NSRange(7..<7)]
+            case .afterIndent: [NSRange(0..<0), NSRange(6..<6), NSRange(7..<7)]
+            case .lineEnd: [NSRange(1..<1), NSRange(6..<6), NSRange(8..<8)]
+        }
         let context = try #require(rule.number(string, in: ranges))
         
         #expect(context.ranges == expected)

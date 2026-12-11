@@ -135,6 +135,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     var deferredMagnification: CGFloat = 0
     
     var customSurroundPair: Pair<String>?
+    var numberingRule: NumberingRule = .init()
     
     var accessibilityHelpProvider: (() -> String?)?
     

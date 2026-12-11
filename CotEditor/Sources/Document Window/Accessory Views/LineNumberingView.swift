@@ -35,10 +35,17 @@ struct LineNumberingView: View {
     
     @Namespace private var accessibility
     
-    @State private var rule: NumberingRule = .init()
+    @State private var rule: NumberingRule
     
     
     // MARK: View
+    
+    init(rule: NumberingRule, completionHandler: @escaping (_ rule: NumberingRule) -> Void) {
+        
+        self.rule = rule
+        self.completionHandler = completionHandler
+    }
+    
     
     var body: some View {
         
@@ -126,6 +133,9 @@ private extension NumberingRule.Location {
             case .lineStart:
                 .init("NumberingRule.Location.lineStart.label",
                       defaultValue: "Line Start", table: "LineNumbering")
+            case .afterIndent:
+                .init("NumberingRule.Location.afterIndent.label",
+                      defaultValue: "After Indent", table: "LineNumbering")
             case .lineEnd:
                 .init("NumberingRule.Location.lineEnd.label",
                       defaultValue: "Line End", table: "LineNumbering")
@@ -160,6 +170,6 @@ private extension NumberingRule.Padding {
 // MARK: - Preview
 
 #Preview {
-    LineNumberingView { _ in }
+    LineNumberingView(rule: .init()) { _ in }
         .scenePadding()
 }
