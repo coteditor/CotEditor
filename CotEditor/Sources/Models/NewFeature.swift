@@ -31,7 +31,7 @@ struct FeatureRelease: Identifiable {
     // the latest first
     static let all: [Self] = [
         Self(version: Version(7, 3, 0), buildNumber: 870,
-             features: [.git, .editorConfig]),
+             features: [.git, .editorConfig, .sequentialNumbers]),
         Self(version: Version(7, 2, 0), buildNumber: 860,
              features: [.remoteEditing, .copySettingsIniCloud, .textKeyBinding]),
     ]
@@ -49,6 +49,7 @@ enum NewFeature {
     // 7.3.0
     case git
     case editorConfig
+    case sequentialNumbers
     
     // 7.2.0
     case remoteEditing
@@ -66,6 +67,8 @@ extension NewFeature {
                 Image(systemName: "plusminus.circle")
             case .editorConfig:
                 Image(systemName: "doc.badge.gearshape")
+            case .sequentialNumbers:
+                Image(systemName: "numbers")
                 
             case .remoteEditing:
                 Image(systemName: "server.rack")
@@ -87,6 +90,10 @@ extension NewFeature {
             case .editorConfig:
                 .init("NewFeature.editorConfig.label",
                       defaultValue: "Each project, its own style",
+                      table: "NewFeature")
+            case .sequentialNumbers:
+                .init("NewFeature.sequentialNumbers.label",
+                      defaultValue: "Numbering in a snap",
                       table: "NewFeature")
                 
             case .remoteEditing:
@@ -115,6 +122,10 @@ extension NewFeature {
             case .editorConfig:
                 .init("NewFeature.editorConfig.description",
                       defaultValue: "Indentation, line endings, and more follow the .editorconfig files in your projects.",
+                      table: "NewFeature")
+            case .sequentialNumbers:
+                .init("NewFeature.sequentialNumbers.description",
+                      defaultValue: "Add sequential numbers to the selected lines or at each insertion point, formatted just the way you like.",
                       table: "NewFeature")
                 
             case .remoteEditing:

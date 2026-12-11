@@ -689,6 +689,100 @@
         }
       }
     },
+    "NewFeature.sequentialNumbers.description" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Füge fortlaufende Nummern in die ausgewählten Zeilen oder an jeder Einfügemarke ein – ganz nach deinen Wünschen formatiert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Add sequential numbers to the selected lines or at each insertion point, formatted just the way you like."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add sequential numbers to the selected lines or at each insertion point, formatted just the way you like."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Añade números consecutivos a las líneas seleccionadas o en cada punto de inserción, con el formato que prefieras."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajoutez des numéros consécutifs aux lignes sélectionnées ou à chaque point d’insertion, mis en forme selon vos envies."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択した行や各挿入ポイントに、好みの書式で連番を挿入できるようになりました。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Voeg volgnummers toe aan de geselecteerde regels of bij elk invoegpunt, precies zoals je wilt opgemaakt."
+          }
+        }
+      }
+    },
+    "NewFeature.sequentialNumbers.label" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nummerieren im Handumdrehen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Numbering in a snap"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Numbering in a snap"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Numeración en un instante"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Numérotez en un instant"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連番をかんたんに挿入"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nummeren in een handomdraai"
+          }
+        }
+      }
+    },
     "NewFeature.textKeyBinding.description" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
