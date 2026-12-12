@@ -19,6 +19,7 @@
 - Polish the wording of labels and messages throughout the app.
 - Add the Move Up and Move Down commands to the context menu of the reorderable lists in the Settings and the Multiple Replace window to change the order without dragging.
 - Improve VoiceOver support.
+- Reduce memory usage and the risk of a crash when replacing all matches in a huge document.
 - [trivial] Tweak the status bar appearance.
 - [dev] Update the build environment to Xcode 27.3 RC.
 

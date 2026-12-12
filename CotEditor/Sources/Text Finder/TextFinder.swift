@@ -792,6 +792,7 @@ struct FindMatchesCache {
         defer { client.isEditable = true }
         
         let editorTextView = client as? EditorTextView
+        let textVersion = self.textVersion
         let replacementString = self.settings.replacementString
         let progress = FindProgress(scope: textFind.scopeRange)
         async let replacementResult = progress.perform { () throws(CancellationError) in
@@ -805,7 +806,10 @@ struct FindMatchesCache {
         }
         
         // perform
-        guard case .success(let (replacementItems, selectedRanges)) = await replacementResult else {
+        guard
+            case .success(let (replacementItems, selectedRanges)) = await replacementResult,
+            self.textVersion == textVersion
+        else {
             // -> Mark the progress as cancelled to dismiss the progress sheet.
             progress.cancel()
             return
@@ -822,7 +826,8 @@ struct FindMatchesCache {
             defer { editorTextView?.isApprovedTextChange = wasApproved }
             
             // apply found strings to the text view
-            client.replace(with: replacementItems.map(\.value), ranges: replacementItems.map(\.range), selectedRanges: selectedRanges,
+            client.replace(with: replacementItems.map(\.value), ranges: replacementItems.map(\.range),
+                           selectedRanges: selectedRanges, originalString: textFind.string,
                            actionName: String(localized: "Replace All", table: "TextFind"))
             self.invalidateFindMatchesCache()
         } else {

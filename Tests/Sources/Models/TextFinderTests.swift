@@ -597,6 +597,46 @@ import Testing
     }
     
     
+    /// Keeps the replacement in the document's undo history when the originating split editor closes.
+    ///
+    /// - Throws: A replacement error or a missing layout manager.
+    @Test(.timeLimit(.minutes(1)))
+    func undoLargeReplacementAfterClosingSplit() async throws {
+        
+        let padding = String(repeating: String(repeating: "a", count: 99) + "\n", count: 50_000)
+        let string = "before\r" + padding
+        let document = TextDocument()
+        document.textStorage.replaceCharacters(in: NSRange(), with: string)
+        let controller = EditorTextViewController(document: document)
+        defer { withExtendedLifetime(controller) { } }
+        let textView = EditorTextView(textStorage: document.textStorage, lineEndingScanner: document.lineEndingScanner)
+        textView.delegate = controller
+        let split = EditorTextView(textStorage: document.textStorage, lineEndingScanner: document.lineEndingScanner)
+        split.delegate = controller
+        #expect(split.isLargeDocument)
+        
+        let undoManager = UndoManager()
+        undoManager.groupsByEvent = false
+        document.undoManager = undoManager
+        
+        let definition = MultipleReplace(replacements: [
+            .init(findString: "before", replacementString: "after"),
+        ])
+        undoManager.beginUndoGrouping()
+        try await split.replaceAll(definition, inSelection: false)
+        undoManager.endUndoGrouping()
+        #expect(split.allowsUndo)
+        
+        undoManager.removeAllActions(withTarget: split)
+        document.textStorage.removeLayoutManager(try #require(split.layoutManager))
+        
+        undoManager.undo()
+        #expect(textView.string == string)
+        undoManager.redo()
+        #expect(textView.string == "after\r" + padding)
+    }
+    
+    
     // MARK: Private Methods
     
     /// Closes Find All results and waits for the collapse animation to finish.

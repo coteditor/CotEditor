@@ -65,9 +65,10 @@ extension NSTextView {
     ///   - strings: The replacement strings.
     ///   - ranges: The ranges to replace.
     ///   - selectedRanges: The selected ranges after replacement.
+    ///   - originalString: The original document string, if available for undoing a whole-document replacement.
     ///   - actionName: The action name for the undo manager.
     /// - Returns: `true` if the replacement was applied; otherwise, `false`.
-    @discardableResult final func replace(with strings: [String], ranges: [NSRange], selectedRanges: [NSRange]?, actionName: String? = nil) -> Bool {
+    @discardableResult final func replace(with strings: [String], ranges: [NSRange], selectedRanges: [NSRange]?, originalString: String? = nil, actionName: String? = nil) -> Bool {
         
         assert(Thread.isMainThread)
         assert(strings.count == ranges.count, "unbalanced number of strings and ranges for multiple replacement")
@@ -83,8 +84,19 @@ extension NSTextView {
         let undoRanges = (self.rangesForUserTextChange ?? self.selectedRanges).map(\.rangeValue)
         self.setSelectedRangesWithUndo(undoRanges)
         
-        // tell textEditor about beginning of the text processing
-        guard self.shouldChangeText(inRanges: ranges as [NSValue], replacementStrings: strings) else { return false }
+        // -> AppKit fixes font attributes throughout the replaced range when copying it for undo (2026-12, macOS 27).
+        if let originalString, (self as? EditorTextView)?.isLargeDocument == true,
+           ranges == [textStorage.range], self.allowsUndo, let undoManager = self.undoManager
+        {
+            self.allowsUndo = false
+            defer { self.allowsUndo = true }
+            
+            guard self.shouldChangeText(inRanges: ranges as [NSValue], replacementStrings: strings) else { return false }
+            
+            textStorage.registerUndoForReplacement(with: originalString, in: undoManager)
+        } else {
+            guard self.shouldChangeText(inRanges: ranges as [NSValue], replacementStrings: strings) else { return false }
+        }
         
         // set action name
         if let actionName {
@@ -166,6 +178,27 @@ extension NSTextView {
     @IBAction final func inputYenMark(_ sender: Any?) {
         
         self.insertText("¥", replacementRange: .notFound)
+    }
+}
+
+
+private extension NSTextStorage {
+    
+    /// Registers an undo action that restores the plain text even if the split editor that made the change has been closed.
+    ///
+    /// - Parameters:
+    ///   - string: The entire string to restore.
+    ///   - undoManager: The document's undo manager.
+    @MainActor func registerUndoForReplacement(with string: String, in undoManager: UndoManager) {
+        
+        undoManager.registerUndo(withTarget: self) { [unowned undoManager] textStorage in
+            textStorage.registerUndoForReplacement(with: textStorage.string.immutable, in: undoManager)
+            
+            let textView = textStorage.layoutManagers.lazy.compactMap(\.firstTextView).first
+            let replacement = NSAttributedString(string: string, attributes: textView?.typingAttributes)
+            textStorage.replaceCharacters(in: textStorage.range, with: replacement)
+            textView?.didChangeText()
+        }
     }
 }
 

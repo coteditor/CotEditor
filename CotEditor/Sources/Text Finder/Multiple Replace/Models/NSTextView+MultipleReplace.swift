@@ -102,6 +102,16 @@ extension NSTextView {
         let string = self.string.immutable
         let selectedRanges = self.selectedRanges.map(\.rangeValue)
         let progress = FindProgress(scope: 0..<definition.replacements.endIndex)
+        
+        // The original string must still match the document when registering undo.
+        let observer = NotificationCenter.default.addObserver(forName: NSTextStorage.didProcessEditingNotification, object: self.textStorage, queue: .main) { notification in
+            let textStorage = notification.object as! NSTextStorage
+            
+            if textStorage.editedMask.contains(.editedCharacters) {
+                progress.cancel()
+            }
+        }
+        
         async let replacementResult = progress.perform { @concurrent () throws(CancellationError) in
             try definition.replace(string: string, ranges: selectedRanges, inSelection: inSelection, lineEnding: lineEnding, progress: progress)
         }
@@ -112,8 +122,13 @@ extension NSTextView {
                 .scenePadding()
         }
         
+        let result = await replacementResult
+        NotificationCenter.default.removeObserver(observer)
+        
+        guard progress.state != .cancelled else { throw CancellationError() }
+        
         // perform
-        let result = try await replacementResult.get()
+        let replacement = try result.get()
         
         self.isEditable = wasEditable
         
@@ -124,7 +139,9 @@ extension NSTextView {
             defer { editorTextView?.isApprovedTextChange = wasApproved }
             
             // apply to the text view
-            self.replace(with: [result.string], ranges: [string.nsRange], selectedRanges: result.selectedRanges, actionName: String(localized: "Replace All", table: "TextFind"))
+            self.replace(with: [replacement.string], ranges: [string.nsRange],
+                         selectedRanges: replacement.selectedRanges, originalString: string,
+                         actionName: String(localized: "Replace All", table: "TextFind"))
         } else {
             NSSound.beep()
         }
