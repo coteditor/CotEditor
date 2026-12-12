@@ -26,7 +26,7 @@
 
 public import AppKit
 
-@MainActor public protocol TouchBarItemValidations: AnyObject {
+public protocol TouchBarItemValidations: AnyObject {
     
     func validateTouchBarItem(_ item: NSTouchBarItem) -> Bool
 }
@@ -71,7 +71,7 @@ public extension NSTouchBar {
 
 // MARK: -
 
-@MainActor private final class TouchBarValidator {
+private final class TouchBarValidator {
     
     // MARK: Public Properties
     

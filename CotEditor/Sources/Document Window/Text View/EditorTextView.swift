@@ -796,7 +796,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         
         // send notification asynchronously
         // -> `self.selectedRange` may not be updated yet at this timing.
-        Task { @MainActor [weak self] in
+        Task { [weak self] in
             guard let self, self.rangesForUserTextChange ?? self.selectedRanges != currentRanges else { return }
             NotificationCenter.default.post(DidLiveChangeSelectionMessage(), subject: self)
         }

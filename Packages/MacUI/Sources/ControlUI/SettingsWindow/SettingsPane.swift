@@ -37,7 +37,7 @@ public nonisolated protocol SettingsPane: RawRepresentable<String>, Equatable, S
 
 extension SettingsPane {
     
-    @MainActor var tabViewItem: NSTabViewItem {
+    var tabViewItem: NSTabViewItem {
         
         let viewController = NSHostingController(rootView: AnyView(self.view).scenePadding())
         viewController.sizingOptions = .preferredContentSize

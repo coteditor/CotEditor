@@ -316,8 +316,8 @@ private struct FindTextField: NSViewRepresentable {
     
     var prompt: LocalizedStringResource
     @Binding var text: String
-    @MainActor var action: (() -> Void)?
-    @MainActor var onTextChange: ((String) -> Void)?
+    var action: (() -> Void)?
+    var onTextChange: ((String) -> Void)?
     
     var mode: RegexParseMode = .search
     var isRegularExpression: Bool = false

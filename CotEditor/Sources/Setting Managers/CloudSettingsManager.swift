@@ -154,7 +154,7 @@ enum CloudSettingsError: LocalizedError {
         }
         self.ubiquityIdentityToken = FileManager.default.ubiquityIdentityToken
         
-        let update: @MainActor () -> Void = { [weak self] in
+        let update: () -> Void = { [weak self] in
             guard let self else { return }
             
             self.updateObservation()

@@ -32,7 +32,7 @@ protocol Validatable: AnyObject { }
 extension Validatable where Self: NSToolbarItem {
     
     /// Validates the item.
-    @MainActor func validate() -> Bool {
+    func validate() -> Bool {
         
         guard
             let validator = self.target

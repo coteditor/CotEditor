@@ -220,7 +220,7 @@ import TextFind
         
         self.selectionTask?.cancel()
         self.unhighlight()
-        self.selectionTask = Task { @MainActor [self] in
+        self.selectionTask = Task { [self] in
             guard
                 await self.document.openDocument(at: result.file.fileURL),
                 !Task.isCancelled
