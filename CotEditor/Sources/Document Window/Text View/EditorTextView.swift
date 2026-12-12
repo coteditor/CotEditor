@@ -300,6 +300,21 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     }
     
     
+    override func accessibilityHitTest(_ point: NSPoint) -> Any? {
+        
+        // workaround the issue that NSTextView fixes the attributes and lists the links in the entire text to hit-test (2026-12, macOS 27)
+        let hitsLink = MainActor.assumeIsolated {
+            let range = self.accessibilityRange(for: point)
+            
+            return range.length > 0
+                && self.string.length <= self.minimumNonContiguousLayoutLength
+                && self.textStorage?.attribute(.link, at: range.location, effectiveRange: nil) != nil
+        }
+        
+        return hitsLink ? super.accessibilityHitTest(point) : self
+    }
+    
+    
     override func becomeFirstResponder() -> Bool {
         
         guard super.becomeFirstResponder() else { return false }

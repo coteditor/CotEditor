@@ -28,6 +28,7 @@
 - Fix several issues where part of the editor was hidden behind the toolbar when the navigation bar was hidden.
 - Fix an issue where a blank space remained above the status bar when opening a document in the vertical text orientation.
 - Address a possible crash when opening some documents.
+- Fix an issue where the app could freeze or crash when VoiceOver or other accessibility apps read the content under the pointer in a huge document or, with “Link URLs in documents” enabled, in a document containing many URLs.
 - [trivial] Fix an issue where the background of the line number view did not match the editor when the writing direction is right-to-left.
 
 
