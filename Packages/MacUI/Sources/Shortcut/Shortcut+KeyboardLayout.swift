@@ -57,7 +57,7 @@ extension Shortcut {
     ///   - characters: The characters of the key in the keyboard layout's Command-key mode, applying only Shift, evaluated only when needed.
     ///   - modifierFlags: The modifier flags of the event.
     ///   - isASCIICapableKeyboardLayout: Whether the current keyboard layout supports ASCII, evaluated only when needed.
-    @MainActor init?(commandLayoutCharacters characters: @autoclosure () -> String?, modifierFlags: NSEvent.ModifierFlags, isASCIICapableKeyboardLayout: @autoclosure () -> Bool) {
+    init?(commandLayoutCharacters characters: @autoclosure () -> String?, modifierFlags: NSEvent.ModifierFlags, isASCIICapableKeyboardLayout: @autoclosure () -> Bool) {
         
         guard
             !modifierFlags.isDisjoint(with: [.control, .option, .command]),

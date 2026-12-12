@@ -29,7 +29,7 @@ import Testing
 import Shortcut
 @testable import CotEditor
 
-@MainActor struct TextKeyBindingMapTests {
+struct TextKeyBindingMapTests {
     
     /// Tests that an uncustomized map leaves interpretation to AppKit.
     @Test func inheritsSystemBindings() {
@@ -235,7 +235,7 @@ import Shortcut
     /// Tests that the arrow keys are rotated before being resolved in the vertical orientation, as the text system does.
     ///
     /// - Throws: If assigning the shortcut or creating the event fails.
-    @Test func rotatesArrowKeysInVerticalOrientation() throws {
+    @MainActor @Test func rotatesArrowKeysInVerticalOrientation() throws {
         
         var map = TextKeyBindingMap()
         try map.setShortcuts([Shortcut(.home, modifiers: [])], for: .moveToLeftEndOfLine)

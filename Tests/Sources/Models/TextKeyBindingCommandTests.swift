@@ -30,7 +30,7 @@ import Testing
 import Shortcut
 @testable import CotEditor
 
-@MainActor struct TextKeyBindingCommandTests {
+struct TextKeyBindingCommandTests {
     
     /// Tests that actual key-event representations match the default text editing bindings.
     ///

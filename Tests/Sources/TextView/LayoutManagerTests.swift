@@ -41,7 +41,7 @@ struct LayoutManagerTests {
     }
     
     
-    @MainActor @Test func changingHangingIndentAttributesKeepsExtraLineFragmentInEmptyDocument() {
+    @Test func changingHangingIndentAttributesKeepsExtraLineFragmentInEmptyDocument() {
         
         let textStorage = NSTextStorage(string: "")
         let layoutManager = LayoutManager(lineEndingScanner: LineEndingScanner(textStorage: textStorage, lineEnding: .lf))

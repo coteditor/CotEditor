@@ -28,7 +28,7 @@ import AppKit
 import Testing
 @testable import Shortcut
 
-@MainActor struct ShortcutKeyboardLayoutTests {
+struct ShortcutKeyboardLayoutTests {
     
     /// Tests that alternative layout characters fall back to the layout's Command-key characters with the original modifiers.
     ///
@@ -77,7 +77,7 @@ import Testing
     /// Tests that special keys never acquire an alternative layout shortcut, such as Backspace turning into Forward Delete.
     ///
     /// - Throws: If creating the event fails.
-    @Test func preservesSpecialKeys() throws {
+    @MainActor @Test func preservesSpecialKeys() throws {
         
         let event = try #require(NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: .command,
                                                   timestamp: 0, windowNumber: 0, context: nil, characters: "\u{7F}",
