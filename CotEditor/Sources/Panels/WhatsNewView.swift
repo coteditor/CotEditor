@@ -46,7 +46,9 @@ struct WhatsNewView: View {
                 HStack(alignment: .top, spacing: 0) {
                     ForEach(self.releases) { release in
                         ReleaseView(release: release)
-                            .padding(30)
+                            .padding(.top, 30)
+                            .padding(.horizontal, 35)
+                            .padding(.bottom, 60)
                             .scenePadding(.horizontal)
                             .containerRelativeFrame(.horizontal)
                             // avoid unhiding the decorative images on the current page
@@ -77,7 +79,7 @@ struct WhatsNewView: View {
                     }
                     .buttonStyle(PageButtonStyle())
                     .keyboardShortcut(.leftArrow, modifiers: [])
-                    .padding(.horizontal, 10)
+                    .padding(.horizontal, 14)
                 }
             }
             .overlay(alignment: .trailing) {
@@ -87,7 +89,7 @@ struct WhatsNewView: View {
                     }
                     .buttonStyle(PageButtonStyle())
                     .keyboardShortcut(.rightArrow, modifiers: [])
-                    .padding(.horizontal, 10)
+                    .padding(.horizontal, 14)
                 }
             }
             
@@ -117,7 +119,7 @@ struct WhatsNewView: View {
         .animation(.default, value: self.selection)
         .focusScope(self.namespace)
         .scenePadding(.vertical)
-        .frame(width: 460)
+        .frame(width: 470)
         .background {
             Image(systemName: "gearshape.2")
                 .font(.system(size: 750, weight: .ultraLight))
