@@ -307,7 +307,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
             let range = self.accessibilityRange(for: point)
             
             return range.length > 0
-                && self.string.length <= self.minimumNonContiguousLayoutLength
+                && !self.isLargeDocument
                 && self.textStorage?.attribute(.link, at: range.location, effectiveRange: nil) != nil
         }
         
@@ -1311,6 +1311,13 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     
     // MARK: Public Accessors
     
+    /// Whether the document is large enough to avoid processing the entire text during editing.
+    var isLargeDocument: Bool {
+        
+        self.string.length > self.minimumNonContiguousLayoutLength
+    }
+    
+    
     /// Tab width in number of spaces.
     var tabWidth: Int = 4 {
         
@@ -1690,9 +1697,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         
         // disable non-contiguous layout on vertical layout (2016-06, OS X 10.11 - macOS 26)
         // -> Otherwise by vertical layout, the view scrolls occasionally a bit on typing.
-        self.layoutManager?.allowsNonContiguousLayout = (self.layoutOrientation == .vertical)
-            ? false
-            : self.string.length > self.minimumNonContiguousLayoutLength
+        self.layoutManager?.allowsNonContiguousLayout = (self.layoutOrientation != .vertical) && self.isLargeDocument
     }
     
     
