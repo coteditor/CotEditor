@@ -6711,7 +6711,7 @@
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "转义字符必须是单个UTF-16码元。"
           }
         },

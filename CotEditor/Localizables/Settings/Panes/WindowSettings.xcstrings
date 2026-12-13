@@ -987,6 +987,12 @@
             "state" : "needs_review",
             "value" : "Git-wijzigingen"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git更改"
+          }
         }
       }
     },

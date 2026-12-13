@@ -5882,8 +5882,8 @@
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "解释替换文本中以反斜杠开头的转义序列。"
+            "state" : "translated",
+            "value" : "解析替换文本中以反斜杠开头的转义序列。"
           }
         },
         "zh-Hant" : {

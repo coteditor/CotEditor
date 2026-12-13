@@ -295,6 +295,12 @@
             "state" : "needs_review",
             "value" : "Inspringing, regeleinden en meer volgen de .editorconfig-bestanden in je projecten."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "缩进、行尾等设置将遵循项目中的.editorconfig文件。"
+          }
         }
       }
     },
@@ -341,6 +347,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Elk project zijn eigen stijl"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每个项目，自有风格"
           }
         }
       }
@@ -389,6 +401,12 @@
             "state" : "needs_review",
             "value" : "Zie direct in de editor en de bestandskiezer welke regels en bestanden je sinds de laatste commit hebt gewijzigd."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直接在编辑器和文件浏览器中查看自上次提交以来更改过的行和文件。"
+          }
         }
       }
     },
@@ -435,6 +453,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Je Git-wijzigingen in één oogopslag"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git更改，一目了然"
           }
         }
       }
@@ -733,6 +757,12 @@
             "state" : "needs_review",
             "value" : "Voeg volgnummers toe aan de geselecteerde regels of bij elk invoegpunt, precies zoals je wilt opgemaakt."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "为所选行或在每个插入点添加连续编号，格式随心设定。"
+          }
         }
       }
     },
@@ -779,6 +809,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Nummeren in een handomdraai"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "编号，一键搞定"
           }
         }
       }

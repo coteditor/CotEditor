@@ -275,6 +275,12 @@
             "state" : "needs_review",
             "value" : "Kies een map die CotEditor mag lezen."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择要让CotEditor读取的文件夹。"
+          }
         }
       }
     },
@@ -314,6 +320,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Kies het bestand waarin staat welke bestanden Git in alle repository’s moet negeren."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择一个文件，其中列出了Git在所有仓库中都要忽略的文件。"
           }
         }
       }
@@ -723,6 +735,12 @@
             "state" : "needs_review",
             "value" : "CotEditor leest Git-repository’s en EditorConfig-bestanden alleen in deze mappen en in de mappen die in de bestandskiezer zijn geopend. Voeg een map toe die je projecten bevat, zoals de map 'Developer'."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CotEditor仅读取这些文件夹以及在文件浏览器中打开的文件夹中的Git仓库和EditorConfig文件。请添加包含你的项目的文件夹，例如Developer文件夹。"
+          }
         }
       }
     },
@@ -764,6 +782,12 @@
             "state" : "needs_review",
             "value" : "EditorConfig:"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EditorConfig："
+          }
         }
       }
     },
@@ -804,6 +828,12 @@
             "state" : "needs_review",
             "value" : "Maptoegang:"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文件夹访问权限："
+          }
         }
       }
     },
@@ -843,6 +873,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Git is niet gevonden."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找不到Git。"
           }
         }
       }
@@ -1003,6 +1039,12 @@
             "state" : "needs_review",
             "value" : "Globaal Git-ignore-bestand:"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全局Git忽略文件："
+          }
         }
       }
     },
@@ -1042,6 +1084,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Installeer Xcode of de commandoregeltools om deze functie te gebruiken."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安装Xcode或命令行工具以使用此功能。"
           }
         }
       }
@@ -1558,6 +1606,12 @@
             "state" : "needs_review",
             "value" : "Geef voorkeur aan instellingen uit .editorconfig-bestanden"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "优先使用.editorconfig文件中的设置"
+          }
         }
       }
     },
@@ -1836,6 +1890,12 @@
             "state" : "needs_review",
             "value" : "De map kan niet worden gevonden."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找不到文件夹。"
+          }
         }
       }
     },
@@ -1875,6 +1935,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Gebruik editorinstellingen die per project zijn vastgelegd, indien beschikbaar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如有可用，使用为各个项目定义的编辑器设置。"
           }
         }
       }
@@ -1916,6 +1982,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Gebruik instellingen uit git config"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用Git配置中的设置"
           }
         }
       }

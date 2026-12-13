@@ -863,8 +863,8 @@
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "按照Unicode的定义，以人们感知的方式计数字符。由多个Unicode码点组成的字符（例如表情符号）计为一个字符。"
+            "state" : "translated",
+            "value" : "按照Unicode的定义，以符合人们直觉的方式计算字符。由多个Unicode码点组成的字符（例如表情符号）计为一个字符。"
           }
         },
         "zh-Hant" : {

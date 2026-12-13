@@ -5423,8 +5423,8 @@
             "plural" : {
               "other" : {
                 "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "仅找到前%lld个匹配项。"
+                  "state" : "translated",
+                  "value" : "仅显示前%lld个匹配项。"
                 }
               }
             }
@@ -9132,6 +9132,12 @@
             "state" : "needs_review",
             "value" : "Git-wijzigingen"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git更改"
+          }
         }
       }
     },
@@ -9257,6 +9263,18 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld行已添加或修改"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -9304,6 +9322,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Verwijderde regels"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已删除的行"
           }
         }
       }
@@ -9353,6 +9377,12 @@
             "state" : "needs_review",
             "value" : "Regel %lld"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第%lld行"
+          }
         }
       }
     },
@@ -9401,6 +9431,12 @@
             "state" : "needs_review",
             "value" : "Regels %1$lld tot en met %2$lld"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第%1$lld至%2$lld行"
+          }
         }
       }
     },
@@ -9447,6 +9483,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Toegevoegd"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已添加"
           }
         }
       }
@@ -9495,6 +9537,12 @@
             "state" : "needs_review",
             "value" : "Conflict"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有冲突"
+          }
         }
       }
     },
@@ -9541,6 +9589,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Bevat wijzigingen"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包含更改"
           }
         }
       }
@@ -9589,6 +9643,12 @@
             "state" : "needs_review",
             "value" : "Gewijzigd"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已修改"
+          }
         }
       }
     },
@@ -9636,6 +9696,12 @@
             "state" : "needs_review",
             "value" : "Naam gewijzigd"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已重命名"
+          }
         }
       }
     },
@@ -9682,6 +9748,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Niet gevolgd"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未跟踪"
           }
         }
       }
@@ -17079,6 +17151,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Toon alleen bestanden met Git-wijzigingen"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅显示有Git更改的文件"
           }
         }
       }

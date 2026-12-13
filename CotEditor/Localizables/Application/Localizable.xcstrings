@@ -8605,7 +8605,7 @@
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "拖拽的文件所在文件夹的名称"
           }
         },
@@ -20381,7 +20381,7 @@
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "不带修饰键的单个按键不能用作快捷键。"
           }
         },

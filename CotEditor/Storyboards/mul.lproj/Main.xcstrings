@@ -16804,6 +16804,12 @@
             "state" : "needs_review",
             "value" : "Ga naar vorige Git-wijziging"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跳到上一处Git更改"
+          }
         }
       }
     },
@@ -18237,6 +18243,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ga naar volgende Git-wijziging"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跳到下一处Git更改"
           }
         }
       }
@@ -28491,6 +28503,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Voeg volgnummers in…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "插入连续编号…"
           }
         }
       }

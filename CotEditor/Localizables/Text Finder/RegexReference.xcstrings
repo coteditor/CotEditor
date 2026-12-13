@@ -2112,7 +2112,7 @@
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "第一个捕获组"
           }
         },

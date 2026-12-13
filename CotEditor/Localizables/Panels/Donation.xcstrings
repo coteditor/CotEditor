@@ -722,8 +722,8 @@
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "作为你支持的标志，在持续支持有效期间，状态栏中会显示咖啡徽章。"
+            "state" : "translated",
+            "value" : "作为你热心支持的标志，在持续支持期间，状态栏中会显示咖啡徽章。"
           }
         },
         "zh-Hant" : {
@@ -958,7 +958,7 @@
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "CotEditor向所有人免费提供所有功能。你可以请开发者喝杯咖啡来支持这个项目。"
           }
         },

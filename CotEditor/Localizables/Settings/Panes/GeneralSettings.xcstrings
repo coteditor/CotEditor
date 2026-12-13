@@ -101,7 +101,7 @@
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "编辑时自动存储文稿的系统特性。即使关闭此功能，CotEditor仍会在后台创建备份，以防程序意外退出。"
           }
         },
@@ -2161,8 +2161,8 @@
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "窗口将从之后再下一次启动时起按新设置重新打开。"
+            "state" : "translated",
+            "value" : "从再下一次启动开始，窗口将按新设置重新打开。"
           }
         },
         "zh-Hant" : {

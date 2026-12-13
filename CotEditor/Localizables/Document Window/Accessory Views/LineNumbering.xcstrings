@@ -276,6 +276,12 @@
             "state" : "needs_review",
             "value" : "Invoegen bij:"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "插入位置："
+          }
         }
       }
     },
@@ -440,6 +446,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Na inspringing"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "缩进后"
           }
         }
       }
@@ -863,6 +875,12 @@
             "state" : "needs_review",
             "value" : "Begin met spaties"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前导空格"
+          }
         }
       }
     },
@@ -1153,6 +1171,12 @@
             "state" : "needs_review",
             "value" : "Opvulling:"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "填充："
+          }
         }
       }
     },
@@ -1310,6 +1334,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Sla lege regels over"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跳过空行"
           }
         }
       }
