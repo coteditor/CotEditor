@@ -25,6 +25,7 @@
 //
 
 import Foundation
+import Synchronization
 import SyntaxFormat
 import StringUtils
 import ValueRange
@@ -49,6 +50,7 @@ actor TreeSitterClient: IncrementalParsing, HighlightParsing, OutlineParsing {
     private let layerConfiguration: LanguageLayer.Configuration
     private let syntax: TreeSitterSyntax
     private let maximumParseLength: Int
+    private nonisolated let isInvalidated: Mutex<Bool> = .init(false)
     
     /// The current mirrored document content.
     private var content: Content = .init()
@@ -110,6 +112,12 @@ actor TreeSitterClient: IncrementalParsing, HighlightParsing, OutlineParsing {
     }
     
     
+    nonisolated func invalidate() {
+        
+        self.isInvalidated.withLock { $0 = true }
+    }
+    
+    
     // MARK: HighlightParsing Methods
     
     func parseHighlights(in string: String, range: NSRange) async throws -> (highlights: [Highlight], updateRange: NSRange)? {
@@ -124,9 +132,8 @@ actor TreeSitterClient: IncrementalParsing, HighlightParsing, OutlineParsing {
         
         try Task.checkCancellation()
         
-        let content = LanguageLayer.Content(string: string, limit: parseRange.length)
         let invalidations = !self.pendingAffectedRanges.isEmpty
-            ? self.layer.parse(with: content, affecting: self.pendingAffectedRanges.indexSet, resolveSublayers: true)
+            ? self.parseLayer(in: string, limit: parseRange.length)
             : []
         self.pendingAffectedRanges.clear()
         
@@ -173,10 +180,8 @@ actor TreeSitterClient: IncrementalParsing, HighlightParsing, OutlineParsing {
         
         try Task.checkCancellation()
         
-        let content = LanguageLayer.Content(string: string, limit: parseRange.length)
-        
         if !self.pendingAffectedRanges.isEmpty {
-            let invalidations = self.layer.parse(with: content, affecting: self.pendingAffectedRanges.indexSet, resolveSublayers: true)
+            let invalidations = self.parseLayer(in: string, limit: parseRange.length)
             
             // -> Outline parsing should preserve pending ranges together with the parsed changes when highlights are available,
             //    because highlight parsing uses them to compute the next update range.
@@ -234,6 +239,34 @@ actor TreeSitterClient: IncrementalParsing, HighlightParsing, OutlineParsing {
         if parseRange.length > 0 {
             self.pendingAffectedRanges.update(editedRange: parseRange)
         }
+    }
+    
+    
+    /// Parses pending edits and resolves language injections unless the client is invalidated.
+    ///
+    /// - Parameters:
+    ///   - string: The full source text.
+    ///   - limit: The UTF-16 length to read.
+    /// - Returns: The ranges invalidated by the layer and its sublayers.
+    private func parseLayer(in string: String, limit: Int) -> IndexSet {
+        
+        let read = Parser.readFunction(for: string, limit: limit)
+        
+        // -> Reporting the end of input is the only way to stop a running parse through LanguageLayer.
+        let content = LanguageLayer.Content(readHandler: { location, point in
+            self.isInvalidated.withLock(\.self) ? nil : read(location, point)
+        }, textProvider: string.predicateTextProvider)
+        var invalidations = self.layer.parse(with: content, affecting: self.pendingAffectedRanges.indexSet, resolveSublayers: false)
+        
+        // -> Resolving injections can be expensive even for a partial tree.
+        //    A canceled task still needs to update sublayers if the parser will be reused.
+        if !self.isInvalidated.withLock(\.self),
+           let sublayerInvalidations = try? self.layer.resolveSublayers(with: content, in: invalidations)
+        {
+            invalidations.formUnion(sublayerInvalidations)
+        }
+        
+        return invalidations
     }
     
     

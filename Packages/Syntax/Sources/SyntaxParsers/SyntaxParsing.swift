@@ -51,6 +51,13 @@ public protocol IncrementalParsing: Actor {
     ///   - delta: The change in length of the edited range.
     ///   - insertedText: The substring currently contained in `editedRange` in the post-edit string.
     func noteEdit(editedRange: NSRange, delta: Int, insertedText: String) throws
+    
+    
+    /// Stops the parse in progress as soon as possible and makes the parser read no more input.
+    ///
+    /// Call this when discarding the parser; otherwise, the parse in progress runs to the end even after its task is canceled.
+    /// The parser is no longer usable after this call.
+    nonisolated func invalidate()
 }
 
 

@@ -94,6 +94,20 @@ struct TreeSitterHighlightTests {
     }
     
     
+    @Test func invalidatedParserReadsNoInput() async throws {
+        
+        let source = "let value = 1\n"
+        
+        let config = try self.registry.configuration(for: .swift)
+        let client = try TreeSitterClient(languageConfig: config, languageProvider: self.registry.languageProvider, syntax: .swift)
+        client.invalidate()
+        
+        let result = try #require(await client.parseHighlights(in: source, range: source.nsRange))
+        
+        #expect(result.highlights.isEmpty)
+    }
+    
+    
     @Test func highlightSwift() async throws {
         
         let source = #"""

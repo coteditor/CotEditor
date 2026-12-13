@@ -27,6 +27,7 @@
 import Foundation
 import Testing
 import StringUtils
+import ValueRange
 import SyntaxFormat
 @testable import SyntaxParsers
 
@@ -95,6 +96,47 @@ struct TreeSitterClientPendingRangeTests {
         let result = try #require(await client.parseHighlights(in: editedSource, range: NSRange(location: 0, length: 1)))
         let codeRange = NSRange(location: 1, length: 5)
         #expect(result.updateRange.intersection(codeRange) == codeRange)
+    }
+    
+    
+    /// Checks that an edit in an embedded language updates highlighting beyond the inserted characters.
+    ///
+    /// - Throws: An error if parser setup, editing, or highlighting fails.
+    @Test func highlightIncludesSublayerChanges() async throws {
+        
+        let source = "<script>\nconst value = 1;\n</script>"
+        let editedSource = "<script>\n//const value = 1;\n</script>"
+        let config = try self.registry.configuration(for: .html)
+        let client = try TreeSitterClient(languageConfig: config, languageProvider: self.registry.languageProvider, syntax: .html)
+        _ = try await client.parseHighlights(in: source, range: source.nsRange)
+        
+        let editedRange = (editedSource as NSString).range(of: "//")
+        try await client.noteEdit(editedRange: editedRange, delta: 2, insertedText: "//")
+        
+        let result = try #require(await client.parseHighlights(in: editedSource, range: editedRange))
+        let commentRange = (editedSource as NSString).range(of: "//const value = 1;")
+        #expect(result.highlights.contains { $0.value == .comments && $0.range == commentRange })
+    }
+    
+    
+    /// Checks that a cached syntax tree does not trigger another injection query after invalidation.
+    ///
+    /// - Throws: An error if the HTML parser cannot be created or parsing fails.
+    @Test func invalidatedParserSkipsSublayers() async throws {
+        
+        let source = "<script>const value = 1;</script>\n"
+        let config = try self.registry.configuration(for: .html)
+        
+        try await confirmation("Request JavaScript only before invalidation") { request in
+            let client = try TreeSitterClient(languageConfig: config, languageProvider: { _ in
+                request()
+                return nil
+            }, syntax: .html)
+            
+            _ = try await client.parseOutline(in: source)
+            client.invalidate()
+            _ = try await client.parseHighlights(in: source, range: source.nsRange)
+        }
     }
     
     

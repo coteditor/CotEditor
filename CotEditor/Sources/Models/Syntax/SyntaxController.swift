@@ -115,9 +115,12 @@ extension NSAttributedString.Key {
     }
     
     
-    /// Cancels all remaining parsing tasks.
+    /// Cancels all remaining parsing tasks and stops the parse in progress.
+    ///
+    /// - Note: Call `setupParser()` before parsing again, because the current parser is no longer usable.
     func cancel() {
         
+        self.incrementalParser?.invalidate()
         self.setupTask?.cancel()
         self.setupTask = nil
         self.highlightParseTask?.cancel()
