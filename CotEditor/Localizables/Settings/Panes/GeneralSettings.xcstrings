@@ -41,7 +41,7 @@
         },
         "hu" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Rendszerfunkció, amely szerkesztés közben automatikusan menti a dokumentumokat. Ha ki van kapcsolva, a CotEditor akkor is készít a háttérben biztonsági másolatot arra az esetre, ha váratlanul kilépne."
           }
         },
@@ -2101,8 +2101,8 @@
         },
         "hu" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Az ablakok csak a következő utáni indítástól nyílnak meg újra az új beállítás szerint."
+            "state" : "translated",
+            "value" : "Az új beállítás szerint az ablakok csak az azt követő indítástól nyílnak meg újra."
           }
         },
         "it" : {

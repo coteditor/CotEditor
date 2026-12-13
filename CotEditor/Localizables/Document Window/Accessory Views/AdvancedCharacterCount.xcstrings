@@ -803,7 +803,7 @@
         },
         "hu" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "A karaktereket úgy számolja, ahogyan az emberek érzékelik őket, a Unicode meghatározása szerint: a több Unicode-kódpontból álló karakter, például egy emoji, egy karakternek számít."
           }
         },

@@ -9121,6 +9121,12 @@
             "value" : "Modifications Git"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git-módosítások"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9234,6 +9240,24 @@
             }
           }
         },
+        "hu" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hozzáadott vagy módosított sor"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hozzáadott vagy módosított sor"
+                }
+              }
+            }
+          }
+        },
         "ja" : {
           "variations" : {
             "plural" : {
@@ -9312,6 +9336,12 @@
             "value" : "Lignes supprimées"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Törölt sorok"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9364,6 +9394,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ligne %lld"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld. sor"
           }
         },
         "ja" : {
@@ -9420,6 +9456,12 @@
             "value" : "Lignes %1$lld à %2$lld"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld–%2$lld. sor"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9471,6 +9513,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ajouté"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hozzáadott"
           }
         },
         "ja" : {
@@ -9526,6 +9574,12 @@
             "value" : "En conflit"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ütköző"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9577,6 +9631,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Contient des modifications"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Módosításokat tartalmaz"
           }
         },
         "ja" : {
@@ -9632,6 +9692,12 @@
             "value" : "Modifié"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Módosított"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9685,6 +9751,12 @@
             "value" : "Renommé"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Átnevezett"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9736,6 +9808,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Non suivi"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nem követett"
           }
         },
         "ja" : {
@@ -17139,6 +17217,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Afficher uniquement les fichiers avec des modifications Git"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Csak a Git-módosításokat tartalmazó fájlok megjelenítése"
           }
         },
         "ja" : {
