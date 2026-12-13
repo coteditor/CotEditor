@@ -283,6 +283,12 @@
             "value" : "Invoegen bij:"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şuraya ekle:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -464,6 +470,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Na inspringing"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Girintiden sonra"
           }
         },
         "zh-Hans" : {
@@ -906,6 +918,12 @@
             "value" : "Begin met spaties"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öndeki boşluklar"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1214,6 +1232,12 @@
             "value" : "Opvulling:"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dolgu:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1388,6 +1412,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Sla lege regels over"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boş satırları atla"
           }
         },
         "zh-Hans" : {

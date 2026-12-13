@@ -16811,6 +16811,12 @@
             "value" : "Ga naar vorige Git-wijziging"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önceki Git Değişikliğine Git"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18261,6 +18267,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ga naar volgende Git-wijziging"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonraki Git Değişikliğine Git"
           }
         },
         "zh-Hans" : {
@@ -28533,6 +28545,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Voeg volgnummers in…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ardışık Numaralar Ekle…"
           }
         },
         "zh-Hans" : {

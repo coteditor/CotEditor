@@ -5375,13 +5375,13 @@
             "plural" : {
               "one" : {
                 "stringUnit" : {
-                  "state" : "needs_review",
+                  "state" : "translated",
                   "value" : "Yalnızca ilk eşleşme bulundu."
                 }
               },
               "other" : {
                 "stringUnit" : {
-                  "state" : "needs_review",
+                  "state" : "translated",
                   "value" : "Yalnızca ilk %lld eşleşme bulundu."
                 }
               }
@@ -9139,6 +9139,12 @@
             "value" : "Git-wijzigingen"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git Değişiklikleri"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9294,6 +9300,24 @@
             }
           }
         },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld eklenen veya değiştirilen satır"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld eklenen veya değiştirilen satır"
+                }
+              }
+            }
+          }
+        },
         "zh-Hans" : {
           "variations" : {
             "plural" : {
@@ -9372,6 +9396,12 @@
             "value" : "Verwijderde regels"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaldırılan satırlar"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9436,6 +9466,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Regel %lld"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld. satır"
           }
         },
         "zh-Hans" : {
@@ -9504,6 +9540,12 @@
             "value" : "Regels %1$lld tot en met %2$lld"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld–%2$lld. satırlar"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9567,6 +9609,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Toegevoegd"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eklendi"
           }
         },
         "zh-Hans" : {
@@ -9634,6 +9682,12 @@
             "value" : "Conflict"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çakışma"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9697,6 +9751,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Bevat wijzigingen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Değişiklik içeriyor"
           }
         },
         "zh-Hans" : {
@@ -9764,6 +9824,12 @@
             "value" : "Gewijzigd"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Değiştirildi"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9829,6 +9895,12 @@
             "value" : "Naam gewijzigd"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden adlandırıldı"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9892,6 +9964,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Niet gevolgd"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İzlenmiyor"
           }
         },
         "zh-Hans" : {
@@ -17307,6 +17385,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Toon alleen bestanden met Git-wijzigingen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnızca Git değişikliği olan dosyaları göster"
           }
         },
         "zh-Hans" : {

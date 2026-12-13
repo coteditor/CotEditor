@@ -282,6 +282,12 @@
             "value" : "Kies een map die CotEditor mag lezen."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CotEditor’ın okuyacağı bir klasör seçin."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -338,6 +344,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Kies het bestand waarin staat welke bestanden Git in alle repository’s moet negeren."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm depolarda Git’in yok sayacağı dosyaları listeleyen dosyayı seçin."
           }
         },
         "zh-Hans" : {
@@ -766,6 +778,12 @@
             "value" : "CotEditor leest Git-repository’s en EditorConfig-bestanden alleen in deze mappen en in de mappen die in de bestandskiezer zijn geopend. Voeg een map toe die je projecten bevat, zoals de map 'Developer'."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CotEditor, Git depolarını ve EditorConfig dosyalarını yalnızca bu klasörlerde ve dosya tarayıcısında açılan klasörlerde okur. Projelerinizi içeren bir klasör ekleyin (örneğin Developer klasörü)."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -822,6 +840,12 @@
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
+            "value" : "EditorConfig:"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
             "value" : "EditorConfig:"
           }
         },
@@ -883,6 +907,12 @@
             "value" : "Maptoegang:"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klasör erişimi:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -939,6 +969,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Git is niet gevonden."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git bulunamadı."
           }
         },
         "zh-Hans" : {
@@ -1118,6 +1154,12 @@
             "value" : "Globaal Git-ignore-bestand:"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genel Git ignore dosyası:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1174,6 +1216,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Installeer Xcode of de commandoregeltools om deze functie te gebruiken."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu özelliği kullanmak için Xcode’u veya Komut Satırı Araçları’nı (Command Line Tools) yükleyin."
           }
         },
         "zh-Hans" : {
@@ -1709,6 +1757,12 @@
             "value" : "Geef voorkeur aan instellingen uit .editorconfig-bestanden"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ".editorconfig dosyalarındaki ayarları tercih et"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2005,6 +2059,12 @@
             "value" : "De map kan niet worden gevonden."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klasör bulunamıyor."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2061,6 +2121,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Gebruik editorinstellingen die per project zijn vastgelegd, indien beschikbaar."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kullanılabiliyorsa her proje için tanımlanmış düzenleyici ayarlarını kullan."
           }
         },
         "zh-Hans" : {
@@ -2120,6 +2186,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Gebruik instellingen uit git config"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git Yapılandırmasındaki Ayarları Kullan"
           }
         },
         "zh-Hans" : {

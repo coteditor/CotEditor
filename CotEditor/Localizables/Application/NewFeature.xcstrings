@@ -302,6 +302,12 @@
             "value" : "Inspringing, regeleinden en meer volgen de .editorconfig-bestanden in je projecten."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Girinti, satır sonları ve daha fazlası, projelerinizdeki .editorconfig dosyalarına uyar."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -365,6 +371,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Elk project zijn eigen stijl"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her projenin kendi stili"
           }
         },
         "zh-Hans" : {
@@ -432,6 +444,12 @@
             "value" : "Zie direct in de editor en de bestandskiezer welke regels en bestanden je sinds de laatste commit hebt gewijzigd."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son işlemeden beri değiştirdiğiniz satırları ve dosyaları doğrudan düzenleyicide ve dosya tarayıcısında görün."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -495,6 +513,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Je Git-wijzigingen in één oogopslag"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir bakışta Git değişiklikleri"
           }
         },
         "zh-Hans" : {
@@ -812,6 +836,12 @@
             "value" : "Voeg volgnummers toe aan de geselecteerde regels of bij elk invoegpunt, precies zoals je wilt opgemaakt."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seçili satırlara veya her ekleme noktasına dilediğiniz biçimde ardışık numaralar ekleyin."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -875,6 +905,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Nummeren in een handomdraai"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hemencecik numaralandırın"
           }
         },
         "zh-Hans" : {

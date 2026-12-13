@@ -89,7 +89,7 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Düzenleme sırasında belgelerinizi kendiliğinden kaydeden bir sistem özelliği. Kapalı olsa bile CotEditor beklenmedik çıkmalar için arka planda yedek oluşturur."
           }
         },
@@ -2149,7 +2149,7 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Pencereler, bundan sonraki başlangıçtan itibaren yeni ayara göre yeniden açılacaktır."
           }
         },

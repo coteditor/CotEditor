@@ -851,7 +851,7 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Karakterleri insanların algıladığı biçimde, Unicode’da tanımlandığı şekilde sayın. Emoji gibi birden çok Unicode kod noktasından oluşan karakterler tek karakter olarak sayılır."
           }
         },

@@ -6699,7 +6699,7 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Kaçış karakteri tek bir UTF-16 kod birimi olmalıdır."
           }
         },
