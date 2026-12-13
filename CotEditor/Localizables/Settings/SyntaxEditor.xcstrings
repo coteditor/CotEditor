@@ -3014,7 +3014,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "逸出字元"
+            "value" : "跳脫字元"
           }
         },
         "zh-HK" : {
@@ -6717,8 +6717,8 @@
         },
         "zh-Hant" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "逸出字元必須是單一UTF-16碼元。"
+            "state" : "translated",
+            "value" : "跳脫字元必須是單一UTF-16碼元。"
           }
         },
         "zh-HK" : {

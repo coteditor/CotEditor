@@ -287,6 +287,12 @@
             "state" : "translated",
             "value" : "选择要让CotEditor读取的文件夹。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇要讓CotEditor讀取的檔案夾。"
+          }
         }
       }
     },
@@ -338,6 +344,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "选择一个文件，其中列出了Git在所有仓库中都要忽略的文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇一個檔案，其中列出要讓Git在所有儲存庫中忽略的檔案。"
           }
         }
       }
@@ -759,6 +771,12 @@
             "state" : "translated",
             "value" : "CotEditor仅读取这些文件夹以及在文件浏览器中打开的文件夹中的Git仓库和EditorConfig文件。请添加包含你的项目的文件夹，例如Developer文件夹。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CotEditor只會讀取這些檔案夾，以及檔案瀏覽器中所開啟檔案夾內的Git儲存庫與EditorConfig檔案。請加入包含你專案的檔案夾，例如「Developer」檔案夾。"
+          }
         }
       }
     },
@@ -808,6 +826,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EditorConfig："
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "EditorConfig："
@@ -864,6 +888,12 @@
             "state" : "translated",
             "value" : "文件夹访问权限："
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "檔案夾存取權："
+          }
         }
       }
     },
@@ -912,6 +942,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找不到Git。"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "找不到Git。"
@@ -1087,6 +1123,12 @@
             "state" : "translated",
             "value" : "全局Git忽略文件："
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全域Git忽略檔案："
+          }
         }
       }
     },
@@ -1138,6 +1180,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "安装Xcode或命令行工具以使用此功能。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請安裝Xcode或命令列工具以使用此功能。"
           }
         }
       }
@@ -1666,6 +1714,12 @@
             "state" : "translated",
             "value" : "优先使用.editorconfig文件中的设置"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "優先採用「.editorconfig」檔案中的設定"
+          }
         }
       }
     },
@@ -1956,6 +2010,12 @@
             "state" : "translated",
             "value" : "找不到文件夹。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找不到此檔案夾。"
+          }
         }
       }
     },
@@ -2007,6 +2067,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "如有可用，使用为各个项目定义的编辑器设置。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "若有為各專案定義的編輯器設定，則使用該設定。"
           }
         }
       }
@@ -2060,6 +2126,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "使用Git配置中的设置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用Git設定檔中的設定"
           }
         }
       }

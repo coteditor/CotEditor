@@ -2118,8 +2118,8 @@
         },
         "zh-Hant" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "第一個捕獲組"
+            "state" : "translated",
+            "value" : "第一個擷取群組"
           }
         },
         "zh-HK" : {

@@ -16816,6 +16816,12 @@
             "state" : "translated",
             "value" : "跳到上一处Git更改"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跳至上一個Git變更"
+          }
         }
       }
     },
@@ -18261,6 +18267,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "跳到下一处Git更改"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跳至下一個Git變更"
           }
         }
       }
@@ -28527,6 +28539,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "插入连续编号…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "插入連續編號⋯"
           }
         }
       }

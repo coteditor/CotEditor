@@ -999,6 +999,12 @@
             "state" : "translated",
             "value" : "Git更改"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git變更"
+          }
         }
       }
     },

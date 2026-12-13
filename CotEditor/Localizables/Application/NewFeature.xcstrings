@@ -307,6 +307,12 @@
             "state" : "translated",
             "value" : "缩进、行尾等设置将遵循项目中的.editorconfig文件。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "縮排、行尾字元等，都會依專案中的「.editorconfig」檔案而定。"
+          }
         }
       }
     },
@@ -365,6 +371,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "每个项目，自有风格"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每個專案，各有風格"
           }
         }
       }
@@ -425,6 +437,12 @@
             "state" : "translated",
             "value" : "直接在编辑器和文件浏览器中查看自上次提交以来更改过的行和文件。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直接在編輯器與檔案瀏覽器中，查看自上次提交以來變更的行與檔案。"
+          }
         }
       }
     },
@@ -483,6 +501,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Git更改，一目了然"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git變更，一目了然"
           }
         }
       }
@@ -793,6 +817,12 @@
             "state" : "translated",
             "value" : "为所选行或在每个插入点添加连续编号，格式随心设定。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "為選取的行或每個插入點加入連續編號，格式隨你喜好。"
+          }
         }
       }
     },
@@ -851,6 +881,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "编号，一键搞定"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "編號，輕鬆搞定"
           }
         }
       }

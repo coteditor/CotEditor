@@ -288,6 +288,12 @@
             "state" : "translated",
             "value" : "插入位置："
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "插入位置："
+          }
         }
       }
     },
@@ -464,6 +470,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "缩进后"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "縮排後"
           }
         }
       }
@@ -899,6 +911,12 @@
             "state" : "translated",
             "value" : "前导空格"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前導空格"
+          }
         }
       }
     },
@@ -1201,6 +1219,12 @@
             "state" : "translated",
             "value" : "填充："
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "補位："
+          }
         }
       }
     },
@@ -1370,6 +1394,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "跳过空行"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跳過空行"
           }
         }
       }

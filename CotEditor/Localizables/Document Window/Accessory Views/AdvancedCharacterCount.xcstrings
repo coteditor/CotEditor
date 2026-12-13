@@ -869,7 +869,7 @@
         },
         "zh-Hant" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "依照Unicode的定義，以人們感知的方式計算字元。由多個Unicode碼點組成的字元（例如表情符號）計為一個字元。"
           }
         },

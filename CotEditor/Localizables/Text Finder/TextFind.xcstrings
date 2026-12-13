@@ -5888,7 +5888,7 @@
         },
         "zh-Hant" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "解譯取代字串中以反斜線開頭的跳脫序列。"
           }
         },

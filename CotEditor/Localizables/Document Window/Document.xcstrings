@@ -5435,8 +5435,8 @@
             "plural" : {
               "other" : {
                 "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "只找到前%lld筆相符。"
+                  "state" : "translated",
+                  "value" : "只找到前%lld筆相符項目。"
                 }
               }
             }
@@ -9144,6 +9144,12 @@
             "state" : "translated",
             "value" : "Git更改"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git變更"
+          }
         }
       }
     },
@@ -9299,6 +9305,18 @@
               }
             }
           }
+        },
+        "zh-Hant" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "已新增或修改%lld行"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -9359,6 +9377,12 @@
             "state" : "translated",
             "value" : "已删除的行"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已刪除的行"
+          }
         }
       }
     },
@@ -9415,6 +9439,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第%lld行"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "第%lld行"
@@ -9479,6 +9509,12 @@
             "state" : "translated",
             "value" : "第%1$lld至%2$lld行"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第%1$lld至%2$lld行"
+          }
         }
       }
     },
@@ -9537,6 +9573,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已添加"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已加入"
           }
         }
       }
@@ -9597,6 +9639,12 @@
             "state" : "translated",
             "value" : "有冲突"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有衝突"
+          }
         }
       }
     },
@@ -9656,6 +9704,12 @@
             "state" : "translated",
             "value" : "包含更改"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包含變更"
+          }
         }
       }
     },
@@ -9711,6 +9765,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已修改"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "已修改"
@@ -9774,6 +9834,12 @@
             "state" : "translated",
             "value" : "已重命名"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已重新命名"
+          }
         }
       }
     },
@@ -9832,6 +9898,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未跟踪"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未追蹤"
           }
         }
       }
@@ -16824,7 +16896,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在資料夾中搜尋⋯"
+            "value" : "正在檔案夾中搜尋⋯"
           }
         },
         "zh-HK" : {
@@ -17241,6 +17313,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "仅显示有Git更改的文件"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只顯示有Git變更的檔案"
           }
         }
       }

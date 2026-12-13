@@ -8611,8 +8611,8 @@
         },
         "zh-Hant" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "拖拽的檔案所在資料夾的名稱"
+            "state" : "translated",
+            "value" : "拖拽的檔案所在檔案夾的名稱"
           }
         },
         "zh-HK" : {
@@ -20387,7 +20387,7 @@
         },
         "zh-Hant" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "不帶修飾鍵的單一按鍵無法用作快速鍵。"
           }
         },
