@@ -16811,6 +16811,12 @@
             "value" : "Ga naar vorige Git-wijziging"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти к предыдущему изменению в Git"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18267,6 +18273,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ga naar volgende Git-wijziging"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти к следующему изменению в Git"
           }
         },
         "tr" : {
@@ -28545,6 +28557,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Voeg volgnummers in…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вставить порядковые номера…"
           }
         },
         "tr" : {

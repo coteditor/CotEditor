@@ -9139,6 +9139,12 @@
             "value" : "Git-wijzigingen"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменения в Git"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9300,6 +9306,36 @@
             }
           }
         },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld добавленные или изменённые строки"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld добавленных или изменённых строк"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld добавленная или изменённая строка"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld добавленной или изменённой строки"
+                }
+              }
+            }
+          }
+        },
         "tr" : {
           "variations" : {
             "plural" : {
@@ -9396,6 +9432,12 @@
             "value" : "Verwijderde regels"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалённые строки"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9466,6 +9508,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Regel %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Строка %lld"
           }
         },
         "tr" : {
@@ -9540,6 +9588,12 @@
             "value" : "Regels %1$lld tot en met %2$lld"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Строки с %1$lld по %2$lld"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9609,6 +9663,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Toegevoegd"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавлен"
           }
         },
         "tr" : {
@@ -9682,6 +9742,12 @@
             "value" : "Conflict"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Конфликт"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9751,6 +9817,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Bevat wijzigingen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Содержит изменения"
           }
         },
         "tr" : {
@@ -9824,6 +9896,12 @@
             "value" : "Gewijzigd"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменён"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9895,6 +9973,12 @@
             "value" : "Naam gewijzigd"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переименован"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9964,6 +10048,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Niet gevolgd"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не отслеживается"
           }
         },
         "tr" : {
@@ -17385,6 +17475,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Toon alleen bestanden met Git-wijzigingen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывать только файлы с изменениями в Git"
           }
         },
         "tr" : {

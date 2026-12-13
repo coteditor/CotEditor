@@ -302,6 +302,12 @@
             "value" : "Inspringing, regeleinden en meer volgen de .editorconfig-bestanden in je projecten."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отступы, окончания строк и другие параметры берутся из файлов .editorconfig в ваших проектах."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -371,6 +377,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Elk project zijn eigen stijl"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Каждому проекту — свой стиль"
           }
         },
         "tr" : {
@@ -444,6 +456,12 @@
             "value" : "Zie direct in de editor en de bestandskiezer welke regels en bestanden je sinds de laatste commit hebt gewijzigd."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Строки и файлы, изменённые после последнего коммита, видны прямо в редакторе и браузере файлов."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -513,6 +531,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Je Git-wijzigingen in één oogopslag"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменения в Git как на ладони"
           }
         },
         "tr" : {
@@ -836,6 +860,12 @@
             "value" : "Voeg volgnummers toe aan de geselecteerde regels of bij elk invoegpunt, precies zoals je wilt opgemaakt."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавляйте порядковые номера в выделенные строки или в каждую точку вставки, используя нужный вам формат."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -905,6 +935,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Nummeren in een handomdraai"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нумерация в два счёта"
           }
         },
         "tr" : {

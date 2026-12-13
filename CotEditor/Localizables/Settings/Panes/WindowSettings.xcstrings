@@ -994,6 +994,12 @@
             "value" : "Git-wijzigingen"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменения в Git"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",

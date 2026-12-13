@@ -282,6 +282,12 @@
             "value" : "Kies een map die CotEditor mag lezen."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите папку, содержимое которой сможет читать CotEditor."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -344,6 +350,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Kies het bestand waarin staat welke bestanden Git in alle repository’s moet negeren."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите файл со списком файлов, которые Git должен игнорировать во всех репозиториях."
           }
         },
         "tr" : {
@@ -778,6 +790,12 @@
             "value" : "CotEditor leest Git-repository’s en EditorConfig-bestanden alleen in deze mappen en in de mappen die in de bestandskiezer zijn geopend. Voeg een map toe die je projecten bevat, zoals de map 'Developer'."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CotEditor читает репозитории Git и файлы EditorConfig только в этих папках и в папках, открытых в браузере файлов. Добавьте папку с вашими проектами, например папку «Developer»."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -840,6 +858,12 @@
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
+            "value" : "EditorConfig:"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
             "value" : "EditorConfig:"
           }
         },
@@ -907,6 +931,12 @@
             "value" : "Maptoegang:"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доступ к папкам:"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -969,6 +999,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Git is niet gevonden."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git не найден."
           }
         },
         "tr" : {
@@ -1154,6 +1190,12 @@
             "value" : "Globaal Git-ignore-bestand:"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Глобальный файл игнорирования в Git:"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1216,6 +1258,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Installeer Xcode of de commandoregeltools om deze functie te gebruiken."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы использовать эту функцию, установите Xcode или инструменты командной строки для него."
           }
         },
         "tr" : {
@@ -1757,6 +1805,12 @@
             "value" : "Geef voorkeur aan instellingen uit .editorconfig-bestanden"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отдавать приоритет настройкам из файлов .editorconfig"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2059,6 +2113,12 @@
             "value" : "De map kan niet worden gevonden."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Папка не найдена."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2121,6 +2181,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Gebruik editorinstellingen die per project zijn vastgelegd, indien beschikbaar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Использовать настройки редактора, заданные для каждого проекта, если они доступны."
           }
         },
         "tr" : {
@@ -2186,6 +2252,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Gebruik instellingen uit git config"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Использовать настройки из конфигурации в Git"
           }
         },
         "tr" : {

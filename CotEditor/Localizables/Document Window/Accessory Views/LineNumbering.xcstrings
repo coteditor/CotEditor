@@ -283,6 +283,12 @@
             "value" : "Invoegen bij:"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Место вставки:"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -470,6 +476,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Na inspringing"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "После отступа"
           }
         },
         "tr" : {
@@ -918,6 +930,12 @@
             "value" : "Begin met spaties"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начальные пробелы"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1232,6 +1250,12 @@
             "value" : "Opvulling:"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заполнение:"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1412,6 +1436,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Sla lege regels over"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пропускать пустые строки"
           }
         },
         "tr" : {
