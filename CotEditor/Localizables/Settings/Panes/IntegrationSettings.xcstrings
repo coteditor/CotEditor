@@ -264,6 +264,12 @@
             "value" : "Choisissez un dossier que CotEditor pourra lire."
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Válassza ki a mappát, amelyet a CotEditor olvashat."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -308,6 +314,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Choisissez le fichier qui répertorie les fichiers que Git doit ignorer dans tous les dépôts."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Válassza ki azt a fájlt, amely felsorolja, mely fájlokat hagyja figyelmen kívül a Git minden tárházban."
           }
         },
         "ja" : {
@@ -724,6 +736,12 @@
             "value" : "CotEditor lit les dépôts Git et les fichiers EditorConfig uniquement dans ces dossiers et dans les dossiers ouverts dans le navigateur de fichiers. Ajoutez un dossier contenant vos projets, comme le dossier Developer."
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A CotEditor csak ezekben a mappákban és a fájlböngészőben megnyitott mappákban olvassa a Git-tárházakat és az EditorConfig-fájlokat. Adjon hozzá egy mappát, amely a projektjeit tartalmazza, például a Developer mappát."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -769,6 +787,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "EditorConfig :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EditorConfig:"
           }
         },
         "ja" : {
@@ -817,6 +841,12 @@
             "value" : "Accès aux dossiers :"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mappahozzáférés:"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -861,6 +891,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Git est introuvable."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Git nem található."
           }
         },
         "ja" : {
@@ -1028,6 +1064,12 @@
             "value" : "Fichier ignore global de Git :"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Globális Git-kizárási fájl:"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1072,6 +1114,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Installez Xcode ou les outils de ligne de commande pour utiliser cette fonctionnalité."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A funkció használatához telepítse az Xcode-ot vagy a parancssori fejlesztői eszközöket."
           }
         },
         "ja" : {
@@ -1595,6 +1643,12 @@
             "value" : "Préférer les réglages des fichiers .editorconfig"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A .editorconfig fájlok beállításainak előnyben részesítése"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1879,6 +1933,12 @@
             "value" : "Le dossier est introuvable."
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A mappa nem található."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1923,6 +1983,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Utilise les réglages d’éditeur définis pour chaque projet lorsqu’ils sont disponibles."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ha vannak, a projektenként megadott szerkesztőbeállításokat használja."
           }
         },
         "ja" : {
@@ -1970,6 +2036,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Utiliser les réglages de git config"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Git-konfiguráció beállításainak használata"
           }
         },
         "ja" : {

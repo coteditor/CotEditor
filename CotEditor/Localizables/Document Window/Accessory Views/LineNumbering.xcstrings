@@ -265,6 +265,12 @@
             "value" : "Emplacement d’insertion :"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beszúrás helye:"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -434,6 +440,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Après l’indentation"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A behúzás után"
           }
         },
         "ja" : {
@@ -864,6 +876,12 @@
             "value" : "Préfixer par des espaces"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kezdő szóközök"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1160,6 +1178,12 @@
             "value" : "Remplissage :"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kitöltés:"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1324,6 +1348,12 @@
             "value" : "Ignorer les lignes vides"
           }
         },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üres sorok kihagyása"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1385,7 +1415,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Számok kezdése a következőnél:"
+            "value" : "Kezdőszám:"
           }
         },
         "it" : {

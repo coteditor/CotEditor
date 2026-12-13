@@ -1116,8 +1116,8 @@
         },
         "hu" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Csak térközökből álló sorok belefoglalása"
+            "state" : "translated",
+            "value" : "A csak térközökből álló sorokban is"
           }
         },
         "it" : {
