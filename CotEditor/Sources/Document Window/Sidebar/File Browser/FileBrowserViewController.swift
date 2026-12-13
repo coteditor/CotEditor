@@ -1640,10 +1640,11 @@ private final class FileBrowserTableCellView: NSTableCellView {
         let tagsView = NSHostingView(rootView: TagsView(tags: self.tags))
         tagsView.setContentCompressionResistancePriority(.defaultHigh, for: .horizontal)
         
-        let gitMarkField = NSTextField(labelWithString: "")
+        let gitMarkField = GitMarkField(labelWithString: "")
         gitMarkField.font = .systemFont(ofSize: NSFont.smallSystemFontSize, weight: .semibold)
         gitMarkField.textColor = .secondaryLabelColor
         gitMarkField.alignment = .center
+        gitMarkField.setAccessibilityRoleDescription(nil)  // omit "image" automatically added after the label utterance
         
         textField.translatesAutoresizingMaskIntoConstraints = false
         imageView.translatesAutoresizingMaskIntoConstraints = false
@@ -1705,6 +1706,31 @@ private final class FileBrowserTableCellView: NSTableCellView {
         self.gitMarkField?.toolTip = self.gitMark?.label
         self.gitMarkField?.setAccessibilityLabel(self.gitMark?.label)
         self.gitMarkWidthConstraint?.constant = (self.gitMark == nil) ? 0 : 16
+    }
+}
+
+
+/// The label field for the Git mark that VoiceOver reads only by its label, after the filename.
+private final class GitMarkField: NSTextField {
+    
+    override func accessibilityRole() -> NSAccessibility.Role? {
+        
+        // -> As an image, the mark is read after the filename like the file icon.
+        .image
+    }
+    
+    
+    override func accessibilityValue() -> String? {
+        
+        // the mark symbol is redundant with the label
+        nil
+    }
+    
+    
+    override func accessibilityHelp() -> String? {
+        
+        // the tooltip is the same as the label
+        nil
     }
 }
 
