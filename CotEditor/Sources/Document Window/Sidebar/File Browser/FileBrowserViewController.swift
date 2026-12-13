@@ -1705,32 +1705,29 @@ private final class FileBrowserTableCellView: NSTableCellView {
         self.gitMarkField?.stringValue = self.gitMark?.symbol ?? ""
         self.gitMarkField?.toolTip = self.gitMark?.label
         self.gitMarkField?.setAccessibilityLabel(self.gitMark?.label)
+        self.gitMarkField?.isHidden = (self.gitMark == nil)
         self.gitMarkWidthConstraint?.constant = (self.gitMark == nil) ? 0 : 16
     }
 }
 
 
-/// The label field for the Git mark that VoiceOver reads only by its label, after the filename.
 private final class GitMarkField: NSTextField {
     
     override func accessibilityRole() -> NSAccessibility.Role? {
         
-        // -> As an image, the mark is read after the filename like the file icon.
-        .image
+        .image  // to be read after the filename
     }
     
     
     override func accessibilityValue() -> String? {
         
-        // the mark symbol is redundant with the label
-        nil
+        nil  // read the label without the symbol
     }
     
     
     override func accessibilityHelp() -> String? {
         
-        // the tooltip is the same as the label
-        nil
+        nil  // the tooltip duplicates the label
     }
 }
 
