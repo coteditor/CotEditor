@@ -35,6 +35,11 @@
 - [trivial] Fix an issue where the background of the line number view did not match the editor when the writing direction is right-to-left.
 
 
+### Known Issues
+
+- The text added in CotEditor 7.2.0 is not yet localized in Chinese (Hong Kong), Czech, Hindi, Italian, Korean, Polish, Portuguese, Russian and Ukrainian.
+
+
 
 7.2.1 (2026-12-10)
 --------------------------
