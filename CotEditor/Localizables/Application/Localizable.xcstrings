@@ -8503,7 +8503,7 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Název nadřazené složky přetaženého souboru."
           }
         },

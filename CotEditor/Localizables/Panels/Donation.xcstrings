@@ -626,7 +626,7 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Jako projev vaší podpory se ve stavovém řádku zobrazí odznak s kávou, dokud je vaše kontinuální podpora aktivní."
           }
         },
@@ -862,7 +862,7 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "CotEditor poskytuje veškeré funkce zdarma. Projekt můžete podpořit tím, že pozvete vývojáře na kávu."
           }
         },

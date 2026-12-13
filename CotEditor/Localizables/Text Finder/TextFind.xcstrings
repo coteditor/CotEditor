@@ -9759,7 +9759,7 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Volba „Ve výběru“ je zapnutá, ale není nic vybráno."
           }
         },

@@ -761,7 +761,7 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Počítat znaky tak, jak je vnímají lidé, podle definice v Unicode. Znak složený z více kódových bodů Unicode, například emotikony, se počítá jako jeden znak."
           }
         },

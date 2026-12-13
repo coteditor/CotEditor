@@ -5,7 +5,7 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Systémová funkce, která automaticky ukládá dokumenty během úprav. I když je vypnutá, CotEditor na pozadí vytváří zálohu pro případ neočekávaného ukončení."
           }
         },
@@ -2059,7 +2059,7 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Okna se podle nového nastavení znovu otevřou až při dalším spuštění po tomto spuštění."
           }
         },
