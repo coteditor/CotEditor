@@ -271,6 +271,12 @@
             "value" : "Beszúrás helye:"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci a:"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -470,6 +476,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A behúzás után"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dopo l’indentazione"
           }
         },
         "ja" : {
@@ -930,6 +942,12 @@
             "value" : "Kezdő szóközök"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spazi iniziali"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1256,6 +1274,12 @@
             "value" : "Kitöltés:"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spaziatura interna:"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1448,6 +1472,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Üres sorok kihagyása"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salta le righe vuote"
           }
         },
         "ja" : {

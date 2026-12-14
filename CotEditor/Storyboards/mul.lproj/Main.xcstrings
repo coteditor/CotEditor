@@ -16799,6 +16799,12 @@
             "value" : "Ugrás az előző Git-módosításra"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vai alla modifica Git precedente"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18267,6 +18273,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ugrás a következő Git-módosításra"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vai alla modifica Git successiva"
           }
         },
         "ja" : {
@@ -28557,6 +28569,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Számozás beszúrása…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci sequenza di numeri…"
           }
         },
         "ja" : {

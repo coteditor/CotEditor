@@ -290,6 +290,12 @@
             "value" : "A behúzás, a sorvégek és még sok más a projektek .editorconfig fájljait követi."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indentazione, fine riga ed altro rispettano i file .editorconfig dei tuoi progetti."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -371,6 +377,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Minden projektnek saját stílusa"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ad ogni progetto il suo stile"
           }
         },
         "ja" : {
@@ -456,6 +468,12 @@
             "value" : "A legutóbbi véglegesítés óta módosított sorokat és fájlokat közvetlenül a szerkesztőben és a fájlböngészőben láthatja."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’editor ed il browser mostrano le righe ed i file modificati dall’ultimo commit."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -537,6 +555,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A Git-módosítások egy pillantásra"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifiche Git sotto controllo"
           }
         },
         "ja" : {
@@ -872,6 +896,12 @@
             "value" : "Folyamatos számozást szúrhat be a kijelölt sorokba vagy minden kurzorpozícióhoz, pontosan olyan formátumban, ahogy szeretné."
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi numeri in sequenza alle righe selezionate o ad ogni punto di inserimento, con la formattazione che vuoi."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -953,6 +983,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Számozás egy szempillantás alatt"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Numerazione facile e veloce"
           }
         },
         "ja" : {

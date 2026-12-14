@@ -982,6 +982,12 @@
             "value" : "Git-módosítások"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifiche Git"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
