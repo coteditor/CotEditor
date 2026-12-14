@@ -295,6 +295,12 @@
             "value" : "Şuraya ekle:"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Місце вставлення:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -488,6 +494,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Girintiden sonra"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Після відступу"
           }
         },
         "zh-Hans" : {
@@ -942,6 +954,12 @@
             "value" : "Öndeki boşluklar"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Початкові пробіли"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1262,6 +1280,12 @@
             "value" : "Dolgu:"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заповнення:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1448,6 +1472,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Boş satırları atla"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пропускати порожні рядки"
           }
         },
         "zh-Hans" : {

@@ -1751,7 +1751,7 @@
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "десяткова цифра"
           }
         },
@@ -2106,7 +2106,7 @@
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "перша група захоплення"
           }
         },
@@ -2342,7 +2342,7 @@
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "розрив рядка"
           }
         },

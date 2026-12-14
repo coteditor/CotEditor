@@ -16823,6 +16823,12 @@
             "value" : "Önceki Git Değişikliğine Git"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти до попередньої зміни в Git"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18285,6 +18291,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sonraki Git Değişikliğine Git"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти до наступної зміни в Git"
           }
         },
         "zh-Hans" : {
@@ -28569,6 +28581,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ardışık Numaralar Ekle…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вставити послідовні номери…"
           }
         },
         "zh-Hans" : {
