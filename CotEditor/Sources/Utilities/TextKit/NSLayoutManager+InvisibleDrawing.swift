@@ -75,7 +75,6 @@ extension InvisibleDrawing {
         // -> Some fonts, such as Raanana in the system, can return a negative value for `.capHeight` (2022-06, macOS 12).
         let glyphHeight = (self.textFont.capHeight > 0) ? self.textFont.capHeight : self.textFont.ascender
         let lineWidth = self.textFont.pointSize * (1 + self.textFont.weight.rawValue) / 12
-        let cacheableInvisibles: Set<Invisible> = [.newLine, .space, .fullwidthSpace, .otherControl]
         var pathCache: [PathCacheKey: NSBezierPath] = [:]
         
         // setup drawing parameters
@@ -139,10 +138,7 @@ extension InvisibleDrawing {
                 let size = CGSize(width: glyphWidth, height: glyphHeight)
                 let cgPath = invisible.path(in: size, lineWidth: lineWidth, isRTL: usesRTLPath)
                 path = NSBezierPath(cgPath: cgPath)
-                
-                if cacheableInvisibles.contains(invisible) {
-                    pathCache[cacheKey] = path
-                }
+                pathCache[cacheKey] = path
             }
             let isInvalid = self.isInvalidInvisible(invisible, at: charIndex)
             
