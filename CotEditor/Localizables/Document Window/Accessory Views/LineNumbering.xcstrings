@@ -957,7 +957,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Початкові пробіли"
+            "value" : "Доповнити пробілами"
           }
         },
         "zh-Hans" : {

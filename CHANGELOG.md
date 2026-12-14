@@ -41,7 +41,7 @@
 
 ### Known Issues
 
-- The text added in CotEditor 7.2.0 is not yet localized in Chinese (Hong Kong), Czech, Hindi, Italian, Korean, Polish, Portuguese and Ukrainian.
+- The text added in CotEditor 7.2.0 is not yet localized in Chinese (Hong Kong), Czech, Hindi, Italian, Korean, Polish, and Portuguese.
 
 
 
