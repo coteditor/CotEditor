@@ -25,17 +25,17 @@
 - [trivial] Tweak the status bar appearance.
 - [trivial] Improve overall stability and performance.
 - [non-AppStore ver.] Update Sparkle from 2.10.1 to 2.11.0.
-- [dev] Update the build environment to Xcode 27.3 RC.
+- [dev] Update the build environment to Xcode 27.3.
 
 
 ### Fixes
 
 - Fix several issues where part of the editor was hidden behind the toolbar when the navigation bar was hidden.
 - Fix an issue where a blank space remained above the status bar when opening a document in the vertical text orientation.
-- Address a possible crash when opening some documents.
 - Fix an issue where the app could freeze or crash when VoiceOver or other accessibility apps read the content under the pointer in a huge document or, with “Link URLs in documents” enabled, in a document containing many URLs.
 - Fix an issue where tree-sitter-based syntax parsing could keep using the CPU after closing the document or changing the syntax.
 - Fix an issue where editing a syntax did not update the comment delimiters, completion words, and other editing behaviors in documents already using the syntax.
+- Address a possible crash when opening some documents.
 - [trivial] Fix an issue where the background of the line number view did not match the editor when the writing direction is right-to-left.
 
 
