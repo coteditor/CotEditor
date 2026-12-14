@@ -2058,8 +2058,8 @@
         },
         "it" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "primo gruppo di acquisizione"
+            "state" : "translated",
+            "value" : "Primo gruppo di acquisizione"
           }
         },
         "ja" : {
@@ -2294,7 +2294,7 @@
         },
         "it" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Interruzione di riga"
           }
         },

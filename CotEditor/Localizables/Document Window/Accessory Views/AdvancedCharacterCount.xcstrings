@@ -809,8 +809,8 @@
         },
         "it" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Conta i caratteri come vengono percepiti dalle persone, secondo la definizione di Unicode. Un carattere composto da più punti di codice Unicode, come un emoji, viene contato come un solo carattere."
+            "state" : "translated",
+            "value" : "Conta i caratteri secondo i criteri intuitivi definiti in Unicode. Un carattere composto da più punti di codice Unicode, come un emoji, viene contato come un solo carattere."
           }
         },
         "ja" : {

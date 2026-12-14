@@ -668,7 +668,7 @@
         },
         "it" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Come segno del tuo sostegno, un badge del caffè appare nella barra di stato finché il sostegno continuativo è attivo."
           }
         },
@@ -904,7 +904,7 @@
         },
         "it" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "CotEditor è completamente gratuito per chiunque. Puoi sostenere il progetto offrendo un caffè allo sviluppatore."
           }
         },

@@ -47,7 +47,7 @@
         },
         "it" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Funzione di sistema che salva automaticamente i documenti durante la modifica. Anche se disattivata, CotEditor crea un backup in background in caso di chiusura imprevista."
           }
         },
@@ -2107,7 +2107,7 @@
         },
         "it" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Le finestre verranno riaperte secondo la nuova impostazione a partire dalla prima esecuzione dopo la prossima."
           }
         },
