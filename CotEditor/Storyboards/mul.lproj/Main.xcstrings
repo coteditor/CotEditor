@@ -16850,7 +16850,7 @@
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "跳至上個Git變更"
+            "value" : "跳去上個Git變更"
           }
         }
       }
@@ -18332,7 +18332,7 @@
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "跳至下個Git變更"
+            "value" : "跳去下個Git變更"
           }
         }
       }
