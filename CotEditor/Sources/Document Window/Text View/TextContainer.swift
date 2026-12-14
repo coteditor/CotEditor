@@ -31,7 +31,7 @@ final class TextContainer: NSTextContainer {
     
     // MARK: Public Properties
     
-    var spaceWidth: Double = 0  { didSet { self.invalidateLayout() } }
+    var spaceWidth: Double?  { didSet { self.invalidateLayout() } }
     var tabWidth = 4  { didSet { self.invalidateLayout() } }
     var isHangingIndentEnabled = false  { didSet { self.invalidateLayout() } }
     var hangingIndentWidth = 0  { didSet { self.invalidateLayout() } }
@@ -63,6 +63,7 @@ final class TextContainer: NSTextContainer {
         
         guard
             self.isHangingIndentEnabled,
+            let spaceWidth,
             self.tabWidth > 0,
             characterIndex > 0,
             let layoutManager = self.layoutManager as? LayoutManager
@@ -93,13 +94,13 @@ final class TextContainer: NSTextContainer {
             indentColumns += (character == 0x0009) ? self.tabWidth - (indentColumns % self.tabWidth) : 1
             
             // stop scanning an extremely long indent that will be given up anyway
-            guard Double(indentColumns + self.hangingIndentWidth + 2) * self.spaceWidth < rect.width else { break }
+            guard Double(indentColumns + self.hangingIndentWidth + 2) * spaceWidth < rect.width else { break }
         }
         
-        let indent = Double(indentColumns + self.hangingIndentWidth) * self.spaceWidth
+        let indent = Double(indentColumns + self.hangingIndentWidth) * spaceWidth
         
         // intentionally give up overflown hanging indent
-        guard indent + 2 * self.spaceWidth < rect.width else { return rect }
+        guard indent + 2 * spaceWidth < rect.width else { return rect }
         
         // remove hanging indent space from rect
         rect.size.width -= indent
@@ -114,7 +115,7 @@ final class TextContainer: NSTextContainer {
     /// Lets layoutManager invalidate the entire layout.
     private func invalidateLayout() {
         
-        guard let layoutManager = self.layoutManager else { return }
+        guard self.spaceWidth != nil, let layoutManager = self.layoutManager else { return }
         
         // avoid invalidating the empty range because it clears the extra line fragment
         guard layoutManager.attributedString().length > 0 else { return }

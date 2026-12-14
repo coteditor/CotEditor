@@ -148,17 +148,18 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
         super.viewDidLoad()
         
         let defaults = UserDefaults.standard
+        let mode = self.document.mode
+        let setting = ModeManager.shared.setting(for: mode)
         
         // -> Apply only when the indent options of the document's mode change, as `.modes` holds the settings of all modes.
-        var indentOptions = ModeManager.shared.setting(for: self.document.mode).indentOptions
-        self.textView.applyIndentOptions(indentOptions, editorConfig: self.document.editorConfig)
+        var indentOptions = setting.indentOptions
         
         self.defaultsObservers = [
             // apply user settings to the text view
             defaults.observe(.lineHeight, initial: true) { [textView] in
                 textView.lineHeight = $0
             },
-            defaults.observe(.tabWidth, initial: true) { [textView, document] in
+            defaults.observe(.tabWidth) { [textView, document] in
                 guard
                     ModeManager.shared.setting(for: document.mode).indentOptions == nil,
                     document.editorConfig?.indentWidth == nil
@@ -166,7 +167,7 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
                 textView.tabWidth = $0
             },
             
-            defaults.observe(.autoExpandTab, initial: true) { [textView, document] in
+            defaults.observe(.autoExpandTab) { [textView, document] in
                 guard
                     ModeManager.shared.setting(for: document.mode).indentOptions == nil,
                     document.editorConfig?.indentStyle == nil
@@ -245,21 +246,22 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
         ]
         
         // apply initial document settings immediately
-        let mode = self.document.mode
+        let syntax = self.document.syntaxController.syntax
+        let lineEnding = self.document.lineEnding
         let editorConfig = self.document.editorConfig
-        self.textView.applySyntax(self.document.syntaxController.syntax)
-        self.textView.lineEnding = self.document.lineEnding
-        self.textView.applyMode(ModeManager.shared.setting(for: mode), editorConfig: editorConfig)
+        self.textView.applySyntax(syntax)
+        self.textView.lineEnding = lineEnding
+        self.textView.applyMode(setting, editorConfig: editorConfig)
         
         // observe document setting changes
         self.documentObservers = [
             Task { [textView, document] in
-                for await _ in Observations({ document.syntaxName }) {
-                    textView.applySyntax(document.syntaxController.syntax)
+                for await syntax in Observations({ document.syntaxController.syntax }).drop(while: { $0 == syntax }) {
+                    textView.applySyntax(syntax)
                 }
             },
             Task { [textView, document] in
-                for await lineEnding in Observations({ document.lineEnding }) {
+                for await lineEnding in Observations({ document.lineEnding }).drop(while: { $0 == lineEnding }) {
                     textView.lineEnding = lineEnding
                 }
             },
@@ -864,9 +866,8 @@ private extension EditorTextView {
     ///   - editorConfig: The settings in EditorConfig files that take precedence over the mode.
     func applyMode(_ mode: ModeOptions, editorConfig: EditorConfig?) {
         
-        self.setFont(type: mode.fontType)
-        
         self.applyIndentOptions(mode.indentOptions, editorConfig: editorConfig)
+        self.setFont(type: mode.fontType)
         
         self.smartInsertDeleteEnabled = mode.smartInsertDelete
         self.isAutomaticDashSubstitutionEnabled = mode.automaticDashSubstitution

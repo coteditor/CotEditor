@@ -853,7 +853,9 @@ final class DocumentViewController: NSSplitViewController, ThemeChanging, NSTool
         
         // copy base textView states
         if let baseTextView {
-            textView.font = baseTextView.font
+            if textView.font != baseTextView.font {
+                textView.font = baseTextView.font
+            }
             textView.usesAntialias = baseTextView.usesAntialias
             textView.ligature = baseTextView.ligature
             textView.theme = baseTextView.theme

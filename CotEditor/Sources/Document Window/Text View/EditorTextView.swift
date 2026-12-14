@@ -150,8 +150,6 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     
     private let textFinder = TextFinder()
     
-    private var spaceWidth: Double = 0
-    
     private var quotePairRules: [QuotePairRule] = []
     private var matchingSymbolPairs: [SymbolPair]  { SymbolPair.braces + self.quotePairRules.map(\.pair) }
     private var isTypingPairedQuotes = false
@@ -957,8 +955,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
                 self.didChangeValue(for: \.font)
             }
             
-            self.spaceWidth = font.width(of: " ")
-            (self.textContainer as? TextContainer)?.spaceWidth = self.spaceWidth
+            (self.textContainer as? TextContainer)?.spaceWidth = font.width(of: " ")
             
             if let textStorage {
                 if font.isFixedPitch {
@@ -976,8 +973,6 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
             (self.layoutManager as? LayoutManager)?.textFont = font
             
             self.invalidateDefaultParagraphStyle()
-            self.needsUpdateLineHighlight = true
-            self.needsUpdateInsertionIndicators = true
             
             // set to the super after updating textStorage attributes in `.invalidateDefaultParagraphStyle()`
             // to avoid the strange issue that letters change into undefined after specific characters.
@@ -1037,11 +1032,13 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         super.draw(dirtyRect)
         
         // draw page guide
-        if self.showsPageGuide {
+        if self.showsPageGuide,
+           let textContainer = self.textContainer as? TextContainer,
+           let spaceWidth = textContainer.spaceWidth
+        {
             let column = CGFloat(self.pageGuideColumn)
             let inset = self.textContainerInset.width
-            let linePadding = self.textContainer?.lineFragmentPadding ?? 0
-            let x = self.spaceWidth * column + inset + linePadding + 2  // +2 px for an esthetic adjustment
+            let x = spaceWidth * column + inset + textContainer.lineFragmentPadding + 2  // +2 px for an esthetic adjustment
             let isRTL = (self.baseWritingDirection == .rightToLeft)
             
             let guideRect = NSRect(x: isRTL ? self.bounds.width - x : x,
@@ -1331,14 +1328,12 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
             
             self.invalidateRestorableState()
             self.invalidateDefaultParagraphStyle()
-            self.needsUpdateLineHighlight = true
-            self.needsUpdateInsertionIndicators = true
         }
     }
     
     
     /// The line height multiple.
-    var lineHeight: Double = 1.2 {
+    var lineHeight: Double = 1.3 {
         
         didSet {
             lineHeight = (lineHeight > 0) ? lineHeight : 1
@@ -1346,8 +1341,6 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
             guard lineHeight != oldValue else { return }
             
             self.invalidateDefaultParagraphStyle()
-            self.needsUpdateLineHighlight = true
-            self.needsUpdateInsertionIndicators = true
         }
     }
     
@@ -1625,6 +1618,9 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         
         assert(Thread.isMainThread)
         
+        // wait for the initial font to apply the line height and tab width together
+        guard let spaceWidth = (self.textContainer as? TextContainer)?.spaceWidth else { return }
+        
         let paragraphStyle = (self.defaultParagraphStyle ?? .default).mutable
         
         // set line height
@@ -1634,10 +1630,8 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         paragraphStyle.lineHeightMultiple = self.lineHeight
         
         // calculate tab interval
-        if let font = self.font {
-            paragraphStyle.tabStops = []
-            paragraphStyle.defaultTabInterval = CGFloat(self.tabWidth) * font.width(of: " ")
-        }
+        paragraphStyle.tabStops = []
+        paragraphStyle.defaultTabInterval = CGFloat(self.tabWidth) * spaceWidth
         
         // update the paragraph style only when it actually changed
         // -> This condition is certainly met on the first time because the initial values of defaultParagraphStyle are zero. (2024-02, macOS 14)
@@ -1648,13 +1642,15 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
             self.defaultParagraphStyle = paragraphStyle
             self.typingAttributes[.paragraphStyle] = paragraphStyle
             self.textStorage?.addAttribute(.paragraphStyle, value: paragraphStyle, range: self.string.range)
-            self.needsUpdateInsertionIndicators = true
         }
         
         // tell line height also to scroll view so that scroll view can scroll line by line
         if let lineHeight = (self.layoutManager as? LayoutManager)?.lineHeight {
             self.enclosingScrollView?.lineScroll = lineHeight
         }
+        
+        self.needsUpdateLineHighlight = true
+        self.needsUpdateInsertionIndicators = true
     }
     
     
