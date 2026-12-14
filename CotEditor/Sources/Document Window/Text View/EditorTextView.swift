@@ -957,6 +957,8 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
             
             (self.textContainer as? TextContainer)?.spaceWidth = font.width(of: " ")
             
+            self.textStorage?.beginEditing()
+            
             if let textStorage {
                 if font.isFixedPitch {
                     textStorage.addAttribute(.kern, value: 0, range: textStorage.range)
@@ -978,6 +980,8 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
             // to avoid the strange issue that letters change into undefined after specific characters.
             // Change the font in characters.md to reproduce this issue (2022-05, macOS 12)
             super.font = font
+            self.textStorage?.endEditing()
+            
             self.typingAttributes[.font] = font
             
             self.invalidateRestorableState()
@@ -1539,6 +1543,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         // -> Reduce the text color update as much as possible since it updates
         //    the color in the Color panel (2025-11, macOS 26.2)
         if self.textColor != theme.text.color {
+            self.textStorage?.beginEditing()
             self.textColor = theme.text.color
             
             // workaround for a TextKit issue where textColor update can leave
@@ -1546,6 +1551,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
             if let font {
                 self.textStorage?.addAttribute(.font, value: font, range: self.string.nsRange)
             }
+            self.textStorage?.endEditing()
             
         } else if self.typingAttributes[.foregroundColor] as? NSColor != theme.text.color {
             // for case when the textView was created for sub split editor
