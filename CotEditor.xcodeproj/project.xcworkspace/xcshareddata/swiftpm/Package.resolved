@@ -1,5 +1,5 @@
 {
-  "originHash" : "1acc8f5c37b7c46f72e52e485e80f8fc2f61f1d1b385e0f9a37e1cef297dfcbe",
+  "originHash" : "e72bd94aaa20b6b4d27f2f149bf7526096e3b5435f498401702df85ed5a45823",
   "pins" : [
     {
       "identity" : "sparkle",
@@ -222,8 +222,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/tree-sitter/tree-sitter-scala",
       "state" : {
-        "revision" : "c79c32802938e735c11877af1cff14a3ef88488e",
-        "version" : "0.26.14"
+        "revision" : "2fa089df25c34d701f8cf1a3182c1cb6e5db72b3",
+        "version" : "0.26.15"
       }
     },
     {

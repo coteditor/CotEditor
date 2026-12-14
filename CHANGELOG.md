@@ -21,6 +21,7 @@
 - Improve VoiceOver support.
 - Reduce memory usage and the risk of a crash when replacing all matches in a huge document.
 - Limit tree-sitter-based syntax highlighting to 20,000,000 characters to reduce memory usage and the risk of a crash in huge documents.
+- Update tree-sitter-scala to 0.26.15.
 - [trivial] Tweak the status bar appearance.
 - [non-AppStore ver.] Update Sparkle from 2.10.1 to 2.11.0.
 - [dev] Update the build environment to Xcode 27.3 RC.
