@@ -2124,8 +2124,8 @@
         },
         "zh-HK" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "第一個捕捉組"
+            "state" : "translated",
+            "value" : "第一個截取群組"
           }
         }
       }

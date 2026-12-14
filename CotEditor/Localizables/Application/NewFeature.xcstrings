@@ -337,6 +337,12 @@
             "state" : "translated",
             "value" : "縮排、行尾字元等，都會依專案中的「.editorconfig」檔案而定。"
           }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "縮排、行結尾等，都會根據你的項目中的.editorconfig檔案而設定。"
+          }
         }
       }
     },
@@ -425,6 +431,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "每個專案，各有風格"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "個個項目，都有風格"
           }
         }
       }
@@ -515,6 +527,12 @@
             "state" : "translated",
             "value" : "直接在編輯器與檔案瀏覽器中，查看自上次提交以來變更的行與檔案。"
           }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "於編輯器與檔案瀏覽器中，直接查看你從上次提交以來變更的行與檔案。"
+          }
         }
       }
     },
@@ -603,6 +621,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Git變更，一目了然"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git變更，一睇即知"
           }
         }
       }
@@ -943,6 +967,12 @@
             "state" : "translated",
             "value" : "為選取的行或每個插入點加入連續編號，格式隨你喜好。"
           }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "於所選的行或每個插入點處加入連續編號，格式設定都照你鐘意。"
+          }
         }
       }
     },
@@ -1031,6 +1061,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "編號，輕鬆搞定"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連續編號，輕而易舉"
           }
         }
       }

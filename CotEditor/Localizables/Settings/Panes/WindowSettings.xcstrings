@@ -1029,6 +1029,12 @@
             "state" : "translated",
             "value" : "Git變更"
           }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git變更"
+          }
         }
       }
     },
