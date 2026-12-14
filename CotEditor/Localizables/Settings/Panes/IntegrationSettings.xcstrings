@@ -294,6 +294,12 @@
             "value" : "CotEditor’ın okuyacağı bir klasör seçin."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Виберіть папку, до якої CotEditor матиме доступ для читання."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -362,6 +368,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tüm depolarda Git’in yok sayacağı dosyaları listeleyen dosyayı seçin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Виберіть файл зі списком файлів, які Git має ігнорувати в усіх репозиторіях."
           }
         },
         "zh-Hans" : {
@@ -802,6 +814,12 @@
             "value" : "CotEditor, Git depolarını ve EditorConfig dosyalarını yalnızca bu klasörlerde ve dosya tarayıcısında açılan klasörlerde okur. Projelerinizi içeren bir klasör ekleyin (örneğin Developer klasörü)."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CotEditor читає репозиторії Git і файли EditorConfig лише в цих папках і папках, відкритих у браузері файлів. Додайте папку, що містить ваші проєкти, наприклад папку Developer."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -868,6 +886,12 @@
           }
         },
         "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EditorConfig:"
+          }
+        },
+        "uk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "EditorConfig:"
@@ -943,6 +967,12 @@
             "value" : "Klasör erişimi:"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доступ до папок:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1011,6 +1041,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Git bulunamadı."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git не знайдено."
           }
         },
         "zh-Hans" : {
@@ -1202,6 +1238,12 @@
             "value" : "Genel Git ignore dosyası:"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Глобальний файл ігнорування Git:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1270,6 +1312,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu özelliği kullanmak için Xcode’u veya Komut Satırı Araçları’nı (Command Line Tools) yükleyin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Щоб скористатися цією функцією, установіть Xcode або інструменти командного рядка (Command Line Tools)."
           }
         },
         "zh-Hans" : {
@@ -1817,6 +1865,12 @@
             "value" : ".editorconfig dosyalarındaki ayarları tercih et"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Надавати перевагу параметрам із файлів .editorconfig"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2125,6 +2179,12 @@
             "value" : "Klasör bulunamıyor."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Папку не знайдено."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2193,6 +2253,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kullanılabiliyorsa her proje için tanımlanmış düzenleyici ayarlarını kullan."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Використовувати параметри редактора, визначені для кожного проєкту, якщо такі є."
           }
         },
         "zh-Hans" : {
@@ -2264,6 +2330,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Git Yapılandırmasındaki Ayarları Kullan"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Використовувати параметри з конфігурації Git"
           }
         },
         "zh-Hans" : {

@@ -9151,6 +9151,12 @@
             "value" : "Git Değişiklikleri"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зміни в Git"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9354,6 +9360,36 @@
             }
           }
         },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld додані або змінені рядки"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld доданих або змінених рядків"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld доданий або змінений рядок"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld доданого або зміненого рядка"
+                }
+              }
+            }
+          }
+        },
         "zh-Hans" : {
           "variations" : {
             "plural" : {
@@ -9444,6 +9480,12 @@
             "value" : "Kaldırılan satırlar"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Видалені рядки"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9520,6 +9562,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld. satır"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рядок %lld"
           }
         },
         "zh-Hans" : {
@@ -9600,6 +9648,12 @@
             "value" : "%1$lld–%2$lld. satırlar"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рядки з %1$lld до %2$lld"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9675,6 +9729,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eklendi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додано"
           }
         },
         "zh-Hans" : {
@@ -9754,6 +9814,12 @@
             "value" : "Çakışma"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Конфлікт"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9829,6 +9895,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Değişiklik içeriyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Містить зміни"
           }
         },
         "zh-Hans" : {
@@ -9908,6 +9980,12 @@
             "value" : "Değiştirildi"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Змінено"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9985,6 +10063,12 @@
             "value" : "Yeniden adlandırıldı"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейменовано"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10060,6 +10144,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "İzlenmiyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не відстежується"
           }
         },
         "zh-Hans" : {
@@ -17487,6 +17577,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yalnızca Git değişikliği olan dosyaları göster"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показувати лише файли зі змінами в Git"
           }
         },
         "zh-Hans" : {

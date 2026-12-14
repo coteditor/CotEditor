@@ -314,6 +314,12 @@
             "value" : "Girinti, satır sonları ve daha fazlası, projelerinizdeki .editorconfig dosyalarına uyar."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відступи, закінчення рядків та інші параметри визначаються файлами .editorconfig у ваших проєктах."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -389,6 +395,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Her projenin kendi stili"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кожен проєкт має свій стиль."
           }
         },
         "zh-Hans" : {
@@ -468,6 +480,12 @@
             "value" : "Son işlemeden beri değiştirdiğiniz satırları ve dosyaları doğrudan düzenleyicide ve dosya tarayıcısında görün."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переглядайте рядки та файли, змінені після останнього коміту, безпосередньо в редакторі та браузері файлів."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -543,6 +561,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bir bakışta Git değişiklikleri"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зміни в Git як на долоні"
           }
         },
         "zh-Hans" : {
@@ -872,6 +896,12 @@
             "value" : "Seçili satırlara veya her ekleme noktasına dilediğiniz biçimde ardışık numaralar ekleyin."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додавайте послідовні номери до вибраних рядків або в кожну точку вставлення у зручному для вас форматі."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -947,6 +977,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hemencecik numaralandırın"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нумерація в одну мить"
           }
         },
         "zh-Hans" : {

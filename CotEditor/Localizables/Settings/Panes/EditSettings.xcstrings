@@ -1170,7 +1170,7 @@
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Включати рядки, що містять лише пробільні символи"
           }
         },
