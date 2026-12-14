@@ -933,7 +933,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Начальные пробелы"
+            "value" : "Пробелы в начале строки"
           }
         },
         "tr" : {

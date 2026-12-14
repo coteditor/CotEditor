@@ -6693,7 +6693,7 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Символ экранирования должен состоять из одной кодовой единицы UTF-16."
           }
         },

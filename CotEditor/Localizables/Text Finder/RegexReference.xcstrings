@@ -2094,7 +2094,7 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "первая группа захвата"
           }
         },
@@ -2330,7 +2330,7 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "разрыв строки"
           }
         },

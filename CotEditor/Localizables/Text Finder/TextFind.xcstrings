@@ -5864,7 +5864,7 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Интерпретировать escape-последовательности с обратной косой чертой в тексте замены."
           }
         },

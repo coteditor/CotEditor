@@ -8587,7 +8587,7 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Имя родительской папки перетаскиваемого файла."
           }
         },
