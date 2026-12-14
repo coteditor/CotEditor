@@ -83,17 +83,13 @@ extension InvisibleDrawing {
         
         // draw invisibles glyph by glyph
         let characterRange = self.characterRange(forGlyphRange: glyphsToShow, actualGlyphRange: nil)
-        var lastCodeUnit: unichar? = (characterRange.lowerBound > 0)
-            ? string.character(at: characterRange.lowerBound - 1)
-            : nil
         for charIndex in characterRange.lowerBound..<characterRange.upperBound {
             let codeUnit = string.character(at: charIndex)
-            defer { lastCodeUnit = codeUnit }
             
             guard
                 let invisible = Invisible(codeUnit: codeUnit),
                 types.contains(invisible),
-                !(codeUnit == 0xA && lastCodeUnit == 0xD)  // skip LF for CRLF
+                !(codeUnit == 0xA && charIndex > 0 && string.character(at: charIndex - 1) == 0xD)  // skip LF for CRLF
             else { continue }
             
             let glyphIndex = self.glyphIndexForCharacter(at: charIndex)
