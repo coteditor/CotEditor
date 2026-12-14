@@ -21,6 +21,61 @@
 
 <article headingoffset="1">
 	<header>
+		<h1>CotEditor 7.3.0</h1>
+		<p>release: <time>2027-01</time></p>
+	</header>
+
+	<section>
+		<h2>New Features</h2>
+
+		<ul>
+			<li>Show <a href="about_git.html">changes in Git repositories</a> by marking the lines and files changed since the last commit in the line number view and the file browser.</li>
+			<li>Add a button to the filter field in the file browser to show only the files with Git changes.</li>
+			<li>Add the Jump to Next Git Change and Jump to Previous Git Change commands to the Find menu to move between the lines changed since the last commit.</li>
+			<li>Support <a href="about_editorconfig.html">EditorConfig</a> to make the editor follow the settings in <code>.editorconfig</code> files for the documents in the folders that CotEditor can read.</li>
+			<li>Add the “Insert Sequential Numbers” command to the Text menu.</li>
+			<li>Add Outline to the VoiceOver rotor in the editor to move between outline items.</li>
+		</ul>
+	</section>
+
+
+	<section>
+		<h2>Improvements</h2>
+
+		<ul>
+			<li>Introduce the new features in all the updates since the last launch in the What’s New window, and make the features in earlier versions viewable by switching pages.</li>
+			<li>Polish the wording of labels and messages throughout the app.</li>
+			<li>Add the Move Up and Move Down commands to the context menu of the reorderable lists in the Settings and the Multiple Replace window to change the order without dragging.</li>
+			<li>Improve VoiceOver support.</li>
+			<li>Reduce memory usage and the risk of a crash when replacing all matches in a huge document.</li>
+			<li>Limit tree-sitter-based syntax highlighting to 20,000,000 characters to reduce memory usage and the risk of a crash in huge documents.</li>
+			<li>Update tree-sitter-scala to 0.26.15.</li>
+			<li><span class="trivial">trivial</span>: Tweak the status bar appearance.</li>
+			<li><span class="trivial">trivial</span>: Improve overall stability and performance.</li>
+			<li><span class="label">non-AppStore ver.</span>: Update Sparkle from 2.10.1 to 2.11.0.</li>
+			<li><span class="trivial">dev</span>: Update the build environment to Xcode 27.3 RC.</li>
+		</ul>
+	</section>
+
+
+	<section>
+		<h2>Fixes</h2>
+
+		<ul>
+			<li>Fix several issues where part of the editor was hidden behind the toolbar when the navigation bar was hidden.</li>
+			<li>Fix an issue where a blank space remained above the status bar when opening a document in the vertical text orientation.</li>
+			<li>Fix an issue where the app could freeze or crash when VoiceOver or other accessibility apps read the content under the pointer in a huge document or, with “Link URLs in documents” enabled, in a document containing many URLs.</li>
+			<li>Fix an issue where tree-sitter-based syntax parsing could keep using the CPU after closing the document or changing the syntax.</li>
+			<li>Fix an issue where editing a syntax did not update the comment delimiters, completion words, and other editing behaviors in documents already using the syntax.</li>
+			<li>Address a possible crash when opening some documents.</li>
+			<li><span class="trivial">trivial</span>: Fix an issue where the background of the line number view did not match the editor when the writing direction is right-to-left.</li>
+		</ul>
+	</section>
+</article>
+
+
+<article headingoffset="1">
+	<header>
 		<h1>CotEditor 7.2.1</h1>
 		<p>release: <time>2026-12-10</time></p>
 	</header>
