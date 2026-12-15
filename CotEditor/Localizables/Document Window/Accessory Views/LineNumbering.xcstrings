@@ -487,7 +487,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dopo l’indentazione"
+            "value" : "Dopo il rientro"
           }
         },
         "ja" : {
@@ -1064,7 +1064,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeri a sinistra"
+            "value" : "Zeri iniziali"
           }
         },
         "ja" : {
@@ -1295,7 +1295,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spaziatura interna:"
+            "value" : "Riempimento:"
           }
         },
         "ja" : {

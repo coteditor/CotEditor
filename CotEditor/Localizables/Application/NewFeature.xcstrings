@@ -293,7 +293,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Indentazione, fine riga ed altro rispettano i file .editorconfig dei tuoi progetti."
+            "value" : "Rientro, fine riga ed altro rispettano i file .editorconfig dei tuoi progetti."
           }
         },
         "ja" : {

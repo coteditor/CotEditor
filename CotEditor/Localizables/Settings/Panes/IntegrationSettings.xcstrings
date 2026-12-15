@@ -273,7 +273,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scegliere una cartella da far leggere a CotEditor."
+            "value" : "Scegli una cartella da far leggere a CotEditor."
           }
         },
         "ja" : {
@@ -817,7 +817,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CotEditor legge i repository Git ed i file EditorConfig solo in queste cartelle e nelle cartelle aperte nel browser dei file. Aggiungere la cartella che contiene i propri progetti, ad esempio la cartella Developer."
+            "value" : "CotEditor legge i repository Git ed i file EditorConfig solo in queste cartelle e nelle cartelle aperte nel browser dei file. Aggiungi la cartella che contiene i tuoi progetti, ad esempio la cartella Developer."
           }
         },
         "ja" : {
@@ -1377,7 +1377,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Installare Xcode o i Command Line Tools per utilizzare questa funzione."
+            "value" : "Installa Xcode o i Command Line Tools per utilizzare questa funzione."
           }
         },
         "ja" : {
