@@ -113,7 +113,7 @@
         },
         "zh-HK" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "編輯時可以自動儲存文件的系統功能。即使關閉此功能，CotEditor亦會在背景製作一個備份，以備程式意外結束。"
           }
         }
@@ -2173,8 +2173,8 @@
         },
         "zh-HK" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "視窗將在之後的下次啟動起按新設定重新打開。"
+            "state" : "translated",
+            "value" : "視窗將從再下一次啟動開始，根據新設定重新開啟。"
           }
         }
       }
@@ -2298,7 +2298,7 @@
         },
         "zh-HK" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "更改將在下次啟動時套用。"
           }
         }

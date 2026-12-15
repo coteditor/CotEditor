@@ -317,6 +317,12 @@
             "state" : "translated",
             "value" : "選擇要讓CotEditor讀取的檔案夾。"
           }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇要讓CotEditor讀取的資料夾。"
+          }
         }
       }
     },
@@ -398,6 +404,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "選擇一個檔案，其中列出要讓Git在所有儲存庫中忽略的檔案。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇一個檔案，用以列出要讓Git在所有儲存庫中忽略的檔案。"
           }
         }
       }
@@ -849,6 +861,12 @@
             "state" : "translated",
             "value" : "CotEditor只會讀取這些檔案夾，以及檔案瀏覽器中所開啟檔案夾內的Git儲存庫與EditorConfig檔案。請加入包含你專案的檔案夾，例如「Developer」檔案夾。"
           }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CotEditor只會讀取這些資料夾，以及檔案瀏覽器中開啟的資料夾內的Git儲存庫與EditorConfig檔案。請加入包含你的項目的資料夾，例如「Developer」資料夾。"
+          }
         }
       }
     },
@@ -928,6 +946,12 @@
           }
         },
         "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EditorConfig："
+          }
+        },
+        "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "EditorConfig："
@@ -1014,6 +1038,12 @@
             "state" : "translated",
             "value" : "檔案夾存取權："
           }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "資料夾取用："
+          }
         }
       }
     },
@@ -1095,6 +1125,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "找不到Git。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未找到Git。"
           }
         }
       }
@@ -1297,6 +1333,12 @@
             "state" : "translated",
             "value" : "全域Git忽略檔案："
           }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git全域忽略檔案："
+          }
         }
       }
     },
@@ -1378,6 +1420,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "請安裝Xcode或命令列工具以使用此功能。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安裝Xcode或命令列工具來使用此功能。"
           }
         }
       }
@@ -1936,6 +1984,12 @@
             "state" : "translated",
             "value" : "優先採用「.editorconfig」檔案中的設定"
           }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "偏好使用.editorconfig檔案中的設定"
+          }
         }
       }
     },
@@ -2256,6 +2310,12 @@
             "state" : "translated",
             "value" : "找不到此檔案夾。"
           }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找不到資料夾。"
+          }
         }
       }
     },
@@ -2337,6 +2397,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "若有為各專案定義的編輯器設定，則使用該設定。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可用時，使用為每個項目定義的編輯器設定。"
           }
         }
       }
@@ -2420,6 +2486,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "使用Git設定檔中的設定"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用Git Config中的設定"
           }
         }
       }

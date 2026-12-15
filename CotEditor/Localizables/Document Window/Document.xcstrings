@@ -9174,6 +9174,12 @@
             "state" : "translated",
             "value" : "Git變更"
           }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git變更"
+          }
         }
       }
     },
@@ -9437,6 +9443,18 @@
               }
             }
           }
+        },
+        "zh-HK" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld個已加入或變更的行"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -9526,6 +9544,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已刪除的行"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已移除的行"
           }
         }
       }
@@ -9617,6 +9641,12 @@
             "state" : "translated",
             "value" : "第%lld行"
           }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "行%lld"
+          }
         }
       }
     },
@@ -9707,6 +9737,12 @@
             "state" : "translated",
             "value" : "第%1$lld至%2$lld行"
           }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "行%1$lld至%2$lld"
+          }
         }
       }
     },
@@ -9792,6 +9828,12 @@
           }
         },
         "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已加入"
+          }
+        },
+        "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "已加入"
@@ -9885,6 +9927,12 @@
             "state" : "translated",
             "value" : "有衝突"
           }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已產生衝突"
+          }
         }
       }
     },
@@ -9974,6 +10022,12 @@
             "state" : "translated",
             "value" : "包含變更"
           }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包括變更"
+          }
         }
       }
     },
@@ -10059,6 +10113,12 @@
           }
         },
         "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已修改"
+          }
+        },
+        "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "已修改"
@@ -10152,6 +10212,12 @@
             "state" : "translated",
             "value" : "已重新命名"
           }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已重新命名"
+          }
         }
       }
     },
@@ -10237,6 +10303,12 @@
           }
         },
         "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未追蹤"
+          }
+        },
+        "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "未追蹤"
@@ -17680,6 +17752,12 @@
             "state" : "translated",
             "value" : "只顯示有Git變更的檔案"
           }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只顯示有Git變更的檔案"
+          }
         }
       }
     },
@@ -19000,7 +19078,7 @@
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "多謝你的有心支持！"
+            "value" : "多謝你的熱心支持！"
           }
         }
       }

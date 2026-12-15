@@ -875,8 +875,8 @@
         },
         "zh-HK" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "按Unicode的定義，以人們感知的方式計算字元。由多個Unicode碼位組成的字元（如表情符號）計為一個字元。"
+            "state" : "translated",
+            "value" : "根據Unicode的定義，以人們感知的方式計數字元。由多個Unicode碼位組成的字元（如表情符號）計為一個字元。"
           }
         }
       }

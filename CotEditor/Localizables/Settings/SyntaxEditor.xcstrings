@@ -6723,8 +6723,8 @@
         },
         "zh-HK" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "跳脫字元必須是單一UTF-16碼元。"
+            "state" : "translated",
+            "value" : "跳脫字元必須為單一UTF-16碼元。"
           }
         }
       }

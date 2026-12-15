@@ -734,8 +734,8 @@
         },
         "zh-HK" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "作為你支持的標誌，在持續支持有效期間，狀態列上會顯示一個咖啡標記。"
+            "state" : "translated",
+            "value" : "作為你熱心支持的標誌，在你的持續支持有效期間，狀態列中會顯示一個咖啡徽章。"
           }
         }
       }
@@ -970,8 +970,8 @@
         },
         "zh-HK" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "CotEditor向所有人免費提供全部功能。你可以請開發者喝杯咖啡來支持這個項目。"
+            "state" : "translated",
+            "value" : "CotEditor向所有人免費提供全部功能。你可以請開發者飲杯咖啡來支持這個項目。"
           }
         }
       }
