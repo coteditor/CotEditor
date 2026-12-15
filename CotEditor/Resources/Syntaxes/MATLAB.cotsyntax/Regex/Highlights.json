@@ -10,6 +10,9 @@
       "begin" : "abs"
     },
     {
+      "begin" : "abyss"
+    },
+    {
       "begin" : "accumarray"
     },
     {
@@ -40,13 +43,88 @@
       "begin" : "acsch"
     },
     {
+      "begin" : "actxcontrol"
+    },
+    {
+      "begin" : "actxcontrollist"
+    },
+    {
+      "begin" : "actxcontrolselect"
+    },
+    {
+      "begin" : "actxGetRunningServer"
+    },
+    {
+      "begin" : "actxserver"
+    },
+    {
+      "begin" : "add"
+    },
+    {
+      "begin" : "addboundary"
+    },
+    {
       "begin" : "addcats"
     },
     {
       "begin" : "addCause"
     },
     {
+      "begin" : "addedge"
+    },
+    {
       "begin" : "addevent"
+    },
+    {
+      "begin" : "addFields"
+    },
+    {
+      "begin" : "addFile"
+    },
+    {
+      "begin" : "addFolderIncludingChildFiles"
+    },
+    {
+      "begin" : "addGroup"
+    },
+    {
+      "begin" : "addLabel"
+    },
+    {
+      "begin" : "addlistener"
+    },
+    {
+      "begin" : "addnode"
+    },
+    {
+      "begin" : "addOptional"
+    },
+    {
+      "begin" : "addParameter"
+    },
+    {
+      "begin" : "addParamValue"
+    },
+    {
+      "begin" : "addpath"
+    },
+    {
+      "begin" : "addpoints"
+    },
+    {
+      "begin" : "addpref"
+    },
+    {
+      "begin" : "addprop"
+    },
+    {
+      "begin" : "addproperty"
+    },
+    {
+      "begin" : "addReference"
+    },
+    {
+      "begin" : "addRequired"
     },
     {
       "begin" : "addsample"
@@ -55,13 +133,49 @@
       "begin" : "addsampletocollection"
     },
     {
+      "begin" : "addSetting"
+    },
+    {
+      "begin" : "addShortcut"
+    },
+    {
+      "begin" : "addShutdownFile"
+    },
+    {
+      "begin" : "addStartupFile"
+    },
+    {
+      "begin" : "addStyle"
+    },
+    {
       "begin" : "addtodate"
+    },
+    {
+      "begin" : "addToolbarExplorationButtons"
+    },
+    {
+      "begin" : "addToolbarMapButton"
     },
     {
       "begin" : "addts"
     },
     {
+      "begin" : "addvars"
+    },
+    {
+      "begin" : "adjacency"
+    },
+    {
+      "begin" : "afterAll"
+    },
+    {
+      "begin" : "afterEach"
+    },
+    {
       "begin" : "airy"
+    },
+    {
+      "begin" : "align"
     },
     {
       "begin" : "alim"
@@ -70,16 +184,58 @@
       "begin" : "all"
     },
     {
+      "begin" : "allchild"
+    },
+    {
+      "begin" : "allcycles"
+    },
+    {
+      "begin" : "allfinite"
+    },
+    {
+      "begin" : "allpaths"
+    },
+    {
+      "begin" : "allunique"
+    },
+    {
       "begin" : "alpha"
     },
     {
       "begin" : "alphamap"
     },
     {
+      "begin" : "alphanumericBoundary"
+    },
+    {
+      "begin" : "alphanumericsPattern"
+    },
+    {
+      "begin" : "alphaShape"
+    },
+    {
+      "begin" : "alphaSpectrum"
+    },
+    {
+      "begin" : "alphaTriangulation"
+    },
+    {
+      "begin" : "amd"
+    },
+    {
+      "begin" : "analyzeCodeCompatibility"
+    },
+    {
+      "begin" : "ancestor"
+    },
+    {
       "begin" : "and"
     },
     {
       "begin" : "angle"
+    },
+    {
+      "begin" : "animatedline"
     },
     {
       "begin" : "annotation"
@@ -91,6 +247,12 @@
       "begin" : "any"
     },
     {
+      "begin" : "anymissing"
+    },
+    {
+      "begin" : "anynan"
+    },
+    {
       "begin" : "append"
     },
     {
@@ -100,7 +262,16 @@
       "begin" : "array2table"
     },
     {
+      "begin" : "array2timetable"
+    },
+    {
+      "begin" : "arrayDatastore"
+    },
+    {
       "begin" : "arrayfun"
+    },
+    {
+      "begin" : "ascii"
     },
     {
       "begin" : "asec"
@@ -112,6 +283,9 @@
       "begin" : "asech"
     },
     {
+      "begin" : "asFewOfPattern"
+    },
+    {
       "begin" : "asin"
     },
     {
@@ -121,7 +295,13 @@
       "begin" : "asinh"
     },
     {
+      "begin" : "asManyOfPattern"
+    },
+    {
       "begin" : "assert"
+    },
+    {
+      "begin" : "assignin"
     },
     {
       "begin" : "atan"
@@ -142,6 +322,9 @@
       "begin" : "audiodevinfo"
     },
     {
+      "begin" : "audiodevreset"
+    },
+    {
       "begin" : "audioinfo"
     },
     {
@@ -157,10 +340,28 @@
       "begin" : "audiowrite"
     },
     {
+      "begin" : "autumn"
+    },
+    {
       "begin" : "axes"
     },
     {
       "begin" : "axis"
+    },
+    {
+      "begin" : "axtoolbar"
+    },
+    {
+      "begin" : "axtoolbarbtn"
+    },
+    {
+      "begin" : "backgroundPool"
+    },
+    {
+      "begin" : "balance"
+    },
+    {
+      "begin" : "bandwidth"
     },
     {
       "begin" : "bar"
@@ -175,10 +376,28 @@
       "begin" : "barh"
     },
     {
+      "begin" : "barycentricToCartesian"
+    },
+    {
+      "begin" : "baryToCart"
+    },
+    {
       "begin" : "base2dec"
     },
     {
+      "begin" : "batchStartupOptionUsed"
+    },
+    {
+      "begin" : "bctree"
+    },
+    {
       "begin" : "beep"
+    },
+    {
+      "begin" : "BeginInvoke"
+    },
+    {
+      "begin" : "bench"
     },
     {
       "begin" : "besselh"
@@ -208,7 +427,31 @@
       "begin" : "betaln"
     },
     {
+      "begin" : "between"
+    },
+    {
+      "begin" : "bfsearch"
+    },
+    {
+      "begin" : "bicg"
+    },
+    {
+      "begin" : "bicgstab"
+    },
+    {
+      "begin" : "bicgstabl"
+    },
+    {
+      "begin" : "biconncomp"
+    },
+    {
       "begin" : "bin2dec"
+    },
+    {
+      "begin" : "binary"
+    },
+    {
+      "begin" : "binscatter"
     },
     {
       "begin" : "bitand"
@@ -235,13 +478,43 @@
       "begin" : "blanks"
     },
     {
+      "begin" : "ble"
+    },
+    {
+      "begin" : "blelist"
+    },
+    {
       "begin" : "blkdiag"
+    },
+    {
+      "begin" : "bluetooth"
+    },
+    {
+      "begin" : "bluetoothlist"
+    },
+    {
+      "begin" : "bone"
+    },
+    {
+      "begin" : "boundary"
+    },
+    {
+      "begin" : "boundaryFacets"
+    },
+    {
+      "begin" : "boundaryshape"
+    },
+    {
+      "begin" : "boundingbox"
+    },
+    {
+      "begin" : "bounds"
     },
     {
       "begin" : "box"
     },
     {
-      "begin" : "break"
+      "begin" : "boxchart"
     },
     {
       "begin" : "brighten"
@@ -250,7 +523,85 @@
       "begin" : "brush"
     },
     {
+      "begin" : "bsxfun"
+    },
+    {
+      "begin" : "bubblechart"
+    },
+    {
+      "begin" : "bubblechart3"
+    },
+    {
+      "begin" : "bubblecloud"
+    },
+    {
+      "begin" : "bubblelegend"
+    },
+    {
+      "begin" : "bubblelim"
+    },
+    {
+      "begin" : "bubblesize"
+    },
+    {
+      "begin" : "builddocsearchdb"
+    },
+    {
+      "begin" : "buildplan"
+    },
+    {
+      "begin" : "buildtool"
+    },
+    {
+      "begin" : "builtin"
+    },
+    {
+      "begin" : "bvp4c"
+    },
+    {
+      "begin" : "bvp5c"
+    },
+    {
+      "begin" : "bvpget"
+    },
+    {
+      "begin" : "bvpinit"
+    },
+    {
+      "begin" : "bvpset"
+    },
+    {
+      "begin" : "bvpxtend"
+    },
+    {
+      "begin" : "caldays"
+    },
+    {
+      "begin" : "caldiff"
+    },
+    {
       "begin" : "calendar"
+    },
+    {
+      "begin" : "calendarDuration"
+    },
+    {
+      "begin" : "calllib"
+    },
+    {
+      "begin" : "callSoapService"
+    },
+    {
+      "begin" : "calmonths"
+    },
+    {
+      "begin" : "calquarters"
+    },
+    {
+      "begin" : "calweeks"
+    },
+    {
+      "begin" : "calyears"
     },
     {
       "begin" : "camdolly"
@@ -292,10 +643,34 @@
       "begin" : "camzoom"
     },
     {
+      "begin" : "cancel"
+    },
+    {
+      "begin" : "cancelAll"
+    },
+    {
+      "begin" : "canUseGPU"
+    },
+    {
+      "begin" : "canUseParallelPool"
+    },
+    {
       "begin" : "cart2pol"
     },
     {
       "begin" : "cart2sph"
+    },
+    {
+      "begin" : "cartesianToBarycentric"
+    },
+    {
+      "begin" : "cartToBary"
+    },
+    {
+      "begin" : "caseInsensitivePattern"
+    },
+    {
+      "begin" : "caseSensitivePattern"
     },
     {
       "begin" : "cast"
@@ -316,19 +691,22 @@
       "begin" : "cd"
     },
     {
+      "begin" : "cdf2rdf"
+    },
+    {
       "begin" : "cdfepoch"
     },
     {
       "begin" : "cdfinfo"
     },
     {
-      "begin" : "cdflib"
-    },
-    {
       "begin" : "cdfread"
     },
     {
       "begin" : "cdfwrite"
+    },
+    {
+      "begin" : "ceil"
     },
     {
       "begin" : "cell"
@@ -355,13 +733,52 @@
       "begin" : "cellstr"
     },
     {
+      "begin" : "centrality"
+    },
+    {
+      "begin" : "centroid"
+    },
+    {
+      "begin" : "cgs"
+    },
+    {
+      "begin" : "changeFields"
+    },
+    {
       "begin" : "char"
     },
     {
-      "begin" : "ciel"
+      "begin" : "characteristic"
+    },
+    {
+      "begin" : "characterListPattern"
+    },
+    {
+      "begin" : "checkcode"
+    },
+    {
+      "begin" : "chol"
+    },
+    {
+      "begin" : "cholupdate"
+    },
+    {
+      "begin" : "choose"
+    },
+    {
+      "begin" : "chooseContextMenu"
+    },
+    {
+      "begin" : "chooseDialog"
     },
     {
       "begin" : "circshift"
+    },
+    {
+      "begin" : "circumcenter"
+    },
+    {
+      "begin" : "circumcenters"
     },
     {
       "begin" : "cla"
@@ -370,13 +787,70 @@
       "begin" : "clabel"
     },
     {
+      "begin" : "class"
+    },
+    {
+      "begin" : "classUnderlying"
+    },
+    {
       "begin" : "clc"
     },
     {
       "begin" : "clear"
     },
     {
+      "begin" : "clearAllMemoizedCaches"
+    },
+    {
+      "begin" : "clearCache"
+    },
+    {
+      "begin" : "clearInstallationValue"
+    },
+    {
+      "begin" : "clearPersonalValue"
+    },
+    {
+      "begin" : "clearpoints"
+    },
+    {
+      "begin" : "clearTemporaryValue"
+    },
+    {
       "begin" : "clearvars"
+    },
+    {
+      "begin" : "clf"
+    },
+    {
+      "begin" : "clibArray"
+    },
+    {
+      "begin" : "clibConfiguration"
+    },
+    {
+      "begin" : "clibConvertArray"
+    },
+    {
+      "begin" : "clibIsNull"
+    },
+    {
+      "begin" : "clibIsReadOnly"
+    },
+    {
+      "begin" : "clibPublishInterfaceWorkflow"
+    },
+    {
+      "begin" : "CLibraryConfiguration"
+    },
+    {
+      "begin" : "clibRelease"
+    },
+    {
+      "begin" : "clim"
+    },
+    {
+      "begin" : "clip"
     },
     {
       "begin" : "clipboard"
@@ -385,16 +859,46 @@
       "begin" : "clock"
     },
     {
+      "begin" : "clone"
+    },
+    {
+      "begin" : "close"
+    },
+    {
+      "begin" : "CloudPermissions"
+    },
+    {
+      "begin" : "cmap2gray"
+    },
+    {
       "begin" : "cmpermute"
     },
     {
       "begin" : "cmunique"
     },
     {
+      "begin" : "CodeCompatibilityAnalysis"
+    },
+    {
+      "begin" : "codeCompatibilityReport"
+    },
+    {
+      "begin" : "codeIssues"
+    },
+    {
+      "begin" : "colamd"
+    },
+    {
+      "begin" : "collapse"
+    },
+    {
       "begin" : "colon"
     },
     {
       "begin" : "colorbar"
+    },
+    {
+      "begin" : "colorcube"
     },
     {
       "begin" : "colordef"
@@ -406,10 +910,34 @@
       "begin" : "colormapeditor"
     },
     {
+      "begin" : "colororder"
+    },
+    {
+      "begin" : "colperm"
+    },
+    {
+      "begin" : "combinations"
+    },
+    {
+      "begin" : "combine"
+    },
+    {
+      "begin" : "CombinedDatastore"
+    },
+    {
       "begin" : "comet"
     },
     {
       "begin" : "comet3"
+    },
+    {
+      "begin" : "commandhistory"
+    },
+    {
+      "begin" : "commandwindow"
+    },
+    {
+      "begin" : "commit"
     },
     {
       "begin" : "compan"
@@ -421,16 +949,52 @@
       "begin" : "complex"
     },
     {
+      "begin" : "compose"
+    },
+    {
       "begin" : "computer"
+    },
+    {
+      "begin" : "comserver"
+    },
+    {
+      "begin" : "cond"
+    },
+    {
+      "begin" : "condeig"
+    },
+    {
+      "begin" : "condensation"
+    },
+    {
+      "begin" : "condest"
     },
     {
       "begin" : "coneplot"
     },
     {
+      "begin" : "configureCallback"
+    },
+    {
+      "begin" : "configureDictionary"
+    },
+    {
+      "begin" : "configureTerminator"
+    },
+    {
       "begin" : "conj"
     },
     {
-      "begin" : "continue"
+      "begin" : "conncomp"
+    },
+    {
+      "begin" : "constantplane"
+    },
+    {
+      "begin" : "contains"
+    },
+    {
+      "begin" : "containsrange"
     },
     {
       "begin" : "contour"
@@ -451,7 +1015,52 @@
       "begin" : "contrast"
     },
     {
+      "begin" : "conv"
+    },
+    {
+      "begin" : "conv2"
+    },
+    {
+      "begin" : "convertCharsToStrings"
+    },
+    {
+      "begin" : "convertContainedStringsToChars"
+    },
+    {
+      "begin" : "convertStringsToChars"
+    },
+    {
+      "begin" : "convertTo"
+    },
+    {
+      "begin" : "convertvars"
+    },
+    {
+      "begin" : "convexHull"
+    },
+    {
+      "begin" : "convhull"
+    },
+    {
+      "begin" : "convhulln"
+    },
+    {
+      "begin" : "convn"
+    },
+    {
+      "begin" : "cool"
+    },
+    {
+      "begin" : "copper"
+    },
+    {
       "begin" : "copyfile"
+    },
+    {
+      "begin" : "copygraphics"
+    },
+    {
+      "begin" : "copyobj"
     },
     {
       "begin" : "corrcoef"
@@ -466,6 +1075,9 @@
       "begin" : "cosh"
     },
     {
+      "begin" : "cospi"
+    },
+    {
       "begin" : "cot"
     },
     {
@@ -475,13 +1087,49 @@
       "begin" : "coth"
     },
     {
+      "begin" : "count"
+    },
+    {
       "begin" : "countcats"
+    },
+    {
+      "begin" : "countEachLabel"
     },
     {
       "begin" : "cov"
     },
     {
       "begin" : "cplxpair"
+    },
+    {
+      "begin" : "cputime"
+    },
+    {
+      "begin" : "createArray"
+    },
+    {
+      "begin" : "createBranch"
+    },
+    {
+      "begin" : "createCategory"
+    },
+    {
+      "begin" : "createClassFromWsdl"
+    },
+    {
+      "begin" : "createLabel"
+    },
+    {
+      "begin" : "createSoapMessage"
+    },
+    {
+      "begin" : "createSymbolicLink"
+    },
+    {
+      "begin" : "criticalAlpha"
+    },
+    {
+      "begin" : "cross"
     },
     {
       "begin" : "csc"
@@ -502,13 +1150,28 @@
       "begin" : "ctranspose"
     },
     {
+      "begin" : "cummax"
+    },
+    {
+      "begin" : "cummin"
+    },
+    {
       "begin" : "cumprod"
     },
     {
       "begin" : "cumsum"
     },
     {
+      "begin" : "cumtrapz"
+    },
+    {
       "begin" : "curl"
+    },
+    {
+      "begin" : "currentProject"
+    },
+    {
+      "begin" : "cyclebasis"
     },
     {
       "begin" : "cylinder"
@@ -520,10 +1183,25 @@
       "begin" : "datacursormode"
     },
     {
+      "begin" : "datastore"
+    },
+    {
+      "begin" : "datatip"
+    },
+    {
+      "begin" : "dataTipInteraction"
+    },
+    {
+      "begin" : "dataTipTextRow"
+    },
+    {
       "begin" : "date"
     },
     {
       "begin" : "datenum"
+    },
+    {
+      "begin" : "dateshift"
     },
     {
       "begin" : "datestr"
@@ -532,10 +1210,76 @@
       "begin" : "datetick"
     },
     {
+      "begin" : "datetime"
+    },
+    {
       "begin" : "datevec"
     },
     {
+      "begin" : "day"
+    },
+    {
+      "begin" : "days"
+    },
+    {
+      "begin" : "dbclear"
+    },
+    {
+      "begin" : "dbcont"
+    },
+    {
+      "begin" : "dbdown"
+    },
+    {
+      "begin" : "dblquad"
+    },
+    {
+      "begin" : "dbmex"
+    },
+    {
+      "begin" : "dbquit"
+    },
+    {
+      "begin" : "dbstack"
+    },
+    {
+      "begin" : "dbstatus"
+    },
+    {
+      "begin" : "dbstep"
+    },
+    {
+      "begin" : "dbstop"
+    },
+    {
+      "begin" : "dbtype"
+    },
+    {
+      "begin" : "dbup"
+    },
+    {
+      "begin" : "dde23"
+    },
+    {
+      "begin" : "ddeget"
+    },
+    {
+      "begin" : "ddensd"
+    },
+    {
+      "begin" : "ddesd"
+    },
+    {
+      "begin" : "ddeset"
+    },
+    {
+      "begin" : "deal"
+    },
+    {
       "begin" : "deblank"
+    },
+    {
+      "begin" : "dec2base"
     },
     {
       "begin" : "dec2bin"
@@ -544,10 +1288,46 @@
       "begin" : "dec2hex"
     },
     {
+      "begin" : "decic"
+    },
+    {
+      "begin" : "decomposition"
+    },
+    {
+      "begin" : "deconv"
+    },
+    {
+      "begin" : "deg2rad"
+    },
+    {
+      "begin" : "degree"
+    },
+    {
+      "begin" : "del2"
+    },
+    {
+      "begin" : "delaunay"
+    },
+    {
+      "begin" : "delaunayn"
+    },
+    {
+      "begin" : "DelaunayTri"
+    },
+    {
       "begin" : "delete"
     },
     {
+      "begin" : "deleteBranch"
+    },
+    {
+      "begin" : "deleteproperty"
+    },
+    {
       "begin" : "delevent"
+    },
+    {
+      "begin" : "delimitedTextImportOptions"
     },
     {
       "begin" : "delsample"
@@ -556,25 +1336,85 @@
       "begin" : "delsamplefromcollection"
     },
     {
-      "begin" : "detrand"
+      "begin" : "demo"
+    },
+    {
+      "begin" : "descriptor"
+    },
+    {
+      "begin" : "desktop"
+    },
+    {
+      "begin" : "det"
+    },
+    {
+      "begin" : "details"
+    },
+    {
+      "begin" : "detectImportOptions"
+    },
+    {
+      "begin" : "detrend"
+    },
+    {
+      "begin" : "deval"
+    },
+    {
+      "begin" : "dfsearch"
     },
     {
       "begin" : "diag"
     },
     {
+      "begin" : "dialog"
+    },
+    {
       "begin" : "diary"
+    },
+    {
+      "begin" : "dictionary"
     },
     {
       "begin" : "diff"
     },
     {
+      "begin" : "diffCommits"
+    },
+    {
       "begin" : "diffuse"
+    },
+    {
+      "begin" : "digitBoundary"
+    },
+    {
+      "begin" : "digitsPattern"
+    },
+    {
+      "begin" : "digraph"
     },
     {
       "begin" : "dir"
     },
     {
+      "begin" : "disableDefaultInteractivity"
+    },
+    {
+      "begin" : "discardChanges"
+    },
+    {
+      "begin" : "discretize"
+    },
+    {
+      "begin" : "dismissDialog"
+    },
+    {
       "begin" : "disp"
+    },
+    {
+      "begin" : "dissect"
+    },
+    {
+      "begin" : "distances"
     },
     {
       "begin" : "dither"
@@ -589,13 +1429,76 @@
       "begin" : "dlmwrite"
     },
     {
+      "begin" : "dmperm"
+    },
+    {
+      "begin" : "doc"
+    },
+    {
+      "begin" : "docsearch"
+    },
+    {
+      "begin" : "donutchart"
+    },
+    {
       "begin" : "dos"
+    },
+    {
+      "begin" : "dot"
+    },
+    {
+      "begin" : "dotnetenv"
     },
     {
       "begin" : "double"
     },
     {
+      "begin" : "doublePress"
+    },
+    {
+      "begin" : "drag"
+    },
+    {
+      "begin" : "dragrect"
+    },
+    {
       "begin" : "drawnow"
+    },
+    {
+      "begin" : "dsearchn"
+    },
+    {
+      "begin" : "duration"
+    },
+    {
+      "begin" : "echo"
+    },
+    {
+      "begin" : "echodemo"
+    },
+    {
+      "begin" : "echotcpip"
+    },
+    {
+      "begin" : "edgeAttachments"
+    },
+    {
+      "begin" : "edgecount"
+    },
+    {
+      "begin" : "edges"
+    },
+    {
+      "begin" : "edit"
+    },
+    {
+      "begin" : "editInteraction"
+    },
+    {
+      "begin" : "eig"
+    },
+    {
+      "begin" : "eigs"
     },
     {
       "begin" : "ellipj"
@@ -607,10 +1510,46 @@
       "begin" : "ellipsoid"
     },
     {
+      "begin" : "empty"
+    },
+    {
+      "begin" : "enableDefaultInteractivity"
+    },
+    {
+      "begin" : "enableLegacyExplorationModes"
+    },
+    {
+      "begin" : "enableNETfromNetworkDrive"
+    },
+    {
+      "begin" : "enableservice"
+    },
+    {
+      "begin" : "EndInvoke"
+    },
+    {
+      "begin" : "endsWith"
+    },
+    {
+      "begin" : "entries"
+    },
+    {
+      "begin" : "eomdate"
+    },
+    {
       "begin" : "eomday"
     },
     {
       "begin" : "eq"
+    },
+    {
+      "begin" : "equilibrate"
+    },
+    {
+      "begin" : "erase"
+    },
+    {
+      "begin" : "eraseBetween"
     },
     {
       "begin" : "erf"
@@ -634,19 +1573,88 @@
       "begin" : "errorbar"
     },
     {
+      "begin" : "errordlg"
+    },
+    {
       "begin" : "etime"
+    },
+    {
+      "begin" : "etree"
+    },
+    {
+      "begin" : "etreeplot"
+    },
+    {
+      "begin" : "eval"
+    },
+    {
+      "begin" : "evalc"
+    },
+    {
+      "begin" : "evalin"
+    },
+    {
+      "begin" : "eventfilter"
+    },
+    {
+      "begin" : "eventlisteners"
+    },
+    {
+      "begin" : "eventtable"
+    },
+    {
+      "begin" : "exceltime"
     },
     {
       "begin" : "exist"
     },
     {
+      "begin" : "exit"
+    },
+    {
       "begin" : "exp"
+    },
+    {
+      "begin" : "expand"
     },
     {
       "begin" : "expint"
     },
     {
-      "begin" : "expml"
+      "begin" : "expm"
+    },
+    {
+      "begin" : "expm1"
+    },
+    {
+      "begin" : "export"
+    },
+    {
+      "begin" : "export2wsdlg"
+    },
+    {
+      "begin" : "exportapp"
+    },
+    {
+      "begin" : "exportgraphics"
+    },
+    {
+      "begin" : "exportsetupdlg"
+    },
+    {
+      "begin" : "extract"
+    },
+    {
+      "begin" : "extractAfter"
+    },
+    {
+      "begin" : "extractBefore"
+    },
+    {
+      "begin" : "extractBetween"
+    },
+    {
+      "begin" : "extractevents"
     },
     {
       "begin" : "eye"
@@ -679,16 +1687,34 @@
       "begin" : "ezsurfc"
     },
     {
+      "begin" : "faceNormal"
+    },
+    {
+      "begin" : "faceNormals"
+    },
+    {
       "begin" : "factor"
     },
     {
       "begin" : "factorial"
     },
     {
+      "begin" : "FactoryGroup"
+    },
+    {
+      "begin" : "FactorySetting"
+    },
+    {
       "begin" : "fclose"
     },
     {
+      "begin" : "fcontour"
+    },
+    {
       "begin" : "feather"
+    },
+    {
+      "begin" : "featureEdges"
     },
     {
       "begin" : "feof"
@@ -697,7 +1723,34 @@
       "begin" : "ferror"
     },
     {
+      "begin" : "fetch"
+    },
+    {
+      "begin" : "fetchNext"
+    },
+    {
+      "begin" : "fetchOutputs"
+    },
+    {
       "begin" : "feval"
+    },
+    {
+      "begin" : "fewerbins"
+    },
+    {
+      "begin" : "fft"
+    },
+    {
+      "begin" : "fft2"
+    },
+    {
+      "begin" : "fftn"
+    },
+    {
+      "begin" : "fftshift"
+    },
+    {
+      "begin" : "fftw"
     },
     {
       "begin" : "fgetl"
@@ -709,10 +1762,19 @@
       "begin" : "fieldnames"
     },
     {
+      "begin" : "figure"
+    },
+    {
       "begin" : "figurepalette"
     },
     {
       "begin" : "fileattrib"
+    },
+    {
+      "begin" : "filebrowser"
+    },
+    {
+      "begin" : "fileDatastore"
     },
     {
       "begin" : "filemarker"
@@ -721,10 +1783,16 @@
       "begin" : "fileparts"
     },
     {
+      "begin" : "filePermissions"
+    },
+    {
       "begin" : "fileread"
     },
     {
       "begin" : "filesep"
+    },
+    {
+      "begin" : "FileSystemEntryPermissions"
     },
     {
       "begin" : "fill"
@@ -733,16 +1801,91 @@
       "begin" : "fill3"
     },
     {
+      "begin" : "fillmissing"
+    },
+    {
+      "begin" : "fillmissing2"
+    },
+    {
+      "begin" : "filloutliers"
+    },
+    {
       "begin" : "filter"
+    },
+    {
+      "begin" : "filter2"
+    },
+    {
+      "begin" : "fimplicit"
+    },
+    {
+      "begin" : "fimplicit3"
     },
     {
       "begin" : "find"
     },
     {
+      "begin" : "findall"
+    },
+    {
+      "begin" : "findCategory"
+    },
+    {
+      "begin" : "findedge"
+    },
+    {
+      "begin" : "findfigs"
+    },
+    {
+      "begin" : "findFile"
+    },
+    {
+      "begin" : "findgroups"
+    },
+    {
+      "begin" : "findLabel"
+    },
+    {
+      "begin" : "findnode"
+    },
+    {
+      "begin" : "findobj"
+    },
+    {
+      "begin" : "findstr"
+    },
+    {
+      "begin" : "finish"
+    },
+    {
+      "begin" : "fitsdisp"
+    },
+    {
+      "begin" : "fitsinfo"
+    },
+    {
+      "begin" : "fitsread"
+    },
+    {
+      "begin" : "fitswrite"
+    },
+    {
       "begin" : "fix"
     },
     {
+      "begin" : "fixedWidthImportOptions"
+    },
+    {
+      "begin" : "flag"
+    },
+    {
       "begin" : "flip"
+    },
+    {
+      "begin" : "flipdim"
+    },
+    {
+      "begin" : "flipedge"
     },
     {
       "begin" : "fliplr"
@@ -757,13 +1900,40 @@
       "begin" : "flow"
     },
     {
+      "begin" : "flush"
+    },
+    {
+      "begin" : "fmesh"
+    },
+    {
+      "begin" : "fminbnd"
+    },
+    {
+      "begin" : "fminsearch"
+    },
+    {
+      "begin" : "focus"
+    },
+    {
+      "begin" : "fontname"
+    },
+    {
+      "begin" : "fontsize"
+    },
+    {
       "begin" : "fopen"
     },
     {
       "begin" : "format"
     },
     {
+      "begin" : "formattedDisplayText"
+    },
+    {
       "begin" : "fplot"
+    },
+    {
+      "begin" : "fplot3"
     },
     {
       "begin" : "fprintf"
@@ -773,6 +1943,9 @@
     },
     {
       "begin" : "fread"
+    },
+    {
+      "begin" : "freeBoundary"
     },
     {
       "begin" : "freqspace"
@@ -787,7 +1960,16 @@
       "begin" : "fseek"
     },
     {
+      "begin" : "fsurf"
+    },
+    {
       "begin" : "ftell"
+    },
+    {
+      "begin" : "ftp"
+    },
+    {
+      "begin" : "full"
     },
     {
       "begin" : "fullfile"
@@ -796,13 +1978,25 @@
       "begin" : "func2str"
     },
     {
-      "begin" : "function"
-    },
-    {
       "begin" : "function_handle"
     },
     {
+      "begin" : "functions"
+    },
+    {
+      "begin" : "functiontests"
+    },
+    {
+      "begin" : "funm"
+    },
+    {
+      "begin" : "Future"
+    },
+    {
       "begin" : "fwrite"
+    },
+    {
+      "begin" : "fzero"
     },
     {
       "begin" : "gallery"
@@ -820,19 +2014,76 @@
       "begin" : "gammaln"
     },
     {
+      "begin" : "gather"
+    },
+    {
       "begin" : "gca"
+    },
+    {
+      "begin" : "gcbf"
+    },
+    {
+      "begin" : "gcbo"
     },
     {
       "begin" : "gcd"
     },
     {
+      "begin" : "gcf"
+    },
+    {
+      "begin" : "gcmr"
+    },
+    {
+      "begin" : "gco"
+    },
+    {
       "begin" : "ge"
+    },
+    {
+      "begin" : "genpath"
+    },
+    {
+      "begin" : "genvarname"
+    },
+    {
+      "begin" : "geoaxes"
+    },
+    {
+      "begin" : "geobasemap"
+    },
+    {
+      "begin" : "geobubble"
+    },
+    {
+      "begin" : "geodensityplot"
+    },
+    {
+      "begin" : "geolimits"
+    },
+    {
+      "begin" : "geoplot"
+    },
+    {
+      "begin" : "geoscatter"
+    },
+    {
+      "begin" : "geotickformat"
     },
     {
       "begin" : "get"
     },
     {
       "begin" : "getabstime"
+    },
+    {
+      "begin" : "getappdata"
+    },
+    {
+      "begin" : "getaudiodata"
+    },
+    {
+      "begin" : "getdatasamples"
     },
     {
       "begin" : "getdatasamplesize"
@@ -844,13 +2095,37 @@
       "begin" : "getfield"
     },
     {
+      "begin" : "getFields"
+    },
+    {
       "begin" : "getframe"
     },
     {
       "begin" : "getinterpmethod"
     },
     {
+      "begin" : "getnext"
+    },
+    {
+      "begin" : "getPermissions"
+    },
+    {
+      "begin" : "getpixelposition"
+    },
+    {
+      "begin" : "getplayer"
+    },
+    {
+      "begin" : "getpoints"
+    },
+    {
+      "begin" : "getpref"
+    },
+    {
       "begin" : "getqualitydesc"
+    },
+    {
+      "begin" : "getrangefromclass"
     },
     {
       "begin" : "getReport"
@@ -860,6 +2135,15 @@
     },
     {
       "begin" : "getsampleusingtime"
+    },
+    {
+      "begin" : "getSecret"
+    },
+    {
+      "begin" : "getSecretMetadata"
+    },
+    {
+      "begin" : "gettimeseriesnames"
     },
     {
       "begin" : "gettsafteratevent"
@@ -880,10 +2164,40 @@
       "begin" : "gettsbetweenevents"
     },
     {
+      "begin" : "getvaropts"
+    },
+    {
       "begin" : "ginput"
     },
     {
-      "begin" : "gnuzip"
+      "begin" : "gitclone"
+    },
+    {
+      "begin" : "gitinit"
+    },
+    {
+      "begin" : "gitrepo"
+    },
+    {
+      "begin" : "gmres"
+    },
+    {
+      "begin" : "gobjects"
+    },
+    {
+      "begin" : "gplot"
+    },
+    {
+      "begin" : "grabcode"
+    },
+    {
+      "begin" : "gradient"
+    },
+    {
+      "begin" : "graph"
+    },
+    {
+      "begin" : "gray"
     },
     {
       "begin" : "graymon"
@@ -892,13 +2206,73 @@
       "begin" : "grid"
     },
     {
+      "begin" : "griddata"
+    },
+    {
+      "begin" : "griddatan"
+    },
+    {
+      "begin" : "griddedInterpolant"
+    },
+    {
+      "begin" : "groot"
+    },
+    {
+      "begin" : "groupcounts"
+    },
+    {
+      "begin" : "groupfilter"
+    },
+    {
+      "begin" : "groupsummary"
+    },
+    {
+      "begin" : "grouptransform"
+    },
+    {
+      "begin" : "gsvd"
+    },
+    {
       "begin" : "gt"
     },
     {
       "begin" : "gtext"
     },
     {
+      "begin" : "guidata"
+    },
+    {
+      "begin" : "guide"
+    },
+    {
+      "begin" : "guihandles"
+    },
+    {
+      "begin" : "gunzip"
+    },
+    {
       "begin" : "gzip"
+    },
+    {
+      "begin" : "h5create"
+    },
+    {
+      "begin" : "h5disp"
+    },
+    {
+      "begin" : "h5info"
+    },
+    {
+      "begin" : "h5read"
+    },
+    {
+      "begin" : "h5readatt"
+    },
+    {
+      "begin" : "h5write"
+    },
+    {
+      "begin" : "h5writeatt"
     },
     {
       "begin" : "hadamard"
@@ -907,7 +2281,121 @@
       "begin" : "hankel"
     },
     {
+      "begin" : "hasActiveValue"
+    },
+    {
+      "begin" : "hascycles"
+    },
+    {
+      "begin" : "hasdata"
+    },
+    {
+      "begin" : "hasFactoryValue"
+    },
+    {
+      "begin" : "hasFrame"
+    },
+    {
+      "begin" : "hasGroup"
+    },
+    {
+      "begin" : "hasInstallationValue"
+    },
+    {
+      "begin" : "hasnext"
+    },
+    {
+      "begin" : "hasPersonalValue"
+    },
+    {
+      "begin" : "hasSetting"
+    },
+    {
+      "begin" : "hasTemporaryValue"
+    },
+    {
+      "begin" : "hdf5info"
+    },
+    {
+      "begin" : "hdf5read"
+    },
+    {
+      "begin" : "hdf5write"
+    },
+    {
+      "begin" : "hdfan"
+    },
+    {
+      "begin" : "hdfdf24"
+    },
+    {
+      "begin" : "hdfdfr8"
+    },
+    {
+      "begin" : "hdfh"
+    },
+    {
+      "begin" : "hdfhd"
+    },
+    {
+      "begin" : "hdfhe"
+    },
+    {
+      "begin" : "hdfhx"
+    },
+    {
+      "begin" : "hdfinfo"
+    },
+    {
+      "begin" : "hdfml"
+    },
+    {
+      "begin" : "hdfpt"
+    },
+    {
+      "begin" : "hdfread"
+    },
+    {
+      "begin" : "hdftool"
+    },
+    {
+      "begin" : "hdfv"
+    },
+    {
+      "begin" : "hdfvf"
+    },
+    {
+      "begin" : "hdfvh"
+    },
+    {
+      "begin" : "hdfvs"
+    },
+    {
+      "begin" : "head"
+    },
+    {
+      "begin" : "heatmap"
+    },
+    {
       "begin" : "height"
+    },
+    {
+      "begin" : "help"
+    },
+    {
+      "begin" : "helpbrowser"
+    },
+    {
+      "begin" : "helpdesk"
+    },
+    {
+      "begin" : "helpdlg"
+    },
+    {
+      "begin" : "helpwin"
+    },
+    {
+      "begin" : "hess"
     },
     {
       "begin" : "hex2dec"
@@ -916,7 +2404,13 @@
       "begin" : "hex2num"
     },
     {
+      "begin" : "hex2rgb"
+    },
+    {
       "begin" : "hgexport"
+    },
+    {
+      "begin" : "hggroup"
     },
     {
       "begin" : "hgload"
@@ -925,7 +2419,13 @@
       "begin" : "hgsave"
     },
     {
+      "begin" : "hgtransform"
+    },
+    {
       "begin" : "hidden"
+    },
+    {
+      "begin" : "highlight"
     },
     {
       "begin" : "hilb"
@@ -937,7 +2437,25 @@
       "begin" : "histc"
     },
     {
+      "begin" : "histcounts"
+    },
+    {
+      "begin" : "histcounts2"
+    },
+    {
+      "begin" : "histogram"
+    },
+    {
+      "begin" : "histogram2"
+    },
+    {
+      "begin" : "hms"
+    },
+    {
       "begin" : "hold"
+    },
+    {
+      "begin" : "holes"
     },
     {
       "begin" : "home"
@@ -946,10 +2464,31 @@
       "begin" : "horzcat"
     },
     {
+      "begin" : "hot"
+    },
+    {
+      "begin" : "hour"
+    },
+    {
+      "begin" : "hours"
+    },
+    {
+      "begin" : "hover"
+    },
+    {
+      "begin" : "hsv"
+    },
+    {
       "begin" : "hsv2rgb"
     },
     {
+      "begin" : "htmlImportOptions"
+    },
+    {
       "begin" : "hypot"
+    },
+    {
+      "begin" : "ichol"
     },
     {
       "begin" : "idealfilter"
@@ -958,25 +2497,46 @@
       "begin" : "idivide"
     },
     {
-      "begin" : "ifinf"
+      "begin" : "ifft"
+    },
+    {
+      "begin" : "ifft2"
+    },
+    {
+      "begin" : "ifftn"
+    },
+    {
+      "begin" : "ifftshift"
+    },
+    {
+      "begin" : "ilu"
+    },
+    {
+      "begin" : "im2double"
     },
     {
       "begin" : "im2frame"
     },
     {
+      "begin" : "im2gray"
+    },
+    {
       "begin" : "im2java"
     },
     {
+      "begin" : "imag"
+    },
+    {
       "begin" : "image"
+    },
+    {
+      "begin" : "imageDatastore"
     },
     {
       "begin" : "imagesc"
     },
     {
       "begin" : "imapprox"
-    },
-    {
-      "begin" : "imaq"
     },
     {
       "begin" : "imfinfo"
@@ -991,10 +2551,34 @@
       "begin" : "importdata"
     },
     {
+      "begin" : "importNode"
+    },
+    {
+      "begin" : "importSecrets"
+    },
+    {
       "begin" : "imread"
     },
     {
+      "begin" : "imresize"
+    },
+    {
+      "begin" : "imshow"
+    },
+    {
+      "begin" : "imtile"
+    },
+    {
       "begin" : "imwrite"
+    },
+    {
+      "begin" : "incenter"
+    },
+    {
+      "begin" : "incenters"
+    },
+    {
+      "begin" : "incidence"
     },
     {
       "begin" : "ind2rgb"
@@ -1003,7 +2587,58 @@
       "begin" : "ind2sub"
     },
     {
+      "begin" : "indegree"
+    },
+    {
+      "begin" : "inedges"
+    },
+    {
+      "begin" : "inline"
+    },
+    {
+      "begin" : "inmem"
+    },
+    {
+      "begin" : "inner2outer"
+    },
+    {
       "begin" : "innerjoin"
+    },
+    {
+      "begin" : "inpolygon"
+    },
+    {
+      "begin" : "input"
+    },
+    {
+      "begin" : "inputdlg"
+    },
+    {
+      "begin" : "inputname"
+    },
+    {
+      "begin" : "inputParser"
+    },
+    {
+      "begin" : "insert"
+    },
+    {
+      "begin" : "insertAfter"
+    },
+    {
+      "begin" : "insertBefore"
+    },
+    {
+      "begin" : "inShape"
+    },
+    {
+      "begin" : "instrcallback"
+    },
+    {
+      "begin" : "instrfind"
+    },
+    {
+      "begin" : "instrfindall"
     },
     {
       "begin" : "int16"
@@ -1021,6 +2656,36 @@
       "begin" : "int8"
     },
     {
+      "begin" : "integral"
+    },
+    {
+      "begin" : "integral2"
+    },
+    {
+      "begin" : "integral3"
+    },
+    {
+      "begin" : "interp1"
+    },
+    {
+      "begin" : "interp1q"
+    },
+    {
+      "begin" : "interp2"
+    },
+    {
+      "begin" : "interp3"
+    },
+    {
+      "begin" : "interpft"
+    },
+    {
+      "begin" : "interpn"
+    },
+    {
+      "begin" : "interpstreamspeed"
+    },
+    {
       "begin" : "intersect"
     },
     {
@@ -1030,7 +2695,13 @@
       "begin" : "intmin"
     },
     {
+      "begin" : "inv"
+    },
+    {
       "begin" : "invhilb"
+    },
+    {
+      "begin" : "invoke"
     },
     {
       "begin" : "ipermute"
@@ -1039,10 +2710,25 @@
       "begin" : "iqr"
     },
     {
-      "begin" : "is*"
+      "begin" : "isa"
     },
     {
-      "begin" : "isa"
+      "begin" : "isappdata"
+    },
+    {
+      "begin" : "isapprox"
+    },
+    {
+      "begin" : "isaUnderlying"
+    },
+    {
+      "begin" : "isbanded"
+    },
+    {
+      "begin" : "isbetween"
+    },
+    {
+      "begin" : "iscalendarduration"
     },
     {
       "begin" : "iscategorical"
@@ -1057,16 +2743,52 @@
       "begin" : "iscellstr"
     },
     {
+      "begin" : "ischange"
+    },
+    {
       "begin" : "ischar"
     },
     {
       "begin" : "iscolumn"
     },
     {
+      "begin" : "iscom"
+    },
+    {
+      "begin" : "isConfigured"
+    },
+    {
+      "begin" : "isdag"
+    },
+    {
+      "begin" : "isdatetime"
+    },
+    {
+      "begin" : "isdiag"
+    },
+    {
       "begin" : "isdir"
     },
     {
+      "begin" : "isDone"
+    },
+    {
+      "begin" : "isdst"
+    },
+    {
+      "begin" : "isduration"
+    },
+    {
+      "begin" : "isEdge"
+    },
+    {
       "begin" : "isempty"
+    },
+    {
+      "begin" : "isenum"
+    },
+    {
+      "begin" : "isenv"
     },
     {
       "begin" : "isequal"
@@ -1075,7 +2797,16 @@
       "begin" : "isequaln"
     },
     {
+      "begin" : "isequalwithequalnans"
+    },
+    {
+      "begin" : "isevent"
+    },
+    {
       "begin" : "isfield"
+    },
+    {
+      "begin" : "isfile"
     },
     {
       "begin" : "isfinite"
@@ -1084,13 +2815,46 @@
       "begin" : "isfloat"
     },
     {
+      "begin" : "isfolder"
+    },
+    {
+      "begin" : "isgraphics"
+    },
+    {
+      "begin" : "ishandle"
+    },
+    {
+      "begin" : "ishermitian"
+    },
+    {
       "begin" : "ishghandle"
+    },
+    {
+      "begin" : "ishold"
+    },
+    {
+      "begin" : "ishole"
+    },
+    {
+      "begin" : "isIllConditioned"
     },
     {
       "begin" : "isinf"
     },
     {
+      "begin" : "isInScrollView"
+    },
+    {
       "begin" : "isinteger"
+    },
+    {
+      "begin" : "isinterface"
+    },
+    {
+      "begin" : "isinterior"
+    },
+    {
+      "begin" : "isisomorphic"
     },
     {
       "begin" : "isjava"
@@ -1099,13 +2863,37 @@
       "begin" : "isKey"
     },
     {
-      "begin" : "iskeyboard"
+      "begin" : "iskeyword"
     },
     {
       "begin" : "isletter"
     },
     {
+      "begin" : "isLoaded"
+    },
+    {
+      "begin" : "islocalmax"
+    },
+    {
+      "begin" : "islocalmax2"
+    },
+    {
+      "begin" : "islocalmin"
+    },
+    {
+      "begin" : "islocalmin2"
+    },
+    {
+      "begin" : "isLocked"
+    },
+    {
       "begin" : "islogical"
+    },
+    {
+      "begin" : "ismac"
+    },
+    {
+      "begin" : "isMATLABReleaseOlderThan"
     },
     {
       "begin" : "ismatrix"
@@ -1114,10 +2902,22 @@
       "begin" : "ismember"
     },
     {
+      "begin" : "ismembertol"
+    },
+    {
+      "begin" : "ismethod"
+    },
+    {
       "begin" : "ismissing"
     },
     {
+      "begin" : "ismultigraph"
+    },
+    {
       "begin" : "isnan"
+    },
+    {
+      "begin" : "isnat"
     },
     {
       "begin" : "isnumeric"
@@ -1132,6 +2932,9 @@
       "begin" : "isocolors"
     },
     {
+      "begin" : "isomorphism"
+    },
+    {
       "begin" : "isonormals"
     },
     {
@@ -1141,7 +2944,25 @@
       "begin" : "isosurface"
     },
     {
+      "begin" : "isoutlier"
+    },
+    {
+      "begin" : "isPartitionable"
+    },
+    {
+      "begin" : "ispc"
+    },
+    {
+      "begin" : "isplaying"
+    },
+    {
+      "begin" : "ispref"
+    },
+    {
       "begin" : "isprime"
+    },
+    {
+      "begin" : "isprop"
     },
     {
       "begin" : "isprotected"
@@ -1150,16 +2971,46 @@
       "begin" : "isreal"
     },
     {
+      "begin" : "isrecording"
+    },
+    {
+      "begin" : "isregular"
+    },
+    {
       "begin" : "isrow"
     },
     {
       "begin" : "isscalar"
     },
     {
+      "begin" : "isSecret"
+    },
+    {
+      "begin" : "isShuffleable"
+    },
+    {
+      "begin" : "issimplified"
+    },
+    {
       "begin" : "issorted"
     },
     {
+      "begin" : "issortedrows"
+    },
+    {
       "begin" : "isspace"
+    },
+    {
+      "begin" : "issparse"
+    },
+    {
+      "begin" : "isstr"
+    },
+    {
+      "begin" : "isstring"
+    },
+    {
+      "begin" : "isStringScalar"
     },
     {
       "begin" : "isstrprop"
@@ -1168,25 +3019,154 @@
       "begin" : "isstruct"
     },
     {
+      "begin" : "isstudent"
+    },
+    {
+      "begin" : "isSubsettable"
+    },
+    {
+      "begin" : "isSymbolicLink"
+    },
+    {
+      "begin" : "issymmetric"
+    },
+    {
       "begin" : "istable"
+    },
+    {
+      "begin" : "istabular"
+    },
+    {
+      "begin" : "istall"
+    },
+    {
+      "begin" : "istimetable"
+    },
+    {
+      "begin" : "istril"
+    },
+    {
+      "begin" : "istriu"
     },
     {
       "begin" : "isundefined"
     },
     {
+      "begin" : "isUnderlyingType"
+    },
+    {
+      "begin" : "isuniform"
+    },
+    {
+      "begin" : "isunix"
+    },
+    {
+      "begin" : "isvalid"
+    },
+    {
+      "begin" : "isvarname"
+    },
+    {
       "begin" : "isvector"
+    },
+    {
+      "begin" : "isweekend"
+    },
+    {
+      "begin" : "javaaddpath"
+    },
+    {
+      "begin" : "javaArray"
+    },
+    {
+      "begin" : "javachk"
+    },
+    {
+      "begin" : "javaclasspath"
+    },
+    {
+      "begin" : "javaMethod"
+    },
+    {
+      "begin" : "javaMethodEDT"
+    },
+    {
+      "begin" : "javaObject"
+    },
+    {
+      "begin" : "javaObjectEDT"
+    },
+    {
+      "begin" : "javarmpath"
+    },
+    {
+      "begin" : "jenv"
+    },
+    {
+      "begin" : "jet"
     },
     {
       "begin" : "join"
     },
     {
+      "begin" : "jsondecode"
+    },
+    {
+      "begin" : "jsonencode"
+    },
+    {
+      "begin" : "jsonImportOptions"
+    },
+    {
+      "begin" : "juliandate"
+    },
+    {
+      "begin" : "kde"
+    },
+    {
+      "begin" : "keyboard"
+    },
+    {
+      "begin" : "keyHash"
+    },
+    {
+      "begin" : "keyMatch"
+    },
+    {
       "begin" : "keys"
     },
     {
-      "begin" : "last"
+      "begin" : "KeyValueDatastore"
+    },
+    {
+      "begin" : "kron"
+    },
+    {
+      "begin" : "labeledge"
+    },
+    {
+      "begin" : "labelnode"
+    },
+    {
+      "begin" : "lag"
+    },
+    {
+      "begin" : "laplacian"
+    },
+    {
+      "begin" : "lasterr"
+    },
+    {
+      "begin" : "lasterror"
     },
     {
       "begin" : "lastwarn"
+    },
+    {
+      "begin" : "layout"
+    },
+    {
+      "begin" : "layoutcoords"
     },
     {
       "begin" : "lcm"
@@ -1195,7 +3175,13 @@
       "begin" : "ldivide"
     },
     {
+      "begin" : "ldl"
+    },
+    {
       "begin" : "le"
+    },
+    {
+      "begin" : "leapseconds"
     },
     {
       "begin" : "legend"
@@ -1205,6 +3191,30 @@
     },
     {
       "begin" : "length"
+    },
+    {
+      "begin" : "letterBoundary"
+    },
+    {
+      "begin" : "lettersPattern"
+    },
+    {
+      "begin" : "libfunctions"
+    },
+    {
+      "begin" : "libfunctionsview"
+    },
+    {
+      "begin" : "libisloaded"
+    },
+    {
+      "begin" : "libpointer"
+    },
+    {
+      "begin" : "libstruct"
+    },
+    {
+      "begin" : "license"
     },
     {
       "begin" : "light"
@@ -1219,16 +3229,73 @@
       "begin" : "lin2mu"
     },
     {
+      "begin" : "line"
+    },
+    {
+      "begin" : "lineBoundary"
+    },
+    {
+      "begin" : "lines"
+    },
+    {
+      "begin" : "linestyleorder"
+    },
+    {
+      "begin" : "linkaxes"
+    },
+    {
       "begin" : "linkdata"
+    },
+    {
+      "begin" : "linkprop"
+    },
+    {
+      "begin" : "linsolve"
     },
     {
       "begin" : "linspace"
     },
     {
+      "begin" : "listAllProjectReferences"
+    },
+    {
+      "begin" : "listdlg"
+    },
+    {
+      "begin" : "listener"
+    },
+    {
+      "begin" : "listfonts"
+    },
+    {
+      "begin" : "listImpactedFiles"
+    },
+    {
+      "begin" : "listModifiedFiles"
+    },
+    {
+      "begin" : "listRequiredFiles"
+    },
+    {
+      "begin" : "listSecrets"
+    },
+    {
       "begin" : "load"
     },
     {
+      "begin" : "loadenv"
+    },
+    {
+      "begin" : "loadlibrary"
+    },
+    {
+      "begin" : "loadobj"
+    },
+    {
       "begin" : "localfunctions"
+    },
+    {
+      "begin" : "log"
     },
     {
       "begin" : "log10"
@@ -1246,7 +3313,22 @@
       "begin" : "loglog"
     },
     {
+      "begin" : "logm"
+    },
+    {
       "begin" : "logspace"
+    },
+    {
+      "begin" : "lookAheadBoundary"
+    },
+    {
+      "begin" : "lookBehindBoundary"
+    },
+    {
+      "begin" : "lookfor"
+    },
+    {
+      "begin" : "lookup"
     },
     {
       "begin" : "lower"
@@ -1255,7 +3337,28 @@
       "begin" : "ls"
     },
     {
+      "begin" : "lscov"
+    },
+    {
+      "begin" : "lsqminnorm"
+    },
+    {
+      "begin" : "lsqnonneg"
+    },
+    {
+      "begin" : "lsqr"
+    },
+    {
       "begin" : "lt"
+    },
+    {
+      "begin" : "lu"
+    },
+    {
+      "begin" : "lweekdate"
+    },
+    {
+      "begin" : "m2xdate"
     },
     {
       "begin" : "magic"
@@ -1264,10 +3367,31 @@
       "begin" : "makehgtform"
     },
     {
+      "begin" : "makima"
+    },
+    {
+      "begin" : "mape"
+    },
+    {
+      "begin" : "mapreduce"
+    },
+    {
+      "begin" : "mapreducer"
+    },
+    {
+      "begin" : "maskedPattern"
+    },
+    {
       "begin" : "mat2cell"
     },
     {
       "begin" : "mat2str"
+    },
+    {
+      "begin" : "matches"
+    },
+    {
+      "begin" : "matchpairs"
     },
     {
       "begin" : "material"
@@ -1276,10 +3400,34 @@
       "begin" : "matfile"
     },
     {
+      "begin" : "matlab_jenv"
+    },
+    {
+      "begin" : "matlabdrive"
+    },
+    {
+      "begin" : "matlabProcessID"
+    },
+    {
+      "begin" : "matlabrc"
+    },
+    {
+      "begin" : "matlabRelease"
+    },
+    {
       "begin" : "matlabroot"
     },
     {
       "begin" : "max"
+    },
+    {
+      "begin" : "maxflow"
+    },
+    {
+      "begin" : "maxk"
+    },
+    {
+      "begin" : "maxNumCompThreads"
     },
     {
       "begin" : "mean"
@@ -1291,7 +3439,25 @@
       "begin" : "memmapfile"
     },
     {
+      "begin" : "memoize"
+    },
+    {
+      "begin" : "MemoizedFunction"
+    },
+    {
+      "begin" : "memory"
+    },
+    {
+      "begin" : "menu"
+    },
+    {
+      "begin" : "merge"
+    },
+    {
       "begin" : "mergecats"
+    },
+    {
+      "begin" : "mergevars"
     },
     {
       "begin" : "mesh"
@@ -1309,16 +3475,70 @@
       "begin" : "metaclass"
     },
     {
+      "begin" : "methodsview"
+    },
+    {
+      "begin" : "mex"
+    },
+    {
+      "begin" : "MException"
+    },
+    {
+      "begin" : "mexext"
+    },
+    {
+      "begin" : "mfilename"
+    },
+    {
+      "begin" : "mget"
+    },
+    {
+      "begin" : "milliseconds"
+    },
+    {
       "begin" : "min"
+    },
+    {
+      "begin" : "mink"
+    },
+    {
+      "begin" : "minres"
+    },
+    {
+      "begin" : "minspantree"
     },
     {
       "begin" : "minus"
     },
     {
+      "begin" : "minute"
+    },
+    {
+      "begin" : "minutes"
+    },
+    {
+      "begin" : "mislocked"
+    },
+    {
+      "begin" : "missing"
+    },
+    {
       "begin" : "mkdir"
     },
     {
+      "begin" : "mkpp"
+    },
+    {
       "begin" : "mldivide"
+    },
+    {
+      "begin" : "mlint"
+    },
+    {
+      "begin" : "mlintrpt"
+    },
+    {
+      "begin" : "mlock"
     },
     {
       "begin" : "mmfileinfo"
@@ -1330,22 +3550,94 @@
       "begin" : "mode"
     },
     {
+      "begin" : "month"
+    },
+    {
+      "begin" : "months"
+    },
+    {
       "begin" : "more"
+    },
+    {
+      "begin" : "morebins"
     },
     {
       "begin" : "movefile"
     },
     {
+      "begin" : "movegui"
+    },
+    {
+      "begin" : "movevars"
+    },
+    {
       "begin" : "movie"
     },
     {
-      "begin" : "movie2avi"
+      "begin" : "movmad"
+    },
+    {
+      "begin" : "movmax"
+    },
+    {
+      "begin" : "movmean"
+    },
+    {
+      "begin" : "movmedian"
+    },
+    {
+      "begin" : "movmin"
+    },
+    {
+      "begin" : "movprod"
+    },
+    {
+      "begin" : "movstd"
+    },
+    {
+      "begin" : "movsum"
+    },
+    {
+      "begin" : "movvar"
+    },
+    {
+      "begin" : "mpmAddRepository"
+    },
+    {
+      "begin" : "mpmcreate"
+    },
+    {
+      "begin" : "mpminstall"
+    },
+    {
+      "begin" : "mpmlist"
+    },
+    {
+      "begin" : "mpmListRepositories"
+    },
+    {
+      "begin" : "mpmRemoveRepository"
+    },
+    {
+      "begin" : "mpmsearch"
+    },
+    {
+      "begin" : "mpmuninstall"
+    },
+    {
+      "begin" : "mpmupdate"
     },
     {
       "begin" : "mpower"
     },
     {
+      "begin" : "mput"
+    },
+    {
       "begin" : "mrdivide"
+    },
+    {
+      "begin" : "msgbox"
     },
     {
       "begin" : "mtimes"
@@ -1360,7 +3652,160 @@
       "begin" : "multibandwrite"
     },
     {
+      "begin" : "munlock"
+    },
+    {
+      "begin" : "mustBeA"
+    },
+    {
+      "begin" : "mustBeBetween"
+    },
+    {
+      "begin" : "mustBeColumn"
+    },
+    {
+      "begin" : "mustBeFile"
+    },
+    {
+      "begin" : "mustBeFinite"
+    },
+    {
+      "begin" : "mustBeFloat"
+    },
+    {
+      "begin" : "mustBeFolder"
+    },
+    {
+      "begin" : "mustBeGreaterThan"
+    },
+    {
+      "begin" : "mustBeGreaterThanOrEqual"
+    },
+    {
+      "begin" : "mustBeInRange"
+    },
+    {
+      "begin" : "mustBeInteger"
+    },
+    {
+      "begin" : "mustBeLessThan"
+    },
+    {
+      "begin" : "mustBeLessThanOrEqual"
+    },
+    {
+      "begin" : "mustBeMatrix"
+    },
+    {
+      "begin" : "mustBeMember"
+    },
+    {
+      "begin" : "mustBeNegative"
+    },
+    {
+      "begin" : "mustBeNonempty"
+    },
+    {
+      "begin" : "mustBeNonmissing"
+    },
+    {
+      "begin" : "mustBeNonNan"
+    },
+    {
+      "begin" : "mustBeNonnegative"
+    },
+    {
+      "begin" : "mustBeNonpositive"
+    },
+    {
+      "begin" : "mustBeNonsparse"
+    },
+    {
+      "begin" : "mustBeNonzero"
+    },
+    {
+      "begin" : "mustBeNonzeroLengthText"
+    },
+    {
+      "begin" : "mustBeNumeric"
+    },
+    {
+      "begin" : "mustBeNumericOrLogical"
+    },
+    {
+      "begin" : "mustBePositive"
+    },
+    {
+      "begin" : "mustBeReal"
+    },
+    {
+      "begin" : "mustBeRow"
+    },
+    {
+      "begin" : "mustBeScalar"
+    },
+    {
+      "begin" : "mustBeScalarOrEmpty"
+    },
+    {
+      "begin" : "mustBeSorted"
+    },
+    {
+      "begin" : "mustBeSparse"
+    },
+    {
+      "begin" : "mustBeSymbolicLink"
+    },
+    {
+      "begin" : "mustBeText"
+    },
+    {
+      "begin" : "mustBeTextScalar"
+    },
+    {
+      "begin" : "mustBeUnderlyingType"
+    },
+    {
+      "begin" : "mustBeValidVariableName"
+    },
+    {
+      "begin" : "mustBeVector"
+    },
+    {
+      "begin" : "mustBeVectorOrEmpty"
+    },
+    {
+      "begin" : "namedargs2cell"
+    },
+    {
+      "begin" : "namedPattern"
+    },
+    {
+      "begin" : "namelengthmax"
+    },
+    {
+      "begin" : "nargchk"
+    },
+    {
+      "begin" : "nargin"
+    },
+    {
+      "begin" : "narginchk"
+    },
+    {
+      "begin" : "nargout"
+    },
+    {
+      "begin" : "nargoutchk"
+    },
+    {
+      "begin" : "NaT"
+    },
+    {
       "begin" : "native2unicode"
+    },
+    {
+      "begin" : "nccreate"
     },
     {
       "begin" : "ncdisp"
@@ -1381,10 +3826,13 @@
       "begin" : "ncwrite"
     },
     {
-      "begin" : "ncwritechema"
+      "begin" : "ncwriteatt"
     },
     {
-      "begin" : "ncwriteeet"
+      "begin" : "ncwriteschema"
+    },
+    {
+      "begin" : "ndgrid"
     },
     {
       "begin" : "ndims"
@@ -1393,22 +3841,67 @@
       "begin" : "ne"
     },
     {
-      "begin" : "netcdf"
+      "begin" : "nearest"
+    },
+    {
+      "begin" : "nearestNeighbor"
+    },
+    {
+      "begin" : "nearestvertex"
+    },
+    {
+      "begin" : "neighbors"
+    },
+    {
+      "begin" : "newline"
+    },
+    {
+      "begin" : "newplot"
     },
     {
       "begin" : "nextpow2"
     },
     {
-      "begin" : "noanimate"
+      "begin" : "nexttile"
+    },
+    {
+      "begin" : "nnz"
+    },
+    {
+      "begin" : "nonzeros"
+    },
+    {
+      "begin" : "norm"
+    },
+    {
+      "begin" : "normalize"
+    },
+    {
+      "begin" : "normest"
     },
     {
       "begin" : "not"
     },
     {
+      "begin" : "notify"
+    },
+    {
       "begin" : "now"
     },
     {
+      "begin" : "nsidedpoly"
+    },
+    {
       "begin" : "nthroot"
+    },
+    {
+      "begin" : "nufft"
+    },
+    {
+      "begin" : "nufftn"
+    },
+    {
+      "begin" : "null"
     },
     {
       "begin" : "num2cell"
@@ -1417,10 +3910,85 @@
       "begin" : "num2hex"
     },
     {
+      "begin" : "num2ruler"
+    },
+    {
       "begin" : "num2str"
     },
     {
+      "begin" : "numArgumentsFromSubscript"
+    },
+    {
+      "begin" : "numboundaries"
+    },
+    {
+      "begin" : "numedges"
+    },
+    {
       "begin" : "numel"
+    },
+    {
+      "begin" : "numEntries"
+    },
+    {
+      "begin" : "numnodes"
+    },
+    {
+      "begin" : "numpartitions"
+    },
+    {
+      "begin" : "numRegions"
+    },
+    {
+      "begin" : "numsides"
+    },
+    {
+      "begin" : "numunique"
+    },
+    {
+      "begin" : "nweekdate"
+    },
+    {
+      "begin" : "nzmax"
+    },
+    {
+      "begin" : "ode113"
+    },
+    {
+      "begin" : "ode15i"
+    },
+    {
+      "begin" : "ode15s"
+    },
+    {
+      "begin" : "ode23"
+    },
+    {
+      "begin" : "ode23s"
+    },
+    {
+      "begin" : "ode23t"
+    },
+    {
+      "begin" : "ode23tb"
+    },
+    {
+      "begin" : "ode45"
+    },
+    {
+      "begin" : "ode78"
+    },
+    {
+      "begin" : "ode89"
+    },
+    {
+      "begin" : "odeget"
+    },
+    {
+      "begin" : "odeset"
+    },
+    {
+      "begin" : "odextend"
     },
     {
       "begin" : "onCleanup"
@@ -1432,31 +4000,157 @@
       "begin" : "open"
     },
     {
+      "begin" : "openedFiles"
+    },
+    {
+      "begin" : "openExample"
+    },
+    {
       "begin" : "openfig"
+    },
+    {
+      "begin" : "opengl"
+    },
+    {
+      "begin" : "openProject"
     },
     {
       "begin" : "openvar"
     },
     {
+      "begin" : "optimget"
+    },
+    {
+      "begin" : "optimset"
+    },
+    {
+      "begin" : "optionalPattern"
+    },
+    {
       "begin" : "or"
+    },
+    {
+      "begin" : "ordeig"
+    },
+    {
+      "begin" : "orderedcolors"
     },
     {
       "begin" : "orderfields"
     },
     {
+      "begin" : "ordqz"
+    },
+    {
+      "begin" : "ordschur"
+    },
+    {
       "begin" : "orient"
+    },
+    {
+      "begin" : "orth"
+    },
+    {
+      "begin" : "outdegree"
+    },
+    {
+      "begin" : "outedges"
     },
     {
       "begin" : "outerjoin"
     },
     {
+      "begin" : "overlaps"
+    },
+    {
+      "begin" : "overlapsrange"
+    },
+    {
+      "begin" : "pad"
+    },
+    {
+      "begin" : "paddata"
+    },
+    {
+      "begin" : "padecoef"
+    },
+    {
+      "begin" : "pagectranspose"
+    },
+    {
+      "begin" : "pageeig"
+    },
+    {
+      "begin" : "pageinv"
+    },
+    {
+      "begin" : "pagelsqminnorm"
+    },
+    {
+      "begin" : "pagemldivide"
+    },
+    {
+      "begin" : "pagemrdivide"
+    },
+    {
+      "begin" : "pagemtimes"
+    },
+    {
+      "begin" : "pagenorm"
+    },
+    {
+      "begin" : "pagepinv"
+    },
+    {
+      "begin" : "pagesetupdlg"
+    },
+    {
+      "begin" : "pagesvd"
+    },
+    {
+      "begin" : "pagetranspose"
+    },
+    {
       "begin" : "pan"
+    },
+    {
+      "begin" : "panInteraction"
+    },
+    {
+      "begin" : "parallelplot"
     },
     {
       "begin" : "pareto"
     },
     {
-      "begin" : "parfor"
+      "begin" : "parfeval"
+    },
+    {
+      "begin" : "parfevalOnAll"
+    },
+    {
+      "begin" : "parquetDatastore"
+    },
+    {
+      "begin" : "parquetinfo"
+    },
+    {
+      "begin" : "parquetread"
+    },
+    {
+      "begin" : "parquetwrite"
+    },
+    {
+      "begin" : "parse"
+    },
+    {
+      "begin" : "parseSoapResponse"
+    },
+    {
+      "begin" : "partition"
+    },
+    {
+      "begin" : "parula"
     },
     {
       "begin" : "pascal"
@@ -1465,16 +4159,49 @@
       "begin" : "patch"
     },
     {
+      "begin" : "path"
+    },
+    {
+      "begin" : "path2rc"
+    },
+    {
+      "begin" : "pathsep"
+    },
+    {
+      "begin" : "pathtool"
+    },
+    {
+      "begin" : "pattern"
+    },
+    {
       "begin" : "pause"
     },
     {
       "begin" : "pbaspect"
     },
     {
+      "begin" : "pcg"
+    },
+    {
+      "begin" : "pchip"
+    },
+    {
+      "begin" : "pcode"
+    },
+    {
       "begin" : "pcolor"
     },
     {
+      "begin" : "pdepe"
+    },
+    {
+      "begin" : "pdeval"
+    },
+    {
       "begin" : "peaks"
+    },
+    {
+      "begin" : "perimeter"
     },
     {
       "begin" : "perl"
@@ -1490,6 +4217,27 @@
     },
     {
       "begin" : "pie3"
+    },
+    {
+      "begin" : "piechart"
+    },
+    {
+      "begin" : "pink"
+    },
+    {
+      "begin" : "pinv"
+    },
+    {
+      "begin" : "pivot"
+    },
+    {
+      "begin" : "planerot"
+    },
+    {
+      "begin" : "play"
+    },
+    {
+      "begin" : "playblocking"
     },
     {
       "begin" : "plot"
@@ -1516,13 +4264,43 @@
       "begin" : "plus"
     },
     {
+      "begin" : "pointLocation"
+    },
+    {
       "begin" : "pol2cart"
     },
     {
       "begin" : "polar"
     },
     {
+      "begin" : "polaraxes"
+    },
+    {
+      "begin" : "polarbubblechart"
+    },
+    {
+      "begin" : "polarhistogram"
+    },
+    {
+      "begin" : "polarplot"
+    },
+    {
+      "begin" : "polarregion"
+    },
+    {
+      "begin" : "polarscatter"
+    },
+    {
+      "begin" : "poll"
+    },
+    {
       "begin" : "poly"
+    },
+    {
+      "begin" : "polyarea"
+    },
+    {
+      "begin" : "polybuffer"
     },
     {
       "begin" : "polyder"
@@ -1537,16 +4315,43 @@
       "begin" : "polyint"
     },
     {
+      "begin" : "polyshape"
+    },
+    {
       "begin" : "polyval"
     },
     {
       "begin" : "polyvalm"
     },
     {
+      "begin" : "posixtime"
+    },
+    {
+      "begin" : "possessivePattern"
+    },
+    {
       "begin" : "pow2"
     },
     {
       "begin" : "power"
+    },
+    {
+      "begin" : "ppval"
+    },
+    {
+      "begin" : "prctile"
+    },
+    {
+      "begin" : "predecessors"
+    },
+    {
+      "begin" : "prefdir"
+    },
+    {
+      "begin" : "press"
+    },
+    {
+      "begin" : "preview"
     },
     {
       "begin" : "primes"
@@ -1561,10 +4366,22 @@
       "begin" : "printopt"
     },
     {
-      "begin" : "printreview"
+      "begin" : "printpreview"
+    },
+    {
+      "begin" : "prism"
     },
     {
       "begin" : "prod"
+    },
+    {
+      "begin" : "profile"
+    },
+    {
+      "begin" : "profsave"
+    },
+    {
+      "begin" : "propedit"
     },
     {
       "begin" : "propertyeditor"
@@ -1573,13 +4390,91 @@
       "begin" : "psi"
     },
     {
+      "begin" : "publish"
+    },
+    {
+      "begin" : "pull"
+    },
+    {
+      "begin" : "push"
+    },
+    {
       "begin" : "pwd"
+    },
+    {
+      "begin" : "pyargs"
+    },
+    {
+      "begin" : "pyenv"
+    },
+    {
+      "begin" : "pyrun"
+    },
+    {
+      "begin" : "pyrunfile"
+    },
+    {
+      "begin" : "PythonEnvironment"
+    },
+    {
+      "begin" : "pyversion"
+    },
+    {
+      "begin" : "qmr"
+    },
+    {
+      "begin" : "qr"
+    },
+    {
+      "begin" : "qrdelete"
+    },
+    {
+      "begin" : "qrinsert"
+    },
+    {
+      "begin" : "qrupdate"
+    },
+    {
+      "begin" : "quad"
+    },
+    {
+      "begin" : "quad2d"
+    },
+    {
+      "begin" : "quadgk"
+    },
+    {
+      "begin" : "quadl"
+    },
+    {
+      "begin" : "quadv"
+    },
+    {
+      "begin" : "quantile"
+    },
+    {
+      "begin" : "quarter"
+    },
+    {
+      "begin" : "questdlg"
+    },
+    {
+      "begin" : "quit"
     },
     {
       "begin" : "quiver"
     },
     {
       "begin" : "quiver3"
+    },
+    {
+      "begin" : "qz"
+    },
+    {
+      "begin" : "rad2deg"
+    },
+    {
+      "begin" : "radiusregion"
     },
     {
       "begin" : "rand"
@@ -1594,16 +4489,67 @@
       "begin" : "randperm"
     },
     {
+      "begin" : "RandStream"
+    },
+    {
+      "begin" : "rank"
+    },
+    {
       "begin" : "rat"
     },
     {
       "begin" : "rats"
     },
     {
+      "begin" : "rbbox"
+    },
+    {
+      "begin" : "rcond"
+    },
+    {
       "begin" : "rdivide"
     },
     {
+      "begin" : "read"
+    },
+    {
+      "begin" : "readall"
+    },
+    {
+      "begin" : "readasync"
+    },
+    {
+      "begin" : "readcell"
+    },
+    {
+      "begin" : "readdictionary"
+    },
+    {
+      "begin" : "readFrame"
+    },
+    {
+      "begin" : "readimage"
+    },
+    {
+      "begin" : "readline"
+    },
+    {
+      "begin" : "readlines"
+    },
+    {
+      "begin" : "readmatrix"
+    },
+    {
+      "begin" : "readstruct"
+    },
+    {
       "begin" : "readtable"
+    },
+    {
+      "begin" : "readtimetable"
+    },
+    {
+      "begin" : "readvars"
     },
     {
       "begin" : "real"
@@ -1624,6 +4570,18 @@
       "begin" : "realsqrt"
     },
     {
+      "begin" : "record"
+    },
+    {
+      "begin" : "recordblocking"
+    },
+    {
+      "begin" : "rectangle"
+    },
+    {
+      "begin" : "rectint"
+    },
+    {
       "begin" : "recycle"
     },
     {
@@ -1633,7 +4591,13 @@
       "begin" : "reducevolume"
     },
     {
+      "begin" : "refresh"
+    },
+    {
       "begin" : "refreshdata"
+    },
+    {
+      "begin" : "refreshSourceControl"
     },
     {
       "begin" : "regexp"
@@ -1642,10 +4606,34 @@
       "begin" : "regexpi"
     },
     {
+      "begin" : "regexpPattern"
+    },
+    {
+      "begin" : "regexprep"
+    },
+    {
       "begin" : "regexptranslate"
     },
     {
-      "begin" : "regexrep"
+      "begin" : "regions"
+    },
+    {
+      "begin" : "regionZoomInteraction"
+    },
+    {
+      "begin" : "registerevent"
+    },
+    {
+      "begin" : "regmatlabserver"
+    },
+    {
+      "begin" : "rehash"
+    },
+    {
+      "begin" : "release"
+    },
+    {
+      "begin" : "reload"
     },
     {
       "begin" : "rem"
@@ -1654,22 +4642,103 @@
       "begin" : "remove"
     },
     {
+      "begin" : "removeCategory"
+    },
+    {
       "begin" : "removecats"
+    },
+    {
+      "begin" : "removeFields"
+    },
+    {
+      "begin" : "removeFile"
+    },
+    {
+      "begin" : "removeGroup"
+    },
+    {
+      "begin" : "removeLabel"
+    },
+    {
+      "begin" : "removePath"
+    },
+    {
+      "begin" : "removeReference"
+    },
+    {
+      "begin" : "removeSecret"
+    },
+    {
+      "begin" : "removeSecretMetadata"
+    },
+    {
+      "begin" : "removeSetting"
+    },
+    {
+      "begin" : "removeShortcut"
+    },
+    {
+      "begin" : "removeShutdownFile"
+    },
+    {
+      "begin" : "removeStartupFile"
+    },
+    {
+      "begin" : "removeStyle"
+    },
+    {
+      "begin" : "removeToolbarExplorationButtons"
+    },
+    {
+      "begin" : "removeToolbarMapButton"
     },
     {
       "begin" : "removets"
     },
     {
+      "begin" : "removevars"
+    },
+    {
+      "begin" : "rename"
+    },
+    {
       "begin" : "renamecats"
     },
     {
+      "begin" : "renameSecret"
+    },
+    {
+      "begin" : "renamevars"
+    },
+    {
+      "begin" : "rendererinfo"
+    },
+    {
       "begin" : "reordercats"
+    },
+    {
+      "begin" : "reordernodes"
+    },
+    {
+      "begin" : "repelem"
+    },
+    {
+      "begin" : "replace"
+    },
+    {
+      "begin" : "replaceBetween"
+    },
+    {
+      "begin" : "replaceFields"
     },
     {
       "begin" : "repmat"
     },
     {
       "begin" : "resample"
+    },
+    {
+      "begin" : "rescale"
     },
     {
       "begin" : "reset"
@@ -1681,7 +4750,28 @@
       "begin" : "residue"
     },
     {
+      "begin" : "resize"
+    },
+    {
+      "begin" : "restoredefaultpath"
+    },
+    {
+      "begin" : "resume"
+    },
+    {
       "begin" : "rethrow"
+    },
+    {
+      "begin" : "retime"
+    },
+    {
+      "begin" : "reverse"
+    },
+    {
+      "begin" : "rgb2gray"
+    },
+    {
+      "begin" : "rgb2hex"
     },
     {
       "begin" : "rgb2hsv"
@@ -1696,10 +4786,55 @@
       "begin" : "ribbon"
     },
     {
+      "begin" : "rlim"
+    },
+    {
+      "begin" : "rm"
+    },
+    {
+      "begin" : "rmappdata"
+    },
+    {
+      "begin" : "rmboundary"
+    },
+    {
       "begin" : "rmdir"
     },
     {
+      "begin" : "rmedge"
+    },
+    {
       "begin" : "rmfield"
+    },
+    {
+      "begin" : "rmholes"
+    },
+    {
+      "begin" : "rmmissing"
+    },
+    {
+      "begin" : "rmnode"
+    },
+    {
+      "begin" : "rmoutliers"
+    },
+    {
+      "begin" : "rmpath"
+    },
+    {
+      "begin" : "rmpref"
+    },
+    {
+      "begin" : "rmprop"
+    },
+    {
+      "begin" : "rms"
+    },
+    {
+      "begin" : "rmse"
+    },
+    {
+      "begin" : "rmslivers"
     },
     {
       "begin" : "rng"
@@ -1723,10 +4858,55 @@
       "begin" : "rotate3d"
     },
     {
+      "begin" : "rotateInteraction"
+    },
+    {
       "begin" : "round"
     },
     {
+      "begin" : "rowfilter"
+    },
+    {
       "begin" : "rowfun"
+    },
+    {
+      "begin" : "rows2vars"
+    },
+    {
+      "begin" : "rref"
+    },
+    {
+      "begin" : "rsf2csf"
+    },
+    {
+      "begin" : "rtickangle"
+    },
+    {
+      "begin" : "rtickformat"
+    },
+    {
+      "begin" : "rticklabels"
+    },
+    {
+      "begin" : "rticks"
+    },
+    {
+      "begin" : "ruler2num"
+    },
+    {
+      "begin" : "rulerPanInteraction"
+    },
+    {
+      "begin" : "run"
+    },
+    {
+      "begin" : "runChecks"
+    },
+    {
+      "begin" : "runperf"
+    },
+    {
+      "begin" : "runtests"
     },
     {
       "begin" : "save"
@@ -1738,10 +4918,31 @@
       "begin" : "savefig"
     },
     {
+      "begin" : "saveobj"
+    },
+    {
+      "begin" : "savepath"
+    },
+    {
+      "begin" : "scale"
+    },
+    {
       "begin" : "scatter"
     },
     {
       "begin" : "scatter3"
+    },
+    {
+      "begin" : "scatteredInterpolant"
+    },
+    {
+      "begin" : "scatterhistogram"
+    },
+    {
+      "begin" : "schur"
+    },
+    {
+      "begin" : "scroll"
     },
     {
       "begin" : "sec"
@@ -1753,7 +4954,10 @@
       "begin" : "sech"
     },
     {
-      "begin" : "selectmoveresize"
+      "begin" : "second"
+    },
+    {
+      "begin" : "seconds"
     },
     {
       "begin" : "semilogx"
@@ -1762,13 +4966,52 @@
       "begin" : "semilogy"
     },
     {
+      "begin" : "send"
+    },
+    {
+      "begin" : "sendEventToHTMLSource"
+    },
+    {
+      "begin" : "sendmail"
+    },
+    {
+      "begin" : "SequentialDatastore"
+    },
+    {
+      "begin" : "serial"
+    },
+    {
+      "begin" : "serialbreak"
+    },
+    {
+      "begin" : "seriallist"
+    },
+    {
+      "begin" : "serialport"
+    },
+    {
+      "begin" : "serialportfind"
+    },
+    {
+      "begin" : "serialportlist"
+    },
+    {
       "begin" : "set"
     },
     {
       "begin" : "setabstime"
     },
     {
+      "begin" : "setappdata"
+    },
+    {
+      "begin" : "setcats"
+    },
+    {
       "begin" : "setdiff"
+    },
+    {
+      "begin" : "setDTR"
     },
     {
       "begin" : "setenv"
@@ -1780,16 +5023,73 @@
       "begin" : "setinterpmethod"
     },
     {
+      "begin" : "setPermissions"
+    },
+    {
+      "begin" : "setpixelposition"
+    },
+    {
+      "begin" : "setpref"
+    },
+    {
+      "begin" : "setRTS"
+    },
+    {
+      "begin" : "setSecret"
+    },
+    {
+      "begin" : "setSecretMetadata"
+    },
+    {
       "begin" : "settimeseriesnames"
+    },
+    {
+      "begin" : "Setting"
+    },
+    {
+      "begin" : "settings"
+    },
+    {
+      "begin" : "SettingsGroup"
+    },
+    {
+      "begin" : "setuniformtime"
+    },
+    {
+      "begin" : "setup"
+    },
+    {
+      "begin" : "setvaropts"
+    },
+    {
+      "begin" : "setvartype"
     },
     {
       "begin" : "setxor"
     },
     {
+      "begin" : "sftp"
+    },
+    {
+      "begin" : "sgtitle"
+    },
+    {
       "begin" : "shading"
     },
     {
+      "begin" : "sheetnames"
+    },
+    {
+      "begin" : "shg"
+    },
+    {
       "begin" : "shiftdim"
+    },
+    {
+      "begin" : "shortestpath"
+    },
+    {
+      "begin" : "shortestpathtree"
     },
     {
       "begin" : "showplottool"
@@ -1798,7 +5098,13 @@
       "begin" : "shrinkfaces"
     },
     {
+      "begin" : "shuffle"
+    },
+    {
       "begin" : "sign"
+    },
+    {
+      "begin" : "simplify"
     },
     {
       "begin" : "sin"
@@ -1813,7 +5119,13 @@
       "begin" : "sinh"
     },
     {
+      "begin" : "sinpi"
+    },
+    {
       "begin" : "size"
+    },
+    {
+      "begin" : "sky"
     },
     {
       "begin" : "slice"
@@ -1822,7 +5134,22 @@
       "begin" : "smooth3"
     },
     {
+      "begin" : "smoothdata"
+    },
+    {
+      "begin" : "smoothdata2"
+    },
+    {
+      "begin" : "snapnow"
+    },
+    {
       "begin" : "sort"
+    },
+    {
+      "begin" : "sortboundaries"
+    },
+    {
+      "begin" : "sortregions"
     },
     {
       "begin" : "sortrows"
@@ -1834,7 +5161,28 @@
       "begin" : "soundsc"
     },
     {
+      "begin" : "spalloc"
+    },
+    {
+      "begin" : "sparse"
+    },
+    {
+      "begin" : "spaugment"
+    },
+    {
+      "begin" : "spconvert"
+    },
+    {
+      "begin" : "spdiags"
+    },
+    {
       "begin" : "specular"
+    },
+    {
+      "begin" : "speye"
+    },
+    {
+      "begin" : "spfun"
     },
     {
       "begin" : "sph2cart"
@@ -1846,6 +5194,51 @@
       "begin" : "spinmap"
     },
     {
+      "begin" : "spline"
+    },
+    {
+      "begin" : "split"
+    },
+    {
+      "begin" : "splitapply"
+    },
+    {
+      "begin" : "splitEachLabel"
+    },
+    {
+      "begin" : "splitlines"
+    },
+    {
+      "begin" : "splitvars"
+    },
+    {
+      "begin" : "spones"
+    },
+    {
+      "begin" : "spparms"
+    },
+    {
+      "begin" : "sprand"
+    },
+    {
+      "begin" : "sprandn"
+    },
+    {
+      "begin" : "sprandsym"
+    },
+    {
+      "begin" : "sprank"
+    },
+    {
+      "begin" : "spreadsheetDatastore"
+    },
+    {
+      "begin" : "spreadsheetImportOptions"
+    },
+    {
+      "begin" : "spring"
+    },
+    {
       "begin" : "sprintf"
     },
     {
@@ -1855,7 +5248,13 @@
       "begin" : "sqrt"
     },
     {
+      "begin" : "sqrtm"
+    },
+    {
       "begin" : "squeeze"
+    },
+    {
+      "begin" : "ss2tf"
     },
     {
       "begin" : "sscanf"
@@ -1864,10 +5263,25 @@
       "begin" : "stack"
     },
     {
+      "begin" : "stackedplot"
+    },
+    {
       "begin" : "stairs"
     },
     {
       "begin" : "standardizeMissing"
+    },
+    {
+      "begin" : "start"
+    },
+    {
+      "begin" : "startat"
+    },
+    {
+      "begin" : "startsWith"
+    },
+    {
+      "begin" : "startup"
     },
     {
       "begin" : "std"
@@ -1879,16 +5293,34 @@
       "begin" : "stem3"
     },
     {
+      "begin" : "step"
+    },
+    {
+      "begin" : "stlread"
+    },
+    {
+      "begin" : "stlwrite"
+    },
+    {
+      "begin" : "stop"
+    },
+    {
+      "begin" : "stopasync"
+    },
+    {
       "begin" : "str2double"
     },
     {
       "begin" : "str2func"
     },
     {
+      "begin" : "str2mat"
+    },
+    {
       "begin" : "str2num"
     },
     {
-      "begin" : "stract"
+      "begin" : "strcat"
     },
     {
       "begin" : "strcmp"
@@ -1921,16 +5353,34 @@
       "begin" : "strfind"
     },
     {
+      "begin" : "string"
+    },
+    {
+      "begin" : "strings"
+    },
+    {
+      "begin" : "strip"
+    },
+    {
       "begin" : "strjoin"
     },
     {
       "begin" : "strjust"
     },
     {
+      "begin" : "strlength"
+    },
+    {
+      "begin" : "strmatch"
+    },
+    {
       "begin" : "strncmp"
     },
     {
       "begin" : "strncmpi"
+    },
+    {
+      "begin" : "strread"
     },
     {
       "begin" : "strrep"
@@ -1957,19 +5407,64 @@
       "begin" : "structfun"
     },
     {
+      "begin" : "strvcat"
+    },
+    {
       "begin" : "sub2ind"
+    },
+    {
+      "begin" : "subgraph"
     },
     {
       "begin" : "subplot"
     },
     {
+      "begin" : "subsasgn"
+    },
+    {
+      "begin" : "subscribe"
+    },
+    {
+      "begin" : "subset"
+    },
+    {
+      "begin" : "subsindex"
+    },
+    {
+      "begin" : "subspace"
+    },
+    {
+      "begin" : "subsref"
+    },
+    {
+      "begin" : "substruct"
+    },
+    {
+      "begin" : "subtitle"
+    },
+    {
+      "begin" : "subtract"
+    },
+    {
       "begin" : "subvolume"
+    },
+    {
+      "begin" : "successors"
     },
     {
       "begin" : "sum"
     },
     {
       "begin" : "summary"
+    },
+    {
+      "begin" : "summer"
+    },
+    {
+      "begin" : "superclasses"
+    },
+    {
+      "begin" : "supportPackageInstaller"
     },
     {
       "begin" : "surf"
@@ -1981,6 +5476,9 @@
       "begin" : "surface"
     },
     {
+      "begin" : "surfaceArea"
+    },
+    {
       "begin" : "surfc"
     },
     {
@@ -1990,13 +5488,52 @@
       "begin" : "surfnorm"
     },
     {
+      "begin" : "svd"
+    },
+    {
+      "begin" : "svds"
+    },
+    {
+      "begin" : "svdsketch"
+    },
+    {
       "begin" : "swapbytes"
+    },
+    {
+      "begin" : "swarmchart"
+    },
+    {
+      "begin" : "swarmchart3"
+    },
+    {
+      "begin" : "switchBranch"
+    },
+    {
+      "begin" : "sylvester"
+    },
+    {
+      "begin" : "symamd"
+    },
+    {
+      "begin" : "symbfact"
+    },
+    {
+      "begin" : "symmlq"
+    },
+    {
+      "begin" : "symrcm"
     },
     {
       "begin" : "symvar"
     },
     {
+      "begin" : "syncevents"
+    },
+    {
       "begin" : "synchronize"
+    },
+    {
+      "begin" : "sysobjupdate"
     },
     {
       "begin" : "system"
@@ -2014,6 +5551,24 @@
       "begin" : "table2struct"
     },
     {
+      "begin" : "table2timetable"
+    },
+    {
+      "begin" : "tabularTextDatastore"
+    },
+    {
+      "begin" : "tail"
+    },
+    {
+      "begin" : "tall"
+    },
+    {
+      "begin" : "TallDatastore"
+    },
+    {
+      "begin" : "tallrng"
+    },
+    {
       "begin" : "tan"
     },
     {
@@ -2026,7 +5581,7 @@
       "begin" : "tar"
     },
     {
-      "begin" : "tccreate"
+      "begin" : "tcpclient"
     },
     {
       "begin" : "tempdir"
@@ -2035,13 +5590,58 @@
       "begin" : "tempname"
     },
     {
+      "begin" : "tensorprod"
+    },
+    {
+      "begin" : "terminate"
+    },
+    {
+      "begin" : "testrunner"
+    },
+    {
+      "begin" : "testsuite"
+    },
+    {
+      "begin" : "tetramesh"
+    },
+    {
       "begin" : "texlabel"
     },
     {
       "begin" : "text"
     },
     {
+      "begin" : "textBoundary"
+    },
+    {
+      "begin" : "textread"
+    },
+    {
       "begin" : "textscan"
+    },
+    {
+      "begin" : "textwrap"
+    },
+    {
+      "begin" : "tfqmr"
+    },
+    {
+      "begin" : "theme"
+    },
+    {
+      "begin" : "thetalim"
+    },
+    {
+      "begin" : "thetaregion"
+    },
+    {
+      "begin" : "thetatickformat"
+    },
+    {
+      "begin" : "thetaticklabels"
+    },
+    {
+      "begin" : "thetaticks"
     },
     {
       "begin" : "throw"
@@ -2050,13 +5650,70 @@
       "begin" : "throwAsCaller"
     },
     {
+      "begin" : "tic"
+    },
+    {
+      "begin" : "tightPosition"
+    },
+    {
+      "begin" : "tiledlayout"
+    },
+    {
+      "begin" : "tilenum"
+    },
+    {
+      "begin" : "tilerowcol"
+    },
+    {
+      "begin" : "time"
+    },
+    {
+      "begin" : "timeit"
+    },
+    {
+      "begin" : "timeofday"
+    },
+    {
+      "begin" : "timer"
+    },
+    {
+      "begin" : "timerange"
+    },
+    {
+      "begin" : "timerfind"
+    },
+    {
+      "begin" : "timerfindall"
+    },
+    {
       "begin" : "times"
+    },
+    {
+      "begin" : "timeseries"
+    },
+    {
+      "begin" : "timeseries2timetable"
+    },
+    {
+      "begin" : "timetable"
+    },
+    {
+      "begin" : "timetable2table"
+    },
+    {
+      "begin" : "timezones"
     },
     {
       "begin" : "title"
     },
     {
+      "begin" : "toc"
+    },
+    {
       "begin" : "todatenum"
+    },
+    {
+      "begin" : "today"
     },
     {
       "begin" : "toeplitz"
@@ -2065,10 +5722,85 @@
       "begin" : "toolboxdir"
     },
     {
+      "begin" : "topkrows"
+    },
+    {
+      "begin" : "toposort"
+    },
+    {
+      "begin" : "trace"
+    },
+    {
+      "begin" : "transclosure"
+    },
+    {
+      "begin" : "transform"
+    },
+    {
+      "begin" : "TransformedDatastore"
+    },
+    {
+      "begin" : "translate"
+    },
+    {
       "begin" : "transpose"
     },
     {
+      "begin" : "transreduction"
+    },
+    {
+      "begin" : "trapz"
+    },
+    {
+      "begin" : "treelayout"
+    },
+    {
+      "begin" : "treeplot"
+    },
+    {
+      "begin" : "trenddecomp"
+    },
+    {
+      "begin" : "triangulation"
+    },
+    {
+      "begin" : "tril"
+    },
+    {
+      "begin" : "trimdata"
+    },
+    {
+      "begin" : "trimesh"
+    },
+    {
+      "begin" : "triplequad"
+    },
+    {
+      "begin" : "triplot"
+    },
+    {
+      "begin" : "TriRep"
+    },
+    {
+      "begin" : "TriScatteredInterp"
+    },
+    {
+      "begin" : "trisurf"
+    },
+    {
+      "begin" : "triu"
+    },
+    {
       "begin" : "tscollection"
+    },
+    {
+      "begin" : "tsearchn"
+    },
+    {
+      "begin" : "turbo"
+    },
+    {
+      "begin" : "turningdist"
     },
     {
       "begin" : "type"
@@ -2077,7 +5809,88 @@
       "begin" : "typecast"
     },
     {
+      "begin" : "tzoffset"
+    },
+    {
+      "begin" : "uialert"
+    },
+    {
+      "begin" : "uiaxes"
+    },
+    {
+      "begin" : "uibutton"
+    },
+    {
+      "begin" : "uibuttongroup"
+    },
+    {
+      "begin" : "uicheckbox"
+    },
+    {
+      "begin" : "uicolorpicker"
+    },
+    {
+      "begin" : "uiconfirm"
+    },
+    {
+      "begin" : "uicontextmenu"
+    },
+    {
+      "begin" : "uicontrol"
+    },
+    {
+      "begin" : "uidatepicker"
+    },
+    {
+      "begin" : "uidropdown"
+    },
+    {
+      "begin" : "uieditfield"
+    },
+    {
+      "begin" : "uifigure"
+    },
+    {
+      "begin" : "uigauge"
+    },
+    {
+      "begin" : "uigetdir"
+    },
+    {
+      "begin" : "uigetfile"
+    },
+    {
+      "begin" : "uigetpref"
+    },
+    {
+      "begin" : "uigridlayout"
+    },
+    {
+      "begin" : "uihtml"
+    },
+    {
+      "begin" : "uihyperlink"
+    },
+    {
+      "begin" : "uiimage"
+    },
+    {
       "begin" : "uiimport"
+    },
+    {
+      "begin" : "uiknob"
+    },
+    {
+      "begin" : "uilabel"
+    },
+    {
+      "begin" : "uilamp"
+    },
+    {
+      "begin" : "uilistbox"
+    },
+    {
+      "begin" : "uimenu"
     },
     {
       "begin" : "uint16"
@@ -2092,7 +5905,91 @@
       "begin" : "uint8"
     },
     {
+      "begin" : "uiopen"
+    },
+    {
+      "begin" : "uipanel"
+    },
+    {
+      "begin" : "uiprogressdlg"
+    },
+    {
+      "begin" : "uipushtool"
+    },
+    {
+      "begin" : "uiputfile"
+    },
+    {
+      "begin" : "uiradiobutton"
+    },
+    {
+      "begin" : "uiresume"
+    },
+    {
+      "begin" : "uisave"
+    },
+    {
+      "begin" : "uisetcolor"
+    },
+    {
+      "begin" : "uisetfont"
+    },
+    {
+      "begin" : "uisetpref"
+    },
+    {
+      "begin" : "uislider"
+    },
+    {
+      "begin" : "uispinner"
+    },
+    {
+      "begin" : "uistack"
+    },
+    {
+      "begin" : "uistyle"
+    },
+    {
+      "begin" : "uiswitch"
+    },
+    {
+      "begin" : "uitab"
+    },
+    {
+      "begin" : "uitabgroup"
+    },
+    {
+      "begin" : "uitable"
+    },
+    {
+      "begin" : "uitextarea"
+    },
+    {
+      "begin" : "uitogglebutton"
+    },
+    {
+      "begin" : "uitoggletool"
+    },
+    {
+      "begin" : "uitoolbar"
+    },
+    {
+      "begin" : "uitree"
+    },
+    {
+      "begin" : "uitreenode"
+    },
+    {
+      "begin" : "uiwait"
+    },
+    {
       "begin" : "uminus"
+    },
+    {
+      "begin" : "underlyingType"
+    },
+    {
+      "begin" : "underlyingValue"
     },
     {
       "begin" : "unicode2native"
@@ -2104,10 +6001,37 @@
       "begin" : "unique"
     },
     {
+      "begin" : "uniquetol"
+    },
+    {
       "begin" : "unix"
     },
     {
+      "begin" : "UnixPermissions"
+    },
+    {
+      "begin" : "unloadlibrary"
+    },
+    {
+      "begin" : "unmesh"
+    },
+    {
+      "begin" : "unmkpp"
+    },
+    {
+      "begin" : "unregisterallevents"
+    },
+    {
+      "begin" : "unregisterevent"
+    },
+    {
+      "begin" : "unsetenv"
+    },
+    {
       "begin" : "unstack"
+    },
+    {
+      "begin" : "unsubscribe"
     },
     {
       "begin" : "untar"
@@ -2119,13 +6043,37 @@
       "begin" : "unzip"
     },
     {
+      "begin" : "updateDependencies"
+    },
+    {
+      "begin" : "upgradePreviouslyInstalledSupportPackages"
+    },
+    {
       "begin" : "uplus"
     },
     {
       "begin" : "upper"
     },
     {
+      "begin" : "urlread"
+    },
+    {
+      "begin" : "urlwrite"
+    },
+    {
+      "begin" : "usejava"
+    },
+    {
+      "begin" : "userpath"
+    },
+    {
       "begin" : "validateattributes"
+    },
+    {
+      "begin" : "validatecolor"
+    },
+    {
+      "begin" : "validateFunctionSignaturesJSON"
     },
     {
       "begin" : "validatestring"
@@ -2140,16 +6088,40 @@
       "begin" : "var"
     },
     {
+      "begin" : "varargin"
+    },
+    {
+      "begin" : "varargout"
+    },
+    {
       "begin" : "varfun"
     },
     {
-      "begin" : "vartcat"
+      "begin" : "vartype"
+    },
+    {
+      "begin" : "vecnorm"
     },
     {
       "begin" : "vectorize"
     },
     {
+      "begin" : "ver"
+    },
+    {
+      "begin" : "verLessThan"
+    },
+    {
+      "begin" : "version"
+    },
+    {
       "begin" : "vertcat"
+    },
+    {
+      "begin" : "vertexAttachments"
+    },
+    {
+      "begin" : "vertexNormal"
     },
     {
       "begin" : "VideoReader"
@@ -2167,7 +6139,34 @@
       "begin" : "visdiff"
     },
     {
+      "begin" : "volume"
+    },
+    {
       "begin" : "volumebounds"
+    },
+    {
+      "begin" : "voronoi"
+    },
+    {
+      "begin" : "voronoiDiagram"
+    },
+    {
+      "begin" : "voronoin"
+    },
+    {
+      "begin" : "wait"
+    },
+    {
+      "begin" : "waitbar"
+    },
+    {
+      "begin" : "waitfor"
+    },
+    {
+      "begin" : "waitforbuttonpress"
+    },
+    {
+      "begin" : "warndlg"
     },
     {
       "begin" : "warning"
@@ -2176,16 +6175,46 @@
       "begin" : "waterfall"
     },
     {
+      "begin" : "web"
+    },
+    {
+      "begin" : "weboptions"
+    },
+    {
+      "begin" : "webread"
+    },
+    {
+      "begin" : "websave"
+    },
+    {
+      "begin" : "webwrite"
+    },
+    {
+      "begin" : "week"
+    },
+    {
       "begin" : "weekday"
     },
     {
+      "begin" : "weeknum"
+    },
+    {
       "begin" : "what"
+    },
+    {
+      "begin" : "whatsnew"
     },
     {
       "begin" : "which"
     },
     {
       "begin" : "whitebg"
+    },
+    {
+      "begin" : "whitespaceBoundary"
+    },
+    {
+      "begin" : "whitespacePattern"
     },
     {
       "begin" : "who"
@@ -2197,7 +6226,13 @@
       "begin" : "width"
     },
     {
+      "begin" : "wildcardPattern"
+    },
+    {
       "begin" : "wilkinson"
+    },
+    {
+      "begin" : "WindowsPermissions"
     },
     {
       "begin" : "winopen"
@@ -2206,13 +6241,64 @@
       "begin" : "winqueryreg"
     },
     {
+      "begin" : "winter"
+    },
+    {
+      "begin" : "withinrange"
+    },
+    {
+      "begin" : "withtol"
+    },
+    {
+      "begin" : "wordcloud"
+    },
+    {
+      "begin" : "wordDocumentImportOptions"
+    },
+    {
+      "begin" : "write"
+    },
+    {
+      "begin" : "writeall"
+    },
+    {
+      "begin" : "writecell"
+    },
+    {
+      "begin" : "writedictionary"
+    },
+    {
+      "begin" : "writeline"
+    },
+    {
+      "begin" : "writelines"
+    },
+    {
+      "begin" : "writematrix"
+    },
+    {
+      "begin" : "writestruct"
+    },
+    {
       "begin" : "writetable"
+    },
+    {
+      "begin" : "writetimetable"
+    },
+    {
+      "begin" : "writeVideo"
+    },
+    {
+      "begin" : "x2mdate"
     },
     {
       "begin" : "xlabel"
     },
     {
       "begin" : "xlim"
+    },
+    {
+      "begin" : "xline"
     },
     {
       "begin" : "xlsfinfo"
@@ -2224,6 +6310,9 @@
       "begin" : "xlswrite"
     },
     {
+      "begin" : "xmlImportOptions"
+    },
+    {
       "begin" : "xmlread"
     },
     {
@@ -2233,13 +6322,73 @@
       "begin" : "xor"
     },
     {
+      "begin" : "xregion"
+    },
+    {
+      "begin" : "xscale"
+    },
+    {
+      "begin" : "xsecondarylabel"
+    },
+    {
       "begin" : "xslt"
+    },
+    {
+      "begin" : "xtickangle"
+    },
+    {
+      "begin" : "xtickformat"
+    },
+    {
+      "begin" : "xticklabels"
+    },
+    {
+      "begin" : "xticks"
+    },
+    {
+      "begin" : "year"
+    },
+    {
+      "begin" : "years"
     },
     {
       "begin" : "ylabel"
     },
     {
       "begin" : "ylim"
+    },
+    {
+      "begin" : "yline"
+    },
+    {
+      "begin" : "ymd"
+    },
+    {
+      "begin" : "yregion"
+    },
+    {
+      "begin" : "yscale"
+    },
+    {
+      "begin" : "ysecondarylabel"
+    },
+    {
+      "begin" : "ytickangle"
+    },
+    {
+      "begin" : "ytickformat"
+    },
+    {
+      "begin" : "yticklabels"
+    },
+    {
+      "begin" : "yticks"
+    },
+    {
+      "begin" : "yyaxis"
+    },
+    {
+      "begin" : "yyyymmdd"
     },
     {
       "begin" : "zeros"
@@ -2255,9 +6404,36 @@
     },
     {
       "begin" : "zoom"
+    },
+    {
+      "begin" : "zoomInteraction"
+    },
+    {
+      "begin" : "zscale"
+    },
+    {
+      "begin" : "zsecondarylabel"
+    },
+    {
+      "begin" : "ztickangle"
+    },
+    {
+      "begin" : "ztickformat"
+    },
+    {
+      "begin" : "zticklabels"
+    },
+    {
+      "begin" : "zticks"
     }
   ],
   "keywords" : [
+    {
+      "begin" : "arguments"
+    },
+    {
+      "begin" : "break"
+    },
     {
       "begin" : "case"
     },
@@ -2268,7 +6444,7 @@
       "begin" : "classdef"
     },
     {
-      "begin" : "do"
+      "begin" : "continue"
     },
     {
       "begin" : "else"
@@ -2289,6 +6465,9 @@
       "begin" : "for"
     },
     {
+      "begin" : "function"
+    },
+    {
       "begin" : "global"
     },
     {
@@ -2301,6 +6480,9 @@
       "begin" : "otherwise"
     },
     {
+      "begin" : "parfor"
+    },
+    {
       "begin" : "persistent"
     },
     {
@@ -2308,6 +6490,9 @@
     },
     {
       "begin" : "return"
+    },
+    {
+      "begin" : "spmd"
     },
     {
       "begin" : "switch"

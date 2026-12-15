@@ -21,6 +21,7 @@
 - Improve VoiceOver support.
 - Reduce memory usage and the risk of a crash when replacing all matches in a huge document.
 - Limit tree-sitter-based syntax highlighting to 20,000,000 characters to reduce memory usage and the risk of a crash in huge documents.
+- Update the MATLAB syntax to support more functions and keywords (thanks to Yves!).
 - Update tree-sitter-scala to 0.26.15.
 - [trivial] Tweak the status bar appearance.
 - [trivial] Improve overall stability and performance.
