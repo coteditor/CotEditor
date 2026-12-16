@@ -194,7 +194,7 @@ private extension UnixScript.OutputType {
             case .replaceAllText:
                 string.range
             case .insertAfterSelection:
-                NSRange(location: selectedRange.location, length: 0)
+                NSRange(location: selectedRange.upperBound, length: 0)
             case .appendToAllText:
                 NSRange(location: string.length, length: 0)
             case .newDocument, .pasteboard:
