@@ -17899,6 +17899,12 @@
     "ScriptError.documentChanged.description" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokument nelze aktualizovat, protože byl změněn během běhu skriptu."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17919,14 +17925,32 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "No se ha podido actualizar el documento porque se ha modificado durante la ejecución del script."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Le document n’a pas pu être mis à jour, car il a été modifié pendant l’exécution du script."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दस्तावेज़ को अपडेट नहीं किया जा सका क्योंकि स्क्रिप्ट चलते समय उसे बदल दिया गया था।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A dokumentum nem frissíthető, mert a szkript futása közben módosult."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile aggiornare il documento perché è stato modificato durante l’esecuzione dello script."
           }
         },
         "ja" : {
@@ -17935,10 +17959,64 @@
             "value" : "スクリプト実行中に書類が変更されたため、結果を反映できませんでした。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "스크립트가 실행되는 동안 문서가 변경되었기 때문에 업데이트할 수 없습니다."
+          }
+        },
         "nl" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Het document kon niet worden bijgewerkt, omdat het is gewijzigd terwijl het script werd uitgevoerd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie można było uaktualnić dokumentu, ponieważ został zmieniony podczas działania skryptu."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível atualizar o documento porque ele foi alterado durante a execução do script."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось обновить документ, так как он был изменен во время выполнения скрипта."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belge, betik çalıştırılırken değiştirildiği için güncellenemedi."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося оновити документ, оскільки його було змінено під час виконання скрипту."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由于文稿在脚本运行期间被更改，因此未能更新。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法更新文件，因為執行腳本期間文件已被修改。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法更新文件，因為執行程式碼期間文件已被修改。"
           }
         }
       }

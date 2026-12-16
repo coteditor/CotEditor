@@ -126,7 +126,7 @@ struct ScriptFileError: LocalizedError {
 }
 
 
-enum ScriptError: LocalizedError, Equatable {
+enum ScriptError: LocalizedError {
     
     case standardError(String)
     case noInputTarget

@@ -76,6 +76,10 @@ struct UnixScript: Script {
     @MainActor private static func execute(_ task: UserUnixTask, inputType: InputType?, outputType: OutputType?) async throws {
         
         weak let document = (DocumentController.shared as! DocumentController).currentPlainTextDocument
+        
+        // trim now so that the scheduled trimming doesn't change the text while the script runs
+        document?.textViews.forEach { ($0 as? EditorTextView)?.performScheduledWhitespaceTrimming() }
+        
         let input = try inputType.map { try Self.readInput(type: $0, editor: document?.textView) }
         let target = outputType.map { OutputTarget(type: $0, editor: document?.textView) }
         let arguments: [String] = [document?.fileURL?.path(percentEncoded: false)].compactMap(\.self)
@@ -93,9 +97,9 @@ struct UnixScript: Script {
 
 // MARK: - Script Input and Output
 
-extension UnixScript {
+private extension UnixScript {
     
-    private enum InputType: String, ScriptToken {
+    enum InputType: String, ScriptToken {
         
         case selection = "Selection"
         case currentLine = "CurrentLine"
@@ -150,7 +154,7 @@ extension UnixScript {
     ///   - target: The destination captured when the script started.
     ///   - editor: The current editor of the original document.
     /// - Throws: A `ScriptError` if applying the output fails or the script wrote to standard error.
-    @MainActor static func handleOutput(_ output: String?, standardError: String?, target: OutputTarget?, editor: NSTextView?) throws(ScriptError) {
+    @MainActor private static func handleOutput(_ output: String?, standardError: String?, target: OutputTarget?, editor: NSTextView?) throws(ScriptError) {
         
         if let target, let output {
             do {
@@ -210,7 +214,7 @@ extension UnixScript {
 }
 
 
-extension UnixScript.OutputTarget {
+private extension UnixScript.OutputTarget {
     
     /// Applies the script output if the original destination is still valid.
     ///

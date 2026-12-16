@@ -1445,6 +1445,13 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     }
     
     
+    /// Trims trailing whitespace immediately if the automatic trimming is scheduled.
+    func performScheduledWhitespaceTrimming() {
+        
+        self.trimTrailingWhitespaceTask.fire()
+    }
+    
+    
     // MARK: Action Messages
     
     /// Copies the selections with syntax highlight and font style.
