@@ -202,43 +202,18 @@ public extension Sequence<NSRange> {
         
         self
             .sorted { $0.location < $1.location }
-            .reduce(into: []) { $0.appendMergingLast($1) }
+            .reduce(into: []) { ranges, range in
+                if let last = ranges.last, last.touches(range) {
+                    ranges[ranges.count - 1] = last.union(range)
+                } else {
+                    ranges.append(range)
+                }
+            }
     }
 }
 
 
 public extension [NSRange] {
-    
-    /// Merges two arrays of ranges in a single pass, combining overlapping or touching ranges.
-    ///
-    /// - Precondition: Both arrays must already be `merged`.
-    /// - Parameter ranges: The ranges to merge with the receiver.
-    /// - Returns: The merged ranges in ascending order.
-    func merging(_ ranges: [NSRange]) -> [NSRange] {
-        
-        assert(self.isMerged)
-        assert(ranges.isMerged)
-        
-        guard !self.isEmpty else { return ranges }
-        guard !ranges.isEmpty else { return self }
-        
-        var result: [NSRange] = []
-        result.reserveCapacity(self.count + ranges.count)
-        
-        var remaining = ranges[...]
-        for range in self {
-            while let next = remaining.first, next.location < range.location {
-                result.appendMergingLast(remaining.removeFirst())
-            }
-            result.appendMergingLast(range)
-        }
-        for range in remaining {
-            result.appendMergingLast(range)
-        }
-        
-        return result
-    }
-    
     
     /// Returns the ranges that remain after removing the given ranges from the receiver.
     ///
@@ -249,8 +224,8 @@ public extension [NSRange] {
     /// - Returns: The remaining ranges in ascending order.
     func subtracting(_ ranges: [NSRange]) -> [NSRange] {
         
-        assert(self.isMerged)
-        assert(ranges.isMerged)
+        assert(self == self.merged)
+        assert(ranges == ranges.merged)
         
         var index = ranges.startIndex
         
@@ -272,29 +247,6 @@ public extension [NSRange] {
                 }
                 location = ranges[index].upperBound
             }
-        }
-    }
-}
-
-
-private extension [NSRange] {
-    
-    /// Whether the ranges are in ascending order and neither overlap nor touch.
-    var isMerged: Bool {
-        
-        zip(self, self.dropFirst()).allSatisfy { $0.location <= $1.location && !$0.touches($1) }
-    }
-    
-    
-    /// Appends a range in ascending order, merging it with the last range if they touch.
-    ///
-    /// - Parameter range: The next range to append.
-    mutating func appendMergingLast(_ range: NSRange) {
-        
-        if let last = self.last, last.touches(range) {
-            self[self.endIndex - 1].formUnion(range)
-        } else {
-            self.append(range)
         }
     }
 }
