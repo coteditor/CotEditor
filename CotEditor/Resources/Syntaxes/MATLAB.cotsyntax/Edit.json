@@ -37,6 +37,10 @@
       {
         "begin" : "spmd",
         "end" : "end"
+      },
+      {
+        "begin" : "arguments",
+        "end" : "end"
       }
     ]
   },
