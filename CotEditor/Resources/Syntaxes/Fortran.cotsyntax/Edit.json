@@ -20,6 +20,16 @@
         "begin" : "do",
         "end" : "end",
         "ignoreCase" : true
+      },
+      {
+        "begin" : "case default",
+        "end" : "end",
+        "ignoreCase" : true
+      },
+      {
+        "begin" : "class default",
+        "end" : "end",
+        "ignoreCase" : true
       }
     ]
   },

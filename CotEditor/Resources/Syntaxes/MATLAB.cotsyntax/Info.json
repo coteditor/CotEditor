@@ -9,7 +9,7 @@
     "author" : "1024jp",
     "description" : "Commands include the functions of MATLAB R2026b, excluding those for add-ons and hardware support packages.",
     "distributionURL" : "https://coteditor.com",
-    "lastModified" : "2026-12-15",
+    "lastModified" : "2026-12-16",
     "license" : "Same as CotEditor",
     "version" : "2.0.1"
   }
