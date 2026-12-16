@@ -55,7 +55,7 @@ extension ValueRange<SyntaxType> {
                 highlights += merged
                     .subtracting(occupied)
                     .map { ValueRange(value: type, range: $0) }
-                occupied = (occupied + merged).merged
+                occupied = occupied.merging(merged)
             }
             .sorted { $0.range.location < $1.range.location }
     }

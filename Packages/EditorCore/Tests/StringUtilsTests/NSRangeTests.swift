@@ -124,6 +124,20 @@ struct NSRangeTests {
     }
     
     
+    @Test(arguments: [
+        ([NSRange(1..<3)], [], [NSRange(1..<3)]),
+        ([NSRange(1..<3)], [NSRange(1..<5)], [NSRange(1..<5)]),
+        ([NSRange(0..<2), NSRange(4..<6)], [NSRange(2..<4)], [NSRange(0..<6)]),
+        ([NSRange(0..<8)], [NSRange(1..<3), NSRange(5..<9)], [NSRange(0..<9)]),
+        ([NSRange(1..<2), NSRange(5..<6)], [NSRange(3..<4), NSRange(7..<8)], [NSRange(1..<2), NSRange(3..<4), NSRange(5..<6), NSRange(7..<8)]),
+    ])
+    func mergeSortedRanges(first: [NSRange], second: [NSRange], expected: [NSRange]) {
+        
+        #expect(first.merging(second) == expected)
+        #expect(second.merging(first) == expected)
+    }
+    
+    
     @Test func subtract() {
         
         #expect([NSRange(0..<8)].subtracting([NSRange(2..<4)]) == [NSRange(0..<2), NSRange(4..<8)])
