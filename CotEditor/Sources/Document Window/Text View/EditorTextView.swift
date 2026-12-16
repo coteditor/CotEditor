@@ -145,6 +145,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     private static let textContainerInset = NSSize(width: 4, height: 6)
     
     private let minimumNonContiguousLayoutLength = 5_000_000
+    private let maximumInitialContiguousLayoutLength = 200_000
     private let minimumAutomaticCompletionLength = 3
     private let automaticCompletionDelay: TimeInterval = 0.25
     
@@ -202,6 +203,8 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         self.isVerticallyResizable = true
         self.autoresizingMask = .width
         self.textContainerInset = Self.textContainerInset
+        
+        layoutManager.allowsNonContiguousLayout = textStorage.length > self.maximumInitialContiguousLayoutLength
         
         layoutManager.tabWidth = self.tabWidth
         textContainer.tabWidth = self.tabWidth
