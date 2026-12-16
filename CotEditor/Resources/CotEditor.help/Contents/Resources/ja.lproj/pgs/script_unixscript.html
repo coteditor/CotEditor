@@ -78,8 +78,8 @@
 		<tr><th>キーワード</th><th>説明</th></tr>
 	</thead>
 	<tbody>
-		<tr><th><code>ReplaceSelection</code></th><td><p>現在選択しているテキストを出力内容で置き換えます。</p></td></tr>
-		<tr><th><code>ReplaceCurrentLine</code></th><td><p>現在挿入ポイントがある行全体を出力内容で置き換えます。</p></td></tr>
+		<tr><th><code>ReplaceSelection</code></th><td><p>選択しているテキストを出力内容で置き換えます。</p></td></tr>
+		<tr><th><code>ReplaceCurrentLine</code></th><td><p>挿入ポイントがある行全体を出力内容で置き換えます。</p></td></tr>
 		<tr><th><code>ReplaceAllText</code></th><td><p>書類のすべてのテキストを出力内容で置き換えます。</p></td></tr>
 		<tr><th><code>InsertAfterSelection</code></th><td><p>選択範囲の直後に出力内容を挿入します。</p></td></tr>
 		<tr><th><code>AppendToAllText</code></th><td><p>書類の末尾に出力内容を挿入します。</p></td></tr>
@@ -88,6 +88,8 @@
 		<tr><th><code>Discard</code></th><td><p>何もしない（デフォルト）</p></td></tr>
 	</tbody>
 </table>
+
+<p>テキストを挿入または置換する位置は、スクリプトの実行開始時に決まります。実行中に書類のテキストが変更された場合、出力はその書類に反映されません。</p>
 
 <p>スクリプトからCotEditorに返すテキストのエンコーディングは、書類のテキストエンコーディングに関わらず常にUTF-8でなければなりません。</p>
 </section>

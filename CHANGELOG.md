@@ -19,6 +19,7 @@
 - Polish the wording of labels and messages throughout the app.
 - Add the Move Up and Move Down commands to the context menu of the reorderable lists in the Settings and the Multiple Replace window to change the order without dragging.
 - Improve VoiceOver support.
+- Apply UNIX script output to the original range unless the text changes while the script runs.
 - Reduce memory usage and the risk of a crash when replacing all matches in a huge document.
 - Limit tree-sitter-based syntax highlighting to 20,000,000 characters to reduce memory usage and the risk of a crash in huge documents.
 - Extend smart indentation to more keywords and symbols in Erlang, Fortran, and MATLAB.

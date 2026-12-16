@@ -126,12 +126,13 @@ struct ScriptFileError: LocalizedError {
 }
 
 
-enum ScriptError: LocalizedError {
+enum ScriptError: LocalizedError, Equatable {
     
     case standardError(String)
     case noInputTarget
     case noOutputTarget
     case notEditable
+    case documentChanged
     
     
     var errorDescription: String? {
@@ -148,6 +149,9 @@ enum ScriptError: LocalizedError {
             case .notEditable:
                 String(localized: "ScriptError.notEditable.description",
                        defaultValue: "The document is not editable.")
+            case .documentChanged:
+                String(localized: "ScriptError.documentChanged.description",
+                       defaultValue: "The document couldn’t be updated because it was modified while the script was running.")
         }
     }
 }

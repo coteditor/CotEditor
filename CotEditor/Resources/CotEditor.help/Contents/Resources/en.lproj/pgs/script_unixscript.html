@@ -78,16 +78,18 @@
 		<tr><th>Keyword</th><th>Description</th></tr>
 	</thead>
 	<tbody>
-		<tr><th><code>ReplaceSelection</code></th><td><p>Replace the current selection with the output text.</p></td></tr>
+		<tr><th><code>ReplaceSelection</code></th><td><p>Replace the selected text with the output text.</p></td></tr>
 		<tr><th><code>ReplaceCurrentLine</code></th><td><p>Replace the entire line containing the insertion point with the output.</p></td></tr>
 		<tr><th><code>ReplaceAllText</code></th><td><p>Replace the entire content of the document with the output text.</p></td></tr>
-		<tr><th><code>InsertAfterSelection</code></th><td><p>Insert the output text immediately after the current selection.</p></td></tr>
+		<tr><th><code>InsertAfterSelection</code></th><td><p>Insert the output text immediately after the selection.</p></td></tr>
 		<tr><th><code>AppendToAllText</code></th><td><p>Insert the output text at the end of the document.</p></td></tr>
 		<tr><th><code>NewDocument</code></th><td><p>Create a new document and insert the output text into it.</p></td></tr>
 		<tr><th><code>Pasteboard</code></th><td><p>Place the output text on the Clipboard.</p></td></tr>
 		<tr><th><code>Discard</code></th><td><p>Do nothing (default).</p></td></tr>
 	</tbody>
 </table>
+
+<p>CotEditor determines where to insert or replace text when the script starts. If the document’s text changes while the script runs, CotEditor doesn’t apply the output to that document.</p>
 
 <p>Text returned from a script to CotEditor must also be encoded in UTF-8, regardless of the document’s text encoding.</p>
 </section>

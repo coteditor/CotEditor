@@ -17896,6 +17896,53 @@
         }
       }
     },
+    "ScriptError.documentChanged.description" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Dokument konnte nicht aktualisiert werden, da es während der Ausführung des Skripts geändert wurde."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "The document couldn’t be updated because it was modified while the script was running."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The document couldn’t be updated because it was modified while the script was running."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se ha podido actualizar el documento porque se ha modificado durante la ejecución del script."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le document n’a pas pu être mis à jour, car il a été modifié pendant l’exécution du script."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スクリプト実行中に書類が変更されたため、結果を反映できませんでした。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Het document kon niet worden bijgewerkt, omdat het is gewijzigd terwijl het script werd uitgevoerd."
+          }
+        }
+      }
+    },
     "ScriptError.noInputTarget.description" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {

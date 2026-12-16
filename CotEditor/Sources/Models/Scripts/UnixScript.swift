@@ -56,40 +56,46 @@ struct UnixScript: Script {
             throw ScriptFileError(.read, url: self.url)
         }
         
-        weak let document = await (DocumentController.shared as! DocumentController).currentPlainTextDocument
-        
-        let input: String? = if let inputType = InputType(scanning: script) {
-            try await Self.readInput(type: inputType, editor: document?.textView)
-        } else {
-            nil
-        }
-        
+        let inputType = InputType(scanning: script)
         let outputType = OutputType(scanning: script)
-        let arguments: [String] = [document?.fileURL?.path(percentEncoded: false)].compactMap(\.self)
         let task = try UserUnixTask(url: self.url)
         
-        try await task.execute(arguments: arguments, input: input, capturesOutput: outputType != nil)
+        try await Self.execute(task, inputType: inputType, outputType: outputType)
+    }
+    
+    
+    // MARK: Private Methods
+    
+    /// Runs the task with the input and output target captured together.
+    ///
+    /// - Parameters:
+    ///   - task: The script task to execute.
+    ///   - inputType: The source of the standard input, if specified.
+    ///   - outputType: The destination of the standard output, if specified.
+    /// - Throws: A `ScriptError` or an error from the task.
+    @MainActor private static func execute(_ task: UserUnixTask, inputType: InputType?, outputType: OutputType?) async throws {
+        
+        weak let document = (DocumentController.shared as! DocumentController).currentPlainTextDocument
+        let input = try inputType.map { try Self.readInput(type: $0, editor: document?.textView) }
+        let target = outputType.map { OutputTarget(type: $0, editor: document?.textView) }
+        let arguments: [String] = [document?.fileURL?.path(percentEncoded: false)].compactMap(\.self)
+        
+        try await task.execute(arguments: arguments, input: input, capturesOutput: target != nil)
         
         // read both streams successfully before applying the output to the document
         let output = try await task.output
-        let error = try await task.error
+        let standardError = try await task.error
         
-        if let outputType, let output {
-            try await Self.applyOutput(output, type: outputType, editor: document?.textView)
-        }
-        
-        if let error {
-            throw ScriptError.standardError(error)
-        }
+        try Self.handleOutput(output, standardError: standardError, target: target, editor: document?.textView)
     }
 }
 
 
-// MARK: Private Methods
+// MARK: - Script Input and Output
 
-@MainActor private extension UnixScript {
+extension UnixScript {
     
-    enum InputType: String, ScriptToken {
+    private enum InputType: String, ScriptToken {
         
         case selection = "Selection"
         case currentLine = "CurrentLine"
@@ -119,8 +125,8 @@ struct UnixScript: Script {
     ///   - type: The type of input target.
     ///   - editor: The editor to read the input.
     /// - Returns: The read string.
-    /// - Throws: `ScriptError`. 
-    private static func readInput(type: InputType, editor: NSTextView?) throws(ScriptError) -> String {
+    /// - Throws: `ScriptError`.
+    @MainActor private static func readInput(type: InputType, editor: NSTextView?) throws(ScriptError) -> String {
         
         guard let editor else { throw .noInputTarget }
         
@@ -131,34 +137,105 @@ struct UnixScript: Script {
                 let string = editor.string as NSString
                 return string.substring(with: string.lineRange(for: editor.selectedRange))
             case .allText:
-                return editor.string
+                return editor.string.immutable
         }
     }
     
     
-    /// Applies script output to the desired target.
+    /// Applies the output and reports any diagnostics, even if the output cannot be applied.
+    ///
+    /// - Parameters:
+    ///   - output: The captured standard output, if any.
+    ///   - standardError: The text written to standard error, if any.
+    ///   - target: The destination captured when the script started.
+    ///   - editor: The current editor of the original document.
+    /// - Throws: A `ScriptError` if applying the output fails or the script wrote to standard error.
+    @MainActor static func handleOutput(_ output: String?, standardError: String?, target: OutputTarget?, editor: NSTextView?) throws(ScriptError) {
+        
+        if let target, let output {
+            do {
+                try target.apply(output, to: editor)
+            } catch {
+                guard let standardError else { throw error }
+                throw .standardError("\(error.localizedDescription)\n\(standardError)")
+            }
+        }
+        
+        if let standardError {
+            throw .standardError(standardError)
+        }
+    }
+    
+    
+    /// The destination of one script invocation.
+    @MainActor final class OutputTarget {
+        
+        private let type: OutputType
+        private let range: NSRange?
+        private weak var textStorage: NSTextStorage?
+        private var observer: (any NSObjectProtocol)?
+        
+        
+        /// Records the destination and observes character edits until the script finishes.
+        ///
+        /// - Parameters:
+        ///   - type: The output target specified by the script.
+        ///   - editor: The editor active when reading the input.
+        init(type: OutputType, editor: NSTextView?) {
+            
+            self.type = type
+            self.range = editor.flatMap { type.range(in: $0) }
+            
+            guard self.range != nil, let textStorage = editor?.textStorage else { return }
+            
+            self.textStorage = textStorage
+            self.observer = NotificationCenter.default.addObserver(forName: NSTextStorage.didProcessEditingNotification,
+                                                                   object: textStorage, queue: .main) { [weak self] notification in
+                let textStorage = notification.object as! NSTextStorage
+                
+                guard textStorage.editedMask.contains(.editedCharacters) else { return }
+                
+                MainActor.assumeIsolated {
+                    self?.textStorage = nil
+                }
+            }
+        }
+        
+        
+        isolated deinit {
+            
+            self.observer.map(NotificationCenter.default.removeObserver)
+        }
+    }
+}
+
+
+extension UnixScript.OutputTarget {
+    
+    /// Applies the script output if the original destination is still valid.
     ///
     /// - Parameters:
     ///   - output: The output string.
-    ///   - type: The type of output target.
-    ///   - editor: The textView to write the output.
-    /// - Throws: `ScriptError`.
-    private static func applyOutput(_ output: String, type: OutputType, editor: NSTextView?) throws(ScriptError) {
+    ///   - editor: The current editor of the original document.
+    /// - Throws: A `ScriptError` if the output cannot be applied.
+    func apply(_ output: String, to editor: NSTextView?) throws(ScriptError) {
         
-        switch type {
+        switch self.type {
             case .replaceSelection,
                  .replaceCurrentLine,
                  .replaceAllText,
                  .insertAfterSelection,
                  .appendToAllText:
-                guard let editor else { throw .noOutputTarget }
+                guard let editor, let range = self.range else { throw .noOutputTarget }
                 guard editor.isEditable else { throw .notEditable }
+                guard
+                    let textStorage = self.textStorage,
+                    editor.textStorage === textStorage
+                else { throw .documentChanged }
                 
-                let string = editor.string as NSString
-                let replacementRange = type.range(in: string, selectedRange: editor.selectedRange)
-                let selectedRange = NSRange(location: replacementRange.location, length: output.length)
+                let selectedRange = NSRange(location: range.location, length: output.length)
                 
-                editor.replace(with: output, range: replacementRange, selectedRange: selectedRange)
+                editor.replace(with: output, range: range, selectedRange: selectedRange)
                 
             case .newDocument:
                 guard !output.isEmpty else { return }  // create document only when output is available
@@ -178,27 +255,25 @@ struct UnixScript: Script {
 
 private extension UnixScript.OutputType {
     
-    /// Returns the range to replace when applying this output type.
+    /// Returns the range that would receive the script output.
     ///
-    /// - Parameters:
-    ///   - string: The current editor content.
-    ///   - selectedRange: The current selection in `string`.
-    /// - Returns: The range in `string` to replace with the script output.
-    func range(in string: NSString, selectedRange: NSRange) -> NSRange {
+    /// - Parameter editor: The editor to inspect.
+    /// - Returns: The replacement range, or `nil` for output outside the document.
+    @MainActor func range(in editor: NSTextView) -> NSRange? {
         
         switch self {
             case .replaceSelection:
-                selectedRange
+                editor.selectedRange
             case .replaceCurrentLine:
-                string.lineRange(for: selectedRange)
+                (editor.string as NSString).lineRange(for: editor.selectedRange)
             case .replaceAllText:
-                string.range
+                editor.textStorage?.range
             case .insertAfterSelection:
-                NSRange(location: selectedRange.upperBound, length: 0)
+                NSRange(location: editor.selectedRange.upperBound, length: 0)
             case .appendToAllText:
-                NSRange(location: string.length, length: 0)
+                NSRange(location: (editor.string as NSString).length, length: 0)
             case .newDocument, .pasteboard:
-                preconditionFailure()
+                nil
         }
     }
 }
