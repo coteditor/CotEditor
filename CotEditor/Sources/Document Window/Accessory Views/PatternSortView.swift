@@ -52,7 +52,7 @@ struct PatternSortView: View {
     @State private var regularExpressionSortPattern = RegularExpressionSortPattern()
     @State private var options = SortOptions()
     
-    @State private var attributedSampleLine: AttributedString
+    @State private var highlightRange: Range<String.Index>?
     @State private var error: SortPatternError?
     
     
@@ -69,8 +69,6 @@ struct PatternSortView: View {
         self.sampleLine = sampleLine
         self.sampleFontName = sampleFontName
         self.completionHandler = completionHandler
-        
-        self.attributedSampleLine = AttributedString(sampleLine)
     }
     
     
@@ -78,14 +76,10 @@ struct PatternSortView: View {
         
         VStack(alignment: .leading) {
             Section(.init("Sample:", table: "PatternSort")) {
-                GroupBox {
-                    Text(self.attributedSampleLine)
-                        .font(.custom(self.sampleFontName ?? "", size: 0))
-                        .truncationMode(.tail)
-                        .lineLimit(1)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .help(.init("Sample line to check which part of a line will be used for sorting.", table: "PatternSort", comment: "tooltip"))
-                }.padding(.bottom)
+                SampleLineView(line: self.sampleLine, highlightRange: self.highlightRange)
+                    .font(.custom(self.sampleFontName ?? "", size: 0))
+                    .help(.init("Sample line to check which part of a line will be used for sorting.", table: "PatternSort", comment: "tooltip"))
+                    .padding(.bottom)
             }
             
             Grid(alignment: .leadingFirstTextBaseline, verticalSpacing: 14) {
@@ -190,21 +184,15 @@ struct PatternSortView: View {
     /// - Returns: Whether the sort pattern is valid.
     @discardableResult private func validate() -> Bool {
         
-        self.attributedSampleLine.backgroundColor = nil
-        
         do {
             try self.sortPattern.validate()
         } catch {
+            self.highlightRange = nil
             self.error = error
             return false
         }
         self.error = nil
-        
-        if let range = self.sortPattern.range(for: self.sampleLine),
-           let attrRange = Range<AttributedString.Index>(range, in: self.attributedSampleLine)
-        {
-            self.attributedSampleLine[attrRange].backgroundColor = .accentColor.opacity(0.3)
-        }
+        self.highlightRange = self.sortPattern.range(for: self.sampleLine)
         
         return true
     }

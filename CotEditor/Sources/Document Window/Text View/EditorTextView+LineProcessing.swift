@@ -169,15 +169,13 @@ extension EditorTextView {
         guard self.isEditable else { return NSSound.beep() }
         
         // sample the first line
-        let location = self.selectedRange.isEmpty
-            ? self.string.startIndex
-            : String.Index(utf16Offset: self.selectedRange.location, in: self.string)
-        let lineRange = self.string.lineContentsRange(at: location)
-        let sampleLine = String(self.string[lineRange])
-        let fontName = self.font?.fontName
+        let selection = self.selectedRange.isEmpty ? NSRange() : self.selectedRange
+        let string = self.string as NSString
+        let lineRange = string.lineContentsRange(at: selection.location)
+        let sampleLine = string.substring(with: lineRange)
         
         self.window?.beginSheet {
-            PatternSortView(sampleLine: sampleLine, sampleFontName: fontName) { [weak self] pattern, options in
+            PatternSortView(sampleLine: sampleLine, sampleFontName: self.font?.fontName) { [weak self] pattern, options in
                 self?.sortLines(pattern: pattern, options: options)
             }
             .scenePadding()

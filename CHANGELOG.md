@@ -27,6 +27,7 @@
 - Update the MATLAB syntax to support more functions and keywords (thanks to Yves!).
 - Update tree-sitter-scala to 0.26.15.
 - [trivial] Tweak the status bar appearance.
+- [trivial] Improve the appearance of the sample line in the Sort by Pattern dialog.
 - [trivial] Improve overall stability and performance.
 - [non-AppStore ver.] Update Sparkle from 2.10.1 to 2.11.0.
 - [dev] Update the build environment to Xcode 27.3.
