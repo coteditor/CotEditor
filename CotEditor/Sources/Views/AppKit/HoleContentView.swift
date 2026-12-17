@@ -54,17 +54,16 @@ final class HoleContentView<HoleView: NSView>: NSView {
         self.windowOpacityObserver?.cancel()
         self.windowOpacityObserver = newWindow?.publisher(for: \.isOpaque, options: .initial)
             .sink { [unowned self] isOpaque in
-                self.invalidateHoles(isOpaque: isOpaque)
+                self.holes = isOpaque ? [] : self.holeRects(in: self)
                 
                 self.holeViewObserver?.cancel()
                 self.holeViewObserver = if isOpaque {
                     nil
                 } else {
                     NotificationCenter.default.publisher(for: NSView.frameDidChangeNotification)
-                        .map { $0.object as! NSView }
-                        .filter { $0 is HoleView }
+                        .compactMap { $0.object as? HoleView }
                         .filter { $0.isDescendant(of: self) }
-                        .sink { [unowned self] _ in self.invalidateHoles(isOpaque: false) }
+                        .sink { [unowned self] _ in self.holes = self.holeRects(in: self) }
                 }
             }
     }
@@ -85,46 +84,27 @@ final class HoleContentView<HoleView: NSView>: NSView {
     }
     
     
-    /// Updates the holes.
+    // MARK: Private Methods
+    
+    /// Returns the nonempty safe areas of matching descendant views.
     ///
-    /// - Parameter isOpaque: The opacity of the parent window.
-    private func invalidateHoles(isOpaque: Bool) {
+    /// - Parameter view: The view whose descendants to search.
+    /// - Returns: The hole rectangles in the receiver’s coordinate system.
+    private func holeRects(in view: NSView) -> [NSRect] {
         
-        self.holes = if isOpaque {
-            []
-        } else {
-            self.descendants(type: HoleView.self)
-                .map { $0.convert($0.safeAreaRect, to: self) }
-                .filter { !$0.isEmpty }
+        var rects: [NSRect] = []
+        
+        for subview in view.subviews {
+            rects += self.holeRects(in: subview)
+            
+            guard subview is HoleView else { continue }
+            
+            let rect = subview.convert(subview.safeAreaRect, to: self)
+            if !rect.isEmpty {
+                rects.append(rect)
+            }
         }
-    }
-}
-
-
-private extension NSView {
-    
-    /// Returns all descendant subviews of the receiver that match the given type.
-    ///
-    /// - Parameters:
-    ///   - type: The view type to filter descendants by.
-    /// - Returns: An array containing all matching descendant views in depth-first order.
-    func descendants<View: NSView>(type: View.Type = NSView.self) -> [View] {
         
-        NSView.descendants(of: self) as [View]
-    }
-    
-    
-    /// Recursively collects descendant subviews of the provided parent view, filtered by type.
-    ///
-    /// - Note: This is a helper used by `descendants(type:)` to perform the recursive traversal.
-    ///
-    /// - Parameters:
-    ///   - parenView: The view whose subview hierarchy will be traversed.
-    /// - Returns: An array of descendant views that can be cast to `View`.
-    private class func descendants<View: NSView>(of parenView: NSView) -> [View] {
-        
-        parenView.subviews.flatMap { subview in
-            self.descendants(of: subview) + [subview as? View].compactMap(\.self)
-        }
+        return rects
     }
 }
