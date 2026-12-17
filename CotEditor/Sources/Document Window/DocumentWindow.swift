@@ -140,8 +140,8 @@ final class DocumentWindow: NSWindow {
 
 extension DocumentWindow {
     
-    /// The temporal tabbing preference (remember to set it to `nil` after use).
-    static var tabbingPreference: NSWindow.UserTabbingPreference?
+    /// The tabbing preference override for the current document opening operation.
+    @TaskLocal static var tabbingPreference: NSWindow.UserTabbingPreference?
     
     
     // MARK: Window Methods

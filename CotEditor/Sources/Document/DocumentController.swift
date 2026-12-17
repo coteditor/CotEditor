@@ -416,18 +416,18 @@ protocol AdditionalDocumentPreparing: NSDocument {
     /// Opens a new document as a new window.
     @IBAction func newDocumentAsWindow(_ sender: Any?) {
         
-        DocumentWindow.tabbingPreference = .manual
-        self.newDocument(sender)
-        DocumentWindow.tabbingPreference = nil
+        DocumentWindow.$tabbingPreference.withValue(.manual) {
+            self.newDocument(sender)
+        }
     }
     
     
     /// Opens a new document as a tab in the existing frontmost window.
     @IBAction func newDocumentAsTab(_ sender: Any?) {
         
-        DocumentWindow.tabbingPreference = .always
-        self.newDocument(sender)
-        DocumentWindow.tabbingPreference = nil
+        DocumentWindow.$tabbingPreference.withValue(.always) {
+            self.newDocument(sender)
+        }
     }
     
     
