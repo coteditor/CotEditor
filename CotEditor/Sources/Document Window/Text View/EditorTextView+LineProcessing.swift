@@ -188,8 +188,15 @@ extension EditorTextView {
         
         guard self.isEditable else { return NSSound.beep() }
         
+        // sample the first line
+        let selection = self.rangesForUserTextChange?.first?.rangeValue ?? self.selectedRange
+        let string = self.string as NSString
+        let lineRange = string.lineRange(at: selection.location)
+        let sampleLine = string.substring(with: lineRange)
+        let sampleRange = selection.intersection(lineRange)?.shifted(by: -lineRange.location) ?? NSRange(location: lineRange.length, length: 0)
+        
         self.window?.beginSheet {
-            LineNumberingView(rule: self.numberingRule) { [weak self] rule in
+            LineNumberingView(rule: self.numberingRule, sampleLine: sampleLine, sampleRange: sampleRange, sampleFontName: self.font?.fontName) { [weak self] rule in
                 guard let self else { return }
                 
                 self.numberingRule = rule

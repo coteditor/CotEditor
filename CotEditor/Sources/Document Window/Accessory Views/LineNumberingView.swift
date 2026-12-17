@@ -24,32 +24,54 @@
 //
 
 import SwiftUI
+import StringUtils
 import TextEditing
 
 struct LineNumberingView: View {
     
-    var completionHandler: (_ rule: NumberingRule) -> Void
-    
-    
     @Environment(\.dismiss) private var dismiss
     
     @Namespace private var accessibility
+    
+    private var sampleLine: String
+    private var sampleRange: NSRange
+    private var sampleFontName: String?
+    private var completionHandler: (_ rule: NumberingRule) -> Void
     
     @State private var rule: NumberingRule
     
     
     // MARK: View
     
-    init(rule: NumberingRule, completionHandler: @escaping (_ rule: NumberingRule) -> Void) {
+    /// Creates a sheet for numbering the selected text.
+    ///
+    /// - Parameters:
+    ///   - rule: The initial numbering rule.
+    ///   - sampleLine: The first line to number, including its line ending, if any.
+    ///   - sampleRange: The selection or insertion point within the sample line.
+    ///   - sampleFontName: The editor font name for the sample line.
+    ///   - completionHandler: The action to perform when the command is accepted.
+    init(rule: NumberingRule, sampleLine: String, sampleRange: NSRange, sampleFontName: String? = nil, completionHandler: @escaping (_ rule: NumberingRule) -> Void) {
         
         self.rule = rule
+        self.sampleLine = sampleLine
+        self.sampleRange = sampleRange
+        self.sampleFontName = sampleFontName
         self.completionHandler = completionHandler
     }
     
     
     var body: some View {
         
-        VStack {
+        VStack(alignment: .leading) {
+            Section(.init("Sample:", table: "LineNumbering")) {
+                let (line, highlightRange) = self.numberedSample
+                
+                SampleLineView(line: line, highlightRange: highlightRange)
+                    .font(.custom(self.sampleFontName ?? "", size: 0))
+                    .padding(.bottom)
+            }
+            
             Form {
                 LabeledContent(.init("Insert at:", table: "LineNumbering")) {
                     VStack(alignment: .leading) {
@@ -106,6 +128,28 @@ struct LineNumberingView: View {
     
     
     // MARK: Private Methods
+    
+    /// The numbered sample line and the range of the inserted number.
+    private var numberedSample: (line: String, highlightRange: Range<String.Index>?) {
+        
+        var line = self.sampleLine
+        var highlightRange: NSRange?
+        
+        if let context = self.rule.number(line, in: [self.sampleRange]),
+           let range = context.ranges.first,
+           let number = context.strings.first
+        {
+            line = (line as NSString).replacingCharacters(in: range, with: number)
+            highlightRange = NSRange(location: range.location, length: number.length)
+        }
+        
+        if line.last?.isNewline == true {
+            line.removeLast()
+        }
+        
+        return (line, highlightRange.flatMap { Range($0, in: line) })
+    }
+    
     
     /// The minimum digit count, with zero representing automatic sizing.
     private var minimumDigits: Binding<Int> {
@@ -170,6 +214,6 @@ private extension NumberingRule.Padding {
 // MARK: - Preview
 
 #Preview {
-    LineNumberingView(rule: .init()) { _ in }
+    LineNumberingView(rule: .init(), sampleLine: "  Dog 🐕", sampleRange: NSRange(2..<2), sampleFontName: "Menlo") { _ in }
         .scenePadding()
 }
