@@ -998,7 +998,11 @@ extension DocumentWindowController: NSToolbarDelegate {
                                     defaultValue: "Emoji & Symbols", table: "Document")
                 item.toolTip = String(localized: "Toolbar.emojiAndSymbols.tooltip",
                                       defaultValue: "Show Emoji & Symbols", table: "Document")
-                item.image = NSImage(resource: .emoji)
+                item.image = if #available(macOS 27.3, *) {
+                    NSImage(systemSymbolName: "emoji.face.grinning", accessibilityDescription: item.label)
+                } else {
+                    NSImage(resource: .emoji)
+                }
                 item.action = #selector(NSApplication.orderFrontCharacterPalette)
                 return item
                 
