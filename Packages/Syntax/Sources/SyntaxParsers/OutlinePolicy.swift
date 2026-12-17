@@ -51,6 +51,7 @@ struct OutlinePolicy: Sendable {
     
     var normalization: Normalization = .standard
     var ignoredDepthNodeTypes: Set<String> = []
+    var ignoredMemberDepthNodeTypes: Set<String> = []
     
     
     /// Normalizes outline item indentation levels according to this policy.

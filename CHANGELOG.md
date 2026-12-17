@@ -25,6 +25,7 @@
 - Limit tree-sitter-based syntax highlighting to 20,000,000 characters to reduce memory usage and the risk of a crash in huge documents.
 - Improve smart indentation in Erlang, Fortran, and MATLAB.
 - Update the MATLAB syntax to support more functions and keywords (thanks to Yves!).
+- Update tree-sitter-c-sharp to 0.25.0.
 - Update tree-sitter-scala to 0.26.15.
 - [trivial] Tweak the status bar appearance.
 - [trivial] Improve the appearance of the sample line in the Sort by Pattern dialog.

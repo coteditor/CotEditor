@@ -46,6 +46,8 @@ extension TreeSitterSyntax {
                     "reference_declarator",
                     "array_declarator",
                 ])
+            case .cSharp:
+                .init(ignoredMemberDepthNodeTypes: ["file_scoped_namespace_declaration"])
             case .go:
                 .init(ignoredDepthNodeTypes: ["type_spec"])
             case .java:

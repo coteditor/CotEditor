@@ -152,6 +152,30 @@ struct TreeSitterCSharpOutlineTests {
     }
     
     
+    @Test func outlineSignaturesOmitPreprocessorDirectives() async throws {
+        
+        let source = #"""
+            class A
+            {
+                void M(int a,
+            #pragma warning disable CS1
+            #if DEBUG
+                    int b = 1
+            #else
+                    int b = 2
+            #endif
+                )
+                {
+                }
+            }
+        """#
+        
+        let outline = try await self.parseOutline(in: source)
+        
+        #expect(outline.map(\.title) == ["A", "M(int a, int b = 1)"])
+    }
+    
+    
     // MARK: Private Methods
     
     private func parseOutline(in source: String) async throws -> [OutlineItem] {

@@ -30,6 +30,9 @@
 (enum_declaration
   name: (identifier) @outline.container)
 
+(union_declaration
+  name: (identifier) @outline.container)
+
 (extension_declaration
   "extension" @outline.container)
 

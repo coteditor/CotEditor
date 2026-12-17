@@ -138,8 +138,9 @@ extension TreeSitterOutlineFormatting {
     ///   - node: The node to take the text from.
     ///   - range: The range of the text in the node, or `nil` for the whole node.
     ///   - source: The source text as `NSString`.
+    ///   - isExtra: The predicate that determines whether a node is an extra to replace; by default, the extras of the grammar.
     /// - Returns: The source text without extras.
-    static func text(of node: Node, in range: NSRange? = nil, source: NSString) -> String {
+    static func text(of node: Node, in range: NSRange? = nil, source: NSString, isExtra: (Node) -> Bool = { $0.isExtra }) -> String {
         
         let range = range ?? node.range
         let cursor = node.treeCursor
@@ -148,7 +149,7 @@ extension TreeSitterOutlineFormatting {
         if cursor.goToFirstChild() {
             traversal: while true {
                 if let child = cursor.currentNode, let intersection = child.range.intersection(range) {
-                    if child.isExtra {
+                    if isExtra(child) {
                         extraRanges.append(intersection)
                     } else if cursor.goToFirstChild() {
                         continue
@@ -216,8 +217,14 @@ extension OutlinePolicy {
         
         guard let node else { return 0 }
         
-        return sequence(first: node, next: \.parent).count { node in
-            self.ignoredDepthNodeTypes.isEmpty || !self.ignoredDepthNodeTypes.contains(node.nodeType ?? "")
+        // -> The node types in `ignoredMemberDepthNodeTypes` count only for their own children, such as their names.
+        return sequence(first: node, next: \.parent).enumerated().count { index, node in
+            if self.ignoredDepthNodeTypes.isEmpty, self.ignoredMemberDepthNodeTypes.isEmpty { return true }
+            
+            let nodeType = node.nodeType ?? ""
+            
+            return !self.ignoredDepthNodeTypes.contains(nodeType)
+                && (index < 2 || !self.ignoredMemberDepthNodeTypes.contains(nodeType))
         }
     }
     

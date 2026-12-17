@@ -142,7 +142,7 @@ private extension CSharpOutlineFormatter {
     }
     
     
-    /// Returns the C# signature text in the range without comments.
+    /// Returns the C# signature text in the range without comments and preprocessor directives.
     ///
     /// - Parameters:
     ///   - range: The signature range.
@@ -152,8 +152,20 @@ private extension CSharpOutlineFormatter {
     private static func signatureText(in range: NSRange, for match: QueryMatch, source: NSString) -> String {
         
         match.outlineNode?.parent
-            .map { Self.text(of: $0, in: range, source: source) }
+            .map { Self.text(of: $0, in: range, source: source, isExtra: Self.isExtra) }
             ?? source.substring(with: range)
+    }
+    
+    
+    /// Returns whether the node is an extra or a part of a preprocessor directive line.
+    ///
+    /// - Parameters:
+    ///   - node: The node to check.
+    /// - Returns: `true` if the node is to be omitted from the signature text.
+    private static func isExtra(_ node: Node) -> Bool {
+        
+        // -> Directive lines are not extras in the grammar, unlike comments and the skipped branches (`preproc_else`).
+        node.isExtra || node.nodeType == "#" || node.nodeType?.hasPrefix("preproc_") == true
     }
     
     

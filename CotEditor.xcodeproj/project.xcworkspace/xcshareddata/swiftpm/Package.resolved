@@ -1,5 +1,5 @@
 {
-  "originHash" : "5756f76f86deb13c8200bdc84fb2bdf31d6b9ed225abc082b27f1f2db4000d93",
+  "originHash" : "45016fdfb743fcaa87564652a0641e0960399c267f02d5be8b9900b5e2ddd44c",
   "pins" : [
     {
       "identity" : "sparkle",
@@ -78,8 +78,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/tree-sitter/tree-sitter-c-sharp",
       "state" : {
-        "revision" : "d4bbe18103c3380c6454085e589d2610938da142",
-        "version" : "0.24.0"
+        "revision" : "3db5b2b504ca9d7d2122d7b6867427960285e30b",
+        "version" : "0.25.0"
       }
     },
     {

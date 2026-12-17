@@ -67,9 +67,7 @@
   "set"
   "out"
   "ref"
-  "record"
   "init"
-  "with"
 ] @keywords
 
 ; query expressions
@@ -96,17 +94,37 @@
   alias: (identifier) @keywords)
  (#eq? @keywords "global"))
 (type_parameter_constraints_clause "where" @keywords)
-(type_parameter_constraint ["notnull" "unmanaged"] @keywords)
+(type_parameter_constraint ["notnull" "unmanaged" "allows"] @keywords)
 (yield_statement "yield" @keywords)
 (when_clause "when" @keywords)
 (catch_filter_clause "when" @keywords)
 (calling_convention ["managed" "unmanaged"] @keywords)
 (extension_declaration "extension" @keywords)
-(struct_declaration "partial" @keywords)
+(record_declaration "record" @keywords)
+(union_declaration "union" @keywords)
+(with_expression "with" @keywords)
+(with_element "with" @keywords)
 
 (fixed_statement "fixed" @keywords)
 (unsafe_statement "unsafe" @keywords)
+(unsafe_expression "unsafe" @keywords)
 (ref_type "readonly" @keywords)
+(function_pointer_parameter "readonly" @keywords)
+
+; preprocessor directives
+"#" @keywords
+(preproc_endif "endif" @keywords)
+(preproc_region "region" @keywords)
+(preproc_endregion "endregion" @keywords)
+(preproc_define "define" @keywords)
+(preproc_undef "undef" @keywords)
+(preproc_error "error" @keywords)
+(preproc_warning "warning" @keywords)
+(preproc_line ["line" "hidden"] @keywords)
+(preproc_pragma ["pragma" "warning" "disable" "restore" "checksum"] @keywords)
+(preproc_nullable ["nullable" "enable" "disable" "restore" "annotations" "warnings"] @keywords)
+(ignored_directive ":" @keywords)
+(directive_kind) @keywords
 
 
 ; MARK: Variables
@@ -119,6 +137,10 @@
 (declaration_pattern name: (identifier) @variables)
 (catch_declaration name: (identifier) @variables)
 (from_clause name: (identifier) @variables)
+(let_clause name: (identifier) @variables)
+(join_clause name: (identifier) @variables)
+(join_into_clause name: (identifier) @variables)
+(query_expression name: (identifier) @variables)
 (foreach_statement left: (identifier) @variables)
 
 
@@ -156,11 +178,13 @@
 (enum_declaration name: (identifier) @types)
 (struct_declaration (identifier) @types)
 (record_declaration (identifier) @types)
+(union_declaration name: (identifier) @types)
+(union_case_list (identifier) @types)
 (namespace_declaration name: (_) @types)
 (generic_name (identifier) @types)
 (type_argument_list (identifier) @types)
 (as_expression right: (identifier) @types)
-(is_pattern_expression pattern: (constant_pattern (identifier) @types))
+(is_expression right: (identifier) @types)
 (base_list (identifier) @types)
 (predefined_type) @types.builtin
 
@@ -206,4 +230,10 @@
 ; MARK: Comments
 ; ----------------------------
 
-(comment) @comments
+[
+  (comment)
+  (documentation_comment)
+] @comments
+
+; inactive branches from `#elif` or `#else` up to `#endif` (not parsed)
+(preproc_else) @comments
