@@ -43,6 +43,7 @@
 - Fix an issue where editing a syntax did not update the comment delimiters, completion words, and other editing behaviors in documents already using the syntax.
 - Fix an issue where the `InsertAfterSelection` option in UNIX scripts inserted the output before the selection instead of after it.
 - Address a possible crash when opening some documents.
+- Fix an issue where copying a long line from the Find All results in the Find window copied only part of the line.
 - [trivial] Fix an issue where the background of the line number view did not match the editor when the writing direction is right-to-left.
 
 

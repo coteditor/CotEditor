@@ -411,6 +411,30 @@ import Testing
     }
     
     
+    @Test func findAllLineContents() async {
+        
+        let longLine = String(repeating: "-", count: 2000) + "HIT" + String(repeating: "-", count: 2000)
+        let textView = TestTextView(string: "HIT HIT\nHIT HIT\n" + longLine)
+        textView.setSelectedRange(NSRange(0..<(textView.string as NSString).length))
+        
+        let finder = TextFinder()
+        finder.client = textView
+        let settings = finder.settings
+        let originalFindString = settings.findString
+        let originalUsesRegularExpression = settings.usesRegularExpression
+        defer {
+            settings.findString = originalFindString
+            settings.usesRegularExpression = originalUsesRegularExpression
+        }
+        settings.findString = "HIT"
+        settings.usesRegularExpression = false
+        
+        let result = await self.findAll(with: finder)
+        
+        #expect(result.matches.map { $0.lineContents(in: result.sourceString) } == ["HIT HIT", "HIT HIT", "HIT HIT", "HIT HIT", longLine])
+    }
+    
+    
     @Test func selectAllUsesFindMatchesCache() async throws {
         
         do {
@@ -657,6 +681,25 @@ import Testing
             } completionHandler: {
                 continuation.resume()
             }
+        }
+    }
+    
+    
+    /// Performs Find All and waits for its typed find-all message.
+    ///
+    /// - Parameters:
+    ///   - finder: The text finder that performs the action.
+    /// - Returns: The matches and the searched string sent from the finder.
+    private func findAll(with finder: TextFinder) async -> (matches: [FindAllMatch], sourceString: String?) {
+        
+        await withCheckedContinuation { continuation in
+            var observer: NotificationCenter.ObservationToken?
+            observer = NotificationCenter.default.addObserver(of: finder, for: TextFinder.DidFindAllMessage.self) { message in
+                observer.map(NotificationCenter.default.removeObserver)
+                continuation.resume(returning: (message.matches, message.sourceString))
+            }
+            
+            finder.performAction(.findAll)
         }
     }
     

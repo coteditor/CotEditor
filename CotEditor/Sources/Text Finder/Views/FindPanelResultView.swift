@@ -37,6 +37,7 @@ struct FindPanelResultView: View {
         
         var matches: [Match] = []
         var findString: String = ""
+        var sourceString: String?
         weak var target: NSTextView?
     }
     
@@ -94,7 +95,7 @@ struct FindPanelResultView: View {
             .font(.system(size: self.fontSize))
             .copyable(self.model.matches
                 .filter(with: self.selection)
-                .map(\.lineString))
+                .map { $0.lineContents(in: self.model.sourceString) })
             .onChange(of: self.selection) { _, newValue in
                 // remove selection of previous data
                 if newValue.count > 1 {
@@ -225,9 +226,9 @@ private extension FindAllMatch {
 #Preview {
     let model = FindPanelResultView.Model()
     model.matches = [
-        .init(range: NSRange(12..<16), lineNumber: 1, inlineLocation: 12,
+        .init(range: NSRange(12..<16), lineNumber: 1, inlineLocation: 12, lineContentsRange: NSRange(0..<17),
               lineString: "Clarus says moof!"),
-        .init(range: NSRange(64..<73), lineNumber: 3, inlineLocation: 64,
+        .init(range: NSRange(64..<73), lineNumber: 3, inlineLocation: 64, lineContentsRange: NSRange(0..<123),
               lineString: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."),
     ]
     model.findString = "Clarus"

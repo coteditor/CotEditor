@@ -55,8 +55,24 @@ struct FindAllMatch: Identifiable, Sendable {
     var range: NSRange
     var lineNumber: Int
     var inlineLocation: Int
+    var lineContentsRange: NSRange
     var lineString: String
     var highlights: [ValueRange<NSColor>] = []
+    
+    var isLineStringTruncated: Bool  { self.lineString.length < self.lineContentsRange.length }
+    
+    
+    /// Returns the whole contents of the line containing the match.
+    ///
+    /// - Parameters:
+    ///   - sourceString: The searched string to restore the line truncated for display.
+    /// - Returns: The line contents.
+    func lineContents(in sourceString: String?) -> String {
+        
+        guard self.isLineStringTruncated, let sourceString else { return self.lineString }
+        
+        return (sourceString as NSString).substring(with: self.lineContentsRange)
+    }
 }
 
 
@@ -109,6 +125,7 @@ struct FindMatchesCache {
         
         var findString: String = ""
         var matches: [FindAllMatch] = []
+        var sourceString: String?
         weak var client: NSTextView?
     }
     
@@ -775,7 +792,9 @@ struct FindMatchesCache {
                 }
             }
             
-            let message = DidFindAllMessage(findString: textFind.findString, matches: matches, client: client)
+            // keep the searched string only when the result needs it to restore truncated lines
+            let sourceString = matches.contains(where: \.isLineStringTruncated) ? textFind.string : nil
+            let message = DidFindAllMessage(findString: textFind.findString, matches: matches, sourceString: sourceString, client: client)
             NotificationCenter.default.post(message, subject: self)
         }
         
@@ -888,7 +907,8 @@ struct FindMatchesCache {
                 let matchedRange = matches[0]
                 
                 // build the line string and highlight ranges for result table
-                let lineFragmentRange = lineCounter.lineContentsRange(for: matchedRange)
+                let lineContentsRange = lineCounter.lineContentsRange(for: matchedRange)
+                let lineFragmentRange = lineContentsRange
                     .clamped(around: matchedRange, maxLength: 1024)  // -> limit to avoid out of memory with very long lines
                 let lineString = (textFind.string as NSString).substring(with: lineFragmentRange)
                 var lineHighlights: [ValueRange<NSColor>] = []
@@ -901,7 +921,7 @@ struct FindMatchesCache {
                 let inlineLocation = matchedRange.location - lineFragmentRange.location
                 
                 resultMatches.append(.init(range: matchedRange, lineNumber: lineNumber, inlineLocation: inlineLocation,
-                                           lineString: lineString, highlights: lineHighlights))
+                                           lineContentsRange: lineContentsRange, lineString: lineString, highlights: lineHighlights))
             }
             
             progress.updateCompletedUnit(to: matches[0].upperBound)
