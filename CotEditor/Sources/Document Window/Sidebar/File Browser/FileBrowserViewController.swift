@@ -276,8 +276,7 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
             UserDefaults.standard.observe(.fileBrowserShowsHiddenFiles, initial: true) { [unowned self] showsHiddenFiles in
                 self.showsHiddenFiles = showsHiddenFiles
                 if self.isFiltering {
-                    self.filterTask?.cancel()
-                    self.filterTask = Task { try await self.updateFilter() }
+                    self.invalidateFilter()
                 } else {
                     // -> Keep the pending task that ends filtering after the filter field was cleared.
                     self.outlineView.reloadData()
@@ -406,11 +405,7 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         
         // apply the filter also to the updated nodes
         if self.isFiltering {
-            self.filterTask?.cancel()
-            self.filterTask = Task { [weak self] in
-                try await Task.sleep(for: .seconds(0.5))  // wait for successive changes
-                try await self?.updateFilter()
-            }
+            self.invalidateFilter(after: .seconds(0.5))  // wait for successive changes
         }
     }
     
@@ -691,18 +686,12 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
     @objc private func filterTextDidChange(_ sender: NSSearchField) {
         
         self.needsFilterExpansion = true
-        self.filterTask?.cancel()
-        self.filterTask = Task { [weak self] in
-            try await Task.sleep(for: .seconds(0.5))
-            
-            guard let self else { return }
-            
-            if self.isFiltering {
-                try await self.updateFilter()
-            } else {
-                self.endFilter()
-            }
-        }
+        
+        // -> Only typing needs to wait for further input.
+        let event = NSApp.currentEvent
+        let isReturn = (event?.type == .keyDown) && (event?.specialKey == .carriageReturn || event?.specialKey == .enter)
+        
+        self.invalidateFilter(after: (isReturn || self.filterQuery.isEmpty) ? .zero : .seconds(0.3))
     }
     
     
@@ -746,15 +735,29 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
     }
     
     
-    /// Immediately applies the current filter conditions to the outline view.
-    private func invalidateFilter() {
+    /// Applies the current filter conditions to the outline view.
+    ///
+    /// - Parameters:
+    ///   - delay: The time to wait for further changes before filtering.
+    private func invalidateFilter(after delay: Duration = .zero) {
         
         self.filterTask?.cancel()
         
-        if self.isFiltering {
-            self.filterTask = Task { try await self.updateFilter() }
-        } else {
+        guard self.isFiltering else {
             self.endFilter()
+            return
+        }
+        
+        self.filterTask = Task { [weak self] in
+            try await Task.sleep(for: delay)
+            
+            guard let self else { return }
+            
+            if self.isFiltering {
+                try await self.updateFilter()
+            } else {
+                self.endFilter()
+            }
         }
     }
     
@@ -820,9 +823,12 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
                 .filter { seenNodeKeys.insert($0.identityKey).inserted }
                 .sorted(using: KeyPathComparator(\.parents.count))
                 .prefix(1_000)  // limit the number of items to avoid getting stuck
+            
+            self.outlineView.beginUpdates()
             for node in nodesToExpand {
                 self.outlineView.expandItem(node)
             }
+            self.outlineView.endUpdates()
             self.needsFilterExpansion = false
         }
     }
@@ -838,6 +844,13 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         guard let rootNode = self.document.fileNode else { return assertionFailure() }
         
         let selectedItem = self.outlineView.item(atRow: self.outlineView.selectedRow)
+        let selectedItems = self.outlineView.selectedRowIndexes
+            .compactMap(self.outlineView.item(atRow:))
+        
+        // -> Collapse first not to reload the whole contents of the folders expanded for filtering.
+        if self.expandedItems != nil {
+            self.outlineView.collapseItem(nil, collapseChildren: true)
+        }
         
         rootNode.removeFilterStates()
         
@@ -847,23 +860,20 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         
         // restore item expansion states
         if let expandedItems {
-            let selectedItems = self.outlineView.selectedRowIndexes
-                .compactMap(self.outlineView.item(atRow:))
-            
-            self.outlineView.collapseItem(nil, collapseChildren: true)
+            self.outlineView.beginUpdates()
             for item in expandedItems + selectedItems {
                 self.outlineView.expandItem(item)
             }
+            self.outlineView.endUpdates()
             self.expandingNodes.removeAll()
             
             self.expandedItems = nil
             self.outlineView.autosaveExpandedItems = true
         }
         
-        // select item again
-        let row = self.outlineView.row(forItem: selectedItem)
-        if row >= 0 {
-            self.outlineView.selectRowIndexes([row], byExtendingSelection: false)
+        // select item again, or the current document if the filter hid the selection
+        if let fileURL = (selectedItem as? FileNode)?.file.fileURL ?? self.document.currentDocument?.fileURL {
+            self.revealFile(at: fileURL)
         }
     }
     
@@ -1446,8 +1456,7 @@ extension FileBrowserViewController: NSTextFieldDelegate {
         
         if self.isFiltering {
             node.updateFilter(with: self.filterQuery, hasMatchedDescendant: node.filterState?.hasMatchedDescendant ?? false)
-            self.filterTask?.cancel()
-            self.filterTask = Task { try await self.updateFilter() }
+            self.invalidateFilter()
             return true
         }
         
