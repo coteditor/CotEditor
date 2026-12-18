@@ -1,5 +1,5 @@
 {
-  "originHash" : "45016fdfb743fcaa87564652a0641e0960399c267f02d5be8b9900b5e2ddd44c",
+  "originHash" : "60db1420f16f0151eef0838559a602c110c596dc5e377e849829cfb070fef5f7",
   "pins" : [
     {
       "identity" : "sparkle",
@@ -239,7 +239,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/alex-pinkus/tree-sitter-swift",
       "state" : {
-        "revision" : "82bb3a533e0801fd2bbaa11dc49676e10bf41948"
+        "revision" : "82bb3a533e0801fd2bbaa11dc49676e10bf41948",
+        "version" : "0.7.4-with-generated-files"
       }
     },
     {
