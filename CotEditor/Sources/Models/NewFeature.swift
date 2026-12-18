@@ -30,7 +30,7 @@ struct FeatureRelease: Identifiable {
     
     // the latest first
     static let all: [Self] = [
-        Self(version: Version(7, 3, 0), buildNumber: 870,
+        Self(version: Version(7, 3, 0), buildNumber: 871,
              features: [.git, .editorConfig, .sequentialNumbers]),
         Self(version: Version(7, 2, 0), buildNumber: 860,
              features: [.remoteEditing, .copySettingsIniCloud, .textKeyBinding]),
