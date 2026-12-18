@@ -247,6 +247,21 @@ import SyntaxFormat
     }
     
     
+    @Test func bundlesSettingsOnlyWithPortableDefaultsOrShortcuts() throws {
+        
+        var document = try PortableSettingsDocument(including: [])
+        document.defaults = [
+            DefaultKeys.folderFindSavedScopes.rawValue: try #require(PropertyListValue(["Scope": try self.scopeData(value: "scope")])),
+        ]
+        
+        #expect(Set(document.bundledSettings.keys) == [.fileScopes])
+        
+        document.textKeyBindings = Data()
+        
+        #expect(Set(document.bundledSettings.keys) == [.settings, .fileScopes])
+    }
+    
+    
     @Test func emptyFileScopesKeepExistingScopes() throws {
         
         let suiteName = "PortableSettingsDocumentTests.\(UUID().uuidString)"

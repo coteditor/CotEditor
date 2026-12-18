@@ -56,7 +56,7 @@ struct ExportSettingsView: View {
             PortableTypesView(types: $types, includedTypes: self.includedTypes)
             
             SubmitButtonGroup(.init("Action.export.ellipsis.label", defaultValue: "Export…"), helpAnchor: "howto_port_settings", action: self.exportSettings)
-                .disabled(self.types.isEmpty)
+                .disabled(self.selectedTypes.isEmpty)
                 .padding(.top)
         }
         .fileExporter(isPresented: $isFileExporterPresented, document: self.document, contentTypes: [.cotSettings], defaultFilename: nil) { result in
@@ -74,11 +74,18 @@ struct ExportSettingsView: View {
     }
     
     
+    /// The selected types among the displayed ones.
+    private var selectedTypes: Types {
+        
+        self.types.intersection(Types(self.includedTypes.keys))
+    }
+    
+    
     /// Exports the selected settings.
     private func exportSettings() {
         
         do {
-            self.document = try PortableSettingsDocument(including: self.types)
+            self.document = try PortableSettingsDocument(including: self.selectedTypes)
         } catch {
             self.error = error
             return
@@ -119,7 +126,7 @@ struct ImportSettingsView: View {
             PortableTypesView(types: $types, includedTypes: self.document.bundledSettings)
             
             SubmitButtonGroup(.init("Action.import.ellipsis.label", defaultValue: "Import…"), helpAnchor: "howto_port_settings", action: self.importSettings)
-                .disabled(self.types.isEmpty)
+                .disabled(self.selectedTypes.isEmpty)
                 .padding(.top)
         }
         .onAppear {
@@ -134,11 +141,18 @@ struct ImportSettingsView: View {
     }
     
     
+    /// The selected types among the displayed ones.
+    private var selectedTypes: Types {
+        
+        self.types.intersection(Types(self.document.bundledSettings.keys))
+    }
+    
+    
     /// Imports the selected settings.
     private func importSettings() {
         
         do {
-            try self.document.applySettings(types: self.types)
+            try self.document.applySettings(types: self.selectedTypes)
         } catch {
             self.error = error
             return
@@ -190,26 +204,28 @@ private struct PortableTypesView: View {
     var body: some View {
         
         Form {
-            Toggle(isOn: $types.bind(.settings)) {
-                Text(.init("SettingTypes.settings.label", defaultValue: "Settings", table: "SettingsPorting"))
-                Text(.init("SettingTypes.settings.description", defaultValue: "All settings in the Settings window", table: "SettingsPorting"))
+            if self.includedTypes[.settings] != nil {
+                Toggle(isOn: $types.bind(.settings)) {
+                    Text(.init("SettingTypes.settings.label", defaultValue: "Settings", table: "SettingsPorting"))
+                    Text(.init("SettingTypes.settings.description", defaultValue: "All settings in the Settings window", table: "SettingsPorting"))
+                }
             }
             
-            if let names = self.includedTypes[.themes], !names.isEmpty {
+            if let names = self.includedTypes[.themes] {
                 Toggle(isOn: $types.bind(.themes)) {
                     Text(.init("SettingTypes.themes.label", defaultValue: "Themes", table: "SettingsPorting"))
                     Text("\(names.count) custom themes", tableName: "SettingsPorting")
                 }
             }
             
-            if let names = self.includedTypes[.syntaxes], !names.isEmpty {
+            if let names = self.includedTypes[.syntaxes] {
                 Toggle(isOn: $types.bind(.syntaxes)) {
                     Text(.init("SettingTypes.syntaxes.label", defaultValue: "Syntaxes", table: "SettingsPorting"))
                     Text("\(names.count) custom syntaxes", tableName: "SettingsPorting")
                 }
             }
             
-            if let names = self.includedTypes[.replacements], !names.isEmpty {
+            if let names = self.includedTypes[.replacements] {
                 Toggle(isOn: $types.bind(.replacements)) {
                     Text(.init("SettingTypes.replacements.label", defaultValue: "Multiple Replace Definitions", table: "SettingsPorting"))
                     Text("\(names.count) definitions", tableName: "SettingsPorting",
@@ -217,7 +233,7 @@ private struct PortableTypesView: View {
                 }
             }
             
-            if let names = self.includedTypes[.fileScopes], !names.isEmpty {
+            if let names = self.includedTypes[.fileScopes] {
                 Toggle(isOn: $types.bind(.fileScopes)) {
                     Text(.init("SettingTypes.fileScopes.label", defaultValue: "File Scopes", table: "SettingsPorting"))
                     Text("\(names.count) items", tableName: "SettingsPorting",

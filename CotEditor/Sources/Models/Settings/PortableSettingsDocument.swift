@@ -199,15 +199,23 @@ struct PortableSettingsDocument: FileDocument, Identifiable, Sendable {
     }
     
     
-    /// The mapping of setting types bundled in the receiver.
+    /// The mapping of setting types bundled in the receiver to the names of their items.
+    ///
+    /// Only the types that have something to import are included. `.settings` has no item names.
     var bundledSettings: [SettingTypes: [String]] {
         
-        [
+        var settings: [SettingTypes: [String]] = [
             .replacements: self.replacements.keys.sorted(),
             .syntaxes: self.syntaxes.keys.sorted(),
             .themes: self.themes.keys.sorted(),
             .fileScopes: self.fileScopes.sorted(),
-        ]
+        ].filter { !$0.value.isEmpty }
+        
+        if !self.portableDefaults.isEmpty || self.menuKeyBindings != nil || self.textKeyBindings != nil {
+            settings[.settings] = []
+        }
+        
+        return settings
     }
     
     
@@ -217,6 +225,15 @@ struct PortableSettingsDocument: FileDocument, Identifiable, Sendable {
         guard self.info.version == Bundle.main.version else {
             throw .versionMismatch(self.info.version)
         }
+    }
+    
+    
+    /// The defaults in the receiver that are applied as the general settings.
+    private var portableDefaults: [String: PropertyListValue] {
+        
+        let portableKeys = Set(DefaultSettings.portableKeys.map(\.rawValue))
+        
+        return self.defaults.filter { portableKeys.contains($0.key) }
     }
     
     
@@ -235,15 +252,20 @@ struct PortableSettingsDocument: FileDocument, Identifiable, Sendable {
 
 @MainActor extension PortableSettingsDocument {
     
-    /// The mapping of exportable setting types.
+    /// The mapping of exportable setting types to the names of their items.
+    ///
+    /// Only the types that have something to export are included. `.settings` has no item names.
     static var exportableSettings: [SettingTypes: [String]] {
         
-        [
+        var settings: [SettingTypes: [String]] = [
             .replacements: ReplacementManager.shared.userSettingNames,
             .syntaxes: SyntaxManager.shared.userSettingNames,
             .themes: ThemeManager.shared.userSettingNames,
             .fileScopes: Array(UserDefaults.standard[.folderFindSavedScopes].keys),
-        ]
+        ].filter { !$0.value.isEmpty }
+        settings[.settings] = []
+        
+        return settings
     }
     
     
@@ -307,10 +329,7 @@ struct PortableSettingsDocument: FileDocument, Identifiable, Sendable {
         }
         
         if types.contains(.settings) {
-            let portableKeys = Set(DefaultSettings.portableKeys.map(\.rawValue))
-            let defaults = self.defaults.filter { portableKeys.contains($0.key) }
-            
-            userDefaults.setValuesForKeys(defaults.mapValues(\.any))
+            userDefaults.setValuesForKeys(self.portableDefaults.mapValues(\.any))
             
             if let menuKeyBindings {
                 try KeyBindingManager.shared.importMenuSetting(data: menuKeyBindings)

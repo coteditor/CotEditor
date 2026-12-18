@@ -45,6 +45,7 @@
 - Fix an issue where the `InsertAfterSelection` option in UNIX scripts inserted the output before the selection instead of after it.
 - Address a possible crash when opening some documents.
 - Fix an issue where copying a long line from the Find All results in the Find window copied only part of the line.
+- Fix an issue where the dialogs for exporting and importing settings could proceed with no items selected, and listed Settings for archives that didn’t include them.
 - [trivial] Fix an issue where the background of the line number view did not match the editor when the writing direction is right-to-left.
 
 
