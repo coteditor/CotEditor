@@ -55,7 +55,7 @@ struct CloudSettingsCopiesView: View {
                         
                         if let info = archive.info {
                             Text([
-                                info.date.formatted(date: .long, time: .omitted),
+                                info.date.formatted(date: .abbreviated, time: .shortened),
                                 String(localized: "Version \(info.version, format: .version)",
                                        table: "CloudSettingsCopies", comment: "%@ is version number"),
                             ], format: .list(type: .and, width: .narrow))
