@@ -84,7 +84,7 @@ vertical_whitespace:
   max_empty_lines: 2
 
 file_length:
-  warning: 2000
+  warning: 2200
 
 line_length:
   warning: 1000

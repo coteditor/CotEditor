@@ -136,6 +136,35 @@ public extension LineRangeCalculating {
     }
     
     
+    /// Returns the line number and the offset from the line start at the given character index.
+    ///
+    /// - Parameters:
+    ///   - characterIndex: The character index.
+    /// - Returns: The 1-based line number and the UTF16-based offset.
+    func lineLocation(at characterIndex: Int) -> (lineNumber: Int, offset: Int) {
+        
+        let lineNumber = self.lineNumber(at: characterIndex)
+        let lineStart = self.lineRange(for: lineNumber)?.location ?? 0
+        
+        return (lineNumber, characterIndex - lineStart)
+    }
+    
+    
+    /// Returns the character index at the given line number and offset from the line start.
+    ///
+    /// - Parameters:
+    ///   - location: The 1-based line number and the UTF16-based offset.
+    /// - Returns: The character index clamped to the line, or the content length if the line does not exist.
+    func characterIndex(at location: (lineNumber: Int, offset: Int)) -> Int {
+        
+        assert(location.offset >= 0)
+        
+        guard let lineRange = self.lineRange(for: location.lineNumber) else { return self.length }
+        
+        return min(lineRange.location + location.offset, lineRange.upperBound)
+    }
+    
+    
     /// Returns the range of the content lines including the given range.
     ///
     /// - Parameter range: The range of character for finding the line range.

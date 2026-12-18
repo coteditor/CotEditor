@@ -1188,17 +1188,9 @@ extension NSTextView: EditorCounter.Source { }
         
         // register undo
         if let undoManager = self.undoManager {
-            let selectedRanges = self.textViews.map(\.selectedRange)
             undoManager.registerUndo(withTarget: self) { [currentLineEnding = self.lineEnding, string = self.textStorage.string] target in
-                target.textStorage.replaceCharacters(in: target.textStorage.range, with: string)
+                target.replaceLineEndings(with: string)
                 target.lineEnding = currentLineEnding
-                
-                // -> Undo can be performed after the number of split editors was changed.
-                if selectedRanges.count == target.textViews.count {
-                    for (textView, range) in zip(target.textViews, selectedRanges) {
-                        textView.selectedRange = range
-                    }
-                }
                 
                 // register redo
                 target.undoManager?.registerUndo(withTarget: target) { target in
@@ -1213,10 +1205,8 @@ extension NSTextView: EditorCounter.Source { }
         self.lineEnding = lineEnding
         
         // update line endings in text storage
-        let selection = self.editorSelection
         let string = self.textStorage.string.replacingLineEndings(with: lineEnding)
-        self.textStorage.replaceCharacters(in: self.textStorage.range, with: string)
-        self.restoreEditorSelection(selection)
+        self.replaceLineEndings(with: string)
     }
     
     
@@ -1504,6 +1494,47 @@ extension NSTextView: EditorCounter.Source { }
         else { return }
         
         self.fileModificationDate = modificationDate
+    }
+    
+    
+    /// Replaces the entire content with the given string that differs only in line endings,
+    /// keeping the selections, insertion points, and their anchors in the text views on the same characters.
+    ///
+    /// - Parameters:
+    ///   - string: The string to replace with, consisting of the same lines as the current content.
+    private func replaceLineEndings(with string: String) {
+        
+        let scanner = self.lineEndingScanner
+        let textViews = self.textViews
+        let length = self.textStorage.length
+        let lineCount = scanner.lineEndings.count
+        
+        // convert the selections to line-based locations, which do not depend on the line ending lengths
+        let selections = textViews.map { textView in
+            let ranges = (textView.rangesForUserTextChange ?? textView.selectedRanges)
+                .map(\.rangeValue)
+                .map { (scanner.lineLocation(at: $0.lowerBound), scanner.lineLocation(at: $0.upperBound)) }
+            let origins = (textView as? any MultiCursorEditing)?.selectionOrigins
+                .map { scanner.lineLocation(at: min($0, length)) }
+            
+            return (ranges: ranges, origins: origins)
+        }
+        
+        self.textStorage.replaceCharacters(in: self.textStorage.range, with: string)
+        
+        // -> The scanner has already updated its line endings for the new content.
+        assert(scanner.lineEndings.count == lineCount)
+        
+        for (textView, selection) in zip(textViews, selections) {
+            textView.selectedRanges = selection.ranges
+                .map { NSRange(scanner.characterIndex(at: $0)..<scanner.characterIndex(at: $1)) }
+                .uniqued as [NSValue]
+            
+            // keep the anchors for subsequent selection modifications
+            if let textView = textView as? any MultiCursorEditing, let origins = selection.origins {
+                textView.selectionOrigins = origins.map(scanner.characterIndex(at:))
+            }
+        }
     }
     
     

@@ -229,6 +229,60 @@ struct LineRangeCalculatingTests {
     }
     
     
+    @Suite struct LineLocationTests {
+        
+        @Test func location() {
+            
+            let calculator = Calculator(string: "a\r\nb\n\nc")
+            
+            #expect(calculator.lineLocation(at: 0) == (1, 0))
+            #expect(calculator.lineLocation(at: 1) == (1, 1))
+            #expect(calculator.lineLocation(at: 2) == (1, 2))  // LF-side of CRLF
+            #expect(calculator.lineLocation(at: 3) == (2, 0))
+            #expect(calculator.lineLocation(at: 4) == (2, 1))
+            #expect(calculator.lineLocation(at: 5) == (3, 0))
+            #expect(calculator.lineLocation(at: 6) == (4, 0))
+            #expect(calculator.lineLocation(at: 7) == (4, 1))
+        }
+        
+        
+        @Test func characterIndex() {
+            
+            let calculator = Calculator(string: "a\r\nb\n\nc")
+            
+            #expect(calculator.characterIndex(at: (1, 0)) == 0)
+            #expect(calculator.characterIndex(at: (2, 1)) == 4)
+            #expect(calculator.characterIndex(at: (4, 1)) == 7)
+            #expect(calculator.characterIndex(at: (1, 5)) == 3)  // clamped to the line
+            #expect(calculator.characterIndex(at: (4, 5)) == 7)  // clamped to the line
+            #expect(calculator.characterIndex(at: (5, 0)) == 7)  // nonexistent line
+        }
+        
+        
+        @Test func convertLineEndings() {
+            
+            let lf = Calculator(string: "a\nb\nc\nd")
+            let crlf = Calculator(string: "a\r\nb\r\nc\r\nd")
+            
+            #expect(crlf.characterIndex(at: lf.lineLocation(at: 6)) == 9)  // d
+            #expect(lf.characterIndex(at: crlf.lineLocation(at: 9)) == 6)  // d
+            #expect(lf.characterIndex(at: crlf.lineLocation(at: 2)) == 2)  // LF-side of CRLF
+        }
+        
+        
+        @Test(arguments: 0..<10)
+        func random(_: Int) {
+            
+            let string = String(" 🐶 \r\n 🐱 \n 🐮 \r\n".shuffled())
+            let calculator = Calculator(string: string)
+            
+            for index in (0...string.length).shuffled() {
+                #expect(calculator.characterIndex(at: calculator.lineLocation(at: index)) == index)
+            }
+        }
+    }
+    
+    
     @Suite struct LineContentsRangeTests {
         
         @Test func empty() {

@@ -21,6 +21,7 @@
 - Improve VoiceOver support.
 - Lay out the entire text right after opening documents of typical size so that the scroller reflects the full length of the document even when lines are wrapped.
 - Apply UNIX script output to the original range, and don’t apply it if the document’s text changes while the script runs.
+- Keep the selection and insertion points on the same text when changing line endings.
 - Reduce memory usage and the risk of a crash when replacing all matches in a huge document.
 - Limit tree-sitter-based syntax highlighting to 20,000,000 characters to reduce memory usage and the risk of a crash in huge documents.
 - Improve smart indentation in Erlang, Fortran, and MATLAB.
