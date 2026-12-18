@@ -100,6 +100,7 @@ struct IncompatibleCharactersView: View {
                         let character = $0.value.character
                         let invisibleCategories: Set<Unicode.GeneralCategory> = [
                             .control,
+                            .format,
                             .spaceSeparator,
                             .lineSeparator,
                             .paragraphSeparator,
