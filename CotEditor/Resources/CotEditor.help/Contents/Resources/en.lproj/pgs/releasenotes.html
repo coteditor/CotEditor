@@ -47,12 +47,19 @@
 			<li>Polish the wording of labels and messages throughout the app.</li>
 			<li>Add the Move Up and Move Down commands to the context menu of the reorderable lists in the Settings and the Multiple Replace window to change the order without dragging.</li>
 			<li>Improve VoiceOver support.</li>
+			<li>Make the scroller reflect the full length of the document right after opening documents of typical size.</li>
+			<li>Apply UNIX script output to the original range, and don’t apply it if the document’s text changes while the script runs.</li>
+			<li>Keep the selection and insertion points on the same text when changing line endings.</li>
 			<li>Reduce memory usage and the risk of a crash when replacing all matches in a huge document.</li>
 			<li>Limit tree-sitter-based syntax highlighting to 20,000,000 characters to reduce memory usage and the risk of a crash in huge documents.</li>
-            <li>Update the MATLAB syntax to support more functions and keywords (thanks to Yves!).</li>
+			<li>Improve smart indentation in Erlang, Fortran, and MATLAB.</li>
+			<li>Update the MATLAB syntax to support more functions and keywords (thanks to Yves!).</li>
+			<li>Update tree-sitter-c-sharp to 0.25.0.</li>
 			<li>Update tree-sitter-scala to 0.26.15.</li>
+			<li>Improve overall stability and performance.</li>
 			<li><span class="trivial">trivial</span>: Tweak the status bar appearance.</li>
-			<li><span class="trivial">trivial</span>: Improve overall stability and performance.</li>
+			<li><span class="trivial">trivial</span>: Improve the appearance of the sample line in the Sort by Pattern dialog.</li>
+			<li><span class="trivial">trivial</span>: Display code points for invisible format characters, such as zero-width spaces, in the incompatible character list in the Warnings inspector.</li>
 			<li><span class="label">non-AppStore ver.</span>: Update Sparkle from 2.10.1 to 2.11.0.</li>
 			<li><span class="trivial">dev</span>: Update the build environment to Xcode 27.3.</li>
 		</ul>
@@ -68,7 +75,10 @@
 			<li>Fix an issue where the app could freeze or crash when VoiceOver or other accessibility apps read the content under the pointer in a huge document or, with “Link URLs in documents” enabled, in a document containing many URLs.</li>
 			<li>Fix an issue where tree-sitter-based syntax parsing could keep using the CPU after closing the document or changing the syntax.</li>
 			<li>Fix an issue where editing a syntax did not update the comment delimiters, completion words, and other editing behaviors in documents already using the syntax.</li>
+			<li>Fix an issue where the <code>InsertAfterSelection</code> option in UNIX scripts inserted the output before the selection instead of after it.</li>
 			<li>Address a possible crash when opening some documents.</li>
+			<li>Fix an issue where copying a long line from the Find All results in the Find window copied only part of the line.</li>
+			<li>Fix an issue where the dialogs for exporting and importing settings could proceed with no items selected, and listed Settings for archives that didn’t include them.</li>
 			<li><span class="trivial">trivial</span>: Fix an issue where the background of the line number view did not match the editor when the writing direction is right-to-left.</li>
 		</ul>
 	</section>

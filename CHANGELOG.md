@@ -19,7 +19,7 @@
 - Polish the wording of labels and messages throughout the app.
 - Add the Move Up and Move Down commands to the context menu of the reorderable lists in the Settings and the Multiple Replace window to change the order without dragging.
 - Improve VoiceOver support.
-- Lay out the entire text right after opening documents of typical size so that the scroller reflects the full length of the document even when lines are wrapped.
+- Make the scroller reflect the full length of the document right after opening documents of typical size.
 - Apply UNIX script output to the original range, and don’t apply it if the document’s text changes while the script runs.
 - Keep the selection and insertion points on the same text when changing line endings.
 - Reduce memory usage and the risk of a crash when replacing all matches in a huge document.
@@ -52,7 +52,7 @@
 
 ### Known Issues
 
-- The text added in CotEditor 7.2.0 is not yet localized in Czech, Hindi, Korean, Polish, and Portuguese.
+- The text added in CotEditor 7.3.0 is not yet localized in Czech, Hindi, Korean, Polish, and Portuguese.
 
 
 
