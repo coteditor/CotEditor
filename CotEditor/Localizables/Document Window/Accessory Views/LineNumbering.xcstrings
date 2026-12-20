@@ -265,6 +265,12 @@
             "value" : "Emplacement d’insertion :"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सम्मिलित करने का स्थान :"
+          }
+        },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
@@ -476,6 +482,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Après l’indentation"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इंडेंट के बाद"
           }
         },
         "hu" : {
@@ -948,6 +960,12 @@
             "value" : "Préfixer par des espaces"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आगे के खाली स्थान"
+          }
+        },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1286,6 +1304,12 @@
             "value" : "Remplissage :"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "भराव :"
+          }
+        },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1608,6 +1632,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ignorer les lignes vides"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खाली पंक्तियाँ छोड़ें"
           }
         },
         "hu" : {

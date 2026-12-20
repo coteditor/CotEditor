@@ -284,6 +284,12 @@
             "value" : "L’indentation, les fins de ligne et plus encore suivent les fichiers .editorconfig de vos projets."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इंडेंट, लाइन एंडिंग और बहुत कुछ आपके प्रोजेक्ट की .editorconfig फ़ाइलों के अनुसार चलते हैं।"
+          }
+        },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
@@ -377,6 +383,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "À chaque projet son style"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हर प्रोजेक्ट की अपनी शैली"
           }
         },
         "hu" : {
@@ -474,6 +486,12 @@
             "value" : "Repérez directement dans l’éditeur et le navigateur de fichiers les lignes et les fichiers modifiés depuis le dernier commit."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पिछले कमिट के बाद से आपने जो पंक्तियाँ और फ़ाइलें बदली हैं, उन्हें सीधे एडिटर और फ़ाइल ब्राउज़र में देखें।"
+          }
+        },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
@@ -567,6 +585,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Vos modifications Git en un coup d’œil"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git बदलाव एक नज़र में"
           }
         },
         "hu" : {
@@ -914,6 +938,12 @@
             "value" : "Ajoutez des numéros consécutifs aux lignes sélectionnées ou à chaque point d’insertion, mis en forme selon vos envies."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चुनी गई पंक्तियों में या हर सम्मिलन बिंदु पर, अपनी पसंद के फ़ॉर्मेट में क्रमागत संख्याएँ जोड़ें।"
+          }
+        },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1007,6 +1037,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Numérotez en un instant"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चुटकी में नंबरिंग"
           }
         },
         "hu" : {

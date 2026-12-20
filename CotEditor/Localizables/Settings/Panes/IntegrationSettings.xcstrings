@@ -264,6 +264,12 @@
             "value" : "Choisissez un dossier que CotEditor pourra lire."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CotEditor के पढ़ने के लिए एक फ़ोल्डर चुनें।"
+          }
+        },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
@@ -350,6 +356,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Choisissez le fichier qui répertorie les fichiers que Git doit ignorer dans tous les dépôts."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वह फ़ाइल चुनें जिसमें उन फ़ाइलों की सूची है जिन्हें Git सभी रिपॉज़िटरी में अनदेखा करता है।"
           }
         },
         "hu" : {
@@ -808,6 +820,12 @@
             "value" : "CotEditor lit les dépôts Git et les fichiers EditorConfig uniquement dans ces dossiers et dans les dossiers ouverts dans le navigateur de fichiers. Ajoutez un dossier contenant vos projets, comme le dossier Developer."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CotEditor केवल इन फ़ोल्डरों और फ़ाइल ब्राउज़र में खोले गए फ़ोल्डरों में ही Git रिपॉज़िटरी और EditorConfig फ़ाइलें पढ़ता है। अपने प्रोजेक्ट वाला कोई फ़ोल्डर जोड़ें, जैसे Developer फ़ोल्डर।"
+          }
+        },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
@@ -895,6 +913,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "EditorConfig :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EditorConfig :"
           }
         },
         "hu" : {
@@ -985,6 +1009,12 @@
             "value" : "Accès aux dossiers :"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ोल्डर पहुँच :"
+          }
+        },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1071,6 +1101,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Git est introuvable."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git नहीं मिला।"
           }
         },
         "hu" : {
@@ -1280,6 +1316,12 @@
             "value" : "Fichier ignore global de Git :"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ग्लोबल Git ignore फ़ाइल :"
+          }
+        },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1366,6 +1408,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Installez Xcode ou les outils de ligne de commande pour utiliser cette fonctionnalité."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस सुविधा का उपयोग करने के लिए Xcode या Command Line Tools इंस्टॉल करें।"
           }
         },
         "hu" : {
@@ -1931,6 +1979,12 @@
             "value" : "Préférer les réglages des fichiers .editorconfig"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ".editorconfig फ़ाइलों की सेटिंग को प्राथमिकता दें"
+          }
+        },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2257,6 +2311,12 @@
             "value" : "Le dossier est introuvable."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ोल्डर नहीं मिला।"
+          }
+        },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2343,6 +2403,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Utilise les réglages d’éditeur définis pour chaque projet lorsqu’ils sont disponibles."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "उपलब्ध होने पर हर प्रोजेक्ट के लिए तय की गई एडिटर सेटिंग का उपयोग करें।"
           }
         },
         "hu" : {
@@ -2432,6 +2498,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Utiliser les réglages de git config"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git Config की सेटिंग का उपयोग करें"
           }
         },
         "hu" : {
