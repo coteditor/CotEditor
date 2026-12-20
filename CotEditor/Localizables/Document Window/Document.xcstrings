@@ -9824,7 +9824,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "जोड़ा गया"
+            "value" : "जोड़ी गई"
           }
         },
         "hu" : {
@@ -9925,7 +9925,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "विरोध"
+            "value" : "विरोधयुक्त"
           }
         },
         "hu" : {
@@ -10329,7 +10329,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "अनट्रैक्ड"
+            "value" : "ट्रैक नहीं की गई"
           }
         },
         "hu" : {
