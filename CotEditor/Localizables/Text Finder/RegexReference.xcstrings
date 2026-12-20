@@ -1691,7 +1691,7 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "दशमलव अंक"
           }
         },
@@ -2046,7 +2046,7 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "पहला कैप्चर समूह"
           }
         },
@@ -2282,7 +2282,7 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "लाइन ब्रेक"
           }
         },

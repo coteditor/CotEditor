@@ -2528,8 +2528,8 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "कैप्चर समूह उपयोग करें :"
+            "state" : "translated",
+            "value" : "कैप्चर समूह का उपयोग करें :"
           }
         },
         "hu" : {

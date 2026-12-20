@@ -8539,8 +8539,8 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ड्रॉप की गई फ़ाइल के मूल फ़ोल्डर का नाम।"
+            "state" : "translated",
+            "value" : "ड्रॉप की गई फ़ाइल के पैरेंट फ़ोल्डर का नाम।"
           }
         },
         "hu" : {
@@ -12045,7 +12045,7 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "नाम में लाइन ब्रेक नहीं हो सकते।"
           }
         },
@@ -20559,7 +20559,7 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "मॉडिफ़ायर कुंजी के बिना एक अकेली कुंजी को शॉर्टकट के रूप में उपयोग नहीं किया जा सकता।"
           }
         },

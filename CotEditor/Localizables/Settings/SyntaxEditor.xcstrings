@@ -6645,8 +6645,8 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "एस्केप वर्ण एक ही UTF-16 कोड यूनिट होना चाहिए।"
+            "state" : "translated",
+            "value" : "एस्केप वर्ण एकल UTF-16 कोड यूनिट होना चाहिए।"
           }
         },
         "hu" : {

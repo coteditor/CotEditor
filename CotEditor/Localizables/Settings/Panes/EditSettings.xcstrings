@@ -516,7 +516,7 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "सामग्री विश्लेषण :"
           }
         },
@@ -1110,8 +1110,8 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "केवल-खाली-स्थान पंक्तियाँ शामिल करें"
+            "state" : "translated",
+            "value" : "केवल खाली स्थान वाली पंक्तियाँ शामिल करें"
           }
         },
         "hu" : {

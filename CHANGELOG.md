@@ -3,6 +3,15 @@
 7.3.0-beta.2 (unreleased)
 --------------------------
 
+### Improvements
+
+- [beta] Update Hindi localization.
+
+
+### Known Issues
+
+- The text added in CotEditor 7.3.0 is not yet localized in Czech, Korean, Polish, and Portuguese.
+
 
 
 7.3.0-beta (2026-12-18)

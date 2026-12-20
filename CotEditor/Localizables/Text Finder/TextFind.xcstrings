@@ -5816,7 +5816,7 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "प्रतिस्थापन टेक्स्ट में बैकस्लैश वाले एस्केप अनुक्रमों की व्याख्या करें।"
           }
         },
@@ -8945,7 +8945,7 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "केवल चयन में खोजने के लिए चुनें।"
           }
         },
@@ -9795,7 +9795,7 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "“चयन में” विकल्प चालू है, लेकिन कुछ भी चयनित नहीं है।"
           }
         },
