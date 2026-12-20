@@ -22532,7 +22532,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activer/désactiver le commentaire"
+            "value" : "Commenter/décommenter"
           }
         },
         "hi" : {
@@ -22556,7 +22556,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "コメント状態を変更"
+            "value" : "コメント状態を切り替え"
           }
         },
         "ko" : {
@@ -22568,7 +22568,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schakel opmerking in of uit"
+            "value" : "Opmerking aan/uit"
           }
         },
         "pl" : {

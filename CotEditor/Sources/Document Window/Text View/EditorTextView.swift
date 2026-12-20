@@ -1289,9 +1289,6 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
                 return self.isEditable && !self.selectedRange.isEmpty
                 
             case #selector(toggleComment):
-                (item as? NSMenuItem)?.title = self.canUncomment(partly: false)
-                    ? String(localized: "Uncomment", table: "MainMenu", comment: "verb; menu item")
-                    : String(localized: "Comment Out", table: "MainMenu", comment: "verb; menu item")
                 return self.isEditable && (!self.commentDelimiters.inlines.isEmpty || !self.commentDelimiters.blocks.isEmpty)
             
             case #selector(commentOut):

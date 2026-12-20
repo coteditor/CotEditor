@@ -359,7 +359,7 @@
       }
     },
     "Comment Out" : {
-      "comment" : "verb; menu item\nverb; undo action name",
+      "comment" : "verb; undo action name",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -382,7 +382,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comentar"
+            "value" : "comentar"
           }
         },
         "fr" : {
@@ -6547,7 +6547,7 @@
       }
     },
     "Uncomment" : {
-      "comment" : "verb; menu item\nverb; undo action name",
+      "comment" : "verb; undo action name",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -6570,7 +6570,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Descomentar"
+            "value" : "descomentar"
           }
         },
         "fr" : {
