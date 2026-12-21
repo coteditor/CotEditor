@@ -299,6 +299,37 @@ struct GitExecutableTests {
     }
     
     
+    @Test func ignoreItemsInUntrackedFolder() async throws {
+        
+        let git = try #require(await GitExecutable.installed().first)
+        let directoryURL = FileManager.default.temporaryDirectory.appending(component: UUID().uuidString)
+        let folderURL = directoryURL.appending(component: "output")
+        let cacheURL = folderURL.appending(component: "cache")
+        try FileManager.default.createDirectory(at: cacheURL, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directoryURL) }
+        
+        #expect(try await git.run(["init"], in: directoryURL).status == 0)
+        try Data("*.log\n!keep.log\n".utf8).write(to: directoryURL.appending(component: ".gitignore"))
+        let ignoreURL = directoryURL.appending(path: ".git/ignore")
+        try Data("cache/\n".utf8).write(to: ignoreURL)
+        try Data().write(to: folderURL.appending(component: "keep.log"))
+        try Data().write(to: folderURL.appending(component: "debug.log"))
+        try Data().write(to: cacheURL.appending(component: "item.txt"))
+        
+        let status = try #require(await git.workingTreeStatus(in: directoryURL, globalIgnoreFile: .file(ignoreURL)))
+        #expect(status.mark(forItemAt: "output", isDirectory: true) == .untracked)
+        #expect(status.mark(forItemAt: "output/keep.log", isDirectory: false) == .untracked)
+        #expect(status.mark(forItemAt: "output/debug.log", isDirectory: false) == nil)
+        #expect(status.mark(forItemAt: "output/cache", isDirectory: true) == nil)
+        #expect(status.mark(forItemAt: "output/cache/item.txt", isDirectory: false) == nil)
+        
+        let subfolderStatus = try #require(await git.workingTreeStatus(in: folderURL))
+        #expect(subfolderStatus.mark(forItemAt: "keep.log", isDirectory: false) == .untracked)
+        #expect(subfolderStatus.mark(forItemAt: "debug.log", isDirectory: false) == nil)
+        #expect(subfolderStatus.mark(forItemAt: "cache/item.txt", isDirectory: false) == .untracked)
+    }
+    
+    
     @Test func ignoreFileSystemMonitor() async throws {
         
         let git = try #require(await GitExecutable.installed().first)
