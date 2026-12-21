@@ -140,7 +140,7 @@ struct ShortcutsSettingsView: View {
     private(set) var isRestorable: Bool = false
     private(set) var textKeyBindings = TextKeyBindingMap()
     var error: Shortcut.CustomizationError?
-    var savingError: (any Error)?
+    var savingError: any Error?
     
     var undoManager: UndoManager?
     

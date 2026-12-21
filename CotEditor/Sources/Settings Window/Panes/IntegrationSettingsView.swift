@@ -230,7 +230,7 @@ private struct GitIgnoreFileSettingsView: View {
     
     @State private var manager: GitManager = .shared
     @State private var isIgnoreFileImporterPresented = false
-    @State private var error: (any Error)?
+    @State private var error: any Error?
     
     
     var body: some View {
@@ -322,7 +322,7 @@ private struct FolderAccessSettingsView: View {
     @State private var manager: FolderAccessManager = .shared
     @State private var selection: Set<SecurityScopedLocation.ID> = []
     @State private var isImporterPresented = false
-    @State private var error: (any Error)?
+    @State private var error: any Error?
     
     
     var body: some View {

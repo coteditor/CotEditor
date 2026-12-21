@@ -49,7 +49,7 @@ import LineEnding
     private let server = RMateServer(applicationName: Bundle.main.bundleName, onOpen: RemoteEditingController.open, onError: RemoteEditingController.presentError)
     private var settingsObserver: DefaultsObservation?
     private var preservedWorkingCopyURLs: [URL] = []
-    private var terminationActivity: (any NSObjectProtocol)?
+    private var terminationActivity: any NSObjectProtocol?
     
     private static var lastErrorPresentation: ContinuousClock.Instant?
     

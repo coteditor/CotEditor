@@ -177,7 +177,7 @@ private extension UnixScript {
         private let type: OutputType
         private let range: NSRange?
         private weak var textStorage: NSTextStorage?
-        private var observer: (any NSObjectProtocol)?
+        private var observer: any NSObjectProtocol?
         
         
         /// Records the destination and observes character edits until the script finishes.
