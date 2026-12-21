@@ -11,6 +11,7 @@
 ### Fixes
 
 - [beta] Fix an issue where files ignored by Git were marked as untracked in the file browser when they were in an untracked folder (thanks to Johan Emerén!).
+- [beta] Fix an issue where Git changes were not shown in repositories whose settings contain paths starting with `~`.
 
 
 ### Known Issues

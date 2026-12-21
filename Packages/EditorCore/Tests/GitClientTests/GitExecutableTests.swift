@@ -457,6 +457,26 @@ struct GitExecutableTests {
     }
     
     
+    @Test func expandHomeInRepositorySettings() async throws {
+        
+        let git = try #require(await GitExecutable.installed().first)
+        let directoryURL = FileManager.default.temporaryDirectory.appending(component: UUID().uuidString)
+        try FileManager.default.createDirectory(at: directoryURL, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directoryURL) }
+        
+        let fileURL = directoryURL.appending(component: "file.txt")
+        try Data("committed\n".utf8).write(to: fileURL)
+        
+        #expect(try await git.run(["init"], in: directoryURL).status == 0)
+        #expect(try await git.run(["add", "."], in: directoryURL).status == 0)
+        #expect(try await git.run(["-c", "user.name=test", "-c", "user.email=test@example.com", "commit", "--message=test"], in: directoryURL).status == 0)
+        #expect(try await git.run(["config", "include.path", "~/missing"], in: directoryURL).status == 0)
+        
+        #expect(try await git.workingTreeStatus(in: directoryURL)?.statuses.isEmpty == true)
+        #expect(try await git.revisions(of: fileURL) != nil)
+    }
+    
+    
     @Test(.timeLimit(.minutes(1))) func cancelWaitingGit() async throws {
         
         let git = try #require(await GitExecutable.installed().first)

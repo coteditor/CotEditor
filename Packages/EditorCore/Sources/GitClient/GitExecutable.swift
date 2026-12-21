@@ -180,6 +180,8 @@ public struct GitExecutable: Equatable, Hashable, Sendable {
         if let homeDirectoryURL {
             environment["HOME"] = homeDirectoryURL.path(percentEncoded: false)
         } else {
+            // let Git expand `~` in the repository's settings to an empty folder
+            environment["HOME"] = "/var/empty"
             environment["GIT_CONFIG_GLOBAL"] = "/dev/null"
         }
         process.environment = environment
