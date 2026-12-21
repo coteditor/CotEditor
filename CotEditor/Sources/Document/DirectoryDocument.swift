@@ -213,6 +213,12 @@ final class DirectoryDocument: NSDocument {
         Task { @MainActor in
             self.gitStatusScanner.invalidate()
             
+            if url.pathComponents.contains(".git") {
+                for case let document as TextDocument in self.documents {
+                    document.gitChangeScanner.invalidate(delay: .milliseconds(300))
+                }
+            }
+            
             guard let node = self.fileNode?.invalidateChildren(at: url) else { return }
             
             self.notifyNodeUpdate(at: node)

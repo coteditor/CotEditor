@@ -106,11 +106,14 @@ import StringUtils
     
     
     /// Reads the file contents stored in the Git repository again.
-    func invalidate() {
+    ///
+    /// - Parameters:
+    ///   - delay: The time to wait before reading.
+    func invalidate(delay: Duration = .zero) {
         
         self.baseTask?.cancel()
         self.baseTask = Task {
-            guard !Task.isCancelled else { return }
+            guard (try? await Task.sleep(for: delay)) != nil else { return }
             
             let isAvailable = UserDefaults.standard[.showsGitChanges] && self.textStorage.length <= self.maxLength
             let source = isAvailable ? self.source() : nil
