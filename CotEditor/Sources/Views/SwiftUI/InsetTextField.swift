@@ -8,7 +8,7 @@
 //
 //  ---------------------------------------------------------------------------
 //
-//  © 2022-2025 1024jp
+//  © 2022-2026 1024jp
 //
 //  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
@@ -60,7 +60,14 @@ struct InsetTextField: NSViewRepresentable {
     
     func updateNSView(_ nsView: NSTextField, context: Context) {
         
-        nsView.stringValue = self.text
+        context.coordinator.representable = self
+        
+        if nsView.stringValue != self.text {
+            nsView.stringValue = self.text
+        }
+        if nsView.placeholderString != self.prompt {
+            nsView.placeholderString = self.prompt
+        }
         (nsView as! PaddingTextField).leadingPadding = self.insets.leading
         (nsView as! PaddingTextField).trailingPadding = self.insets.trailing
         if self.usesMonospacedDigit, let font = nsView.font {
@@ -71,20 +78,18 @@ struct InsetTextField: NSViewRepresentable {
     
     func makeCoordinator() -> Coordinator {
         
-        Coordinator(text: $text, onSubmit: self.onSubmit)
+        Coordinator(self)
     }
     
     
-    final class Coordinator: NSObject, NSTextFieldDelegate {
+    @MainActor final class Coordinator: NSObject, NSTextFieldDelegate {
         
-        @Binding private var text: String
-        private var onSubmit: (() -> Void)?
+        var representable: InsetTextField
         
         
-        init(text: Binding<String>, onSubmit: (() -> Void)? = nil) {
+        init(_ representable: InsetTextField) {
             
-            self._text = text
-            self.onSubmit = onSubmit
+            self.representable = representable
         }
         
         
@@ -92,13 +97,15 @@ struct InsetTextField: NSViewRepresentable {
             
             guard let textField = obj.object as? NSTextField else { return }
             
-            self.text = textField.stringValue
+            self.representable.text = textField.stringValue
         }
         
         
         func control(_ control: NSControl, textView: NSTextView, doCommandBy commandSelector: Selector) -> Bool {
             
-            if let onSubmit, commandSelector == #selector(NSTextView.insertNewline) {
+            if let onSubmit = self.representable.onSubmit,
+               commandSelector == #selector(NSTextView.insertNewline)
+            {
                 onSubmit()
                 return true
             }

@@ -398,35 +398,34 @@ private struct LineEndingPicker: NSViewRepresentable {
     
     func updateNSView(_ nsView: NSPopUpButton, context: Context) {
         
+        context.coordinator.representable = self
+        
         let index = nsView.indexOfItem(withRepresentedObject: self.selection)
         nsView.selectItem(at: index)
-        context.coordinator.onSelect = self.onSelect
     }
     
     
     func makeCoordinator() -> Coordinator {
         
-        Coordinator(selection: $selection, onSelect: self.onSelect)
+        Coordinator(self)
     }
     
     
-    final class Coordinator: NSObject {
+    @MainActor final class Coordinator: NSObject {
         
-        @Binding private var selection: LineEnding
-        var onSelect: (LineEnding) -> Void
+        var representable: LineEndingPicker
         
         
-        init(selection: Binding<LineEnding>, onSelect: @escaping (LineEnding) -> Void) {
+        init(_ representable: LineEndingPicker) {
             
-            self._selection = selection
-            self.onSelect = onSelect
+            self.representable = representable
         }
         
         
         @objc func didSelectItem(_ sender: NSMenuItem) {
             
-            self.selection = sender.representedObject as! LineEnding
-            self.onSelect(self.selection)
+            self.representable.selection = sender.representedObject as! LineEnding
+            self.representable.onSelect(self.representable.selection)
         }
     }
 }

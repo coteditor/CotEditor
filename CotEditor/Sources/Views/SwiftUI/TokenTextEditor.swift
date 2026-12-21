@@ -79,6 +79,8 @@ struct TokenTextEditor<Variable: TokenRepresentable>: NSViewRepresentable {
         
         guard let textView = nsView.documentView as? NSTextView else { return assertionFailure() }
         
+        context.coordinator.text = $text
+        
         textView.isEditable = self.isEnabled
         textView.setAccessibilityLabel(self.titleKey.map { String(localized: $0) })
         
@@ -101,13 +103,13 @@ struct TokenTextEditor<Variable: TokenRepresentable>: NSViewRepresentable {
         
         let tokenizer: Tokenizer
         
-        @Binding private var text: String?
+        var text: Binding<String?>
         
         
         init(text: Binding<String?>) {
             
             self.tokenizer = Variable.makeTokenizer()
-            self._text = text
+            self.text = text
         }
         
         
@@ -117,7 +119,7 @@ struct TokenTextEditor<Variable: TokenRepresentable>: NSViewRepresentable {
             
             guard let textView = notification.object as? NSTextView else { return assertionFailure() }
             
-            self.text = textView.string
+            self.text.wrappedValue = textView.string
             if let storage = textView.textContentStorage {
                 self.tokenizer.invalidateTokens(in: storage)
             }

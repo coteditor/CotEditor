@@ -52,6 +52,8 @@ struct OutlinePicker: NSViewRepresentable {
     
     func updateNSView(_ nsView: NSPopUpButton, context: Context) {
         
+        context.coordinator.representable = self
+        
         if self.items != context.coordinator.items {
             if self.items.isDisplayEquivalent(to: context.coordinator.items) {
                 // update only the represented objects to keep the jump ranges fresh
@@ -105,7 +107,7 @@ struct OutlinePicker: NSViewRepresentable {
     
     func makeCoordinator() -> Coordinator {
         
-        Coordinator(selection: $selection, onSelect: self.onSelect)
+        Coordinator(self)
     }
     
     
@@ -125,19 +127,17 @@ struct OutlinePicker: NSViewRepresentable {
     }
     
     
-    final class Coordinator: NSObject {
+    @MainActor final class Coordinator: NSObject {
         
-        @Binding var selection: OutlineItem.ID?
-        var onSelect: (OutlineItem) -> Void
+        var representable: OutlinePicker
         
         /// The items currently applied to the menu to avoid rebuilding the menu when the items are unchanged.
         var items: [OutlineItem] = []
         
         
-        init(selection: Binding<OutlineItem.ID?>, onSelect: @escaping (OutlineItem) -> Void) {
+        init(_ representable: OutlinePicker) {
             
-            self._selection = selection
-            self.onSelect = onSelect
+            self.representable = representable
         }
         
         
@@ -145,8 +145,8 @@ struct OutlinePicker: NSViewRepresentable {
             
             let item = sender.representedObject as! OutlineItem
             
-            self.selection = item.id
-            self.onSelect(item)
+            self.representable.selection = item.id
+            self.representable.onSelect(item)
         }
     }
 }

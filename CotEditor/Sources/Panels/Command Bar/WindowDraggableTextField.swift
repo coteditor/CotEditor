@@ -60,6 +60,8 @@ struct WindowDraggableTextField: NSViewRepresentable {
     
     func updateNSView(_ nsView: NSTextField, context: Context) {
         
+        context.coordinator.representable = self
+        
         if nsView.stringValue != self.text {
             nsView.stringValue = self.text
         }
@@ -68,20 +70,18 @@ struct WindowDraggableTextField: NSViewRepresentable {
     
     func makeCoordinator() -> Coordinator {
         
-        Coordinator(text: $text, onSubmit: self.onSubmit)
+        Coordinator(self)
     }
     
     
-    final class Coordinator: NSObject, NSTextFieldDelegate {
+    @MainActor final class Coordinator: NSObject, NSTextFieldDelegate {
         
-        @Binding private var text: String
-        private var onSubmit: () -> Void
+        var representable: WindowDraggableTextField
         
         
-        init(text: Binding<String>, onSubmit: @escaping () -> Void) {
+        init(_ representable: WindowDraggableTextField) {
             
-            self._text = text
-            self.onSubmit = onSubmit
+            self.representable = representable
         }
         
         
@@ -89,14 +89,14 @@ struct WindowDraggableTextField: NSViewRepresentable {
             
             guard let textField = obj.object as? NSTextField else { return }
             
-            self.text = textField.stringValue
+            self.representable.text = textField.stringValue
         }
         
         
         func control(_ control: NSControl, textView: NSTextView, doCommandBy commandSelector: Selector) -> Bool {
             
             if commandSelector == #selector(NSTextView.insertNewline) {
-                self.onSubmit()
+                self.representable.onSubmit()
                 return true
             }
             

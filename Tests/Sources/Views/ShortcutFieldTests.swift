@@ -80,8 +80,8 @@ import Shortcut
             Issue.record("Outdated validation was used.")
         }
         let coordinator = field.makeCoordinator()
-        coordinator.field = ShortcutField(value: Binding(get: { value }, set: { value = $0 }),
-                                          error: Binding(get: { error }, set: { error = $0 })) { shortcut throws(Shortcut.CustomizationError) in
+        coordinator.representable = ShortcutField(value: Binding(get: { value }, set: { value = $0 }),
+                                                  error: Binding(get: { error }, set: { error = $0 })) { shortcut throws(Shortcut.CustomizationError) in
             throw .unsupported(shortcut)
         }
         let sender = NSTextField()

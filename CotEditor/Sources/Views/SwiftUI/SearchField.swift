@@ -68,18 +68,18 @@ struct SearchField: NSViewRepresentable {
     
     func updateNSView(_ nsView: NSSearchField, context: Context) {
         
+        context.coordinator.representable = self
+        
         if nsView.stringValue != self.text {
             nsView.stringValue = self.text
         }
         (nsView as! RegexSearchField).isRegexHighlighted = self.isRegex
-        context.coordinator.onSubmit = self.onSubmit
-        context.coordinator.onTextChange = self.onTextChange
     }
     
     
     func makeCoordinator() -> Coordinator {
         
-        Coordinator(text: $text, onSubmit: self.onSubmit, onTextChange: self.onTextChange)
+        Coordinator(self)
     }
     
     
@@ -132,17 +132,12 @@ struct SearchField: NSViewRepresentable {
     
     @MainActor final class Coordinator: NSObject, NSSearchFieldDelegate {
         
-        var onSubmit: (String) -> Void
-        var onTextChange: (String) -> Void
-        
-        @Binding private var text: String
+        var representable: SearchField
         
         
-        init(text: Binding<String>, onSubmit: @escaping (String) -> Void, onTextChange: @escaping (String) -> Void) {
+        init(_ representable: SearchField) {
             
-            self._text = text
-            self.onSubmit = onSubmit
-            self.onTextChange = onTextChange
+            self.representable = representable
         }
         
         
@@ -150,22 +145,22 @@ struct SearchField: NSViewRepresentable {
             
             guard
                 let textField = obj.object as? NSTextField,
-                self.text != textField.stringValue
+                self.representable.text != textField.stringValue
             else { return }
             
-            self.text = textField.stringValue
-            self.onTextChange(textField.stringValue)
+            self.representable.text = textField.stringValue
+            self.representable.onTextChange(textField.stringValue)
         }
         
         
         /// Submits the current search string.
         @objc func submit(_ sender: NSSearchField) {
             
-            if self.text != sender.stringValue {
-                self.text = sender.stringValue
+            if self.representable.text != sender.stringValue {
+                self.representable.text = sender.stringValue
             }
             
-            self.onSubmit(sender.stringValue)
+            self.representable.onSubmit(sender.stringValue)
         }
     }
 }

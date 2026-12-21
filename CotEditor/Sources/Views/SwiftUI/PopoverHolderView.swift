@@ -8,7 +8,7 @@
 //
 //  ---------------------------------------------------------------------------
 //
-//  © 2023-2025 1024jp
+//  © 2023-2026 1024jp
 //
 //  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
@@ -71,45 +71,48 @@ private struct PopoverHolderView<Content: View>: NSViewRepresentable {
     
     func updateNSView(_ nsView: NSView, context: Context) {
         
-        context.coordinator.setVisible(self.isPresented, in: nsView, preferredEdge: self.arrowEdge.rectEdge)
+        context.coordinator.update(self, in: nsView)
     }
     
     
     func makeCoordinator() -> Coordinator {
         
-        Coordinator(state: self._isPresented, content: self.content)
+        Coordinator(self)
     }
     
     
     @MainActor final class Coordinator: NSObject, NSPopoverDelegate {
         
-        private let popover: NSPopover
-        private let state: Binding<Bool>
+        private let popover = NSPopover()
+        private let hostingController: NSHostingController<Content>
+        private var isPresented: Binding<Bool>
         
         
-        init(state: Binding<Bool>, content: Content) {
+        init(_ holder: PopoverHolderView) {
             
-            self.popover = NSPopover()
-            self.state = state
+            self.hostingController = NSHostingController(rootView: holder.content)
+            self.isPresented = holder.$isPresented
             
             super.init()
             
             self.popover.delegate = self
-            self.popover.contentViewController = NSHostingController(rootView: content)
+            self.popover.contentViewController = self.hostingController
             self.popover.behavior = .transient
         }
         
         
-        /// Updates the visibility of the popover.
+        /// Updates the content and visibility of the popover.
         ///
         /// - Parameters:
-        ///   - isPresented: The visibility.
+        ///   - holder: The current popover holder.
         ///   - view: The view relative to which the popover should be positioned.
-        ///   - preferredEdge: The edge of positioning view the popover should prefer to be anchored to.
-        func setVisible(_ isPresented: Bool, in view: NSView, preferredEdge: NSRectEdge) {
+        func update(_ holder: PopoverHolderView, in view: NSView) {
             
-            if isPresented {
-                self.popover.show(relativeTo: view.bounds, of: view, preferredEdge: preferredEdge)
+            self.isPresented = holder.$isPresented
+            self.hostingController.rootView = holder.content
+            
+            if holder.isPresented {
+                self.popover.show(relativeTo: view.bounds, of: view, preferredEdge: holder.arrowEdge.rectEdge)
             } else {
                 self.popover.close()
             }
@@ -118,7 +121,7 @@ private struct PopoverHolderView<Content: View>: NSViewRepresentable {
         
         func popoverDidClose(_ notification: Notification) {
             
-            self.state.wrappedValue = false
+            self.isPresented.wrappedValue = false
         }
         
         

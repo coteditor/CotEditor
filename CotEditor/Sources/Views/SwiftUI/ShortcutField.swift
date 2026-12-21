@@ -60,7 +60,7 @@ struct ShortcutField: NSViewRepresentable {
     
     func updateNSView(_ nsView: NSTextField, context: Context) {
         
-        context.coordinator.field = self
+        context.coordinator.representable = self
         nsView.objectValue = self.value
     }
     
@@ -73,15 +73,15 @@ struct ShortcutField: NSViewRepresentable {
     
     @MainActor final class Coordinator: NSObject, NSTextFieldDelegate {
         
-        var field: ShortcutField
+        var representable: ShortcutField
         
         
         /// Creates a coordinator for a shortcut field.
         ///
-        /// - Parameter field: The field whose bindings and validation to use.
-        init(_ field: ShortcutField) {
+        /// - Parameter representable: The field whose bindings and validation to use.
+        init(_ representable: ShortcutField) {
             
-            self.field = field
+            self.representable = representable
         }
         
         
@@ -91,17 +91,17 @@ struct ShortcutField: NSViewRepresentable {
             
             let shortcut = sender.objectValue as? Shortcut
             
-            self.field.error = nil
+            self.representable.error = nil
             
             // not edited
-            guard shortcut != self.field.value else { return }
+            guard shortcut != self.representable.value else { return }
             
             if let shortcut {
                 do {
-                    try self.field.validation?(shortcut)
+                    try self.representable.validation?(shortcut)
                 } catch {
-                    self.field.error = error
-                    sender.objectValue = self.field.value  // reset text field
+                    self.representable.error = error
+                    sender.objectValue = self.representable.value  // reset text field
                     NSSound.beep()
                     
                     // make text field edit mode again
@@ -115,8 +115,8 @@ struct ShortcutField: NSViewRepresentable {
             }
             
             // successfully update data
-            self.field.value = shortcut
-            sender.objectValue = self.field.value  // the binding owner may reject the new value
+            self.representable.value = shortcut
+            sender.objectValue = self.representable.value  // the binding owner may reject the new value
         }
     }
 }

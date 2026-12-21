@@ -313,7 +313,7 @@ private struct HistoryMenu: View {
 private struct FindTextField: NSViewRepresentable {
     
     typealias NSViewType = NSScrollView
-    typealias TextView = RegexTextView
+    typealias TextView = FindPanelTextView
     
     
     var prompt: LocalizedStringResource
@@ -346,7 +346,6 @@ private struct FindTextField: NSViewRepresentable {
         textView.delegate = context.coordinator
         textView.setValue(String(localized: self.prompt), forKey: "placeholderString")  // private property in NSTextView
         textView.setAccessibilityLabel(String(localized: self.prompt))
-        textView.action = self.action
         
         let scrollView = SynchronizedScrollView()
         scrollView.contentView = FindPanelTextClipView()
@@ -366,7 +365,10 @@ private struct FindTextField: NSViewRepresentable {
     
     func updateNSView(_ nsView: NSScrollView, context: Context) {
         
+        context.coordinator.representable = self
+        
         let textView = nsView.documentView as! TextView
+        textView.action = self.action
         if textView.string != self.text, !textView.hasMarkedText() {
             // set the string only when needed to avoid unexpected cursor move
             textView.string = self.text
@@ -387,20 +389,18 @@ private struct FindTextField: NSViewRepresentable {
     
     func makeCoordinator() -> Coordinator {
         
-        Coordinator(text: $text, onTextChange: self.onTextChange)
+        Coordinator(self)
     }
     
     
-    final class Coordinator: NSObject, NSTextViewDelegate {
+    @MainActor final class Coordinator: NSObject, NSTextViewDelegate {
         
-        @Binding private var text: String
-        var onTextChange: ((String) -> Void)?
+        var representable: FindTextField
         
         
-        init(text: Binding<String>, onTextChange: ((String) -> Void)?) {
+        init(_ representable: FindTextField) {
             
-            self._text = text
-            self.onTextChange = onTextChange
+            self.representable = representable
         }
         
         
@@ -411,8 +411,8 @@ private struct FindTextField: NSViewRepresentable {
                 !textView.hasMarkedText()
             else { return }
             
-            self.text = textView.string
-            self.onTextChange?(textView.string)
+            self.representable.text = textView.string
+            self.representable.onTextChange?(textView.string)
         }
     }
 }

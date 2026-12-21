@@ -54,6 +54,8 @@ struct FilterField: NSViewRepresentable {
     
     func updateNSView(_ nsView: NSSearchField, context: Context) {
         
+        context.coordinator.text = $text
+        
         if nsView.stringValue != self.text {
             nsView.stringValue = self.text
         }
@@ -79,18 +81,18 @@ struct FilterField: NSViewRepresentable {
     
     final class Coordinator: NSObject {
         
-        @Binding private var text: String
+        var text: Binding<String>
         
         
         init(text: Binding<String>) {
             
-            self._text = text
+            self.text = text
         }
         
         
         @MainActor @objc func didChangeSearchString(_ sender: NSSearchField) {
             
-            self.text = sender.stringValue
+            self.text.wrappedValue = sender.stringValue
         }
     }
 }

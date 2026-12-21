@@ -112,7 +112,7 @@ struct RegexTextField: NSViewRepresentable {
     
     func updateNSView(_ nsView: NSTextField, context: Context) {
         
-        context.coordinator.updateBinding($text)
+        context.coordinator.text = $text
         
         if nsView.stringValue != self.text {
             nsView.stringValue = self.text
@@ -133,17 +133,12 @@ struct RegexTextField: NSViewRepresentable {
     
     final class Coordinator: NSObject, NSTextFieldDelegate {
         
-        @Binding private var text: String
+        var text: Binding<String>
         
         
         init(text: Binding<String>) {
             
-            self._text = text
-        }
-        
-        func updateBinding(_ text: Binding<String>) {
-            
-            self._text = text
+            self.text = text
         }
         
         
@@ -151,7 +146,7 @@ struct RegexTextField: NSViewRepresentable {
             
             guard let textField = obj.object as? NSTextField else { return }
             
-            self.text = textField.stringValue
+            self.text.wrappedValue = textField.stringValue
         }
     }
 }
