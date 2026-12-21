@@ -358,7 +358,7 @@
       }
     },
     "Empty pattern" : {
-      "comment" : "error message (“pattern” is a regular expression pattern)",
+      "comment" : "error message; “pattern” is a regular expression pattern",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -685,7 +685,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "BÜYÜK/küçük harf duyarsız"
+            "value" : "Büyük-küçük harf fark etmez"
           }
         },
         "uk" : {
@@ -834,7 +834,7 @@
       }
     },
     "Invalid pattern" : {
-      "comment" : "error message (“pattern” is a regular expression pattern)",
+      "comment" : "error message; “pattern” is a regular expression pattern",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -1308,7 +1308,7 @@
       }
     },
     "Recents" : {
-      "comment" : "menu header",
+      "comment" : "menu item header",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -1421,7 +1421,7 @@
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "最近"
+            "value" : "最近項目"
           }
         }
       }

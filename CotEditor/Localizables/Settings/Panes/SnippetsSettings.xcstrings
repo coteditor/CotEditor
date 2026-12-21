@@ -1085,12 +1085,6 @@
             "value" : "Taste"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Key"
-          }
-        },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1207,12 +1201,6 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Name"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
             "value" : "Name"
           }
         },

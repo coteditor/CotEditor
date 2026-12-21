@@ -115,7 +115,8 @@ private extension TextFind.Action {
         
         switch self {
             case _ where count == 0:
-                .init("Searching in text…", table: "TextFind")
+                .init("Searching in text…", table: "TextFind",
+                      comment: "progress message")
             case .find:
                 .init("\(count) matches found.", table: "TextFind",
                       comment: "progress report in find progress dialog")

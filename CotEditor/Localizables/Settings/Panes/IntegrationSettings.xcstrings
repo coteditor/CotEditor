@@ -2287,6 +2287,12 @@
     "The folder cannot be found." : {
       "comment" : "tooltip",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Složku se nepodařilo najít."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2335,10 +2341,28 @@
             "value" : "フォルダが見つかりません。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "폴더를 찾을 수 없습니다."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "De map kan niet worden gevonden."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie można znaleźć folderu."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível encontrar a pasta."
           }
         },
         "ru" : {

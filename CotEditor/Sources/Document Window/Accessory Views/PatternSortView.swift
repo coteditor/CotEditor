@@ -242,7 +242,7 @@ struct RegularExpressionSortPatternView: View {
                             Menu {
                                 let patterns = UserDefaults.standard[.regexPatternSortHistory]
                                 
-                                Section(.init("Recents", table: "PatternSort", comment: "menu header")) {
+                                Section(.init("Recents", table: "PatternSort", comment: "menu item header")) {
                                     ForEach(patterns, id: \.self) { pattern in
                                         Button(pattern) {
                                             self.pattern.searchPattern = pattern
@@ -332,11 +332,11 @@ extension SortPatternError: @retroactive LocalizedError {
             case .emptyPattern:
                 String(localized: "Empty pattern",
                        table: "PatternSort",
-                       comment: "error message (“pattern” is a regular expression pattern)")
+                       comment: "error message; “pattern” is a regular expression pattern")
             case .invalidRegularExpressionPattern:
                 String(localized: "Invalid pattern",
                        table: "PatternSort",
-                       comment: "error message (“pattern” is a regular expression pattern)")
+                       comment: "error message; “pattern” is a regular expression pattern")
         }
     }
     

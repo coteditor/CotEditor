@@ -76,7 +76,7 @@ final class SidebarViewController: SidebarTabViewController {
         // set accessibility
         self.view.setAccessibilityElement(true)
         self.view.setAccessibilityRole(.group)
-        self.view.setAccessibilityLabel(String(localized: "Sidebar", table: "Document", comment: "accessibility label"))
+        self.view.setAccessibilityLabel(String(localized: "Sidebar", comment: "accessibility label"))
     }
 }
 

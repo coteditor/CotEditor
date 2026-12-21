@@ -602,7 +602,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Harf Biçimlerini Yok Say"
+            "value" : "Büyük-Küçük Harf Fark Etmez"
           }
         },
         "uk" : {

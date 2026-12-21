@@ -502,7 +502,7 @@ private struct ThemeEditorView: View {
             
             HStack {
                 Spacer()
-                Button(.init("Show theme file information", table: "ThemeEditor"), systemImage: "info") {
+                Button(.init("Show theme file information", table: "ThemeEditor", comment: "verb; button"), systemImage: "info") {
                     self.isMetadataPresenting.toggle()
                 }
                 .symbolVariant(.circle)

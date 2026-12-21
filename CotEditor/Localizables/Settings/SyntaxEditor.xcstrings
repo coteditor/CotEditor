@@ -120,124 +120,6 @@
         }
       }
     },
-    "%@:" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@:"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@:"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@:"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@:"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ :"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ :"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@:"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@:"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@:"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@:"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@:"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@:"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@:"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@:"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@:"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@:"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@："
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@："
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@："
-          }
-        }
-      }
-    },
     "%lld errors found." : {
       "comment" : "message in the Validation pane",
       "localizations" : {
@@ -3947,7 +3829,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Harf Biçimini Yok Say"
+            "value" : "Büyük-Küçük Harf Fark Etmez"
           }
         },
         "uk" : {
@@ -5909,7 +5791,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Expressions régulières"
+            "value" : "Expression régulière"
           }
         },
         "hi" : {
@@ -6932,7 +6814,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Niepoprawne wyrażenie regularne."
+            "value" : "Nieprawidłowe wyrażenie regularne."
           }
         },
         "pt" : {
@@ -6944,7 +6826,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Неверное регулярное выражение."
+            "value" : "Недействительное регулярное выражение."
           }
         },
         "tr" : {

@@ -90,7 +90,7 @@ struct SyntaxValidationView: View {
             Label {
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(alignment: .firstTextBaseline) {
-                        Text("\(self.error.scope.label):", tableName: "SyntaxEditor")
+                        Text("\(self.error.scope.label):")
                             .fontWeight(.medium)
                         Text(self.error.value)
                             .help(self.error.value)

@@ -81,7 +81,7 @@ struct MultipleReplaceListView: View {
             }
         }
         .accessibilityElement(children: .contain)
-        .accessibilityLabel(.init("Sidebar", table: "MultipleReplace", comment: "accessibility label"))
+        .accessibilityLabel(.init("Sidebar", comment: "accessibility label"))
         .onChange(of: self.manager.settingNames, initial: true) { _, newValue in self.settingNames = newValue }
         .onAppear {
             // separate from `.onChange(of: self.settingNames.isEmpty)`

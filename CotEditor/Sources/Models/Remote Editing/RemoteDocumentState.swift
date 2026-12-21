@@ -134,10 +134,8 @@ import RMate
                                    defaultValue: "The remote connection for “\(self.file.metadata.displayName)” was lost.")
         alert.informativeText = String(localized: "RemoteDocumentDisconnectAlert.informativeText",
                                        defaultValue: "Changes can no longer be saved remotely. To keep your changes, save the document on this Mac.")
-        alert.addButton(withTitle: String(localized: "Action.saveAs.label",
-                                          defaultValue: "Save As…"))
-        alert.addButton(withTitle: String(localized: "RemoteDocumentDisconnectAlert.button.later",
-                                          defaultValue: "Later", comment: "button"))
+        alert.addButton(withTitle: String(localized: "Action.saveAs.label", defaultValue: "Save As…"))
+        alert.addButton(withTitle: String(localized: "Action.later.label", defaultValue: "Later"))
         alert.helpAnchor = "howto_edit_remote"
         alert.showsHelp = true
         

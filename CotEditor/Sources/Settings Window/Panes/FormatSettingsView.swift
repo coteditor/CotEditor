@@ -165,7 +165,7 @@ struct FormatSettingsView: View {
                     
                     if !(self.syntaxNames + [SyntaxName.none]).contains(self.syntax) {
                         Text(self.syntax).tag(self.syntax)
-                            .help(.init("This syntax does not exist",
+                            .help(.init("This syntax does not exist.",
                                         table: "FormatSettings", comment: "tooltip"))
                             .foregroundStyle(.secondary)
                     }
@@ -257,7 +257,7 @@ private struct SyntaxListView: View {
                 Circle()
                     .frame(width: 4)
                     .foregroundStyle(Color.secondary)
-                    .help(state.isCustomized ? String(localized: "This syntax is customized.", table: "FormatSettings") : "")
+                    .help(state.isCustomized ? String(localized: "This syntax is customized.", table: "FormatSettings", comment: "tooltip") : "")
                     .opacity(state.isCustomized ? 1 : 0)
                     .accessibilityHidden(!state.isCustomized)
             }

@@ -321,25 +321,25 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%1$lld користувацькі синтаксиси"
+                  "value" : "%lld користувацькі синтаксиси"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%1$lld користувацьких синтаксисів"
+                  "value" : "%lld користувацьких синтаксисів"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%1$lld користувацький синтаксис"
+                  "value" : "%lld користувацький синтаксис"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%1$lld користувацьких синтаксисів"
+                  "value" : "%lld користувацьких синтаксисів"
                 }
               }
             }
@@ -703,25 +703,25 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%1$lld користувацькі теми"
+                  "value" : "%lld користувацькі теми"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%1$lld користувацьких тем"
+                  "value" : "%lld користувацьких тем"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%1$lld користувацька тема"
+                  "value" : "%lld користувацька тема"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%1$lld користувацьких тем"
+                  "value" : "%lld користувацьких тем"
                 }
               }
             }
@@ -1086,25 +1086,25 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%1$lld визначення"
+                  "value" : "%lld визначення"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%1$lld визначень"
+                  "value" : "%lld визначень"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%1$lld визначення"
+                  "value" : "%lld визначення"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%1$lld визначення"
+                  "value" : "%lld визначення"
                 }
               }
             }
@@ -1469,25 +1469,25 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%1$lld елементи"
+                  "value" : "%lld елементи"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%1$lld елементів"
+                  "value" : "%lld елементів"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%1$lld елемент"
+                  "value" : "%lld елемент"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%1$lld елементів"
+                  "value" : "%lld елементів"
                 }
               }
             }

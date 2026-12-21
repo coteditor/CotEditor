@@ -129,7 +129,7 @@ struct GeneralSettingsView: View {
                         (NSApp.delegate as? AppDelegate)?.needsRelaunch = true
                         NSApp.terminate(self)
                     }
-                    Button(.init("Later", table: "GeneralSettings", comment: "button")) {
+                    Button(.init("Action.later.label", defaultValue: "Later")) {
                         // do nothing
                     }
                     Button(role: .cancel) {

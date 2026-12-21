@@ -233,7 +233,7 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
             NSMenuItem(title: String(localized: "Move to Trash", table: "Document", comment: "verb; menu item"),
                        systemImage: "trash",
                        action: #selector(moveToTrash), keyEquivalent: ""),
-            NSMenuItem(title: String(localized: "Duplicate", table: "Document", comment: "verb; menu item"),
+            NSMenuItem(title: String(localized: "Action.duplicate.label", defaultValue: "Duplicate"),
                        systemImage: "plus.square.on.square",
                        action: #selector(duplicate), keyEquivalent: ""),
             .separator(),

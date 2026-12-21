@@ -16,12 +16,6 @@
             "value" : "Möchtest du „%@“ wirklich aus iCloud löschen?"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Are you sure you want to delete “%@” from iCloud?"
-          }
-        },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
@@ -139,12 +133,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kopie löschen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete Copy"
           }
         },
         "en-GB" : {
@@ -266,12 +254,6 @@
             "value" : "Dieser Mac"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This Mac"
-          }
-        },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
@@ -388,12 +370,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Um keine Kopie mehr zu sichern, deaktiviere „Kopie in iCloud behalten“ auf dem Mac, von dem sie stammt."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "To stop saving a copy, turn off “Keep a copy in iCloud” on the Mac it comes from."
           }
         },
         "en-GB" : {

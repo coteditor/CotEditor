@@ -64,7 +64,7 @@ struct UnicodeInputView: View {
                             .compactMap(UTF32.CodeUnit.init(codePoint:))
                             .compactMap(UnicodeScalar.init)
                         
-                        Section(.init("Recents", table: "UnicodeInput", comment: "menu header")) {
+                        Section(.init("Recents", table: "UnicodeInput", comment: "menu item header")) {
                             ForEach(scalars, id: \.self) { scalar in
                                 Button {
                                     self.codePoint = scalar.codePoint

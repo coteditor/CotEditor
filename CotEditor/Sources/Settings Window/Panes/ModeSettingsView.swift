@@ -110,7 +110,7 @@ private struct ModeListView: View {
                         .tag(mode)
                         .foregroundStyle(available ? .primary : .secondary)
                         .lineLimit(1)
-                        .help(available ? "" : String(localized: "This syntax does not exist", table: "ModeSettings", comment: "tooltip"))
+                        .help(available ? "" : String(localized: "This syntax does not exist.", table: "ModeSettings", comment: "tooltip"))
                         .listRowSeparator(.hidden)
                     }
                 }

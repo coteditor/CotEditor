@@ -1082,12 +1082,6 @@
             "value" : "Alle Syntaxen neu laden"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Reload All Syntaxes"
-          }
-        },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1207,12 +1201,6 @@
             "value" : "Dateizuordnungskonflikte einblenden"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Show File Mapping Conflicts"
-          }
-        },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1317,31 +1305,31 @@
         }
       }
     },
-    "This syntax does not exist" : {
+    "This syntax does not exist." : {
       "comment" : "tooltip",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tato syntaxe neexistuje"
+            "value" : "Tato syntaxe neexistuje."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diese Syntax existiert nicht"
+            "value" : "Diese Syntax existiert nicht."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This syntax does not exist"
+            "value" : "This syntax does not exist."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta sintaxis no existe"
+            "value" : "Esta sintaxis no existe."
           }
         },
         "fr" : {
@@ -1353,25 +1341,25 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "यह सिंटैक्स मौजूद नहीं है"
+            "value" : "यह सिंटैक्स मौजूद नहीं है।"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ez a szintaxis nem létezik"
+            "value" : "Ez a szintaxis nem létezik."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Questa sintassi non esiste"
+            "value" : "Questa sintassi non esiste."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このシンタックスは存在しません"
+            "value" : "このシンタックスは存在しません。"
           }
         },
         "ko" : {
@@ -1389,54 +1377,55 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ta składnia nie istnieje"
+            "value" : "Ta składnia nie istnieje."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta sintaxe não existe"
+            "value" : "Esta sintaxe não existe."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Этот синтаксис не найден"
+            "value" : "Этот синтаксис не существует."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bu sözdizimi yok"
+            "value" : "Bu sözdizimi yok."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Цього синтаксису не існує"
+            "value" : "Цього синтаксису не існує."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此语法不存在"
+            "value" : "此语法不存在。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此語法不存在"
+            "value" : "此語法不存在。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此語法不存在"
+            "value" : "此語法不存在。"
           }
         }
       }
     },
     "This syntax is customized." : {
+      "comment" : "tooltip",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -1448,12 +1437,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diese Syntax ist modifiziert."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "This syntax is customized."
           }
         },
         "en-GB" : {

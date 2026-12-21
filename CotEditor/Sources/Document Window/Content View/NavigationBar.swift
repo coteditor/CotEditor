@@ -113,7 +113,7 @@ private struct OutlineNavigationView: View {
                     .accessibilityLabel(.init("Outline Menu", table: "Document", comment: "accessibility label"))
                 }
             } else if self.isLongExtraction {
-                Text("Extracting Outline…", tableName: "Document")
+                Text("Extracting Outline…", tableName: "Document", comment: "progress message")
                     .foregroundStyle(.secondary)
             }
         }

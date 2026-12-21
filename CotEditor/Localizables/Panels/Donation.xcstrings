@@ -991,12 +991,6 @@
             "value" : "Spende"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Donation"
-          }
-        },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",

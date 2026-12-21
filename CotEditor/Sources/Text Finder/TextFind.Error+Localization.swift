@@ -8,7 +8,7 @@
 //
 //  ---------------------------------------------------------------------------
 //
-//  © 2015-2025 1024jp
+//  © 2015-2026 1024jp
 //
 //  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
@@ -33,7 +33,7 @@ extension TextFind.Error: @retroactive LocalizedError {
         switch self {
             case .regularExpression:
                 String(localized: "TextFind.Error.regularExpression.errorDescription",
-                       defaultValue: "Invalid regular expression",
+                       defaultValue: "Invalid regular expression.",
                        table: "TextFind")
             case .emptyFindString:
                 String(localized: "TextFind.Error.emptyFindString.errorDescription",

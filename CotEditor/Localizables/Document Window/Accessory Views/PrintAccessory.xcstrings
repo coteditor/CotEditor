@@ -1114,7 +1114,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invisibles"
+            "value" : "Caracteres invisibles"
           }
         },
         "fr" : {
@@ -1816,6 +1816,7 @@
       }
     },
     "PrintInfoType.lastModifiedDate.label" : {
+      "comment" : "refer to Apple’s translation",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -2066,6 +2067,7 @@
       }
     },
     "PrintInfoType.pageNumber.label" : {
+      "comment" : "refer to Apple’s translation",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -2442,7 +2444,7 @@
       }
     },
     "Theme" : {
-      "comment" : "menu header",
+      "comment" : "menu item header",
       "localizations" : {
         "cs" : {
           "stringUnit" : {

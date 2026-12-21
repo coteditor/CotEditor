@@ -76,9 +76,9 @@ struct FindPanelFieldView: View {
             .overlay(RoundedRectangle(cornerRadius: 7).strokeBorder(.separator))
             .overlay(alignment: .top) {
                 HStack(alignment: .firstTextBaseline) {
-                    HistoryMenu(.init("Recent Searches", table: "TextFind", comment: "menu item header"),
+                    HistoryMenu(.init("SearchField.recentMenu.label", defaultValue: "Recent Searches"),
                                 defaultKey: .findHistory, systemImage: "magnifyingglass",
-                                clearLabel: .init("Clear Recent Searches", table: "TextFind", comment: "verb; menu item"),
+                                clearLabel: .init("SearchField.recentMenu.clear.label", defaultValue: "Clear Recent Searches"),
                                 value: $settings.findString)
                     Spacer()
                     FindPanelFieldAccessoryView(result: self.findResultMessage,
@@ -99,9 +99,11 @@ struct FindPanelFieldView: View {
             .overlay(RoundedRectangle(cornerRadius: 7).strokeBorder(.separator))
             .overlay(alignment: .top) {
                 HStack(alignment: .firstTextBaseline) {
-                    HistoryMenu(.init("Recent Replacements", table: "TextFind", comment: "menu item header"),
+                    HistoryMenu(.init("ReplaceField.recentMenu.label", defaultValue: "Recent Replacements",
+                                      comment: "noun; menu item header; refer to Apple’s translation of “Recent Searches”"),
                                 defaultKey: .replaceHistory, systemImage: "pencil",
-                                clearLabel: .init("Clear Recent Replacements", table: "TextFind", comment: "verb; menu item"),
+                                clearLabel: .init("ReplaceField.recentMenu.clear.label", defaultValue: "Clear Recent Replacements",
+                                                  comment: "verb; menu item; refer to Apple’s translation of “Clear Recent Searches”"),
                                 value: $settings.replacementString)
                     Spacer()
                     FindPanelFieldAccessoryView(result: (self.result?.action == .replace) ? self.result?.message : nil,
@@ -115,7 +117,7 @@ struct FindPanelFieldView: View {
             
             HStack(alignment: .firstTextBaseline, spacing: 12) {
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
-                    Toggle(.init("Regular Expression", table: "TextFind", comment: "toggle button"), isOn: $usesRegularExpression)
+                    Toggle(.init("Regular Expression", table: "TextFind", comment: "checkbox"), isOn: $usesRegularExpression)
                         .help(.init("Select to search using regular expressions.", table: "TextFind", comment: "tooltip"))
                         .fixedSize()
                     HelpLink {
@@ -128,10 +130,10 @@ struct FindPanelFieldView: View {
                             .scenePadding()
                     }
                 }
-                Toggle(.init("Ignore Case", table: "TextFind", comment: "toggle button"), isOn: $ignoresCase)
+                Toggle(.init("Ignore Case", table: "TextFind", comment: "checkbox"), isOn: $ignoresCase)
                     .help(.init("Select to ignore case when searching.", table: "TextFind", comment: "tooltip"))
                     .fixedSize()
-                Toggle(.init("In Selection", table: "TextFind", comment: "toggle button"), isOn: $inSelection)
+                Toggle(.init("In Selection", table: "TextFind", comment: "checkbox"), isOn: $inSelection)
                     .help(.init("Select to search only in the selection.", table: "TextFind", comment: "tooltip"))
                     .fixedSize()
                 

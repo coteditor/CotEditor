@@ -181,7 +181,7 @@ struct OutlineInspectorView: View, HostedPaneView {
                 Menu(.init("Options", table: "Document"), systemImage: "ellipsis.circle") {
                     Toggle(.init("Wrap Lines", table: "MainMenu", comment: "verb; menu item"), isOn: $wrapsLines)
                     
-                    Section(.init("Text Size", table: "MainMenu", comment: "noun; menu item")) {
+                    Section(.init("Text Size", table: "MainMenu", comment: "noun; menu item header")) {
                         Button(.init("Bigger", table: "MainMenu", comment: "menu item; for font size change"), systemImage: "textformat.size.larger", action: self.biggerFont)
                         Button(.init("Smaller", table: "MainMenu", comment: "menu item; for font size change"), systemImage: "textformat.size.smaller", action: self.smallerFont)
                         Button(.init("Reset to Default", table: "MainMenu", comment: "verb; menu item"), systemImage: "textformat.size", action: self.resetFont)

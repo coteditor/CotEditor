@@ -504,12 +504,6 @@
             "value" : "Angepasst"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Customized"
-          }
-        },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",

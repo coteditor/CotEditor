@@ -691,10 +691,7 @@ extension NSTextView: EditorCounter.Source { }
             alert.addButton(withTitle: String(
                 localized: "DocumentSavingError.lossyEncoding.recoveryOption.save",
                 defaultValue: "Save Available Text"))
-            alert.addButton(withTitle: String(
-                localized: "DocumentClosingAlert.button.dontSave",
-                defaultValue: "Don’t Save",
-                comment: "refer to Apple’s translation in AppKit.framework"))
+            alert.addButton(withTitle: String(localized: "Action.dontSave.label", defaultValue: "Don’t Save"))
             alert.addButton(withTitle: String(localized: .cancel))
             alert.buttons[1].hasDestructiveAction = true
             alert.window.identifier = .contentDependentAlert
@@ -983,8 +980,8 @@ extension NSTextView: EditorCounter.Source { }
             case #selector(toggleEditable):
                 if let item = item as? NSMenuItem {
                     item.title = self.isEditable
-                        ? String(localized: "Prevent Editing", table: "MainMenu", comment: "noun; menu item")
-                        : String(localized: "Allow Editing", table: "MainMenu", comment: "noun; menu item")
+                        ? String(localized: "Prevent Editing", table: "MainMenu", comment: "verb; menu item")
+                        : String(localized: "Allow Editing", table: "MainMenu", comment: "verb; menu item")
                     if #unavailable(macOS 27) {
                         item.image = self.isEditable
                             ? NSImage(systemSymbolName: "pencil.slash", accessibilityDescription: nil)

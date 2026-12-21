@@ -1303,6 +1303,7 @@
       }
     },
     "Show theme file information" : {
+      "comment" : "verb; button",
       "localizations" : {
         "cs" : {
           "stringUnit" : {

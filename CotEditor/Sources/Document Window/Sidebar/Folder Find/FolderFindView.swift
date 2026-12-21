@@ -391,8 +391,7 @@ private struct FolderFindOverlayView: View {
         
         switch self.state {
             case .searching:
-                ProgressView(.init("FolderFind.SearchState.searching.label",
-                                   defaultValue: "Searching in folder…", table: "Document"))
+                ProgressView(.init("Searching in folder…", table: "Document"))
                 
             case .finished(let summary) where summary.metrics.matchCount == 0:
                 ContentUnavailableView(

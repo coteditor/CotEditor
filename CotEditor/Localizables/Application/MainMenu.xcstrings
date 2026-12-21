@@ -2,7 +2,7 @@
   "sourceLanguage" : "en",
   "strings" : {
     "Allow Editing" : {
-      "comment" : "noun; menu item",
+      "comment" : "verb; menu item",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -192,7 +192,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Powiększ"
+            "value" : "Większa"
           }
         },
         "pt" : {
@@ -2108,7 +2108,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Скрыть боковую панель"
+            "value" : "Скрыть боковое меню"
           }
         },
         "tr" : {
@@ -3215,7 +3215,7 @@
       }
     },
     "Prevent Editing" : {
-      "comment" : "noun; menu item",
+      "comment" : "verb; menu item",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -5547,7 +5547,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pomniejsz"
+            "value" : "Mniejsza"
           }
         },
         "pt" : {
@@ -6071,7 +6071,7 @@
       }
     },
     "Text Size" : {
-      "comment" : "noun; menu item",
+      "comment" : "noun; menu item header",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -6273,7 +6273,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Боковая панель доступна только при открытии папки в виде документа."
+            "value" : "Боковое меню доступно только при открытии папки в виде документа."
           }
         },
         "tr" : {

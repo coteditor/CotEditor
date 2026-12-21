@@ -373,12 +373,6 @@
             "value" : "Versionshinweise"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Release Notes"
-          }
-        },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",

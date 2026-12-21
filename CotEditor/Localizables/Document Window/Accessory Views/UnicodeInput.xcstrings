@@ -7,7 +7,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Smazat poslední"
+            "value" : "Smazat poslední položky"
           }
         },
         "de" : {
@@ -240,7 +240,7 @@
       }
     },
     "Recents" : {
-      "comment" : "menu header",
+      "comment" : "menu item header",
       "localizations" : {
         "cs" : {
           "stringUnit" : {

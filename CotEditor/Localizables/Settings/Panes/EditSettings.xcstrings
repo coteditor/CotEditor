@@ -16,12 +16,6 @@
             "value" : "Leerzeichen zu Kommentartrennzeichen hinzufügen"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Add a space to comment delimiters"
-          }
-        },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",

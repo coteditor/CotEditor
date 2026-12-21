@@ -236,7 +236,7 @@ final class PrintPanelAccessoryController: NSViewController, NSPrintPanelAccesso
         popUpButton.addItem(withTitle: ThemeName.blackAndWhite)
         
         popUpButton.menu?.addItem(.separator())
-        popUpButton.menu?.addItem(.sectionHeader(title: String(localized: "Theme", table: "PrintAccessory", comment: "menu header")))
+        popUpButton.menu?.addItem(.sectionHeader(title: String(localized: "Theme", table: "PrintAccessory", comment: "menu item header")))
         
         for themeName in themeNames {
             popUpButton.addItem(withTitle: themeName)
@@ -475,11 +475,13 @@ private extension PrintInfoType {
             case .lastModifiedDate:
                 String(localized: "PrintInfoType.lastModifiedDate.label",
                        defaultValue: "Last Modified Date",
-                       table: "PrintAccessory")
+                       table: "PrintAccessory",
+                       comment: "refer to Apple’s translation")
             case .pageNumber:
                 String(localized: "PrintInfoType.pageNumber.label",
                        defaultValue: "Page Number",
-                       table: "PrintAccessory")
+                       table: "PrintAccessory",
+                       comment: "refer to Apple’s translation")
         }
     }
     
