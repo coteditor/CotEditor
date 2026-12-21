@@ -190,12 +190,12 @@ struct TreeSitterHighlightTests {
         for keyword in ["borrowing", "isolated", "sending", "copy", "consume", "of"] {
             #expect(captures.contains(Capture(type: .keywords, text: keyword)))
         }
-        #expect(captures.filter { $0 == Capture(type: .keywords, text: "unsafe") }.count == 2)
-        #expect(captures.filter { $0 == Capture(type: .variables, text: "count") }.count == 2)
+        #expect(captures.count { $0 == Capture(type: .keywords, text: "unsafe") } == 2)
+        #expect(captures.count { $0 == Capture(type: .variables, text: "count") } == 2)
         #expect(captures.contains(Capture(type: .values, text: "nil")))
         #expect(captures.contains(Capture(type: .commands, text: "fetch")))
-        #expect(captures.filter { $0 == Capture(type: .commands, text: "#") }.count == 2)
-        #expect(captures.filter { $0 == Capture(type: .commands, text: "isolation") }.count == 2)
+        #expect(captures.count { $0 == Capture(type: .commands, text: "#") } == 2)
+        #expect(captures.count { $0 == Capture(type: .commands, text: "isolation") } == 2)
     }
     
     
@@ -220,7 +220,7 @@ struct TreeSitterHighlightTests {
             .map { Capture(type: $0.value, text: (source as NSString).substring(with: $0.range)) }
         
         for identifier in ["unsafe", "copy", "consume"] {
-            #expect(captures.filter { $0 == Capture(type: .commands, text: identifier) }.count == 2)
+            #expect(captures.count { $0 == Capture(type: .commands, text: identifier) } == 2)
             #expect(!captures.contains(Capture(type: .keywords, text: identifier)))
         }
         #expect(!captures.contains(Capture(type: .keywords, text: "of")))
@@ -252,7 +252,7 @@ struct TreeSitterHighlightTests {
         for keyword in ["infix", "operator", "case", "as", "is", "fallthrough"] {
             #expect(captures.contains(Capture(type: .keywords, text: keyword)))
         }
-        #expect(captures.filter { $0 == Capture(type: .keywords, text: "lazy") }.count == 1)
+        #expect(captures.count { $0 == Capture(type: .keywords, text: "lazy") } == 1)
     }
     
     
@@ -281,8 +281,8 @@ struct TreeSitterHighlightTests {
         #expect(captures.contains { $0.type == .values && $0.text == "TOKEN_RE" })
         #expect(!captures.contains { $0.type == .types && $0.text == "MAX_SIZE" })
         #expect(!captures.contains { $0.type == .types && $0.text == "TOKEN_RE" })
-        #expect(captures.filter { $0.type == .types && $0.text == "UUID" }.count == 2)
-        #expect(captures.filter { $0.type == .types && $0.text == "IO" }.count == 2)
+        #expect(captures.count { $0.type == .types && $0.text == "UUID" } == 2)
+        #expect(captures.count { $0.type == .types && $0.text == "IO" } == 2)
         #expect(captures.contains { $0.type == .types && $0.text == "Path" })
     }
     
@@ -303,8 +303,8 @@ struct TreeSitterHighlightTests {
             .highlights
             .map { Capture(type: $0.value, text: (source as NSString).substring(with: $0.range)) }
         
-        #expect(captures.filter { $0 == Capture(type: .values, text: "MAX") }.count == 2)
-        #expect(captures.filter { $0 == Capture(type: .variables, text: "M") }.count == 2)
+        #expect(captures.count { $0 == Capture(type: .values, text: "MAX") } == 2)
+        #expect(captures.count { $0 == Capture(type: .variables, text: "M") } == 2)
         #expect(captures.contains(Capture(type: .commands, text: "FOO")))
     }
     
@@ -328,7 +328,7 @@ struct TreeSitterHighlightTests {
             .highlights
             .map { Capture(type: $0.value, text: (source as NSString).substring(with: $0.range)) }
         
-        #expect(captures.filter { $0.type == .commands && $0.text == "require" }.count == 1)
+        #expect(captures.count { $0.type == .commands && $0.text == "require" } == 1)
     }
     
     
@@ -351,7 +351,7 @@ struct TreeSitterHighlightTests {
             .highlights
             .map { Capture(type: $0.value, text: (source as NSString).substring(with: $0.range)) }
         
-        #expect(captures.filter { $0.type == .commands && $0.text == "require" }.count == 1)
+        #expect(captures.count { $0.type == .commands && $0.text == "require" } == 1)
     }
     
     
@@ -377,7 +377,7 @@ struct TreeSitterHighlightTests {
         #expect(captures.contains { $0.type == .variables && $0.text == "items" })
         #expect(captures.contains { $0.type == .variables && $0.text == "user" })
         #expect(captures.contains { $0.type == .types && $0.text == "User" })
-        #expect(captures.filter { $0 == Capture(type: .values, text: "LIMIT") }.count == 2)
+        #expect(captures.count { $0 == Capture(type: .values, text: "LIMIT") } == 2)
     }
     
     
@@ -400,9 +400,9 @@ struct TreeSitterHighlightTests {
         // -> Group delimiters must be captured alone so that both sides keep the same color:
         //    capturing a whole curly group overrides the opening brace but not the closing one.
         #expect(!captures.contains { $0.text.hasPrefix("{") && $0.text.count > 1 })
-        #expect(captures.filter { $0.type == .commands && $0.text == "{" }.count == 6)
-        #expect(captures.filter { $0.type == .commands && $0.text == "}" }.count == 6)
-        #expect(captures.filter { $0.type == .strings && $0.text == "key" }.count == 2)
+        #expect(captures.count { $0.type == .commands && $0.text == "{" } == 6)
+        #expect(captures.count { $0.type == .commands && $0.text == "}" } == 6)
+        #expect(captures.count { $0.type == .strings && $0.text == "key" } == 2)
         #expect(captures.contains { $0.type == .commands && $0.text == #"\cite"# })
         #expect(captures.contains { $0.type == .strings && $0.text == "amsmath" })
         #expect(captures.contains { $0.type == .strings && $0.text == "amssymb" })
@@ -430,7 +430,7 @@ struct TreeSitterHighlightTests {
             .map { Capture(type: $0.value, text: (source as NSString).substring(with: $0.range)) }
         
         #expect(captures.contains { $0.type == .commands && $0.text == "module_function" })
-        #expect(captures.filter { $0.type == .commands && $0.text == "helper" }.count == 2)
+        #expect(captures.count { $0.type == .commands && $0.text == "helper" } == 2)
     }
     
     
@@ -476,7 +476,7 @@ struct TreeSitterHighlightTests {
         #expect(captures.contains(Capture(type: .attributes, text: "T")))
         #expect(captures.contains(Capture(type: .types, text: "T")))
         #expect(!captures.contains(Capture(type: .values, text: "T")))
-        #expect(captures.filter { $0 == Capture(type: .values, text: "MAX") }.count == 2)
+        #expect(captures.count { $0 == Capture(type: .values, text: "MAX") } == 2)
     }
     
     
@@ -517,8 +517,8 @@ struct TreeSitterHighlightTests {
             .highlights
             .map { Capture(type: $0.value, text: (source as NSString).substring(with: $0.range)) }
         
-        #expect(captures.filter { $0 == Capture(type: .types, text: "Foo") }.count == 2)
-        #expect(captures.filter { $0 == Capture(type: .types, text: "Bar") }.count == 2)
+        #expect(captures.count { $0 == Capture(type: .types, text: "Foo") } == 2)
+        #expect(captures.count { $0 == Capture(type: .types, text: "Bar") } == 2)
         #expect(captures.contains(Capture(type: .types, text: "Baz")))
     }
     
@@ -540,9 +540,9 @@ struct TreeSitterHighlightTests {
             .highlights
             .map { Capture(type: $0.value, text: (source as NSString).substring(with: $0.range)) }
         
-        #expect(captures.filter { $0 == Capture(type: .keywords, text: "from") }.count == 1)
+        #expect(captures.count { $0 == Capture(type: .keywords, text: "from") } == 1)
         #expect(captures.contains(Capture(type: .keywords, text: "select")))
-        #expect(captures.filter { $0 == Capture(type: .keywords, text: "with") }.count == 1)
+        #expect(captures.count { $0 == Capture(type: .keywords, text: "with") } == 1)
     }
     
     
@@ -567,7 +567,7 @@ struct TreeSitterHighlightTests {
             .map { Capture(type: $0.value, text: (source as NSString).substring(with: $0.range)) }
         
         #expect(captures.contains { $0.type == .comments && $0.text.hasPrefix("/// <summary>") })
-        #expect(captures.filter { $0 == Capture(type: .keywords, text: "#") }.count == 2)
+        #expect(captures.count { $0 == Capture(type: .keywords, text: "#") } == 2)
         #expect(captures.contains(Capture(type: .keywords, text: "if")))
         #expect(captures.contains(Capture(type: .keywords, text: "endif")))
         #expect(captures.contains { $0.type == .comments && $0.text.hasPrefix("#else") })
