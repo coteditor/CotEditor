@@ -8,7 +8,7 @@
 //
 //  ---------------------------------------------------------------------------
 //
-//  © 2015-2025 1024jp
+//  © 2015-2026 1024jp
 //
 //  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
@@ -45,7 +45,7 @@ final class PaddingTextFieldCell: NSTextFieldCell {
         
         return NSRect(x: drawingRect.origin.x + xPadding,
                       y: drawingRect.origin.y,
-                      width: drawingRect.width - self.leadingPadding - self.trailingPadding,
+                      width: max(0, drawingRect.width - self.leadingPadding - self.trailingPadding),
                       height: drawingRect.height)
     }
 }
