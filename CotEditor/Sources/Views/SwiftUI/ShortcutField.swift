@@ -173,7 +173,7 @@ private final class ShortcutTextField: NSTextField, NSTextViewDelegate {
         
         self.windowObservationTask?.cancel()
         if let window = self.window {
-            self.windowObservationTask = Task {
+            self.windowObservationTask = Task.immediate {
                 for await _ in NotificationCenter.default.notifications(named: NSWindow.didResignKeyNotification, object: window).map(\.name) {
                     window.makeFirstResponderDiscardingMarkedText(nil)
                 }

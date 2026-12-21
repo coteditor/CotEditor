@@ -55,7 +55,7 @@ import TextFind
         self.defaults = defaults
         
         // observe application activation to sync find string with other apps
-        self.applicationActivationObservationTask = Task {
+        self.applicationActivationObservationTask = Task.immediate {
             for await _ in NotificationCenter.default.notifications(named: NSApplication.didBecomeActiveNotification).map(\.name) {
                 guard let findString = NSPasteboard(name: .find).string(forType: .string) else { continue }
                 self.findString = findString

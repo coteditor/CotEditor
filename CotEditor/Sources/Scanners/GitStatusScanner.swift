@@ -52,13 +52,13 @@ import GitClient
         self.directoryURL = directoryURL
         
         // -> The repository can be changed while the user works in other apps.
-        self.activationObserver = Task { [weak self] in
+        self.activationObserver = Task.immediate { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: NSApplication.didBecomeActiveNotification) {
                 self?.invalidate()
             }
         }
         
-        self.settingsObserver = Task { [weak self] in
+        self.settingsObserver = Task.immediate { [weak self] in
             let manager = GitManager.shared
             let folderAccessManager = FolderAccessManager.shared
             for await _ in Observations({ (manager.executable, folderAccessManager.allowedFolders, manager.globalIgnoreFile) }).dropFirst() {

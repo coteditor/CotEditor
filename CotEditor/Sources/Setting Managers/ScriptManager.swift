@@ -193,7 +193,7 @@ extension NSAppleEventDescriptor: @retroactive @unchecked Sendable { }
         self.isUpdatingMenu = !waitsForActivation
         
         self.menuUpdateTask?.cancel()
-        self.menuUpdateTask = Task(priority: .medium) {
+        self.menuUpdateTask = Task.immediate(priority: .medium) {
             if waitsForActivation {
                 for await _ in NotificationCenter.default.notifications(named: NSApplication.didBecomeActiveNotification) {
                     break

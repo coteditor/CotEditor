@@ -163,7 +163,7 @@ enum CloudSettingsError: LocalizedError {
             }
         }
         self.enabledObserver = self.defaults.observe(.syncsSettings) { _ in update() }
-        self.activationObserver = Task {
+        self.activationObserver = Task.immediate {
             for await _ in NotificationCenter.default.notifications(named: NSApplication.didBecomeActiveNotification) {
                 update()
             }
