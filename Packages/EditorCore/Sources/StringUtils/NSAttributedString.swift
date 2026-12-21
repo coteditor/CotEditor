@@ -41,7 +41,7 @@ public extension NSAttributedString {
         let result = NSMutableAttributedString(attributedString: lhs)
         result.append(rhs)
         
-        return result.copy() as! NSAttributedString
+        return NSAttributedString(attributedString: result)
     }
     
     
@@ -142,7 +142,7 @@ public extension Sequence<NSAttributedString> {
             }
         }
         
-        return result.copy() as! NSAttributedString
+        return NSAttributedString(attributedString: result)
     }
     
     
