@@ -8,6 +8,11 @@
 - [beta] Update Hindi localization.
 
 
+### Fixes
+
+- [beta] Fix an issue where files ignored by Git were marked as untracked in the file browser when they were in an untracked folder (thanks to Johan Emerén!).
+
+
 ### Known Issues
 
 - The text added in CotEditor 7.3.0 is not yet localized in Czech, Korean, Polish, and Portuguese.

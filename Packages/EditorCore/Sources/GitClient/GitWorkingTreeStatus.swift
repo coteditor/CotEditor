@@ -78,7 +78,7 @@ public struct GitWorkingTreeStatus: Equatable, Sendable {
         // -> Git reports a folder that is entirely untracked as a single item.
         var ancestor = path[...]
         while !ancestor.isEmpty {
-            if !self.ignoredPaths.isEmpty, self.ignoredPaths.contains(String(ancestor)) { return nil }
+            guard !self.ignoredPaths.contains(String(ancestor)) else { return nil }
             
             ancestor = ancestor[..<(ancestor.unicodeScalars.lastIndex(of: "/") ?? ancestor.startIndex)]
             
@@ -130,9 +130,10 @@ public extension GitExecutable {
             options += ["-c", "core.excludesFile=\(ignoreFilePath)"]
         }
         
-        // -> Looking into submodules would run the filters they set.
-        // -> .DS_Store is usually in the user's own list of the files to ignore, which is not always available.
+        // exclude .DS_Store files also when the user's global ignore file is not available
         let pathspec = ["--", ".", ":(exclude,glob)**/.DS_Store"]
+        
+        // avoid running filters set by submodules
         let arguments = ["status", "--porcelain=v2", "-z", "--ignore-submodules=dirty"] + pathspec
         let output = try await self.run(options + arguments, in: directoryURL)
         
@@ -140,20 +141,22 @@ public extension GitExecutable {
         
         let statuses = GitFileStatus.statuses(porcelainOutput: output.data, prefix: prefix)
         
-        // -> Only an untracked folder ends with a slash in the NUL-delimited output.
-        guard output.data.range(of: Data("/\0".utf8)) != nil else { return GitWorkingTreeStatus(statuses: statuses) }
-        
-        // -> List ignored items separately so Git can skip entire ignored folders.
-        let ignoreArguments = ["ls-files", "-z", "--others", "--ignored", "--exclude-standard", "--directory"] + pathspec
-        let ignored = try await self.run(options + ignoreArguments, in: directoryURL)
-        
-        guard ignored.status == 0 else { return nil }
-        
-        let paths = ignored.data.split(separator: 0).lazy.compactMap { path in
-            String(bytes: path.last == UInt8(ascii: "/") ? path.dropLast() : path, encoding: .utf8)
+        // finish if there is no untracked folder, which ends with a slash
+        guard output.data.range(of: Data("/\0".utf8)) != nil else {
+            return GitWorkingTreeStatus(statuses: statuses)
         }
         
-        return GitWorkingTreeStatus(statuses: statuses, ignoredPaths: Set(paths))
+        // list ignored items separately because the status doesn't report them
+        let ignoredArguments = ["ls-files", "-z", "--others", "--ignored", "--exclude-standard", "--directory"] + pathspec
+        let ignoredOutput = try await self.run(options + ignoredArguments, in: directoryURL)
+        
+        guard ignoredOutput.status == 0 else { return nil }
+        
+        let ignoredPaths = ignoredOutput.data
+            .split(separator: 0)
+            .compactMap { String(bytes: ($0.last == UInt8(ascii: "/")) ? $0.dropLast() : $0, encoding: .utf8) }
+        
+        return GitWorkingTreeStatus(statuses: statuses, ignoredPaths: Set(ignoredPaths))
     }
 }
 

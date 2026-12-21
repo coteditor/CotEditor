@@ -299,7 +299,7 @@ struct GitExecutableTests {
     }
     
     
-    @Test func ignoreItemsInUntrackedFolder() async throws {
+    @Test func markItemsInUntrackedFolder() async throws {
         
         let git = try #require(await GitExecutable.installed().first)
         let directoryURL = FileManager.default.temporaryDirectory.appending(component: UUID().uuidString)
