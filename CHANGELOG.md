@@ -13,6 +13,7 @@
 - [beta] Fix an issue where files ignored by Git were marked as untracked in the file browser when they were in an untracked folder (thanks to Johan Emerén!).
 - [beta] Fix an issue where Git changes were not shown in repositories whose settings contain paths starting with `~`.
 - [beta] Fix an issue where the Git changes in the line number view were not updated in folder documents until CotEditor became active after the repository changed.
+- [beta] Fix an issue where Git changes were not shown in linked worktrees whose repository is in a separate folder in the “Folder access” list.
 
 
 ### Known Issues

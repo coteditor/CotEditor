@@ -80,7 +80,7 @@ import URLUtils
     /// Whether Git reads the user's settings in the home folder to find the global ignore file, instead of the file the user chose.
     var readsUserSettings: Bool {
         
-        !self.homeScopeURLs.isEmpty
+        !FolderAccessManager.shared.scopeURLs(for: .userHomeDirectory.appending(component: ".gitconfig")).isEmpty
     }
     
     
@@ -125,9 +125,7 @@ import URLUtils
         
         guard let executable else { return nil }
         
-        let scopeURLs = FolderAccessManager.shared.scopeURLs(for: fileURL)
-        
-        return await Self.read(in: fileURL.deletingLastPathComponent(), scopeURLs: scopeURLs) {
+        return await Self.read(in: fileURL.deletingLastPathComponent(), scopeURLs: self.scopeURLs) {
             try await executable.revisions(of: fileURL)
         }
     }
@@ -143,10 +141,10 @@ import URLUtils
         guard let executable else { return nil }
         
         // -> The file in the user's Git settings takes precedence over the file the user chose if the home folder is allowed to read.
-        let homeScopeURLs = self.homeScopeURLs
-        let ignoreFileURL = homeScopeURLs.isEmpty ? self.globalIgnoreFile?.securityScopedURL : nil
-        let scopeURLs = FolderAccessManager.shared.scopeURLs(for: directoryURL) + homeScopeURLs + [ignoreFileURL].compactMap(\.self)
-        let ignoreFile: GitGlobalIgnoreFile? = if !homeScopeURLs.isEmpty {
+        let readsUserSettings = self.readsUserSettings
+        let ignoreFileURL = readsUserSettings ? nil : self.globalIgnoreFile?.securityScopedURL
+        let scopeURLs = self.scopeURLs + [ignoreFileURL].compactMap(\.self)
+        let ignoreFile: GitGlobalIgnoreFile? = if readsUserSettings {
             .userSettings(homeDirectoryURL: .userHomeDirectory)
         } else if let ignoreFileURL {
             .file(ignoreFileURL)
@@ -174,10 +172,12 @@ import URLUtils
     
     // MARK: Private Methods
     
-    /// The security-scoped URLs of the allowed folders that contain the user's Git settings in the home folder.
-    private var homeScopeURLs: [URL] {
+    /// The security-scoped URLs of all the allowed folders.
+    ///
+    /// Git may read outside the working tree, such as the main repository of a linked worktree.
+    private var scopeURLs: [URL] {
         
-        FolderAccessManager.shared.scopeURLs(for: URL.userHomeDirectory.appending(component: ".gitconfig"))
+        FolderAccessManager.shared.allowedFolders.compactMap(\.securityScopedURL)
     }
     
     
