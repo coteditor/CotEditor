@@ -9121,6 +9121,12 @@
             "value" : "Modifications Git"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git बदलाव"
+          }
+        },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9271,6 +9277,24 @@
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld lignes ajoutées ou modifiées"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld जोड़ी गई या संशोधित पंक्ति"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld जोड़ी गई या संशोधित पंक्तियाँ"
                 }
               }
             }
@@ -9492,6 +9516,12 @@
             "value" : "Lignes supprimées"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हटाई गई पंक्तियाँ"
+          }
+        },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9586,6 +9616,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ligne %lld"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पंक्ति %lld"
           }
         },
         "hu" : {
@@ -9684,6 +9720,12 @@
             "value" : "Lignes %1$lld à %2$lld"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पंक्तियाँ %1$lld से %2$lld तक"
+          }
+        },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9777,6 +9819,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ajouté"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जोड़ी गई"
           }
         },
         "hu" : {
@@ -9874,6 +9922,12 @@
             "value" : "En conflit"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "विरोधयुक्त"
+          }
+        },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9967,6 +10021,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Contient des modifications"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बदलाव शामिल हैं"
           }
         },
         "hu" : {
@@ -10064,6 +10124,12 @@
             "value" : "Modifié"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "संशोधित"
+          }
+        },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10159,6 +10225,12 @@
             "value" : "Renommé"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नाम बदला गया"
+          }
+        },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10252,6 +10324,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Non suivi"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ट्रैक नहीं की गई"
           }
         },
         "hu" : {
@@ -17697,6 +17775,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Afficher uniquement les fichiers avec des modifications Git"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "केवल Git बदलाव वाली फ़ाइलें दिखाएँ"
           }
         },
         "hu" : {

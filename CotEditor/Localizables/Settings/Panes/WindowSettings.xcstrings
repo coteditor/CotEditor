@@ -976,6 +976,12 @@
             "value" : "Modifications Git"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git बदलाव"
+          }
+        },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",

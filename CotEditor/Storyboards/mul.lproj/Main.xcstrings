@@ -16793,6 +16793,12 @@
             "value" : "Aller à la modification Git précédente"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पिछले Git बदलाव पर जाएँ"
+          }
+        },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18273,6 +18279,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Aller à la modification Git suivante"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अगले Git बदलाव पर जाएँ"
           }
         },
         "hu" : {
@@ -28575,6 +28587,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Insérer des numéros consécutifs…"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "क्रमागत संख्याएँ सम्मिलित करें…"
           }
         },
         "hu" : {
