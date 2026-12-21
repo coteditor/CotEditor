@@ -134,16 +134,19 @@ final class FileNode {
         
         return children.filter { $0.filterState.map { $0.isMatched || $0.hasMatchedDescendant } ?? false }
     }
-    
+}
+
+
+private nonisolated extension FileNode {
     
     /// The sort order for display.
-    private nonisolated static let sortOrder: [KeyPathComparator<FileNode>] = [
+    static let sortOrder: [KeyPathComparator<FileNode>] = [
         KeyPathComparator(\.file.isFolder, comparator: BoolComparator()),
         KeyPathComparator(\.file.name, comparator: .localizedStandard),
     ]
     
     /// The sort order for display.
-    private nonisolated static let fileSortOrder: [KeyPathComparator<File>] = [
+    static let fileSortOrder: [KeyPathComparator<File>] = [
         KeyPathComparator(\.isFolder, comparator: BoolComparator()),
         KeyPathComparator(\.name, comparator: .localizedStandard),
     ]
@@ -153,7 +156,7 @@ final class FileNode {
     ///
     /// - Parameter filename: The name of the file to evaluate.
     /// - Returns: `true` if the file should be accepted.
-    private nonisolated static func accepts(filename: String) -> Bool {
+    static func accepts(filename: String) -> Bool {
         
         ![".DS_Store", ".git"].contains(filename)
     }
@@ -165,7 +168,7 @@ final class FileNode {
     ///   - fileURL: The directory URL whose contents should be read.
     /// - Returns: An array of `File` objects representing the accepted child items, sorted for display.
     /// - Throws: An error if reading the directory contents or initializing `File` metadata fails.
-    private nonisolated static func readChildFiles(at fileURL: URL) throws -> [File] {
+    static func readChildFiles(at fileURL: URL) throws -> [File] {
         
         try FileManager.default
             .contentsOfDirectory(at: fileURL, includingPropertiesForKeys: Array(File.metadataResourceKeys))
