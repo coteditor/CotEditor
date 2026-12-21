@@ -194,10 +194,10 @@ struct EncodingDetectionTests {
         #expect(result.0 == "🐕")
         #expect(result.1 == FileEncoding(encoding: .utf8))
         
-        let error = #expect(throws: CocoaError.self) {
+        let error = try #require(throws: CocoaError.self) {
             try String.string(data: data, decodingStrategy: .specific(.ascii))
         }
-        #expect(error?.code == .fileReadInapplicableStringEncoding)
+        #expect(error.code == .fileReadInapplicableStringEncoding)
     }
     
     

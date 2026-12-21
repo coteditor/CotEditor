@@ -67,11 +67,10 @@ import SyntaxFormat
         let url = try self.createTSVFile(text: "hello\tこんにちは\n")
         defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
         
-        let error = #expect(throws: ImportDuplicationError.self) {
+        let duplicationError = try #require(throws: ImportDuplicationError.self) {
             try manager.importSetting(.url(url), name: name, type: .tabSeparatedText, overwrite: false)
         }
         
-        let duplicationError = try #require(error)
         #expect(duplicationError.type == UTType.tabSeparatedText)
         
         try manager.importSetting(duplicationError.item, name: duplicationError.name, type: duplicationError.type, overwrite: true)
@@ -219,11 +218,10 @@ import SyntaxFormat
             """)
         defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
         
-        let error = #expect(throws: InvalidNameError.self) {
+        let invalidNameError = try #require(throws: InvalidNameError.self) {
             try manager.importSetting(.url(url), name: SyntaxName.none, type: .yaml, overwrite: true)
         }
         
-        let invalidNameError = try #require(error)
         guard case .reserved(let name) = invalidNameError else {
             Issue.record("Expected reserved name error, but got \(invalidNameError).")
             return
@@ -239,13 +237,13 @@ import SyntaxFormat
         let manager = TestThemeManager()
         let name = "Broken Import \(UUID().uuidString)"
         
-        let error = #expect(throws: SettingFileError.self) {
+        let error = try #require(throws: SettingFileError.self) {
             try manager.importSetting(.payload(Data("{".utf8)), name: name, overwrite: true)
         }
         
-        #expect(error?.code == .importFailed)
-        #expect(error?.name == name)
-        #expect(error?.recoverySuggestion?.hasPrefix("Decoding Error:") == true)
+        #expect(error.code == .importFailed)
+        #expect(error.name == name)
+        #expect(error.recoverySuggestion?.hasPrefix("Decoding Error:") == true)
     }
     
     
