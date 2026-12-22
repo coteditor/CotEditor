@@ -55,6 +55,11 @@ import StringUtils
     private var selectionObserver: AnyCancellable?
     
     
+    isolated deinit {
+        self.documentObserver?.cancel()
+    }
+    
+    
     /// Selects correspondence range of the item in the editor.
     ///
     /// Call this method in `didSet` of `selection` instead of `onChange(of:)` in SwiftUI view.
