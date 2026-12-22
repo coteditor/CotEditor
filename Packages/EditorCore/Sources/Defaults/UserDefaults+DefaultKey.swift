@@ -108,7 +108,7 @@ public extension UserDefaults {
     
     subscript(key: DefaultKey<String>) -> String {
         
-        get { self.string(forKey: key.rawValue)! }
+        get { self.string(forKey: key.rawValue) ?? "" }
         set { self.set(newValue, forKey: key.rawValue) }
     }
     
