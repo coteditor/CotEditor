@@ -31,6 +31,7 @@ struct NavigationBar: View {
     
     @Bindable var outlineNavigator: OutlineNavigator
     var splitState: SplitState
+    var isOpaque: Bool
     
     
     var body: some View {
@@ -84,7 +85,7 @@ struct NavigationBar: View {
         .controlSize(.small)
         .padding(.horizontal, 4)
         .frame(height: 24)
-        .background(.windowBackground)
+        .background(.windowBackground.opacity(self.isOpaque ? 1 : 0))
         .accessibilityElement(children: .contain)
         .accessibilityLabel(.init("Navigation Bar", table: "Document", comment: "accessibility label"))
     }
@@ -194,6 +195,6 @@ private struct OutlineNavigationButtons: View {
         OutlineItem(title: "Heading 2", range: .notFound),
     ]
     
-    return NavigationBar(outlineNavigator: navigator, splitState: SplitState(canClose: true))
+    return NavigationBar(outlineNavigator: navigator, splitState: SplitState(canClose: true), isOpaque: true)
         .frame(width: 300)
 }

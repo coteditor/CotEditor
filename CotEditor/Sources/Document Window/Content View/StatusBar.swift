@@ -36,6 +36,7 @@ struct StatusBar: View {
     @MainActor @Observable final class Model {
         
         var document: DataDocument?  { willSet { self.invalidateObservation(document: newValue) } }
+        var splitState: SplitState?
         
         private var isActive: Bool = false
         private var defaultsObserver: DefaultsObservation?
@@ -60,8 +61,26 @@ struct StatusBar: View {
     var body: some View {
         
         VStack(spacing: 0) {
-            Divider()
+            if self.showsDivider {
+                Divider()
+            }
             self.contentView
+        }
+    }
+    
+    
+    /// Whether the bar draws the divider by itself.
+    private var showsDivider: Bool {
+        
+        if #available(macOS 27.3, *) {
+            // -> AppKit draws the divider unless the editor is split or separated from the toolbar (2026-12, macOS 27.3)
+            if let splitState = self.model.splitState {
+                splitState.canClose || self.prefersOpaqueBarBackground
+            } else {
+                false
+            }
+        } else {
+            true
         }
     }
     

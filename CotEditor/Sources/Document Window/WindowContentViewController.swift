@@ -102,6 +102,7 @@ final class WindowContentViewController: NSSplitViewController, NSToolbarItemVal
         
         let contentViewController = ContentViewController(document: self.document)
         self.contentViewItem = NSSplitViewItem(viewController: contentViewController)
+        self.statusBarModel.splitState = self.documentViewController?.splitState
         let statusBarController = NSSplitViewItemAccessoryViewController()
         statusBarController.view = NSHostingView(rootView: StatusBar(model: self.statusBarModel))
         statusBarController.isHidden = !UserDefaults.standard[.showStatusBar]
@@ -449,6 +450,7 @@ final class WindowContentViewController: NSSplitViewController, NSToolbarItemVal
         self.contentViewController.document = self.document
         self.inspectorViewController.document = self.document
         self.statusBarModel.document = self.document
+        self.statusBarModel.splitState = self.documentViewController?.splitState
         
         if self.directoryDocument != nil {
             self.contentViewController.view.setAccessibilityLabel(self.document?.displayName ?? "")

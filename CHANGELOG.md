@@ -5,13 +5,14 @@
 
 ### Improvements
 
+- Tweak the navigation bar appearance on macOS 27.3 or later, and rename the “Status bar” option in the Appearance settings pane to “Bar background” to cover both bars.
 - [beta] Update Hindi localization.
 
 
 ### Fixes
 
 - Fix an issue where the app crashed when performing the Open Outline Menu command while the navigation bar was hidden.
-- Fix an issue where the “Status bar” option in the Appearance settings pane was not included in the exported settings archive and the settings copies in iCloud.
+- Fix an issue where the “Bar background” option in the Appearance settings pane was not included in the exported settings archive and the settings copies in iCloud.
 - Fix an issue where the last line of a document could be scrolled out of view when the “Overscroll” option in the Window settings pane was set to a high value.
 - [beta] Fix an issue where files ignored by Git were marked as untracked in the file browser when they were in an untracked folder (thanks to Johan Emerén!).
 - [beta] Fix an issue where Git changes were not shown in repositories whose settings contain paths starting with `~`.

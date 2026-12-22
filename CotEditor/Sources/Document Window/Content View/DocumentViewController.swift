@@ -58,6 +58,7 @@ final class DocumentViewController: NSSplitViewController, ThemeChanging, NSTool
     // MARK: Public Properties
     
     let document: TextDocument
+    let splitState = SplitState()
     
     private(set) weak var focusedTextView: EditorTextView?
     
@@ -65,8 +66,6 @@ final class DocumentViewController: NSSplitViewController, ThemeChanging, NSTool
     // MARK: Private Properties
     
     private static let maximumNumberOfSplitEditors = 4
-    
-    private let splitState = SplitState()
     
     private var themeName: String?
     

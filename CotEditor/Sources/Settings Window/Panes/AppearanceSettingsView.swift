@@ -115,10 +115,10 @@ struct AppearanceSettingsView: View {
                 .horizontalRadioGroupLayout()
                 .padding(.bottom, Self.verticalSpace)
                 
-                Picker(.init("Status bar:", table: "AppearanceSettings"), selection: $prefersOpaqueBarBackground) {
-                    Text("Tinted", tableName: "AppearanceSettings", comment: "adjective; radio button; status bar appearance")
+                Picker(.init("Bar background:", table: "AppearanceSettings", comment: "background of the navigation bar and status bar"), selection: $prefersOpaqueBarBackground) {
+                    Text("Tinted", tableName: "AppearanceSettings", comment: "adjective; radio button; bar background")
                         .tag(false)
-                    Text("Opaque", tableName: "AppearanceSettings", comment: "adjective; radio button; status bar appearance")
+                    Text("Opaque", tableName: "AppearanceSettings", comment: "adjective; radio button; bar background")
                         .tag(true)
                 }
                 .pickerStyle(.radioGroup)
