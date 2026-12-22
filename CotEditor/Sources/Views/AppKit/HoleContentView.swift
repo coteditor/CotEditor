@@ -30,17 +30,16 @@ final class HoleContentView<HoleView: NSView>: NSView {
     
     // MARK: Private Properties
     
-    @Invalidating(.display) private var holes: [NSRect] = []
-    
     private var windowOpacityObserver: AnyCancellable?
     private var holeViewObserver: AnyCancellable?
+    private var safeAreaObservers: [AnyCancellable] = []
     
     
     // MARK: View Methods
     
     override var isOpaque: Bool {
         
-        self.holes.isEmpty
+        self.window?.isOpaque != false
     }
     
     
@@ -50,11 +49,13 @@ final class HoleContentView<HoleView: NSView>: NSView {
         
         self.holeViewObserver?.cancel()
         self.holeViewObserver = nil
+        self.safeAreaObservers.removeAll()
         
         self.windowOpacityObserver?.cancel()
         self.windowOpacityObserver = newWindow?.publisher(for: \.isOpaque, options: .initial)
             .sink { [unowned self] isOpaque in
-                self.holes = isOpaque ? [] : self.holeRects(in: self)
+                self.needsDisplay = true
+                self.safeAreaObservers = isOpaque ? [] : self.observeSafeAreas(in: self)
                 
                 self.holeViewObserver?.cancel()
                 self.holeViewObserver = if isOpaque {
@@ -63,7 +64,10 @@ final class HoleContentView<HoleView: NSView>: NSView {
                     NotificationCenter.default.publisher(for: NSView.frameDidChangeNotification)
                         .compactMap { $0.object as? HoleView }
                         .filter { $0.isDescendant(of: self) }
-                        .sink { [unowned self] _ in self.holes = self.holeRects(in: self) }
+                        .sink { [unowned self] _ in
+                            self.needsDisplay = true
+                            self.safeAreaObservers = self.observeSafeAreas(in: self)
+                        }
                 }
             }
     }
@@ -71,14 +75,14 @@ final class HoleContentView<HoleView: NSView>: NSView {
     
     override func draw(_ dirtyRect: NSRect) {
         
-        guard self.window?.isOpaque == false else { return super.draw(dirtyRect) }
+        guard !self.isOpaque else { return super.draw(dirtyRect) }
         
         let fillRect = dirtyRect.intersection(self.bounds)
         
         NSColor.windowBackgroundColor.setFill()
         fillRect.fill()
         
-        for hole in self.holes {
+        for hole in self.holeRects(in: self) {
             hole.intersection(fillRect).fill(using: .clear)
         }
     }
@@ -106,5 +110,22 @@ final class HoleContentView<HoleView: NSView>: NSView {
         }
         
         return rects
+    }
+    
+    
+    /// Observes the safe areas of matching descendant views, which can change without changing the view frames.
+    ///
+    /// - Parameter view: The view whose descendants to observe.
+    /// - Returns: The observers.
+    private func observeSafeAreas(in view: NSView) -> [AnyCancellable] {
+        
+        view.subviews.flatMap { subview in
+            var observers = self.observeSafeAreas(in: subview)
+            if subview is HoleView {
+                observers.append(subview.publisher(for: \.safeAreaInsets)
+                    .sink { [unowned self] _ in self.needsDisplay = true })
+            }
+            return observers
+        }
     }
 }
