@@ -21,6 +21,7 @@
 - [beta] Fix an issue where Git changes were not shown in linked worktrees whose repository is in a separate folder in the “Folder access” list.
 - [trivial] Fix an issue where the app could crash on every launch after importing a corrupted settings archive.
 - [trivial] Fix an issue where the area of the status bar remained opaque in translucent windows after hiding the status bar.
+- [trivial] Fix an issue where the Find All results kept showing the previous document name when searching the document again after renaming it.
 
 
 ### Known Issues

@@ -38,13 +38,13 @@ struct FindPanelResultView: View {
         var matches: [Match] = []
         var findString: String = ""
         var sourceString: String?
+        var documentName: String?
         weak var target: NSTextView?
     }
     
     
     var model: Model
     
-    @State private var documentName: String?
     @State private var selection: Set<Match.ID> = []
     @State private var sortOrder = [KeyPathComparator(\Match.range.location)]
     
@@ -65,7 +65,7 @@ struct FindPanelResultView: View {
                 .labelStyle(.iconOnly)
                 .help(.init("Close the find results.", table: "TextFind", comment: "tooltip"))
                 
-                Text("Found \(self.model.matches.count) matches in “\(self.documentName ?? String(localized: .unknown)).”",
+                Text("Found \(self.model.matches.count) matches in “\(self.model.documentName ?? String(localized: .unknown)).”",
                      tableName: "TextFind", comment: "message in the Find All result view (“%2$@” is filename)")
                 .fontWeight(.bold)
             }
@@ -110,9 +110,6 @@ struct FindPanelResultView: View {
             }
             .onChange(of: self.sortOrder) { _, newValue in
                 self.model.matches.sort(using: newValue)
-            }
-            .onChange(of: self.model.target, initial: true) { _, newValue in
-                self.documentName = newValue?.documentName
             }
             .contextMenu {
                 Menu(.init("Text Size", table: "MainMenu", comment: "noun; menu item header")) {
@@ -183,15 +180,6 @@ private struct MatchedText: View {
         
         Text(self.match.attributedLineString(offset: self.offset))
             .truncationMode(.tail)
-    }
-}
-
-
-private extension NSTextView {
-    
-    var documentName: String? {
-        
-        (self.window?.windowController as? DocumentWindowController)?.fileDocument?.displayName
     }
 }
 

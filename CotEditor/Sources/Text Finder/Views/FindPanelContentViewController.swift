@@ -185,6 +185,7 @@ final class FindPanelContentViewController: NSSplitViewController {
         self.resultModel.matches = matches
         self.resultModel.findString = findString
         self.resultModel.sourceString = sourceString
+        self.resultModel.documentName = client?.documentName
         self.resultModel.target = client
         
         guard !matches.isEmpty else { return }
@@ -205,6 +206,15 @@ final class FindPanelContentViewController: NSSplitViewController {
             item.viewController.view.frame.size.height.clamp(to: Self.defaultResultViewHeight...(.infinity))
         }
         item.animator().isCollapsed = !shown
+    }
+}
+
+
+private extension NSTextView {
+    
+    var documentName: String? {
+        
+        (self.window?.windowController as? DocumentWindowController)?.fileDocument?.displayName
     }
 }
 
