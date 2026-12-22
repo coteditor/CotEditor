@@ -418,6 +418,17 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     }
     
     
+    override func resize(withOldSuperviewSize oldSize: NSSize) {
+        
+        super.resize(withOldSuperviewSize: oldSize)
+        
+        // update the overscroll amount also when only the visible area is resized, such as by splitting the editor
+        if !self.inLiveResize {
+            self.overscrollResizingDebouncer.schedule()
+        }
+    }
+    
+    
     override func viewDidEndLiveResize() {
         
         super.viewDidEndLiveResize()
@@ -1673,7 +1684,10 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         guard let layoutManager = self.layoutManager as? LayoutManager else { return }
         
         let visibleRect = self.visibleRect
-        let inset = self.overscrollRate * (visibleRect.height - layoutManager.lineHeight)
+        
+        // exclude the area behind the bars
+        let contentAreaRect = self.convert(NSRect(origin: .zero, size: self.contentAreaSize), from: self.enclosingScrollView?.contentView)
+        let inset = self.overscrollRate * (contentAreaRect.height - layoutManager.lineHeight)
         
         // halve inset since the input value will be added to both top and bottom
         let height = max((inset / 2).rounded(.down), Self.textContainerInset.height)
