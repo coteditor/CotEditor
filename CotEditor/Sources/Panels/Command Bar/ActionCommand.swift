@@ -44,7 +44,7 @@ struct ActionCommand: Identifiable {
     var shortcut: Shortcut?
     
     var action: Selector
-    var target: Any?
+    weak var target: AnyObject?
     var tag: Int = 0
     var representedObject: Any?
     

@@ -12,7 +12,7 @@
 ### Fixes
 
 - Fix an issue where the app crashed when performing the Open Outline Menu command while the navigation bar was hidden.
-- Fix an issue where documents remained in memory after closing them while the Outline inspector was open.
+- Fix an issue where documents remained in memory after closing them while the Outline inspector was open or after using Quick Actions.
 - Fix an issue where the “Bar background” option in the Appearance settings pane was not included in the exported settings archive and the settings copies in iCloud.
 - Fix an issue where the last line of a document could be scrolled out of view when the “Overscroll” option in the Window settings pane was set to a high value.
 - [beta] Fix an issue where files ignored by Git were marked as untracked in the file browser when they were in an untracked folder (thanks to Johan Emerén!).
