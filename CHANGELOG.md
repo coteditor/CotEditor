@@ -11,6 +11,7 @@
 ### Fixes
 
 - Fix an issue where the app crashed when performing the Open Outline Menu command while the navigation bar was hidden.
+- Fix an issue where the “Status bar” option in the Appearance settings pane was not included in the exported settings archive and the settings copies in iCloud.
 - [beta] Fix an issue where files ignored by Git were marked as untracked in the file browser when they were in an untracked folder (thanks to Johan Emerén!).
 - [beta] Fix an issue where Git changes were not shown in repositories whose settings contain paths starting with `~`.
 - [beta] Fix an issue where the Git changes in the line number view were not updated in folder documents until CotEditor became active after the repository changed.

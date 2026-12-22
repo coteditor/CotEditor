@@ -44,6 +44,7 @@ extension DefaultSettings {
         .monospacedLigature,
         .lineHeight,
         .documentAppearance,
+        .prefersOpaqueBarBackground,
         .windowAlpha,
         .theme,
         .pinsThemeAppearance,
