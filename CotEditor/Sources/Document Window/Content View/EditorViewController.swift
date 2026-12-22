@@ -160,7 +160,10 @@ final class EditorViewController: NSSplitViewController {
     /// Shows the menu items of the outline menu in the navigation bar.
     @IBAction func openOutlineMenu(_ sender: Any) {
         
+        // place the outline menu in the window before opening it
         self.navigationBarItem.isCollapsed = false
+        self.view.layoutSubtreeIfNeeded()
+        
         self.outlineNavigator.isOutlinePickerPresented = true
     }
     
