@@ -799,6 +799,7 @@ extension NSTextView: EditorCounter.Source { }
         get {
             let printInfo = super.printInfo
             
+            printInfo.isHorizontallyCentered = false  // important for vertical orientation
             printInfo.isVerticallyCentered = false
             printInfo.leftMargin = PrintTextView.margin.left
             printInfo.rightMargin = PrintTextView.margin.right
