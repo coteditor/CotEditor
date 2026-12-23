@@ -12,16 +12,15 @@
 ### Fixes
 
 - Fix an issue where the app crashed when performing the Open Outline Menu command while the navigation bar was hidden.
-- Fix an issue where documents remained in memory after closing them while the Outline inspector was open or after using Quick Actions.
 - Fix an issue where the “Bar background” option in the Appearance settings pane was not included in the exported settings archive and the settings copies in iCloud.
 - Fix an issue where the last line of a document could be scrolled out of view when the “Overscroll” option in the Window settings pane was set to a high value.
+- [trivial] Fix an issue where the app could crash on every launch after importing a corrupted settings archive.
+- [trivial] Fix an issue where the area of the status bar remained opaque in translucent windows after hiding the status bar.
+- [trivial] Fix an issue where the Find All results kept showing the previous document name when searching the document again after renaming it.
 - [beta] Fix an issue where files ignored by Git were marked as untracked in the file browser when they were in an untracked folder (thanks to Johan Emerén!).
 - [beta] Fix an issue where Git changes were not shown in repositories whose settings contain paths starting with `~`.
 - [beta] Fix an issue where the Git changes in the line number view were not updated in folder documents until CotEditor became active after the repository changed.
 - [beta] Fix an issue where Git changes were not shown in linked worktrees whose repository is in a separate folder in the “Folder access” list.
-- [trivial] Fix an issue where the app could crash on every launch after importing a corrupted settings archive.
-- [trivial] Fix an issue where the area of the status bar remained opaque in translucent windows after hiding the status bar.
-- [trivial] Fix an issue where the Find All results kept showing the previous document name when searching the document again after renaming it.
 
 
 ### Known Issues
