@@ -7,6 +7,7 @@
 
 - Apply a Liquid Glass appearance to the navigation bar on macOS 27.3 or later, and rename the “Status bar” option in the Appearance settings pane to “Bar background” to cover both bars.
 - [beta] Update Hindi localization.
+- [beta][non-AppStore ver.] Update Sparkle from 2.11.0 to 2.11.1.
 
 
 ### Fixes
