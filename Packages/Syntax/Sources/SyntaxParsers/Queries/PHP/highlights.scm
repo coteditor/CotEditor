@@ -71,6 +71,7 @@
   (final_modifier)
   (readonly_modifier)
   (static_modifier)
+  (var_modifier)
   (visibility_modifier)
 ] @keywords
 
@@ -143,6 +144,7 @@
   ])
 
 (primitive_type) @types.builtin
+(bottom_type) @types.builtin
 (cast_type) @types.builtin
 (named_type [
   (name) @types
