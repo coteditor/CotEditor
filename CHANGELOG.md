@@ -12,6 +12,7 @@
 ### Fixes
 
 - Fix an issue where the app crashed when performing the Open Outline Menu command while the navigation bar was hidden.
+- Fix several issues with printing, such as the last lines missing in the vertical text orientation, line numbers being cut off, or a blank page being added at the end.
 - Fix an issue where the “Bar background” option in the Appearance settings pane was not included in the exported settings archive and the settings copies in iCloud.
 - Fix an issue where the last line of a document could be scrolled out of view when the “Overscroll” option in the Window settings pane was set to a high value.
 - [trivial] Fix an issue where the app could crash on every launch after importing a corrupted settings archive.
