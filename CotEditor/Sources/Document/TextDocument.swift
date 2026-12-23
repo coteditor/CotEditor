@@ -751,6 +751,12 @@ extension NSTextView: EditorCounter.Source { }
         
         // create printView
         let textStorage = NSTextStorage(string: self.textStorage.string)
+        // take over the links already detected in the editor
+        // -> The detection below doesn't finish in time when printing without the print panel.
+        self.textStorage.enumerateAttribute(.link, in: self.textStorage.range) { value, range, _ in
+            guard let value else { return }
+            textStorage.addAttribute(.link, value: value, range: range)
+        }
         let printView = PrintTextView(textStorage: textStorage, lineEndingScanner: self.lineEndingScanner, info: self.printingDocumentInfo, options: options)
         if let selectedRanges = self.textView?.selectedRanges {
             printView.selectedRanges = selectedRanges
