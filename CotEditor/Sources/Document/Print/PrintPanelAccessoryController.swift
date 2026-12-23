@@ -136,6 +136,20 @@ final class PrintPanelAccessoryController: NSViewController, NSPrintPanelAccesso
     }
     
     
+    /// Validates the value for `fontSize` through the key-value coding.
+    ///
+    /// - Parameters:
+    ///   - ioValue: The new value to validate.
+    /// - Throws: Nothing actually, but the key-value coding requires the throwing signature.
+    @objc func validateFontSize(_ ioValue: AutoreleasingUnsafeMutablePointer<AnyObject?>) throws {
+        
+        // keep the current font size when the field is cleared
+        if ioValue.pointee == nil {
+            ioValue.pointee = self.fontSize as NSNumber
+        }
+    }
+    
+    
     // MARK: NSPrintPanelAccessorizing Protocol
     
     /// Returns a set of key paths that might affect the built-in print preview.

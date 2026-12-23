@@ -304,6 +304,7 @@
                                         <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" alignment="right" drawsBackground="YES" id="dg9-fK-bgU">
                                             <numberFormatter key="formatter" formatterBehavior="custom10_4" numberStyle="decimal" lenient="YES" formatWidth="-1" minimumIntegerDigits="1" maximumIntegerDigits="2000000000" maximumFractionDigits="1" id="Wzl-Yn-DTt">
                                                 <real key="minimum" value="4"/>
+                                                <real key="maximum" value="100"/>
                                             </numberFormatter>
                                             <font key="font" metaFont="system"/>
                                             <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
@@ -311,7 +312,11 @@
                                         </textFieldCell>
                                         <connections>
                                             <accessibilityConnection property="title" destination="dCk-qa-Upw" id="gK8-NZ-jHN"/>
-                                            <binding destination="bU7-R8-ocO" name="value" keyPath="fontSize" id="eG0-pg-3e7"/>
+                                            <binding destination="bU7-R8-ocO" name="value" keyPath="fontSize" id="eG0-pg-3e7">
+                                                <dictionary key="options">
+                                                    <bool key="NSValidatesImmediately" value="YES"/>
+                                                </dictionary>
+                                            </binding>
                                         </connections>
                                     </textField>
                                     <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="XHM-1R-Fyr">
