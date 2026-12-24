@@ -19,6 +19,7 @@
 - Fix an issue in folder documents where the Undo and Redo commands were unavailable for the opened file while the focus was outside the editor, such as in the file browser.
 - Fix an issue where the “Bar background” option in the Appearance settings pane was not included in the exported settings archive and the settings copies in iCloud.
 - Fix an issue where the last line of a document could be scrolled out of view when the “Overscroll” option in the Window settings pane was set to a high value.
+- Fix an issue in the Multiple Replace window where Replace All and Highlight ignored the change in the rule being edited.
 - Fix an issue in the find panel where undoing did not work correctly after clearing the field or selecting a recent item.
 - [trivial] Fix an issue where the app could crash on every launch after importing a corrupted settings archive.
 - [trivial] Address a potential crash when opening a file via the Services menu failed or was canceled.

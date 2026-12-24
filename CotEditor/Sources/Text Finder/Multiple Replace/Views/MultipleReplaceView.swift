@@ -329,6 +329,24 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     }
     
     
+    /// Commits the cell being edited, keeping the focus in the table.
+    private func endEditing() {
+        
+        guard let window = self.viewIfLoaded?.window else { return }
+        
+        window.discardMarkedTextIfNeeded()
+        
+        guard
+            let tableView = self.tableView,
+            let fieldEditor = window.firstResponder as? NSTextView,
+            let textField = fieldEditor.delegate as? NSTextField,
+            textField.isDescendant(of: tableView)
+        else { return }
+        
+        window.makeFirstResponder(tableView)
+    }
+    
+    
     /// Notifies the update to delegate.
     private func notifyUpdate() {
         
@@ -399,9 +417,6 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
         self.endEditing()
         
         guard self.canMoveRules(at: rows, down: down) else { return }
-        
-        // commit the cell being edited, as the context menu doesn't end editing
-        self.view.window?.makeFirstResponder(self.tableView)
         
         let destinationRows = IndexSet(rows.map { down ? $0 + 1 : $0 - 1 })
         
@@ -761,16 +776,6 @@ extension MultipleReplaceViewController: NSTableViewDataSource {
             default:
                 break
         }
-    }
-}
-
-
-private extension NSViewController {
-    
-    /// Safely ends the current editing.
-    final func endEditing() {
-        
-        self.viewIfLoaded?.window?.discardMarkedTextIfNeeded()
     }
 }
 
