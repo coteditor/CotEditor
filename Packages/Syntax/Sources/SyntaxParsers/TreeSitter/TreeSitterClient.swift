@@ -37,7 +37,6 @@ actor TreeSitterClient: IncrementalParsing, HighlightParsing, OutlineParsing {
     
     // MARK: Internal Properties
     
-    // -> Parsing and highlighting take around 100 bytes of memory per character at peak.
     nonisolated static let maximumParseLength = 20_000_000
     
     nonisolated let highlightBuffer = 0
