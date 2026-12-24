@@ -469,11 +469,14 @@ extension MultiCursorEditing {
     /// Workarounds the issue that indicators display even the editor is inactive. (2023-08, macOS 14, FB12964703 and FB12968177)
     ///
     /// This method should be invoked when changing the state whether the receiver is the key editor receiving text input in the system.
-    func invalidateInsertionIndicatorDisplayMode() {
+    ///
+    /// - Parameters:
+    ///   - isResigning: Whether the receiver is resigning the first responder.
+    func invalidateInsertionIndicatorDisplayMode(isResigning: Bool = false) {
         
         guard !self.insertionIndicators.isEmpty else { return }
         
-        let shouldDraw = self.shouldDrawInsertionPoints
+        let shouldDraw = !isResigning && self.shouldDrawInsertionPoints
         for indicator in self.insertionIndicators {
             indicator.displayMode = shouldDraw ? .automatic : .hidden
         }

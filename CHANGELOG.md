@@ -27,6 +27,8 @@
 - Fix an issue where the `selection` of a document could not be used in AppleScript after storing it in a variable.
 - Fix an issue where the Release Notes and About Scripting commands could not open their help pages when performed from Quick Actions.
 - Fix an issue in folder documents on macOS 26 where clicking the disabled Forward button in the toolbar could go back to the previous document.
+- Fix an issue where the additional insertion points in multi-cursor editing kept blinking after moving the focus from the editor to another view in the same window.
+- Fix an issue where the “Add period with double-space” option in the Mode settings pane could also affect text fields outside the editor, or be ignored in split editors after switching windows.
 - Fix an issue in the file browser where the selection could not be moved with the Up Arrow and Down Arrow keys while Quick Look was open.
 - Fix an issue in the file browser where the Space and Delete keys did not work while Caps Lock was on.
 - [trivial] Fix an issue where the app could crash on every launch after importing a corrupted settings archive.

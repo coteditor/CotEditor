@@ -335,12 +335,20 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         
         guard super.resignFirstResponder() else { return false }
         
-        defer {
-            self.invalidateInsertionIndicatorDisplayMode()
-            self.invalidateAutomaticPeriodSubstitution()
-        }
+        // -> The receiver is still the first responder of the window at this point.
+        self.invalidateInsertionIndicatorDisplayMode(isResigning: true)
+        self.invalidateAutomaticPeriodSubstitution(isResigning: true)
         
         return true
+    }
+    
+    
+    override func viewWillMove(toWindow newWindow: NSWindow?) {
+        
+        super.viewWillMove(toWindow: newWindow)
+        
+        // -> `resignFirstResponder()` is not invoked when the focused view is removed from the window.
+        self.invalidateAutomaticPeriodSubstitution(isResigning: true)
     }
     
     
@@ -375,7 +383,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
                 NotificationCenter.default.addObserver(forName: NSWindow.didResignKeyNotification, object: window, queue: .main) { [unowned self] _ in
                     MainActor.assumeIsolated { [unowned self] in
                         self.invalidateInsertionIndicatorDisplayMode()
-                        self.invalidateAutomaticPeriodSubstitution()
+                        self.invalidateAutomaticPeriodSubstitution(isResigning: true)
                     }
                 },
             ]
@@ -1626,13 +1634,19 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     /// Updates the app-wide automatic period substitution behavior based on the receiver's `mode`.
     ///
     /// Workaround for that the view-specific API to customize this behavior is currently unavailable (2024-11, macOS 15, FB13669125).
-    private func invalidateAutomaticPeriodSubstitution() {
+    ///
+    /// - Parameters:
+    ///   - isResigning: Whether the receiver is losing the focus.
+    private func invalidateAutomaticPeriodSubstitution(isResigning: Bool = false) {
+        
+        // leave the behavior to the focused editor
+        guard self.window?.firstResponder == self else { return }
         
         let key = "NSAutomaticPeriodSubstitutionEnabled"
-        if self.window?.firstResponder == self {
-            UserDefaults.standard.set(self.isAutomaticPeriodSubstitutionEnabled, forKey: key)
-        } else {
+        if isResigning {
             UserDefaults.standard.removeObject(forKey: key)
+        } else if self.window?.isKeyWindow == true {
+            UserDefaults.standard.set(self.isAutomaticPeriodSubstitutionEnabled, forKey: key)
         }
     }
     
