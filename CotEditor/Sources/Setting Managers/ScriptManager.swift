@@ -141,10 +141,14 @@ extension NSAppleEventDescriptor: @retroactive @unchecked Sendable { }
         
         guard let script = sender.representedObject as? any Script else { return assertionFailure() }
         
+        let modifierFlags = sender.isInvokedByShortcut
+            ? []
+            : NSEvent.modifierFlags.intersection([.shift, .control, .option, .command])
+        
         Task {
             do {
                 // change behavior if modifier key is pressed
-                switch NSEvent.modifierFlags {
+                switch modifierFlags {
                     case [.option]:  // open
                         guard NSWorkspace.shared.open(script.url) else {
                             throw ScriptFileError(.open, url: script.url)
@@ -355,6 +359,20 @@ extension NSAppleEventDescriptor: @retroactive @unchecked Sendable { }
 
 
 private extension NSMenuItem {
+    
+    /// Whether the receiver is performed with its keyboard shortcut.
+    @MainActor var isInvokedByShortcut: Bool {
+        
+        guard
+            !self.keyEquivalent.isEmpty,
+            let event = NSApp.currentEvent,
+            event.type == .keyDown
+        else { return false }
+        
+        // -> The Return, Enter, and Space keys choose the item in the open menu.
+        return !["\r", "\u{3}", " "].contains(event.charactersIgnoringModifiers)
+    }
+    
     
     /// Removes all keyboard shortcuts recursively.
     func removeAllShortcuts() {
