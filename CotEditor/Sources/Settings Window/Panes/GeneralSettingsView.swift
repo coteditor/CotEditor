@@ -128,6 +128,9 @@ struct GeneralSettingsView: View {
                     Button(.init("Restart Now", table: "GeneralSettings", comment: "verb; button")) {
                         (NSApp.delegate as? AppDelegate)?.needsRelaunch = true
                         NSApp.terminate(self)
+                        
+                        // cancel relaunching, as `terminate(_:)` returns only when quitting was canceled
+                        (NSApp.delegate as? AppDelegate)?.needsRelaunch = false
                     }
                     Button(.init("Action.later.label", defaultValue: "Later")) {
                         // do nothing

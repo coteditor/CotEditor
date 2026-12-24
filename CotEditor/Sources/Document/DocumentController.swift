@@ -278,18 +278,6 @@ protocol AdditionalDocumentPreparing: NSDocument {
     }
     
     
-    override func closeAllDocuments(withDelegate delegate: Any?, didCloseAllSelector: Selector?, contextInfo: UnsafeMutableRawPointer?) {
-        
-        guard (NSApp.delegate as? AppDelegate)?.needsRelaunch == true else {
-            return super.closeAllDocuments(withDelegate: delegate, didCloseAllSelector: didCloseAllSelector, contextInfo: contextInfo)
-        }
-        
-        let context = DelegateContext(delegate: delegate, selector: didCloseAllSelector, contextInfo: contextInfo)
-        
-        super.closeAllDocuments(withDelegate: self, didCloseAllSelector: #selector(documentController(_:didCloseAll:contextInfo:)), contextInfo: bridgeWrapped(context))
-    }
-    
-    
     override func openDocument(_ sender: Any?) {
         
         // be called on the open event when iCloud Drive is enabled (2024-05, macOS 14).
@@ -535,25 +523,6 @@ protocol AdditionalDocumentPreparing: NSDocument {
         {
             throw DocumentOpeningError(.tooLarge(size: Int64(fileSize)), url: url)
         }
-    }
-    
-    
-    /// Callback from document after calling `closeAllDocuments(withDelegate:didCloseAllSelector:contextInfo)`.
-    ///
-    /// - Parameters:
-    ///   - documentController: The sender.
-    ///   - didCloseAll: The flag if the sender close all documents.
-    ///   - contextInfo: The context info.
-    @objc private func documentController(_ documentController: NSDocumentController, didCloseAll: Bool, contextInfo: UnsafeMutableRawPointer) {
-        
-        // cancel relaunching
-        if !didCloseAll {
-            (NSApp.delegate as? AppDelegate)?.needsRelaunch = false
-        }
-        
-        // manually invoke the original delegate method
-        let context: DelegateContext = bridgeUnwrapped(contextInfo)
-        context.perform(from: self, flag: didCloseAll)
     }
     
     

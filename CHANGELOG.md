@@ -9,6 +9,7 @@
 - Fix an issue in folder documents where opening the file being previewed from outside the window, such as in the Finder, did nothing.
 - Fix an issue in folder documents where a file edited in the window and then opened from outside could close unexpectedly when selecting another file in the file browser.
 - Fix an issue where the alert about inconsistent line endings appeared again every time a document that was already open was opened.
+- [trivial] Fix an issue where the app relaunched the next time it was quit after canceling the restart for the “Enable Auto Save with Versions” option.
 
 
 
