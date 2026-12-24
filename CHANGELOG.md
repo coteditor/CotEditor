@@ -22,6 +22,7 @@
 - Fix an issue in the Multiple Replace window where Replace All and Highlight ignored the change in the rule being edited.
 - Fix an issue in the find panel where undoing did not work correctly after clearing the field or selecting a recent item.
 - Fix an issue where scripts for opening or saving documents could fail to run immediately after launch.
+- Fix an issue where the `selection` of a document could not be used in AppleScript after storing it in a variable.
 - Fix an issue in folder documents on macOS 26 where clicking the disabled Forward button in the toolbar could go back to the previous document.
 - [trivial] Fix an issue where the app could crash on every launch after importing a corrupted settings archive.
 - [trivial] Address a potential crash when opening a file via the Services menu failed or was canceled.

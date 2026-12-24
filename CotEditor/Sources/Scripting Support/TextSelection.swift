@@ -94,7 +94,7 @@ private enum OSAUnicodeNormalizationType: String {
     /// Returns object name which is determined in the sdef file.
     override var objectSpecifier: NSScriptObjectSpecifier? {
         
-        NSPropertySpecifier(containerSpecifier: self.documentSpecifier, key: "selection")
+        NSPropertySpecifier(containerSpecifier: self.documentSpecifier, key: "selectionObject")
     }
     
     
