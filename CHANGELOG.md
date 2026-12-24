@@ -21,6 +21,7 @@
 - Fix an issue where the last line of a document could be scrolled out of view when the “Overscroll” option in the Window settings pane was set to a high value.
 - Fix an issue in the Multiple Replace window where Replace All and Highlight ignored the change in the rule being edited.
 - Fix an issue in the find panel where undoing did not work correctly after clearing the field or selecting a recent item.
+- Fix an issue where scripts for opening or saving documents could fail to run immediately after launch.
 - [trivial] Fix an issue where the app could crash on every launch after importing a corrupted settings archive.
 - [trivial] Address a potential crash when opening a file via the Services menu failed or was canceled.
 - [trivial] Fix an issue in the Snippets settings pane where undoing after selecting another item could break its insertion format.
