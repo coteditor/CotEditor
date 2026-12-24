@@ -116,7 +116,6 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         
         // use custom MenuButton to apply Liquid Glass style (2026-07, macOS 27)
         let addMenu = NSMenu()
-        addMenu.autoenablesItems = false
         addMenu.items = [
             NSMenuItem(title: String(localized: "New File", table: "Document", comment: "noun; menu item"),
                        systemImage: "document.badge.plus",
