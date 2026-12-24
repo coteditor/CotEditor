@@ -712,6 +712,9 @@ extension MultipleReplaceViewController: NSTableViewDelegate {
                 return replacement
             }
         
+        // -> Text fields send the action also when the editing ends without changes.
+        guard replacements != self.definition.replacements.elements(at: rowIndexes) else { return }
+        
         self.updateReplacements(replacements, at: rowIndexes)
     }
 }
