@@ -325,7 +325,7 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
     
     override func keyDown(with event: NSEvent) {
         
-        let hasNoModifier = event.modifierFlags.isDisjoint(with: .deviceIndependentFlagsMask)
+        let hasNoModifier = event.modifierFlags.isDisjoint(with: [.shift, .control, .option, .command])
         
         if hasNoModifier, event.charactersIgnoringModifiers == " " {
             // open the Quick Look panel by pressing the Space key

@@ -28,6 +28,7 @@
 - Fix an issue where the Release Notes and About Scripting commands could not open their help pages when performed from Quick Actions.
 - Fix an issue in folder documents on macOS 26 where clicking the disabled Forward button in the toolbar could go back to the previous document.
 - Fix an issue in the file browser where the selection could not be moved with the Up Arrow and Down Arrow keys while Quick Look was open.
+- Fix an issue in the file browser where the Space and Delete keys did not work while Caps Lock was on.
 - [trivial] Fix an issue where the app could crash on every launch after importing a corrupted settings archive.
 - [trivial] Address a potential crash when opening a file via the Services menu failed or was canceled.
 - [trivial] Fix an issue in the Snippets settings pane where undoing after selecting another item could break its insertion format.
