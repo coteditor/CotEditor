@@ -163,7 +163,10 @@ protocol AdditionalDocumentPreparing: NSDocument {
                 self.displayDeferredDocuments()
                 
             } else if displayDocument {
-                if self.deferredDocuments != nil {
+                if document.windowController != nil {
+                    // just bring the existing window to the front
+                    document.showWindows()
+                } else if self.deferredDocuments != nil {
                     // defer displaying this document, because the transient document has not yet been replaced
                     self.deferredDocuments?.append(document)
                 } else {
