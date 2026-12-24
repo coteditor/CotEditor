@@ -143,7 +143,6 @@
 			<key>NSSendTypes</key>
 			<array>
 				<string>NSURLPboardType</string>
-				<string>NSStringPboardType</string>
 			</array>
 		</dict>
 	</array>

@@ -34,6 +34,7 @@
 - Fix an issue in the file browser where the Space and Delete keys did not work while Caps Lock was on.
 - [trivial] Fix an issue where the app could crash on every launch after importing a corrupted settings archive.
 - [trivial] Address a potential crash when opening a file via the Services menu failed or was canceled.
+- [trivial] Fix an issue where the “Open in CotEditor” service was offered for file paths selected in text even though it could not open them.
 - [trivial] Fix an issue in the Snippets settings pane where undoing after selecting another item could break its insertion format.
 - [trivial] Fix an issue in the file browser where the outlines of tags for selected items could appear on other items after scrolling.
 - [trivial] Fix an issue in the file browser where the commands in the Add menu were not dimmed when unavailable.
