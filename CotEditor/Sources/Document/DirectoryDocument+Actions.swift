@@ -198,7 +198,7 @@ extension DirectoryDocument {
         
         // workaround an AppKit issue where clicking the disabled forward segment can invoke
         // the first subitem's action (2026-05, macOS 26.5, fixed in macOS 27).
-        if #unavailable(macOS 26),
+        if #unavailable(macOS 27),
            let sender = sender as? NSToolbarItem,
            let historyGroup = sender.toolbar?.items
             .compactMap({ $0 as? NSToolbarItemGroup })
