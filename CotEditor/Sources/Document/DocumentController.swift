@@ -340,7 +340,7 @@ protocol AdditionalDocumentPreparing: NSDocument {
         
         self.documents
             .compactMap { $0 as? TextDocument }
-            .first { $0.isTransient && $0.textStorage.length == 0 && $0.windowForSheet?.attachedSheet == nil }
+            .first { $0.isTransient && $0.fileURL == nil && $0.textStorage.length == 0 && $0.windowForSheet?.attachedSheet == nil }
     }
     
     
