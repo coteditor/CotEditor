@@ -35,7 +35,7 @@ from typing import Optional
 
 
 # meta data
-__version__ = '7.2.0'
+__version__ = '7.3.0'
 __description__ = 'command-line utility for CotEditor.'
 
 
@@ -421,9 +421,8 @@ def main(args: argparse.Namespace, stdin: Optional[str]) -> None:
 
     elif stdin:
         # new document with piped text
-        app.tell('make new document')
-        app.tell_document('set contents to {}'.format(osa_string(stdin)))
-        app.tell_document('set range of selection to {0, 0}')
+        app.tell('make new document with properties {{contents:{}}}'.format(
+            osa_string(stdin)))
         document_count = 1
 
     elif args.new_window:

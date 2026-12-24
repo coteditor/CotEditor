@@ -5,6 +5,7 @@
 
 ### Improvements
 
+- [trivial] Open text piped to the `cot` command faster, and keep the text from being cleared when undoing right after that.
 - [trivial] Display opened files without waiting for another file still being loaded when an empty untitled document is open.
 
 
