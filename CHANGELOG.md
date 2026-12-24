@@ -3,6 +3,11 @@
 7.3.0-beta.3 (unreleased)
 --------------------------
 
+### Improvements
+
+- [trivial] Display opened files without waiting for another file still being loaded when an empty untitled document is open.
+
+
 ### Fixes
 
 - Fix an issue where the default syntax was not applied to new documents created with AppleScript or the `cot` command.
