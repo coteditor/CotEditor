@@ -70,6 +70,7 @@ struct TokenTextEditor<Variable: TokenRepresentable>: NSViewRepresentable {
         textView.font = .systemFont(ofSize: 0)
         textView.delegate = context.coordinator
         textView.textLayoutManager?.delegate = context.coordinator
+        context.coordinator.textView = textView
         
         return scrollView
     }
@@ -89,9 +90,7 @@ struct TokenTextEditor<Variable: TokenRepresentable>: NSViewRepresentable {
         textView.string = self.text ?? ""
         
         // discard the undo history for the previous text
-        if let textStorage = textView.textStorage {
-            textView.undoManager?.removeAllActions(withTarget: textStorage)
-        }
+        context.coordinator.undoManager.removeAllActions()
         
         if let storage = textView.textContentStorage {
             context.coordinator.tokenizer.invalidateTokens(in: storage)
@@ -105,21 +104,43 @@ struct TokenTextEditor<Variable: TokenRepresentable>: NSViewRepresentable {
     }
     
     
-    final class Coordinator: NSObject, NSTextViewDelegate, NSTextLayoutManagerDelegate {
+    @MainActor final class Coordinator: NSObject, NSTextViewDelegate, NSTextLayoutManagerDelegate {
         
         let tokenizer: Tokenizer
+        let undoManager = UndoManager()
         
         var text: Binding<String?>
+        weak var textView: NSTextView?
         
         
         init(text: Binding<String?>) {
             
             self.tokenizer = Variable.makeTokenizer()
             self.text = text
+            
+            super.init()
+            
+            // -> NSTextView doesn’t notify text changes by undo/redo when using TextKit 2 (2026-12, macOS 27).
+            for name in [Notification.Name.NSUndoManagerDidUndoChange, .NSUndoManagerDidRedoChange] {
+                NotificationCenter.default.addObserver(self, selector: #selector(didUndoText), name: name, object: self.undoManager)
+            }
+        }
+        
+        
+        /// Notifies the text change by undo/redo.
+        @objc private func didUndoText(_ notification: Notification) {
+            
+            self.textView?.didChangeText()
         }
         
         
         // MARK: Text View Delegate
+        
+        func undoManager(for view: NSTextView) -> UndoManager? {
+            
+            self.undoManager
+        }
+        
         
         func textDidChange(_ notification: Notification) {
             
@@ -168,7 +189,7 @@ struct TokenTextEditor<Variable: TokenRepresentable>: NSViewRepresentable {
         
         // MARK: Text Layout Manager Delegate
         
-        func textLayoutManager(_ textLayoutManager: NSTextLayoutManager, textLayoutFragmentFor location: any NSTextLocation, in textElement: NSTextElement) -> NSTextLayoutFragment {
+        nonisolated func textLayoutManager(_ textLayoutManager: NSTextLayoutManager, textLayoutFragmentFor location: any NSTextLocation, in textElement: NSTextElement) -> NSTextLayoutFragment {
             
             TokenLayoutFragment(textElement: textElement, range: textElement.elementRange)
         }

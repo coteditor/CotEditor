@@ -22,6 +22,7 @@
 - Fix an issue in the Multiple Replace window where Replace All and Highlight ignored the change in the rule being edited.
 - Fix an issue in the find panel where undoing did not work correctly after clearing the field or selecting a recent item.
 - Fix an issue in the find panel where error messages, such as for invalid regular expressions, no longer appeared after searching again while the previous one was still displayed.
+- Fix issues in the Snippets settings pane where undone changes in the insertion format were not saved, and undoing after selecting another item could break its format.
 - Fix an issue where scripts for opening or saving documents could fail to run immediately after launch.
 - Fix an issue where the Open Scripts Folder command in the Script menu opened its parent folder instead.
 - Fix an issue where scripts whose keyboard shortcut used only the Option key, or the Option and Shift keys, as modifiers could be opened or shown in the Finder instead of being run.
@@ -35,7 +36,6 @@
 - [trivial] Fix an issue where the app could crash on every launch after importing a corrupted settings archive.
 - [trivial] Address a potential crash when opening a file via the Services menu failed or was canceled.
 - [trivial] Fix an issue where the “Open in CotEditor” service was offered for file paths selected in text even though it could not open them.
-- [trivial] Fix an issue in the Snippets settings pane where undoing after selecting another item could break its insertion format.
 - [trivial] Fix an issue in the Multiple Replace window where finishing editing a rule without changes was recorded as an undoable edit.
 - [trivial] Fix an issue in the Settings window where the insertion point in text fields was displayed in the wrong color after editing a keyboard shortcut.
 - [trivial] Fix an issue in the file browser where the outlines of tags for selected items could appear on other items after scrolling.
