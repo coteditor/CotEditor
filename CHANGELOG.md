@@ -25,6 +25,7 @@
 - Fix an issue where the Open Scripts Folder command in the Script menu opened its parent folder instead.
 - Fix an issue where scripts whose keyboard shortcut used only the Option key, or the Option and Shift keys, as modifiers could be opened or shown in the Finder instead of being run.
 - Fix an issue where the `selection` of a document could not be used in AppleScript after storing it in a variable.
+- Fix an issue where the Release Notes and About Scripting commands could not open their help pages when performed from Quick Actions.
 - Fix an issue in folder documents on macOS 26 where clicking the disabled Forward button in the toolbar could go back to the previous document.
 - [trivial] Fix an issue where the app could crash on every launch after importing a corrupted settings archive.
 - [trivial] Address a potential crash when opening a file via the Services menu failed or was canceled.

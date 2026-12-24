@@ -29,7 +29,7 @@ import Testing
 
 @testable import CotEditor
 
-struct ActionCommandTests {
+@MainActor struct ActionCommandTests {
     
     private let command = ActionCommand(id: ObjectIdentifier(NSMenuItem()),
                                         kind: .command,
@@ -50,5 +50,28 @@ struct ActionCommandTests {
     @Test func matchWhitespaceOnlyCommand() {
         
         #expect(self.command.match(command: " ") == nil)
+    }
+    
+    
+    @Test func performHelpCommand() throws {
+        
+        let receiver = HelpReceiver()
+        var command = try #require(NSApp.actionCommands.first { $0.action == #selector(AppDelegate.openHelpAnchor) })
+        command.target = receiver
+        command.perform()
+        
+        #expect(receiver.anchor == "script_overview")
+    }
+}
+
+
+private final class HelpReceiver: NSObject {
+    
+    private(set) var anchor: String?
+    
+    
+    @objc func openHelpAnchor(_ sender: any NSUserInterfaceItemIdentification) {
+        
+        self.anchor = sender.identifier?.rawValue
     }
 }

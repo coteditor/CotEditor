@@ -45,6 +45,7 @@ struct ActionCommand: Identifiable {
     
     var action: Selector
     weak var target: AnyObject?
+    var identifier: NSUserInterfaceItemIdentifier?
     var tag: Int = 0
     var representedObject: Any?
     
@@ -57,6 +58,7 @@ struct ActionCommand: Identifiable {
         let sender = NSMenuItem()
         sender.title = self.title
         sender.action = self.action
+        sender.identifier = self.identifier
         sender.tag = self.tag
         sender.representedObject = self.representedObject
         
@@ -78,6 +80,7 @@ extension ActionCommand: Equatable {
         lhs.paths == rhs.paths &&
         lhs.shortcut == rhs.shortcut &&
         lhs.action == rhs.action &&
+        lhs.identifier == rhs.identifier &&
         lhs.tag == rhs.tag
     }
 }
@@ -162,7 +165,7 @@ private extension NSMenuItem {
         {
             return [ActionCommand(id: ObjectIdentifier(self),
                                   kind: (action == #selector(ScriptManager.launchScript)) ? .script : .command,
-                                  title: self.actionTitle, paths: [], shortcut: self.shortcut?.normalized, action: action, target: self.target, tag: self.tag,
+                                  title: self.actionTitle, paths: [], shortcut: self.shortcut?.normalized, action: action, target: self.target, identifier: self.identifier, tag: self.tag,
                                   representedObject: self.representedObject)]
             
         } else {
