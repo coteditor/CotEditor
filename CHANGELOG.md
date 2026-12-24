@@ -20,7 +20,7 @@
 - Fix an issue where a document saved by CotEditor itself could be mistaken for an external modification, such as in iCloud Drive.
 - Fix an issue where the “Bar background” option in the Appearance settings pane was not included in the exported settings archive and the settings copies in iCloud.
 - Fix an issue where the last line of a document could be scrolled out of view when the “Overscroll” option in the Window settings pane was set to a high value.
-- Fix an issue in the Multiple Replace window where Replace All and Highlight ignored the change in the rule being edited.
+- Fix an issue in the Multiple Replace window where Replace All and Highlight All ignored the change in the rule being edited.
 - Fix an issue in the find panel where undoing did not work correctly after clearing the field or selecting a recent item.
 - Fix an issue in the find panel where error messages, such as for invalid regular expressions, no longer appeared after searching again while the previous one was still displayed.
 - Fix issues in the Snippets settings pane where undone changes in the insertion format were not saved, and undoing after selecting another item could break its format.
@@ -44,7 +44,7 @@
 - [trivial] Fix an issue where only the left side of the editor was updated when changing the display of the page guide or the current line highlight while zoomed out.
 - [trivial] Fix an issue where the area of the status bar remained opaque in translucent windows after hiding the status bar.
 - [trivial] Fix an issue where the Find All results kept showing the previous document name when searching the document again after renaming it.
-- [trivial] Fix an issue where the Copy with Style command added an extra empty item to the clipboard.
+- [trivial] Fix an issue where the Copy as Rich Text command added an extra empty item to the clipboard.
 - [beta] Fix an issue where files ignored by Git were marked as untracked in the file browser when they were in an untracked folder (thanks to Johan Emerén!).
 - [beta] Fix an issue where Git changes were not shown in repositories whose settings contain paths starting with `~`.
 - [beta] Fix an issue where the Git changes in the line number view were not updated in folder documents until CotEditor became active after the repository changed.
