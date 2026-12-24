@@ -114,10 +114,20 @@ protocol AdditionalDocumentPreparing: NSDocument {
             transientDocument = nil
         }
         
-        let document: NSDocument
+        var document: NSDocument
         let documentWasAlreadyOpen: Bool
         do {
             (document, documentWasAlreadyOpen) = try await super.openDocument(withContentsOf: url, display: false)
+            
+            // open the file being previewed in a folder window as text there
+            if displayDocument,
+               let member = document as? PreviewDocument,
+               let directoryDocument = self.directoryDocument(containing: member)
+            {
+                guard let textDocument = await directoryDocument.showAsText(member) else { throw CocoaError(.userCancelled) }
+                
+                document = textDocument
+            }
         } catch {
             if let transientDocument {
                 // check the transient document is still intact
@@ -444,6 +454,19 @@ protocol AdditionalDocumentPreparing: NSDocument {
         else { return nil }
         
         return document
+    }
+    
+    
+    /// Returns the folder document that has the given document as a member.
+    ///
+    /// - Parameters:
+    ///   - document: The document to find.
+    /// - Returns: A folder document, or `nil` if the document is not a member of any folder document.
+    private func directoryDocument(containing document: DataDocument) -> DirectoryDocument? {
+        
+        self.documents
+            .compactMap { $0 as? DirectoryDocument }
+            .first { $0.documents.contains(document) }
     }
     
     

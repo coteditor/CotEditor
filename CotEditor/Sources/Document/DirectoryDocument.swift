@@ -41,6 +41,7 @@ final class DirectoryDocument: NSDocument {
     // MARK: Public Properties
     
     private(set) var fileNode: FileNode?
+    private(set) var documents: [DataDocument] = []
     private(set) weak var currentDocument: DataDocument?
     var documentHistory = DocumentHistory()
     
@@ -51,7 +52,6 @@ final class DirectoryDocument: NSDocument {
     
     // MARK: Private Properties
     
-    private var documents: [DataDocument] = []
     private var windowController: DocumentWindowController?  { self.windowControllers.first as? DocumentWindowController }
     
     private var documentObserver: NotificationCenter.ObservationToken?
@@ -364,6 +364,26 @@ final class DirectoryDocument: NSDocument {
         }
         
         return true
+    }
+    
+    
+    /// Shows the given member document in the window as a text document.
+    ///
+    /// - Parameters:
+    ///   - document: The member document to show.
+    /// - Returns: The text document shown, or `nil` if the file could not be opened as text.
+    func showAsText(_ document: DataDocument) async -> TextDocument? {
+        
+        assert(self.documents.contains(document))
+        
+        guard
+            let fileURL = document.fileURL,
+            await self.openDocument(at: fileURL, asPlainText: document is PreviewDocument)
+        else { return nil }
+        
+        self.fileBrowserViewController?.selectCurrentDocument()
+        
+        return self.currentDocument as? TextDocument
     }
     
     
