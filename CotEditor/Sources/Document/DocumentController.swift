@@ -119,9 +119,9 @@ protocol AdditionalDocumentPreparing: NSDocument {
         do {
             (document, documentWasAlreadyOpen) = try await super.openDocument(withContentsOf: url, display: false)
             
-            // open the file being previewed in a folder window as text there
+            // show the file already opened in a folder window there
             if displayDocument,
-               let member = document as? PreviewDocument,
+               let member = document as? DataDocument,
                let directoryDocument = self.directoryDocument(containing: member)
             {
                 guard let textDocument = await directoryDocument.showAsText(member) else { throw CocoaError(.userCancelled) }

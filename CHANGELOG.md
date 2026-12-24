@@ -7,6 +7,7 @@
 
 - Fix an issue where the default syntax was not applied to new documents created with AppleScript or the `cot` command.
 - Fix an issue in folder documents where opening the file being previewed from outside the window, such as in the Finder, did nothing.
+- Fix an issue in folder documents where a file edited in the window and then opened from outside could close unexpectedly when selecting another file in the file browser.
 
 
 
