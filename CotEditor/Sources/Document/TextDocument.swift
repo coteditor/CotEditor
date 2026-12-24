@@ -1450,8 +1450,6 @@ extension NSTextView: EditorCounter.Source { }
         guard var fileURL = self.fileURL else { throw CocoaError(.fileReadNoSuchFile) }
         
         let fileModificationDate = self.fileModificationDate
-        let pendingFileData = self.pendingFileData.withLock(\.self)
-        let fileData = self.fileData.withLock(\.self)
         
         fileURL.removeCachedResourceValue(forKey: .contentModificationDateKey)
         
@@ -1467,7 +1465,10 @@ extension NSTextView: EditorCounter.Source { }
                 guard modificationDate != fileModificationDate else { return }
                 
                 // check if file content was changed from the stored or pending saved file data
+                // -> Obtain the stored data here because a save operation can finish while waiting for the coordinated reading.
                 let data = try Data(contentsOf: newURL)
+                let pendingFileData = self.pendingFileData.withLock(\.self)
+                let fileData = self.fileData.withLock(\.self)
                 didChange = (data != fileData && data != pendingFileData)
             } catch {
                 readingError = error
