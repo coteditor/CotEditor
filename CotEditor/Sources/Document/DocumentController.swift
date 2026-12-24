@@ -126,8 +126,10 @@ protocol AdditionalDocumentPreparing: NSDocument {
         } catch {
             if let transientDocument {
                 // check the transient document is still intact
-                // -> The user may have edited the transient document while the file was being loaded.
-                if transientDocument.textStorage.length == 0 {
+                // -> The user may have edited the transient document or opened a sheet on it while the file was being loaded.
+                if transientDocument.textStorage.length == 0,
+                   transientDocument.windowForSheet?.attachedSheet == nil
+                {
                     if let document = self.deferredDocuments?.first {
                         self.deferredDocuments?.removeFirst()
                         self.replaceTransientDocument(transientDocument, with: document)
@@ -146,8 +148,10 @@ protocol AdditionalDocumentPreparing: NSDocument {
         if let document = document as? TextDocument {
             if let transientDocument {
                 // check the transient document is still intact
-                // -> The user may have edited the transient document while the file was being loaded.
-                if transientDocument.textStorage.length == 0 {
+                // -> The user may have edited the transient document or opened a sheet on it while the file was being loaded.
+                if transientDocument.textStorage.length == 0,
+                   transientDocument.windowForSheet?.attachedSheet == nil
+                {
                     self.replaceTransientDocument(transientDocument, with: document)
                 }
                 if displayDocument {
