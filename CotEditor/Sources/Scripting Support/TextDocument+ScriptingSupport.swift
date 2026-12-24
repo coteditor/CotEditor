@@ -87,14 +87,20 @@ extension TextDocument {
         }
         
         set {
-            guard
-                self.isEditable,
-                let string = String(anyString: newValue),
-                let textView
-            else { return }
+            guard let string = String(anyString: newValue) else { return }
             
-            textView.replace(with: string, range: textView.string.nsRange,
-                             selectedRange: NSRange(0..<string.length))
+            if let textView {
+                guard self.isEditable else { return }
+                
+                textView.replace(with: string, range: textView.string.nsRange,
+                                 selectedRange: NSRange(0..<string.length))
+                
+            } else if self.fileURL == nil, !string.isEmpty {
+                // set directly while the `make` command creates the document, because no text view is available yet
+                self.textStorage.replaceCharacters(in: self.textStorage.range, with: string.replacingLineEndings(with: self.lineEnding))
+                self.undoManager?.removeAllActions()  // discard the line ending change, whose undo would restore the empty contents
+                self.updateChangeCount(.changeDone)
+            }
         }
     }
     
