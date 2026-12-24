@@ -106,15 +106,15 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     var syntaxCompletionWords: [Syntax.CompletionWord] = []
     var completionWordTypes: CompletionWordTypes = []
     
-    var showsPageGuide = false  { didSet { self.setNeedsDisplay(self.frame, avoidAdditionalLayout: true) } }
-    var pageGuideColumn: Int = 80  { didSet { self.setNeedsDisplay(self.frame, avoidAdditionalLayout: true)} }
+    var showsPageGuide = false  { didSet { self.setNeedsDisplay(self.bounds, avoidAdditionalLayout: true) } }
+    var pageGuideColumn: Int = 80  { didSet { self.setNeedsDisplay(self.bounds, avoidAdditionalLayout: true)} }
     var overscrollRate: Double = 0  { didSet { self.invalidateOverscrollRate() } }
     
     var highlightsBraces = false
     var highlightsSelectionInstance = false  { didSet { self.invalidateInstanceHighlights() } }
     var selectionInstanceHighlightDelay: Double = 0.5  // seconds
     
-    var highlightsCurrentLines = false  { didSet { self.setNeedsDisplay(self.frame, avoidAdditionalLayout: true) } }
+    var highlightsCurrentLines = false  { didSet { self.setNeedsDisplay(self.bounds, avoidAdditionalLayout: true) } }
     var needsUpdateLineHighlight = true {
         
         didSet {
