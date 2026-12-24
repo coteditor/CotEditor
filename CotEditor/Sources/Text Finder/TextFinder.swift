@@ -555,7 +555,11 @@ struct FindMatchesCache {
         guard let client = self.client else { return nil }
         
         // close previous error dialog if any exists
-        FindPanelController.shared.window?.attachedSheet?.close()
+        if let panel = FindPanelController.shared.window,
+           let sheet = panel.attachedSheet
+        {
+            panel.endSheet(sheet)
+        }
         
         let findString = self.findString(for: client)
         let mode = self.settings.mode

@@ -21,6 +21,7 @@
 - Fix an issue where the last line of a document could be scrolled out of view when the “Overscroll” option in the Window settings pane was set to a high value.
 - Fix an issue in the Multiple Replace window where Replace All and Highlight ignored the change in the rule being edited.
 - Fix an issue in the find panel where undoing did not work correctly after clearing the field or selecting a recent item.
+- Fix an issue in the find panel where error messages, such as for invalid regular expressions, no longer appeared after searching again while the previous one was still displayed.
 - Fix an issue where scripts for opening or saving documents could fail to run immediately after launch.
 - Fix an issue where the Open Scripts Folder command in the Script menu opened its parent folder instead.
 - Fix an issue where scripts whose keyboard shortcut used only the Option key, or the Option and Shift keys, as modifiers could be opened or shown in the Finder instead of being run.
