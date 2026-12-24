@@ -1558,6 +1558,15 @@ private final class FileBrowserTableRowView: NSTableRowView {
                 .forEach { $0.isSelected = isSelected }
         }
     }
+    
+    
+    override func didAddSubview(_ subview: NSView) {
+        
+        super.didAddSubview(subview)
+        
+        // -> The cell view can be reused from another row.
+        (subview as? FileBrowserTableCellView)?.isSelected = self.isSelected
+    }
 }
 
 

@@ -30,6 +30,7 @@
 - [trivial] Fix an issue where the app could crash on every launch after importing a corrupted settings archive.
 - [trivial] Address a potential crash when opening a file via the Services menu failed or was canceled.
 - [trivial] Fix an issue in the Snippets settings pane where undoing after selecting another item could break its insertion format.
+- [trivial] Fix an issue in the file browser where the outlines of tags for selected items could appear on other items after scrolling.
 - [trivial] Fix an issue where the area of the status bar remained opaque in translucent windows after hiding the status bar.
 - [trivial] Fix an issue where the Find All results kept showing the previous document name when searching the document again after renaming it.
 - [beta] Fix an issue where files ignored by Git were marked as untracked in the file browser when they were in an untracked folder (thanks to Johan Emerén!).
