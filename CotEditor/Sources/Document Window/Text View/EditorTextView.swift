@@ -1503,11 +1503,10 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         // set to paste board
         let pboard = NSPasteboard.general
         pboard.clearContents()
-        pboard.declareTypes([.rtf] + self.writablePasteboardTypes, owner: nil)
-        if pboard.canReadItem(withDataConformingToTypes: [NSPasteboard.PasteboardType.multipleTextSelection.rawValue]) {
+        pboard.writeObjects([pasteboardString])
+        if selections.count > 1 {
             pboard.setPropertyList(propertyList, forType: .multipleTextSelection)
         }
-        pboard.writeObjects([pasteboardString])
     }
     
     
