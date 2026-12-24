@@ -177,7 +177,7 @@ extension NSAppleEventDescriptor: @retroactive @unchecked Sendable { }
         
         guard let directoryURL = self.scriptsDirectoryURL else { return }
         
-        NSWorkspace.shared.activateFileViewerSelecting([directoryURL])
+        NSWorkspace.shared.selectFile(nil, inFileViewerRootedAtPath: directoryURL.path(percentEncoded: false))
     }
     
     
