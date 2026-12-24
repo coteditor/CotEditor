@@ -3,6 +3,10 @@
 7.3.0-beta.3 (unreleased)
 --------------------------
 
+### Fixes
+
+- Fix an issue where the default syntax was not applied to new documents created with AppleScript or the `cot` command.
+
 
 
 7.3.0-beta.2 (2026-12-24)

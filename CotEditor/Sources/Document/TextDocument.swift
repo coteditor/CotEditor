@@ -165,6 +165,11 @@ extension NSTextView: EditorCounter.Source { }
             guard message.change.old == self?.syntaxName else { return }
             self?.setSyntax(name: message.change.new ?? SyntaxName.none)
         }
+        
+        // set default syntax for the `make` command in AppleScript, which doesn't use DocumentController to create documents
+        if NSScriptCommand.current() is NSCreateCommand {
+            self.setSyntax(name: UserDefaults.standard[.syntax])
+        }
     }
     
     
