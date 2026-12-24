@@ -15,7 +15,7 @@ let package = Package(
         ]),
     ],
     dependencies: [
-        .package(name: "EditorCore", path: "../EditorCore"),
+        .package(path: "../EditorCore"),
         
         .package(url: "https://github.com/apple/swift-argument-parser", from: Version(1, 8, 0)),
         .package(url: "https://github.com/jpsim/Yams", from: Version(6, 4, 0)),
@@ -61,6 +61,7 @@ let package = Package(
             dependencies: [
                 "EditorCore",
                 "SyntaxFormat",
+                .product(name: "SwiftTreeSitter", package: "swift-tree-sitter"),
                 .product(name: "SwiftTreeSitterLayer", package: "swift-tree-sitter"),
                 .product(name: "TreeSitterBash", package: "tree-sitter-bash"),
                 .product(name: "TreeSitterC", package: "tree-sitter-c"),
@@ -89,7 +90,12 @@ let package = Package(
         ),
         .testTarget(
             name: "SyntaxParsersTests",
-            dependencies: ["SyntaxParsers", "EditorCore"],
+            dependencies: [
+                "SyntaxParsers",
+                "EditorCore",
+                "SyntaxFormat",
+                .product(name: "SwiftTreeSitter", package: "swift-tree-sitter"),
+            ],
             resources: [.copy("Samples")]
         ),
         
@@ -98,16 +104,17 @@ let package = Package(
             dependencies: [
                 "SyntaxFormat",
                 .product(name: "ArgumentParser", package: "swift-argument-parser"),
-            ]),
-    
+            ]
+        ),
+        
         .executableTarget(
             name: "SyntaxMigrator",
             dependencies: [
                 "SyntaxFormat",
                 .product(name: "ArgumentParser", package: "swift-argument-parser"),
-            ]),
-    ],
-    swiftLanguageModes: [.v6]
+            ]
+        ),
+    ]
 )
 
 

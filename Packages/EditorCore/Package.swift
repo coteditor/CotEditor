@@ -52,10 +52,10 @@ let package = Package(
         .testTarget(name: "ExceptionCatchingTests", dependencies: ["ExceptionCatching"]),
         
         .target(name: "FileEncoding", dependencies: ["ValueRange"]),
-        .testTarget(name: "FileEncodingTests", dependencies: ["FileEncoding"], resources: [.process("Resources")]),
+        .testTarget(name: "FileEncodingTests", dependencies: ["FileEncoding", "ValueRange"], resources: [.process("Resources")]),
         
         .target(name: "FolderFind", dependencies: ["DocumentFile", "FileEncoding", "LineEnding", "StringUtils", "TextFind"]),
-        .testTarget(name: "FolderFindTests", dependencies: ["FolderFind"]),
+        .testTarget(name: "FolderFindTests", dependencies: ["DocumentFile", "FileEncoding", "FolderFind", "TextFind"]),
         
         .target(name: "GitClient", dependencies: ["FileEncoding", "LineDiff"]),
         .testTarget(name: "GitClientTests", dependencies: ["GitClient", "LineDiff"]),
@@ -66,7 +66,7 @@ let package = Package(
         .testTarget(name: "LineDiffTests", dependencies: ["LineDiff"]),
         
         .target(name: "LineEnding", dependencies: ["StringUtils", "ValueRange"]),
-        .testTarget(name: "LineEndingTests", dependencies: ["LineEnding", "StringUtils"]),
+        .testTarget(name: "LineEndingTests", dependencies: ["LineEnding", "StringUtils", "ValueRange"]),
         
         .target(name: "LineSort", dependencies: ["StringUtils"]),
         .testTarget(name: "LineSortTests", dependencies: ["LineSort"]),
@@ -84,18 +84,17 @@ let package = Package(
         .testTarget(name: "TextClippingTests", dependencies: ["TextClipping"], resources: [.process("Resources")]),
         
         .target(name: "TextEditing", dependencies: ["StringUtils"]),
-        .testTarget(name: "TextEditingTests", dependencies: ["TextEditing"]),
+        .testTarget(name: "TextEditingTests", dependencies: ["StringUtils", "TextEditing"]),
         
         .target(name: "TextFind", dependencies: ["LineEnding", "StringUtils", "ValueRange"]),
-        .testTarget(name: "TextFindTests", dependencies: ["LineEnding", "TextFind"]),
+        .testTarget(name: "TextFindTests", dependencies: ["LineEnding", "TextFind", "ValueRange"]),
         
         .target(name: "URLUtils"),
         .testTarget(name: "URLUtilsTests", dependencies: ["URLUtils"]),
         
         .target(name: "ValueRange"),
         .testTarget(name: "ValueRangeTests", dependencies: ["ValueRange"]),
-    ],
-    swiftLanguageModes: [.v6]
+    ]
 )
 
 

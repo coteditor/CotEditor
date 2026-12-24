@@ -16,7 +16,7 @@ let package = Package(
         ]),
     ],
     dependencies: [
-        .package(name: "EditorCore", path: "../EditorCore"),
+        .package(path: "../EditorCore"),
         .package(url: "https://github.com/SimplyDanny/SwiftLintPlugins", from: Version(0, 65, 0)),
     ],
     targets: [
@@ -29,8 +29,7 @@ let package = Package(
         
         .target(name: "Shortcut"),
         .testTarget(name: "ShortcutTests", dependencies: ["Shortcut"]),
-    ],
-    swiftLanguageModes: [.v6]
+    ]
 )
 
 
