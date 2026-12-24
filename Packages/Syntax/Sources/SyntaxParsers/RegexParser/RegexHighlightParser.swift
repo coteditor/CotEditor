@@ -36,6 +36,8 @@ actor RegexHighlightParser: HighlightParsing {
     
     // MARK: Private Properties
     
+    private static let maximumParseLength = 50_000_000
+    
     private let extractors: [SyntaxType: [any HighlightExtractable]]
     private let nestables: [NestableToken: SyntaxType]
     
@@ -60,7 +62,9 @@ actor RegexHighlightParser: HighlightParsing {
     /// - Throws: `CancellationError`.
     func parseHighlights(in string: String, range: NSRange) async throws -> (highlights: [Highlight], updateRange: NSRange)? {
         
-        try await withThrowingTaskGroup { [extractors, nestables] group in
+        let range = NSRange(location: range.location, length: min(range.length, Self.maximumParseLength))
+        
+        return try await withThrowingTaskGroup { [extractors, nestables] group in
             group.addTask { try nestables.parseHighlights(in: string, range: range) }
             
             for (type, extractors) in extractors {

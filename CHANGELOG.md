@@ -6,6 +6,7 @@
 ### Improvements
 
 - Apply a Liquid Glass appearance to the navigation bar on macOS 27.3 or later, and rename the “Status bar” option in the Appearance settings pane to “Bar background” to cover both bars.
+- Limit regular-expression-based syntax highlighting to 50,000,000 characters to reduce memory usage and the risk of a crash in huge documents.
 - Update tree-sitter-php to 0.26.0.
 - [beta] Update Hindi localization.
 - [beta][non-AppStore ver.] Update Sparkle from 2.11.0 to 2.11.1.
