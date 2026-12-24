@@ -190,13 +190,13 @@ class LayoutManager: NSLayoutManager, InvisibleDrawing, ValidationIgnorable {
     
     override func setGlyphs(_ glyphs: UnsafePointer<CGGlyph>, properties props: UnsafePointer<NSLayoutManager.GlyphProperty>, characterIndexes charIndexes: UnsafePointer<Int>, font aFont: NSFont, forGlyphRange glyphRange: NSRange) {
         
-        // fix the width of whitespace when the base font is fixed pitch.
-        let newProps = UnsafeMutablePointer(mutating: props)
-        if self.textFont.isFixedPitch {
-            for index in 0..<glyphRange.length {
-                newProps[index].subtract(.elastic)
-            }
+        guard self.textFont.isFixedPitch else {
+            return super.setGlyphs(glyphs, properties: props, characterIndexes: charIndexes, font: aFont, forGlyphRange: glyphRange)
         }
+        
+        // fix the width of whitespace when the base font is fixed pitch.
+        let newProps = UnsafeBufferPointer(start: props, count: glyphRange.length)
+            .map { $0.subtracting(.elastic) }
         
         super.setGlyphs(glyphs, properties: newProps, characterIndexes: charIndexes, font: aFont, forGlyphRange: glyphRange)
     }

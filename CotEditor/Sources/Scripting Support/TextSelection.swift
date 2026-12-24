@@ -302,7 +302,7 @@ private enum OSAUnicodeNormalizationType: String {
     /// Converts straight quotes to typographical pairs.
     @objc func handleSmartenQuotes(_ command: NSScriptCommand) {
         
-        self.textView?.perform(Selector(("replaceQuotesInSelection:")))
+        self.textView?.perform(Selector(("replaceQuotesInSelection:")), with: command)
     }
     
     
@@ -316,7 +316,7 @@ private enum OSAUnicodeNormalizationType: String {
     /// Converts double hyphens to em dashes (—).
     @objc func handleSmartenDashes(_ command: NSScriptCommand) {
         
-        self.textView?.perform(Selector(("replaceDashesInSelection:")))
+        self.textView?.perform(Selector(("replaceDashesInSelection:")), with: command)
     }
     
     

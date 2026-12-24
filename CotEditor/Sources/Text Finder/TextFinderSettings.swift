@@ -152,6 +152,10 @@ import TextFind
     private func shareFindString() {
         
         let pasteboard = NSPasteboard(name: .find)
+        
+        // keep the contents other apps set for the same string
+        guard pasteboard.string(forType: .string)?.compare(self.findString, options: .literal) != .orderedSame else { return }
+        
         pasteboard.clearContents()
         pasteboard.setString(self.findString, forType: .string)
     }

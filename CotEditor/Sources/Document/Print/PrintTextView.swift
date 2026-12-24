@@ -503,7 +503,7 @@ private final class PrintLayoutManager: LayoutManager {
         
         guard !glyphIndexesToHide.isEmpty else { return 0 }
         
-        let newProperties = UnsafeMutablePointer(mutating: properties)
+        var newProperties = Array(UnsafeBufferPointer(start: properties, count: glyphRange.length))
         for index in glyphIndexesToHide {
             newProperties[index].insert(.null)
         }

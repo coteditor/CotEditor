@@ -57,8 +57,11 @@ open class SidebarTabViewController: NSTabViewController {
         
         guard self.segmentedControl.segmentCount == 0 else { return }
         
-        self.segmentedControl.segmentCount = self.tabViewItems.count - 1
-        for (segment, item) in self.tabViewItems.enumerated() {
+        // ignore the accessory view controller, which is also added as a tab view item
+        let items = self.tabViewItems.filter { !($0.viewController is NSSplitViewItemAccessoryViewController) }
+        
+        self.segmentedControl.segmentCount = items.count
+        for (segment, item) in items.enumerated() {
             self.segmentedControl.setImage(item.image, forSegment: segment)
             self.segmentedControl.setToolTip(item.label, forSegment: segment)
         }

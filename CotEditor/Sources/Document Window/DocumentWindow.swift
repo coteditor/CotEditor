@@ -95,13 +95,6 @@ final class DocumentWindow: NSWindow {
     }
     
     
-    override var isOpaque: Bool {
-        
-        willSet { self.willChangeValue(for: \.isOpaque) }
-        didSet { self.didChangeValue(for: \.isOpaque) }
-    }
-    
-    
     // MARK: Actions
     
     override func validateUserInterfaceItem(_ item: any NSValidatedUserInterfaceItem) -> Bool {
