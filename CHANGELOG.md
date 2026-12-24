@@ -36,6 +36,7 @@
 - [trivial] Address a potential crash when opening a file via the Services menu failed or was canceled.
 - [trivial] Fix an issue where the “Open in CotEditor” service was offered for file paths selected in text even though it could not open them.
 - [trivial] Fix an issue in the Snippets settings pane where undoing after selecting another item could break its insertion format.
+- [trivial] Fix an issue in the Settings window where the insertion point in text fields was displayed in the wrong color after editing a keyboard shortcut.
 - [trivial] Fix an issue in the file browser where the outlines of tags for selected items could appear on other items after scrolling.
 - [trivial] Fix an issue in the file browser where the commands in the Add menu were not dimmed when unavailable.
 - [trivial] Fix an issue where only the left side of the editor was updated when changing the display of the page guide or the current line highlight while zoomed out.

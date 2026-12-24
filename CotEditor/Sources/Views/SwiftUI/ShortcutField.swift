@@ -107,7 +107,7 @@ struct ShortcutField: NSViewRepresentable {
                     // make text field edit mode again
                     // -> Wrap with Task to delay a bit (2024-05, macOS 14).
                     Task {
-                        _ = sender.becomeFirstResponder()
+                        sender.window?.makeFirstResponder(sender)
                         AccessibilityNotification.Announcement(error.accessibilityDescription).post()
                     }
                     return
@@ -188,7 +188,7 @@ private final class ShortcutTextField: NSTextField, NSTextViewDelegate {
     override func textDidEndEditing(_ notification: Notification) {
         
         // restore field editor
-        (self.currentEditor() as? NSTextView)?.insertionPointColor = .controlTextColor
+        (self.currentEditor() as? NSTextView)?.insertionPointColor = .textInsertionPointColor
         
         // end monitoring key down event
         if let monitor = self.keyDownMonitor {
