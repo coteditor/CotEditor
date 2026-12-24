@@ -87,6 +87,12 @@ struct TokenTextEditor<Variable: TokenRepresentable>: NSViewRepresentable {
         guard textView.string != self.text else { return }
         
         textView.string = self.text ?? ""
+        
+        // discard the undo history for the previous text
+        if let textStorage = textView.textStorage {
+            textView.undoManager?.removeAllActions(withTarget: textStorage)
+        }
+        
         if let storage = textView.textContentStorage {
             context.coordinator.tokenizer.invalidateTokens(in: storage)
         }

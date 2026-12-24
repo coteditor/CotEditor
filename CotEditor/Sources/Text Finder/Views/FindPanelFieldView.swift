@@ -27,6 +27,7 @@ import SwiftUI
 import AppKit
 import Defaults
 import RegexHighlighting
+import StringUtils
 import TextFind
 
 struct FindPanelFieldView: View {
@@ -370,8 +371,8 @@ private struct FindTextField: NSViewRepresentable {
         let textView = nsView.documentView as! TextView
         textView.action = self.action
         if textView.string != self.text, !textView.hasMarkedText() {
-            // set the string only when needed to avoid unexpected cursor move
-            textView.string = self.text
+            // replace the string only when needed to avoid unexpected cursor move
+            textView.replace(with: self.text, range: textView.string.range, selectedRange: nil)
         }
         textView.parseMode = self.mode
         textView.isRegularExpressionMode = self.isRegularExpression
@@ -408,7 +409,8 @@ private struct FindTextField: NSViewRepresentable {
             
             guard
                 let textView = notification.object as? TextView,
-                !textView.hasMarkedText()
+                !textView.hasMarkedText(),
+                textView.string.compare(self.representable.text, options: .literal) != .orderedSame  // changed by the user
             else { return }
             
             self.representable.text = textView.string
