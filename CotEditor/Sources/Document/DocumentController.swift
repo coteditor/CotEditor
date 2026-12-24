@@ -120,13 +120,8 @@ protocol AdditionalDocumentPreparing: NSDocument {
             (document, documentWasAlreadyOpen) = try await super.openDocument(withContentsOf: url, display: false)
             
             // show the file already opened in a folder window there
-            if displayDocument,
-               let member = document as? DataDocument,
-               let directoryDocument = self.directoryDocument(containing: member)
-            {
-                guard let textDocument = await directoryDocument.showAsText(member) else { throw CocoaError(.userCancelled) }
-                
-                document = textDocument
+            if displayDocument {
+                document = try await self.showInFolderWindow(document) ?? document
             }
         } catch {
             if let transientDocument {
@@ -448,16 +443,24 @@ protocol AdditionalDocumentPreparing: NSDocument {
     }
     
     
-    /// Returns the folder document that has the given document as a member.
+    /// Shows the given document in the folder window if it is already opened there.
     ///
     /// - Parameters:
-    ///   - document: The document to find.
-    /// - Returns: A folder document, or `nil` if the document is not a member of any folder document.
-    private func directoryDocument(containing document: DataDocument) -> DirectoryDocument? {
+    ///   - document: The document to show.
+    /// - Returns: The document shown in the folder window, or `nil` if the document is not a member of any folder document.
+    /// - Throws: `CocoaError(.userCancelled)` if the document could not be shown as text.
+    private func showInFolderWindow(_ document: NSDocument) async throws -> TextDocument? {
         
-        self.documents
-            .compactMap { $0 as? DirectoryDocument }
-            .first { $0.documents.contains(document) }
+        guard
+            let member = document as? DataDocument,
+            let directoryDocument = self.documents
+                .compactMap({ $0 as? DirectoryDocument })
+                .first(where: { $0.documents.contains(member) })
+        else { return nil }
+        
+        guard let textDocument = await directoryDocument.showAsText(member) else { throw CocoaError(.userCancelled) }
+        
+        return textDocument
     }
     
     
