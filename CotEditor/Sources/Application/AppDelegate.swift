@@ -32,6 +32,7 @@ import Defaults
 import FileEncoding
 import LineEnding
 import StringUtils
+import URLUtils
 
 extension Logger {
     
@@ -251,49 +252,40 @@ extension Logger {
         let isAutomaticTabbing = (DocumentWindow.userTabbingPreference == .inFullScreen) && (urls.count > 1)
         
         Task {
-            var remainingURLs = urls[...]
             var reply: NSApplication.DelegateReply = .failure
+            var hasNewWindow = false
             
-            if isAutomaticTabbing {
-                // open the first new window before forcing the rest into tabs
-                while let url = remainingURLs.popFirst() {
+            await withThrowingTaskGroup { group in
+                for url in urls {
+                    group.addTask {
+                        // -> Files to be tabbed are just loaded here and then displayed one by one below.
+                        let displays = try !isAutomaticTabbing || url.isDirectory
+                        let (_, documentWasAlreadyOpen) = try await NSDocumentController.shared.openDocument(withContentsOf: url, display: displays)
+                        return (url, displays, documentWasAlreadyOpen)
+                    }
+                }
+                
+                while let result = await group.nextResult() {
                     do {
-                        let (_, documentWasAlreadyOpen) = try await NSDocumentController.shared.openDocument(withContentsOf: url, display: true)
-                        reply = .success
+                        let (url, isDisplayed, documentWasAlreadyOpen) = try result.get()
                         
-                        if !documentWasAlreadyOpen {
-                            break
+                        if !isDisplayed {
+                            // open the first new window before forcing the rest into tabs
+                            _ = try await DocumentWindow.$tabbingPreference.withValue(hasNewWindow ? .always : nil) {
+                                try await NSDocumentController.shared.openDocument(withContentsOf: url, display: true)
+                            }
+                            
+                            if !documentWasAlreadyOpen {
+                                hasNewWindow = true
+                            }
                         }
+                        reply = .success
                     } catch CocoaError.userCancelled {
                         if reply == .failure {
                             reply = .cancel
                         }
                     } catch {
                         sender.presentError(error)
-                    }
-                }
-            }
-            
-            let tabbingPreference = isAutomaticTabbing ? .always : DocumentWindow.tabbingPreference
-            await withThrowingTaskGroup { group in
-                for url in remainingURLs {
-                    group.addTask {
-                        try await DocumentWindow.$tabbingPreference.withValue(tabbingPreference) {
-                            try await NSDocumentController.shared.openDocument(withContentsOf: url, display: true)
-                        }
-                    }
-                }
-                
-                while let result = await group.nextResult() {
-                    switch result {
-                        case .success:
-                            reply = .success
-                        case .failure(CocoaError.userCancelled):
-                            if reply == .failure {
-                                reply = .cancel
-                            }
-                        case .failure(let error):
-                            sender.presentError(error)
                     }
                 }
             }
