@@ -244,6 +244,13 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
     
     // MARK: Window Delegate
     
+    func windowWillReturnUndoManager(_ window: NSWindow) -> UndoManager? {
+        
+        // -> The window never asks the delegate again once `nil` was returned before the document is set (2026-12, macOS 27).
+        self.fileDocument?.undoManager ?? self.directoryDocument?.undoManager
+    }
+    
+    
     func windowWillUseStandardFrame(_ window: NSWindow, defaultFrame newFrame: NSRect) -> NSRect {
         
         guard let frameSize = Self.userFrameSize(for: window) else { return newFrame }
