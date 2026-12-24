@@ -8,7 +8,7 @@
 //
 //  ---------------------------------------------------------------------------
 //
-//  © 2024-2025 1024jp
+//  © 2024-2026 1024jp
 //
 //  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
@@ -99,7 +99,15 @@ extension FileBrowserViewController: @MainActor QLPreviewPanelDelegate {
     
     func previewPanel(_ panel: QLPreviewPanel!, handle event: NSEvent!) -> Bool {
         
-        true
+        // move the selection in the outline view with the arrow keys
+        guard
+            event.type == .keyDown,
+            event.specialKey == .upArrow || event.specialKey == .downArrow
+        else { return false }
+        
+        self.outlineView.keyDown(with: event)
+        
+        return true
     }
     
     
