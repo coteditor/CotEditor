@@ -204,7 +204,11 @@ private extension NestableToken {
                 let endRanges = string.ranges(of: pair.end, range: parseRange)
                 
                 if pair.begin == pair.end, prefixes.isEmpty {
-                    return endRanges.map { NestableItem(type: type, token: self, role: [.begin, .end], range: $0) }
+                    return endRanges.map { range in
+                        // -> An apostrophe in a word, such as in "don't", can close but not open a multiline string.
+                        let role: NestableItem.Role = (self.allowsMultiline && nsString.isApostropheInWord(at: range)) ? .end : [.begin, .end]
+                        return NestableItem(type: type, token: self, role: role, range: range)
+                    }
                 }
                 
                 let beginRanges = (pair.begin == pair.end) ? endRanges : string.ranges(of: pair.begin, range: parseRange)
@@ -303,5 +307,27 @@ private extension NestableToken {
             }
         }
         return nil
+    }
+}
+
+
+private extension NSString {
+    
+    /// Returns whether the given range is an apostrophe between two letters or digits, such as in `don't`.
+    ///
+    /// - Parameter range: The range of the delimiter to check.
+    /// - Returns: `true` if the range is an apostrophe in a word.
+    func isApostropheInWord(at range: NSRange) -> Bool {
+        
+        guard
+            range.length == 1,
+            self.character(at: range.location) == 0x27,  // '
+            range.lowerBound > 0,
+            range.upperBound < self.length,
+            let previous = Unicode.Scalar(self.character(at: range.lowerBound - 1)),
+            let next = Unicode.Scalar(self.character(at: range.upperBound))
+        else { return false }
+        
+        return CharacterSet.alphanumerics.contains(previous) && CharacterSet.alphanumerics.contains(next)
     }
 }
