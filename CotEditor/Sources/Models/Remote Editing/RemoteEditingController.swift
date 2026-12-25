@@ -169,7 +169,10 @@ import LineEnding
             document.setSyntax(name: name)
         }
         document.didMakeDocumentForExistingFile(url: url)
-        (DocumentController.shared as! DocumentController).addDocumentAndDisplay(document)
+        
+        let documentController = DocumentController.shared as! DocumentController
+        documentController.addDocument(document)
+        documentController.display(document)
         
         if let lineNumber = request.lineNumber, let textView = document.textView {
             let location = document.lineEndingScanner.lineRange(for: lineNumber)?.location ?? document.textStorage.length

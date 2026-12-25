@@ -44,7 +44,7 @@ import URLUtils
 extension NSTextView: EditorCounter.Source { }
 
 
-@Observable class TextDocument: DataDocument, AdditionalDocumentPreparing, EncodingChanging {
+@Observable class TextDocument: DataDocument, EncodingChanging {
     
     // MARK: Notification Messages
     

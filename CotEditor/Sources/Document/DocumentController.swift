@@ -33,12 +33,6 @@ import RMate
 import StringUtils
 import URLUtils
 
-protocol AdditionalDocumentPreparing: NSDocument {
-    
-    func didMakeDocumentForExistingFile(url: URL)
-}
-
-
 @Observable final class DocumentController: NSDocumentController {
     
     // MARK: Public Properties
@@ -159,7 +153,7 @@ protocol AdditionalDocumentPreparing: NSDocument {
             try super.makeDocument(withContentsOf: url, ofType: typeName)
         }
         
-        (document as? any AdditionalDocumentPreparing)?.didMakeDocumentForExistingFile(url: url)
+        (document as? TextDocument)?.didMakeDocumentForExistingFile(url: url)
         
         return document
     }
@@ -274,27 +268,37 @@ protocol AdditionalDocumentPreparing: NSDocument {
         
         if let title {
             document.displayName = title
+            document.windowController?.synchronizeWindowTitleWithDocumentName()
         }
         
         document.makeWindowControllers()
         document.showWindows()
         
-        if title != nil {
-            document.windowControllers
-                .forEach { $0.synchronizeWindowTitleWithDocumentName() }
-        }
-        
         return document
     }
     
     
-    /// Adds a document created outside the standard opening flow and displays it, replacing the transient document if available.
+    /// Displays the given document, replacing the transient document if available.
     ///
-    /// - Parameter document: The document to add and display.
-    func addDocumentAndDisplay(_ document: TextDocument) {
+    /// - Parameters:
+    ///   - document: The document to display.
+    func display(_ document: TextDocument) {
         
-        self.addDocument(document)
-        self.display(document)
+        if document.windowController == nil {
+            if let transientDocument {
+                // take over the window of the transient document
+                for controller in transientDocument.windowControllers {
+                    document.addWindowController(controller)
+                    transientDocument.removeWindowController(controller)
+                }
+                transientDocument.close()
+                
+                // move focus on editor
+                document.windowController?.window?.makeFirstResponderDiscardingMarkedText(document.textView)
+            }
+            document.makeWindowControllers()
+        }
+        document.showWindows()
     }
     
     
@@ -344,29 +348,13 @@ protocol AdditionalDocumentPreparing: NSDocument {
     }
     
     
-    /// Displays the given document, replacing the transient document if available.
-    ///
-    /// - Parameters:
-    ///   - document: The document to display.
-    private func display(_ document: TextDocument) {
-        
-        if document.windowController == nil {
-            if let transientDocument {
-                self.replaceTransientDocument(transientDocument, with: document)
-            }
-            document.makeWindowControllers()
-        }
-        document.showWindows()
-    }
-    
-    
     /// Shows the given document in the folder window if it is already opened there.
     ///
     /// - Parameters:
     ///   - document: The document to show.
     /// - Returns: The document shown in the folder window, or `nil` if the document is not a member of any folder document.
     /// - Throws: `CocoaError(.userCancelled)` if the document could not be shown as text.
-    private func showInFolderWindow(_ document: NSDocument) async throws -> TextDocument? {
+    private func showInFolderWindow(_ document: NSDocument) async throws(CocoaError) -> TextDocument? {
         
         guard
             let member = document as? DataDocument,
@@ -378,24 +366,6 @@ protocol AdditionalDocumentPreparing: NSDocument {
         guard let textDocument = await directoryDocument.showAsText(member) else { throw CocoaError(.userCancelled) }
         
         return textDocument
-    }
-    
-    
-    /// Replaces window controllers in documents.
-    ///
-    /// - Parameters:
-    ///   - transientDocument: The transient document to be replaced.
-    ///   - document: The new document to replace.
-    private func replaceTransientDocument(_ transientDocument: TextDocument, with document: TextDocument) {
-        
-        for controller in transientDocument.windowControllers {
-            document.addWindowController(controller)
-            transientDocument.removeWindowController(controller)
-        }
-        transientDocument.close()
-        
-        // move focus on editor
-        document.windowControllers.first?.window?.makeFirstResponderDiscardingMarkedText(document.textView)
     }
     
     
