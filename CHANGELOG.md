@@ -18,6 +18,7 @@
 - Fix an issue in folder documents where opening the file being previewed from outside the window, such as in the Finder, did nothing.
 - Fix an issue in folder documents where a file edited in the window and then opened from outside could close unexpectedly when selecting another file in the file browser.
 - Fix an issue where the alert about inconsistent line endings appeared again every time a document that was already open was opened.
+- [trivial] Fix an issue in folder documents where the dot for unsaved changes remained in the close button after moving the edited file to the Trash or opening it in a new window.
 - [trivial] Fix an issue where files opened at once could be added as tabs to another window when files already open or folders were opened together.
 - [trivial] Fix an issue where the app relaunched the next time it was quit after canceling the restart for the “Enable Auto Save with Versions” option.
 - [trivial] Fix an issue where a document saved while still empty could be closed when opening another file.

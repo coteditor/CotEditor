@@ -124,8 +124,7 @@ final class DirectoryDocument: NSDocument {
         // observe document updates for the edited marker in the close button
         if self.documentObserver == nil {
             self.documentObserver = NotificationCenter.default.addObserver(for: TextDocument.DidUpdateChangeMessage.self) { [unowned self] _ in
-                let hasEditedDocuments = self.documents.contains(where: \.isDocumentEdited)
-                self.windowController?.setDocumentEdited(hasEditedDocuments)
+                self.invalidateEditedMarker()
             }
         }
     }
@@ -598,17 +597,9 @@ final class DirectoryDocument: NSDocument {
             throw CocoaError(.fileWriteUnknown)
         }
         
-        if !documentsToClose.isEmpty {
-            if let currentDocument, documentsToClose.contains(where: { $0 === currentDocument }) {
-                self.windowController?.fileDocument = nil
-                self.currentDocument = nil
-            }
-            
-            for document in documentsToClose {
-                self.documents.removeFirst(element: document)
-                document.close()
-            }
-            self.invalidateRestorableState()
+        for document in documentsToClose {
+            self.removeMember(document)
+            document.close()
         }
         
         node.removeFromParent()
@@ -670,12 +661,7 @@ final class DirectoryDocument: NSDocument {
         
         if let document = self.documents.first(where: { $0.fileURL == fileURL }) {
             // detach the document from the receiver
-            if document === self.currentDocument {
-                self.windowController?.fileDocument = nil
-                self.currentDocument = nil
-            }
-            self.documents.removeFirst(element: document)
-            self.invalidateRestorableState()
+            self.removeMember(document)
             
             if let document = document as? TextDocument {
                 // create a new window for the document
@@ -791,6 +777,29 @@ final class DirectoryDocument: NSDocument {
         guard let fileURL = document.fileURL else { return }
         
         self.documentHistory.record(fileURL: fileURL, opensAsPlainText: opensAsPlainText, fileType: document.fileType.flatMap(UTType.init))
+    }
+    
+    
+    /// Removes the document from the members by clearing the window if it is the current one.
+    ///
+    /// - Parameters:
+    ///   - document: The member document to remove.
+    private func removeMember(_ document: DataDocument) {
+        
+        if document == self.currentDocument {
+            self.windowController?.fileDocument = nil
+            self.currentDocument = nil
+        }
+        self.documents.removeFirst(element: document)
+        self.invalidateEditedMarker()
+        self.invalidateRestorableState()
+    }
+    
+    
+    /// Updates the edited marker in the close button of the window.
+    private func invalidateEditedMarker() {
+        
+        self.windowController?.setDocumentEdited(self.documents.contains(where: \.isDocumentEdited))
     }
     
     
