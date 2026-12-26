@@ -20,6 +20,7 @@
 - Fix an issue where a file closed with AppleScript in a folder document remained in the window.
 - Fix an issue where the alert about inconsistent line endings appeared again every time a document that was already open was opened.
 - [trivial] Fix an issue in folder documents where the dot for unsaved changes remained in the close button after moving the edited file to the Trash or opening it in a new window.
+- [trivial] Fix an issue in folder documents where opening a file being edited in another folder window did not bring that window to the front if the file was not displayed there.
 - [trivial] Fix an issue where files opened at once could be added as tabs to another window when files already open or folders were opened together.
 - [trivial] Fix an issue where the app relaunched the next time it was quit after canceling the restart for the “Enable Auto Save with Versions” option.
 - [trivial] Fix an issue where a document saved while still empty could be closed when opening another file.

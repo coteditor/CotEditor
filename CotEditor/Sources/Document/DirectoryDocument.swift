@@ -332,8 +332,10 @@ final class DirectoryDocument: NSDocument {
             } else {
                 return await withCheckedContinuation { continuation in
                     self.presentErrorAsSheet(DirectoryDocumentError.alreadyOpen(fileURL)) { _ in
-                        document.showWindows()
-                        continuation.resume(returning: false)
+                        // bring the window to the front by showing the file there if it is a folder window
+                        NSDocumentController.shared.openDocument(withContentsOf: fileURL, display: true) { _, _, _ in
+                            continuation.resume(returning: false)
+                        }
                     }
                 }
             }
