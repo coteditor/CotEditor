@@ -562,6 +562,7 @@ struct RMateTests {
         
         let task = Task { try await self.save(document, to: url, operation: .autosaveInPlaceOperation) }
         await connection.waitForSave()
+        document.updateChangeCount(.changeCleared)
         connection.finishSave(succeeded: false)
         await #expect(throws: CocoaError.self) { try await task.value }
         #expect(document.remoteState?.isSaving == false)

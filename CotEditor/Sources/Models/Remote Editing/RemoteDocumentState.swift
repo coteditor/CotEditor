@@ -108,8 +108,13 @@ import RMate
         }
         
         self.isSaving = false
-        if let token = self.pendingChangeCountToken {
-            self.document?.updateChangeCount(withToken: token, for: operation)
+        if let document, let token = self.pendingChangeCountToken {
+            document.updateChangeCount(withToken: token, for: operation)
+            
+            // -> The token leaves the sent changes unautosaved when autosaving in place is disabled.
+            if !document.isDocumentEdited, document.hasUnautosavedChanges {
+                document.updateChangeCount(.changeCleared)
+            }
         }
         self.pendingChangeCountToken = nil
     }

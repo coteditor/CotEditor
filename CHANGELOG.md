@@ -18,6 +18,7 @@
 - Fix an issue where duplicating a document replaced incompatible characters without warning and displayed vertical text horizontally.
 - Fix an issue where saving an executable file reverted the changes that another application had made to its permissions while the file was open.
 - Fix an issue where unsent changes in a disconnected remote document were lost without confirmation when quitting CotEditor while the “Reopen windows from last session” option is off.
+- Fix an issue where a remote document was marked as saved even if sending the changes failed, and could be closed without confirmation, while the “Enable Auto Save with Versions” option is off.
 - Fix an issue in folder documents where the file preview was not updated when the file was modified by another application or renamed.
 - Fix an issue in folder documents where opening the file being previewed from outside the window, such as in the Finder, did nothing.
 - Fix an issue in folder documents where a file edited in the window and then opened from outside could close unexpectedly when selecting another file in the file browser.

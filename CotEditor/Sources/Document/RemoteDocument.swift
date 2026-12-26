@@ -368,6 +368,25 @@ import RMate
     }
     
     
+    override func updateChangeCount(_ change: NSDocument.ChangeType) {
+        
+        // [caution] AppKit can call this method from a background thread during restoration.
+        
+        // keep the document edited until the saved snapshot has been sent
+        // -> AppKit clears the changes without a token when autosaving in place is disabled.
+        if change == .changeCleared,
+           self.hasRemoteState.withLock(\.self),
+           DispatchQueue.syncOnMain(execute: {
+               self.remoteState?.deferChangeCountUpdate(withToken: self.changeCountToken(for: .saveOperation)) == true
+           })
+        {
+            return
+        }
+        
+        super.updateChangeCount(change)
+    }
+    
+    
     override func updateChangeCount(withToken changeCountToken: Any, for saveOperation: NSDocument.SaveOperationType) {
         
         // [caution] AppKit can call this method from a background thread in async-saving.
