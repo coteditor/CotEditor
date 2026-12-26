@@ -30,9 +30,9 @@ import DocumentFile
     
     // MARK: Public Properties
     
-    var fileAttributes: FileAttributes?
+    final var fileAttributes: FileAttributes?
     
-    weak var windowController: DocumentWindowController?
+    final weak var windowController: DocumentWindowController?
     
     
     // MARK: Document Methods
@@ -54,7 +54,7 @@ import DocumentFile
     // MARK: Actions
     
     /// Reveals the document file in the Finder.
-    @IBAction func showInFinder(_ sender: Any?) {
+    @IBAction final func showInFinder(_ sender: Any?) {
         
         guard let fileURL else { return }
         
@@ -73,7 +73,7 @@ import DocumentFile
     
     
     /// Shows the sharing picker interface.
-    @IBAction func shareDocument(_ sender: Any?) {
+    @IBAction final func shareDocument(_ sender: Any?) {
         
         guard let contentView = self.contentViewController?.view else { return assertionFailure() }
         
@@ -88,7 +88,7 @@ import DocumentFile
     // MARK: Private Methods
     
     /// The `ContentViewController`.
-    private var contentViewController: NSViewController? {
+    private final var contentViewController: NSViewController? {
         
         (self.windowController?.contentViewController as? NSSplitViewController)?
             .splitViewItems
