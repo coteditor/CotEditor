@@ -239,6 +239,7 @@ import Testing
         
         let controller = FindPanelContentViewController()
         controller.loadViewIfNeeded()
+        controller.splitViewItems[1].animations = ["collapsed": NSNull()]
         
         let textView = TestTextView(string: "foo bar foo")
         textView.setSelectedRange(NSRange(0..<(textView.string as NSString).length))
@@ -266,8 +267,12 @@ import Testing
         }
         settings.findString = ""
         
-        await self.closeFindAllResults(controller, closesPanel: closesPanel)
-        try #require(await Task.waitFor { controller.splitViewItems[1].isCollapsed })
+        if closesPanel {
+            controller.viewDidDisappear()
+        } else {
+            controller.closeResultView(nil)
+        }
+        try #require(controller.splitViewItems[1].isCollapsed)
         
         #expect(textView.hasTemporaryBackgroundColor == highlightsAgain)
     }
@@ -281,6 +286,7 @@ import Testing
         
         let controller = FindPanelContentViewController()
         controller.loadViewIfNeeded()
+        controller.splitViewItems[1].animations = ["collapsed": NSNull()]
         
         let textView = TestTextView(string: "foo bar foo")
         let otherTextView = sharesTextStorage
@@ -312,8 +318,8 @@ import Testing
         _ = try await self.performFindAction(.highlight, with: otherFinder)
         #expect(otherTextView.hasTemporaryBackgroundColor)
         
-        await self.closeFindAllResults(controller, closesPanel: false)
-        try #require(await Task.waitFor { controller.splitViewItems[1].isCollapsed })
+        controller.closeResultView(nil)
+        try #require(controller.splitViewItems[1].isCollapsed)
         
         #expect(otherTextView.hasTemporaryBackgroundColor)
         #expect(textView.hasTemporaryBackgroundColor == sharesTextStorage)
@@ -328,6 +334,7 @@ import Testing
         
         let controller = FindPanelContentViewController()
         controller.loadViewIfNeeded()
+        controller.splitViewItems[1].animations = ["collapsed": NSNull()]
         
         let textView = TestTextView(string: "foo bar foo")
         let otherTextView = sharesTextStorage
@@ -359,8 +366,8 @@ import Testing
         #expect(otherTextView.hasTemporaryBackgroundColor)
         #expect(textView.hasTemporaryBackgroundColor == sharesTextStorage)
         
-        await self.closeFindAllResults(controller, closesPanel: false)
-        try #require(await Task.waitFor { controller.splitViewItems[1].isCollapsed })
+        controller.closeResultView(nil)
+        try #require(controller.splitViewItems[1].isCollapsed)
         
         #expect(!otherTextView.hasTemporaryBackgroundColor)
         #expect(!textView.hasTemporaryBackgroundColor)
@@ -375,6 +382,7 @@ import Testing
         
         let controller = FindPanelContentViewController()
         controller.loadViewIfNeeded()
+        controller.splitViewItems[1].animations = ["collapsed": NSNull()]
         
         let textView = TestTextView(string: "foo bar foo")
         textView.setSelectedRange(NSRange(0..<(textView.string as NSString).length))
@@ -404,8 +412,8 @@ import Testing
         #expect(layoutManager.temporaryAttribute(.backgroundColor, atCharacterIndex: 4, effectiveRange: nil) != nil)
         #expect(layoutManager.temporaryAttribute(.backgroundColor, atCharacterIndex: 0, effectiveRange: nil) == nil)
         
-        await self.closeFindAllResults(controller, closesPanel: false)
-        try #require(await Task.waitFor { controller.splitViewItems[1].isCollapsed })
+        controller.closeResultView(nil)
+        try #require(controller.splitViewItems[1].isCollapsed)
         
         #expect(layoutManager.temporaryAttribute(.backgroundColor, atCharacterIndex: 4, effectiveRange: nil) != nil)
     }
@@ -662,28 +670,6 @@ import Testing
     
     
     // MARK: Private Methods
-    
-    /// Closes Find All results and waits for the collapse animation to finish.
-    ///
-    /// - Parameters:
-    ///   - controller: The controller displaying the results.
-    ///   - closesPanel: Whether to close the panel instead of only the result view.
-    private func closeFindAllResults(_ controller: FindPanelContentViewController, closesPanel: Bool) async {
-        
-        await withCheckedContinuation { continuation in
-            NSAnimationContext.runAnimationGroup { context in
-                context.duration = 0
-                if closesPanel {
-                    controller.viewDidDisappear()
-                } else {
-                    controller.closeResultView(nil)
-                }
-            } completionHandler: {
-                continuation.resume()
-            }
-        }
-    }
-    
     
     /// Performs Find All and waits for its typed find-all message.
     ///
