@@ -520,9 +520,10 @@ import RMate
             
             self.save(to: url, ofType: fileType, for: .saveAsOperation) { error in
                 if let error {
-                    self.presentErrorAsSheet(error)
+                    self.presentErrorAsSheet(error, recoveryHandler: finish)
+                } else {
+                    finish(true)
                 }
-                finish(error == nil)
             }
         }
     }
