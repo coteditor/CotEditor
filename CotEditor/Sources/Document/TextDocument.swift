@@ -754,6 +754,9 @@ extension NSTextView: EditorCounter.Source { }
     
     override func printOperation(withSettings printSettings: [NSPrintInfo.AttributeKey: Any]) throws -> NSPrintOperation {
         
+        // -> A document in a folder window has no view controller while another document is displayed.
+        guard let viewController = self.viewController else { throw CocoaError(.featureUnsupported) }
+        
         let defaults = UserDefaults.standard
         let options = PrintTextView.Options(
             lineHeight: defaults[.lineHeight],
@@ -776,7 +779,6 @@ extension NSTextView: EditorCounter.Source { }
             printView.selectedRanges = selectedRanges
         }
         
-        let viewController = self.viewController!
         printView.setLayoutOrientation(viewController.verticalLayoutOrientation ? .vertical : .horizontal)
         printView.baseWritingDirection = viewController.writingDirection
         printView.tabWidth = viewController.tabWidth
