@@ -155,6 +155,27 @@ struct NestableTests {
         }
         
         
+        @Test func multilinePairWithApostropheInWord() throws {
+            
+            let source = """
+                         name: Don't cache
+                         color: '#fff'
+                         note: it's done
+                         usage: Don't use 'v1'
+                         run: cut -d'x' file
+                         text: 'It''s
+                           two lines'
+                         """
+            let tokens: [NestableToken: SyntaxType] = [
+                .pair(Pair("'", "'"), isMultiline: true, isNestable: true, escapeCharacter: "'"): .strings
+            ]
+            let dict = try tokens.parseHighlights(in: source, range: source.nsRange)
+            let matches = try #require(dict[.strings]).map((source as NSString).substring(with:))
+            
+            #expect(matches == ["'#fff'", "'v1'", "'x'", "'It''s\n  two lines'"])
+        }
+        
+        
         @Test func pairSameDelimiterBackslashVsNone() throws {
             
             let source = "'a\\'b' 'c'"

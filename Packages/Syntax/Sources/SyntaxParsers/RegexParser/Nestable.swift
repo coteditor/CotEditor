@@ -101,10 +101,17 @@ extension [NestableToken: SyntaxType] {
                 beginPosition.range.location >= seekLocation
             else { continue }
             
+            // let an apostrophe in a word, such as in "don't", begin a pair only within the line
+            let isInWord = beginPosition.token.allowsMultiline &&
+                (string as NSString).substring(with: beginPosition.range) == "'" &&
+                string.character(before: beginPosition.range).map(CharacterSet.alphanumerics.contains) == true &&
+                string.character(after: beginPosition.range).map(CharacterSet.alphanumerics.contains) == true
+            let allowsMultiline = beginPosition.token.allowsMultiline && !isInWord
+            
             // stop searching at the end of the current line when multiline is disabled
             // -> cache lastLineEnd to avoid high-cost .lineContentsEndIndex(at:) as much as possible
             let searchUpperBound: Int
-            if beginPosition.token.allowsMultiline {
+            if allowsMultiline {
                 searchUpperBound = parseRange.upperBound
             } else if let lastLineEnd, beginPosition.range.upperBound <= lastLineEnd {
                 searchUpperBound = lastLineEnd
@@ -113,7 +120,7 @@ extension [NestableToken: SyntaxType] {
                 lastLineEnd = searchUpperBound
             }
             
-            guard failedUpperBounds[beginPosition.token] != searchUpperBound else { continue }
+            guard allowsMultiline || failedUpperBounds[beginPosition.token] != searchUpperBound else { continue }
             
             // use pre-found line end
             if case .inline = beginPosition.token {
@@ -131,13 +138,17 @@ extension [NestableToken: SyntaxType] {
                 beginPosition.range.upperBound <= searchUpperBound,
                 let endIndex = beginPosition.token.matchingEndIndex(in: positions, from: index, range: NSRange(beginPosition.range.upperBound...searchUpperBound))
             else {
-                if !beginPosition.token.allowsMultiline {
+                if !allowsMultiline {
                     failedUpperBounds[beginPosition.token] = searchUpperBound
                 }
                 continue
             }
             
             let endPosition = positions[endIndex]
+            
+            // skip when the end is another apostrophe or an opening quote, such as in "don't use 'x'"
+            if isInWord, string.character(after: endPosition.range).map(CharacterSet.alphanumerics.contains) == true { continue }
+            
             let range = NSRange(beginPosition.range.lowerBound..<endPosition.range.upperBound)
             
             highlights[beginPosition.type, default: []].append(range)
