@@ -1787,8 +1787,20 @@ extension NSTextView: EditorCounter.Source { }
             
             Task {
                 let returnCode = await alert.beginSheetModal(for: documentWindow)
-                if returnCode == .alertSecondButtonReturn {  // == Revert
-                    self.revert()
+                switch returnCode {
+                    case .alertFirstButtonReturn:  // == Keep
+                        // adopt the file modification date to avoid being asked again about the same change
+                        if let modificationDate = try? self.checkFileContentsDidChange().1 {
+                            self.fileModificationDate = modificationDate
+                        }
+                        
+                        // mark as unsaved because the content differs from the file even after undoing all changes
+                        self.updateChangeCount(.changeReadOtherContents)
+                        self.updateChangeCount(.changeDone)
+                    case .alertSecondButtonReturn:  // == Revert
+                        self.revert()
+                    default:  // The sheet was dismissed programmatically.
+                        break
                 }
                 
                 self.isExternalUpdateAlertPending = false
