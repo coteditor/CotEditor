@@ -51,60 +51,92 @@ protocol FileContentAttributes: Sendable, Equatable { }
     }
     
     
+    override nonisolated var fileURL: URL? {
+        
+        // make the inherited property observable
+        get {
+            self.access(keyPath: \PreviewDocument.fileURL)
+            return super.fileURL
+        }
+        
+        set {
+            self.withMutation(keyPath: \PreviewDocument.fileURL) {
+                super.fileURL = newValue
+            }
+        }
+    }
+    
+    
     override nonisolated func read(from url: URL, ofType typeName: String) throws {
         
         let attributes = try FileManager.default.attributesOfItem(atPath: url.path(percentEncoded: false))
         let fileAttributes = FileAttributes(dictionary: attributes)
         let isAlias = try url.resourceValues(forKeys: [.isAliasFileKey]).isAliasFile == true
-        let isFolderAlias = if isAlias {
-            (try? URL(resolvingAliasFileAt: url).isDirectory) == true
+        let destinationURL = isAlias ? try? URL(resolvingAliasFileAt: url) : nil
+        let isFolderAlias = (try? destinationURL?.isDirectory) == true
+        let imageRep = isAlias ? nil : NSImageRep(contentsOf: url)
+        let previewSize = imageRep?.size
+        let contentAttributes: any FileContentAttributes? = if isAlias {
+            LinkFileAttributes(destinationURL: destinationURL)
+        } else if let attributes = imageRep?.attributes, !attributes.dotsPerInch.isZero {
+            attributes
         } else {
-            false
+            nil
         }
         
-        if isAlias {
-            let aliasURL = try? URL(resolvingAliasFileAt: url)
-            let attributes = LinkFileAttributes(destinationURL: aliasURL)
-            
-            Task { @MainActor in
-                self.contentAttributes = attributes
-            }
-            
-        } else if let type = UTType(typeName) {
-            if let rep = NSImageRep(contentsOf: url) {
-                let previewSize = rep.size
-                let attributes = rep.attributes
-                
-                Task { @MainActor in
-                    self.previewSize = previewSize
-                    self.contentAttributes = attributes.dotsPerInch.isZero ? nil : attributes
-                }
-                
-            } else if type.conforms(to: .movie) {
-                Task {
-                    guard let attributes = try? await AVURLAsset(url: url).movieAttributes else { return }
-                    
-                    await MainActor.run {
-                        self.previewSize = attributes.dimensions
-                        self.contentAttributes = attributes
-                    }
-                }
-                
-            } else if type.conforms(to: .audio) {
-                Task {
-                    guard let attributes = try? await AVURLAsset(url: url).audioAttributes else { return }
-                    
-                    await MainActor.run {
-                        self.contentAttributes = attributes
-                    }
-                }
-            }
-        }
-        
-        self.continueAsynchronousWorkOnMainActor {
+        DispatchQueue.syncOnMain {
             self.fileAttributes = fileAttributes
             self.isAlias = isAlias
             self.isFolderAlias = isFolderAlias
+            self.previewSize = previewSize
+            self.contentAttributes = contentAttributes
+        }
+        
+        guard !isAlias, imageRep == nil, let type = UTType(typeName) else { return }
+        
+        // load media attributes asynchronously
+        // -> Discard the result if the file has been reloaded in the meantime.
+        if type.conforms(to: .movie) {
+            Task {
+                guard let attributes = try? await AVURLAsset(url: url).movieAttributes else { return }
+                
+                await MainActor.run {
+                    guard self.fileAttributes == fileAttributes else { return }
+                    
+                    self.previewSize = attributes.dimensions
+                    self.contentAttributes = attributes
+                }
+            }
+            
+        } else if type.conforms(to: .audio) {
+            Task {
+                guard let attributes = try? await AVURLAsset(url: url).audioAttributes else { return }
+                
+                await MainActor.run {
+                    guard self.fileAttributes == fileAttributes else { return }
+                    
+                    self.contentAttributes = attributes
+                }
+            }
+        }
+    }
+    
+    
+    // MARK: File Presenter Methods
+    
+    override nonisolated func presentedItemDidChange() {
+        
+        // reload the file if changed
+        // -> The default implementation ignores changes made without file coordination (2026-12, macOS 27.3).
+        self.continueAsynchronousWorkOnMainActor {
+            guard
+                let fileURL = self.fileURL,
+                let fileType = self.fileType,
+                let attributes = try? FileManager.default.attributesOfItem(atPath: fileURL.path(percentEncoded: false)),
+                FileAttributes(dictionary: attributes) != self.fileAttributes
+            else { return }
+            
+            try? self.revert(toContentsOf: fileURL, ofType: fileType)
         }
     }
     
@@ -144,15 +176,16 @@ protocol FileContentAttributes: Sendable, Equatable { }
 
 // MARK: QLPreviewItem Protocol
 
-extension PreviewDocument: @MainActor QLPreviewItem {
+// -> Quick Look can access the item from a background thread.
+extension PreviewDocument: QLPreviewItem {
     
-    var previewItemURL: URL! {
+    nonisolated var previewItemURL: URL! {
         
         self.fileURL
     }
     
     
-    var previewItemTitle: String! {
+    nonisolated var previewItemTitle: String! {
         
         self.fileURL?.lastPathComponent
     }

@@ -25,6 +25,7 @@
 
 import SwiftUI
 import QuickLookUI
+import DocumentFile
 
 struct FilePreviewView: View {
     
@@ -49,6 +50,7 @@ struct FilePreviewView: View {
         
         VStack {
             QuickLookView(item: self.item)
+                .id(self.item.fileAttributes?.modificationDate)  // recreate to reload the changed file
                 .frame(maxWidth: self.item.previewSize?.width, maxHeight: self.item.previewSize?.height, alignment: .center)
             Text(self.item.previewItemTitle)
                 .fontWeight(.medium)

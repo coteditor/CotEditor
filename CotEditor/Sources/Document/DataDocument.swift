@@ -75,24 +75,13 @@ import DocumentFile
     /// Shows the sharing picker interface.
     @IBAction final func shareDocument(_ sender: Any?) {
         
-        guard let contentView = self.contentViewController?.view else { return assertionFailure() }
-        
         // -> Get titlebar view to mimic the behavior in iWork apps... (2023-12, macOS 14)
-        let view = contentView.window?.standardWindowButton(.closeButton)?.superview ?? contentView
+        guard
+            let window = self.windowController?.window,
+            let view = window.standardWindowButton(.closeButton)?.superview ?? window.contentView
+        else { return assertionFailure() }
         
         NSSharingServicePicker(items: [self])
             .show(relativeTo: .zero, of: view, preferredEdge: .minY)
-    }
-    
-    
-    // MARK: Private Methods
-    
-    /// The `ContentViewController`.
-    private final var contentViewController: NSViewController? {
-        
-        (self.windowController?.contentViewController as? NSSplitViewController)?
-            .splitViewItems
-            .first { $0.behavior == .default }?
-            .viewController
     }
 }
