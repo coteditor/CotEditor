@@ -7,13 +7,14 @@
 
 - [trivial] Open text piped to the `cot` command faster, and keep the text from being cleared when undoing right after that.
 - [trivial] Display opened files without waiting for another file still being loaded when an empty untitled document is open or multiple files are opened at once.
+- [trivial] Update the syntax based on the filename whenever a document is renamed, such as in the window title bar or the Finder.
 
 
 ### Fixes
 
 - Fix an issue in the YAML syntax where an apostrophe in a word, such as “don't”, could highlight the following lines as a string up to the next apostrophe (thanks to DaniilPak!).
 - Fix an issue where choosing “Save Available Text” in the alert about incompatible characters did not save the document, and could even close it without saving.
-- Fix an issue where a document could be closed without confirmation after choosing to keep CotEditor’s version in the alert about a change by another application.
+- Fix an issue where CotEditor’s version could be lost when closing the document, or the same alert could appear again, after choosing to keep it in the alert about a change by another application.
 - Fix an issue where duplicating a document replaced incompatible characters without warning and displayed vertical text horizontally.
 - Fix an issue where saving an executable file reverted the changes that another application had made to its permissions while the file was open.
 - Fix an issue in folder documents where the file preview was not updated when the file was modified by another application or renamed.
@@ -29,6 +30,7 @@
 - [trivial] Fix an issue where the app relaunched the next time it was quit after canceling the restart for the “Enable Auto Save with Versions” option.
 - [trivial] Fix an issue where a document saved while still empty could be closed when opening another file.
 - [beta] Fix an issue where `insert_final_newline` in EditorConfig files interrupted text input with an input method when autosaving, and was ignored when saving a new document for the first time.
+- [beta][trivial] Fix an issue where the settings in EditorConfig files were not updated when renaming or moving a document.
 
 
 

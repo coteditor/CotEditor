@@ -479,7 +479,6 @@ final class DirectoryDocument: NSDocument {
             throw InvalidNameError.newLine
         }
         
-        let isCurrentDocument = self.currentDocument?.fileURL == node.file.fileURL
         let newURL = node.file.fileURL.deletingLastPathComponent().appending(component: name)
         
         do {
@@ -488,11 +487,6 @@ final class DirectoryDocument: NSDocument {
             throw InvalidNameError.duplicated(name: name)
         } catch {
             throw error
-        }
-        
-        if isCurrentDocument, let document = self.currentDocument as? TextDocument {
-            // -> At this point, the document hasn’t updated its fileURL yet.
-            document.invalidateSyntax(filename: name)
         }
         
         node.rename(with: name)

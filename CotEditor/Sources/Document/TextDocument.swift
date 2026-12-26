@@ -265,6 +265,10 @@ extension NSTextView: EditorCounter.Source { }
         
         didSet {
             Task { @MainActor in
+                if let oldValue, let fileURL = self.fileURL, fileURL != oldValue {
+                    self.editorConfig = Self.editorConfig(for: fileURL)
+                    self.invalidateSyntax(filename: fileURL.lastPathComponent, oldFilename: oldValue.lastPathComponent)
+                }
                 self.synchronizeFileType()
                 self.gitChangeScanner.invalidate()
                 NotificationCenter.default.post(NSDocument.DidChangeFileURLMessage(), subject: self)
@@ -1246,8 +1250,7 @@ extension NSTextView: EditorCounter.Source { }
     ///
     /// - Parameters:
     ///   - name: The name of the syntax to change with.
-    ///   - documentName: The document filename used to resolve the file type, or `nil` to use `fileURL`.
-    func setSyntax(name: String, documentName: String? = nil) {
+    func setSyntax(name: String) {
         
         let syntax: Syntax
         do {
@@ -1257,7 +1260,7 @@ extension NSTextView: EditorCounter.Source { }
         }
         
         guard name != self.syntaxName || syntax != self.syntaxController.syntax else {
-            self.synchronizeFileType(documentName: documentName)
+            self.synchronizeFileType()
             return
         }
         
@@ -1266,25 +1269,10 @@ extension NSTextView: EditorCounter.Source { }
         // update
         self.syntaxController.update(syntax: syntax, name: name)
         self.syntaxName = name
-        self.synchronizeFileType(documentName: documentName)
+        self.synchronizeFileType()
         
         self.invalidateMode()
         self.invalidateRestorableState()
-    }
-    
-    
-    /// Updates syntax according to the given filename and shebang.
-    ///
-    /// - Parameters:
-    ///   - filename: The new filename.
-    func invalidateSyntax(filename: String) {
-        
-        guard let syntaxName = SyntaxManager.shared.settingName(documentName: filename, content: self.textStorage.string) else {
-            self.synchronizeFileType(documentName: filename)
-            return
-        }
-        
-        self.setSyntax(name: syntaxName, documentName: filename)
     }
     
     
@@ -1333,15 +1321,31 @@ extension NSTextView: EditorCounter.Source { }
     
     // MARK: Private Methods
     
-    /// Updates `fileType` to follow the actual filename for saved documents, or the syntax for unsaved ones.
+    /// Updates syntax according to the given filename and shebang when renaming the document.
+    ///
+    /// The current syntax is kept if the old filename corresponds to the same syntax, because the user may have chosen another one.
     ///
     /// - Parameters:
-    ///   - documentName: The document filename, or `nil` to use the current file URL.
-    private func synchronizeFileType(documentName: String? = nil) {
+    ///   - filename: The new filename.
+    ///   - oldFilename: The filename before renaming.
+    private func invalidateSyntax(filename: String, oldFilename: String) {
         
-        let documentName = documentName ?? self.fileURL?.lastPathComponent
-        let fileExtension: String? = if let documentName {
-            documentName.pathExtension
+        let content = self.textStorage.string
+        
+        guard
+            let syntaxName = SyntaxManager.shared.settingName(documentName: filename, content: content),
+            syntaxName != SyntaxManager.shared.settingName(documentName: oldFilename, content: content)
+        else { return }
+        
+        self.setSyntax(name: syntaxName)
+    }
+    
+    
+    /// Updates `fileType` to follow the actual filename for saved documents, or the syntax for unsaved ones.
+    private func synchronizeFileType() {
+        
+        let fileExtension: String? = if let fileURL {
+            fileURL.lastPathComponent.pathExtension
         } else {
             self.syntaxController.syntax.fileMap.extensions?.first
         }
