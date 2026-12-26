@@ -161,6 +161,26 @@ struct RMateTests {
     }
     
     
+    /// Tests that an autosave on termination fails unless the user can be asked about the unsent changes.
+    ///
+    /// - Throws: An error if creating the document fails.
+    @Test @MainActor func terminationKeepsUnsentChangesUntilConfirmed() throws {
+        
+        let (document, url) = try self.makeDisconnectedDocument()
+        defer { self.remove(document, url: url) }
+        
+        document.textStorage.replaceCharacters(in: NSRange(location: 0, length: 3), with: "unsent")
+        document.updateChangeCount(.changeDone)
+        
+        var error: (any Error)?
+        self.withQuitAlwaysKeepsWindows(false) {
+            document.autosave(withImplicitCancellability: false) { error = $0 }
+        }
+        #expect(error as? CocoaError == CocoaError(.userCancelled))
+        #expect(document.isDocumentEdited)
+    }
+    
+    
     @Test @MainActor func saveAsDetachesRemoteIdentity() async throws {
         
         let (document, url) = try self.makeDisconnectedDocument()

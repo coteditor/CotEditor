@@ -147,6 +147,14 @@ import RMate
         
         // keep a recovery copy without clearing unsent changes after disconnection
         if let remoteState, !remoteState.file.isConnected {
+            // ask the user before the recovery copy is discarded on termination
+            // -> AppKit only autosaves the document on termination without asking whether it can be closed.
+            if !autosavingIsImplicitlyCancellable, self.isDocumentEdited, !self.restoresAfterTermination {
+                return self.askSavingLocally { canClose in
+                    completionHandler(canClose ? nil : CocoaError(.userCancelled))
+                }
+            }
+            
             if self.isDocumentEdited {
                 remoteState.presentDisconnectAlert()
             }
@@ -294,7 +302,10 @@ import RMate
         }
         
         if self.remoteState?.file.isConnected == false, self.isDocumentEdited {
-            return self.canCloseRemoteDocument(context: DelegateContext(delegate: delegate, selector: shouldCloseSelector, contextInfo: contextInfo))
+            let context = DelegateContext(delegate: delegate, selector: shouldCloseSelector, contextInfo: contextInfo)
+            return self.askSavingLocally { canClose in
+                context.perform(from: self, flag: canClose)
+            }
         }
         
         super.canClose(withDelegate: delegate, shouldClose: shouldCloseSelector, contextInfo: contextInfo)
@@ -500,10 +511,11 @@ import RMate
     
     /// Asks whether to save unsent changes before closing the document.
     ///
-    /// - Parameter context: The document close callback.
-    private func canCloseRemoteDocument(context: DelegateContext) {
+    /// - Parameters:
+    ///   - completionHandler: The handler called with whether the document can be closed.
+    private func askSavingLocally(completionHandler: @escaping (_ canClose: Bool) -> Void) {
         
-        guard let window = self.windowForSheet else { return context.perform(from: self, flag: false) }
+        guard let window = self.windowForSheet else { return completionHandler(false) }
         
         let alert = NSAlert()
         alert.messageText = String(localized: "RemoteDocumentClosingAlert.messageText",
@@ -521,15 +533,15 @@ import RMate
             switch response {
                 case .alertFirstButtonReturn:  // Save As
                     self.runRemoteSavePanel { succeeded in
-                        context.perform(from: self, flag: succeeded && self.remoteState == nil)
+                        completionHandler(succeeded && self.remoteState == nil)
                     }
                     
                 case .alertThirdButtonReturn:  // Don't Save
                     self.updateChangeCount(.changeCleared)
-                    context.perform(from: self, flag: true)
+                    completionHandler(true)
                     
                 default:  // Cancel
-                    context.perform(from: self, flag: false)
+                    completionHandler(false)
             }
         }
     }
