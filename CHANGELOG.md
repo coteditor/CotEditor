@@ -15,6 +15,7 @@
 - Fix an issue where choosing “Save Available Text” in the alert about incompatible characters did not save the document, and could even close it without saving.
 - Fix an issue where a document could be closed without confirmation after choosing to keep CotEditor’s version in the alert about a change by another application.
 - Fix an issue where duplicating a document replaced incompatible characters without warning and displayed vertical text horizontally.
+- Fix an issue where saving an executable file reverted the changes that another application had made to its permissions while the file was open.
 - Fix an issue in folder documents where the file preview was not updated when the file was modified by another application or renamed.
 - Fix an issue in folder documents where opening the file being previewed from outside the window, such as in the Finder, did nothing.
 - Fix an issue in folder documents where a file edited in the window and then opened from outside could close unexpectedly when selecting another file in the file browser.

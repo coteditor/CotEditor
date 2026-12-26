@@ -616,9 +616,10 @@ extension NSTextView: EditorCounter.Source { }
             // get the latest file attributes
             do {
                 let attributes = try FileManager.default.attributesOfItem(atPath: url.path(percentEncoded: false))  // FILE_ACCESS
-                let fileEncoding = FileAttributes(dictionary: attributes)
+                let fileAttributes = FileAttributes(dictionary: attributes)
                 self.continueAsynchronousWorkOnMainActor {
-                    self.fileAttributes = fileEncoding
+                    self.fileAttributes = fileAttributes
+                    self.isExecutable = fileAttributes.permissions.user.contains(.execute)
                 }
             } catch {
                 Logger.app.error("Failed reading attributes of the saved file: \(error)")
@@ -1406,7 +1407,8 @@ extension NSTextView: EditorCounter.Source { }
         var attributes: [String: any Sendable] = [:]
         
         // give the execute permission if user requested
-        if self.isExecutable, !saveOperation.isAutosave {
+        // -> The existing file keeps its permissions, which another process may have changed.
+        if self.isExecutable, saveOperation == .saveAsOperation || saveOperation == .saveToOperation {
             var permissions = self.fileAttributes?.permissions ?? FilePermissions(mask: 0o644)  // ???: Is the default permission really always 644?
             permissions.user.insert(.execute)
             attributes[FileAttributeKey.posixPermissions] = permissions.mask
