@@ -397,7 +397,7 @@ private struct SyntaxListView: View {
             
             SyntaxEditView(syntax: syntax, name: state?.name, isBundled: state?.isBundled ?? false, customizableFeatures: customizableFeatures) { syntax, name in
                 try self.manager.save(setting: syntax, name: name, oldName: state?.name)
-            } validationAction: { name in
+            } validationAction: { name throws(InvalidNameError) in
                 try self.manager.validate(settingName: name, originalName: state?.name)
             }
             .presentationSizing(.fitted)

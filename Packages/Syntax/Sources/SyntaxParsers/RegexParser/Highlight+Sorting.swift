@@ -38,25 +38,26 @@ extension ValueRange<SyntaxType> {
     /// - Parameter dictionary: The syntax highlight dictionary.
     /// - Returns: An array of sorted Highlight structs.
     /// - Throws: `CancellationError`.
-    static func highlights(dictionary: [SyntaxType: [NSRange]]) throws -> [ValueRange<SyntaxType>] {
+    static func highlights(dictionary: [SyntaxType: [NSRange]]) throws(CancellationError) -> [ValueRange<SyntaxType>] {
         
+        var highlights: [ValueRange<SyntaxType>] = []
         var occupied: [NSRange] = []
         
-        return try SyntaxType.allCases.reversed()
-            .reduce(into: [ValueRange<SyntaxType>]()) { highlights, type in
-                guard let ranges = dictionary[type] else { return }
-                
-                try Task.checkCancellation()
-                
-                let merged = ranges
-                    .filter { !$0.isEmpty }
-                    .merged
-                
-                highlights += merged
-                    .subtracting(occupied)
-                    .map { ValueRange(value: type, range: $0) }
-                occupied = (occupied + merged).merged
-            }
-            .sorted { $0.range.location < $1.range.location }
+        for type in SyntaxType.allCases.reversed() {
+            guard let ranges = dictionary[type] else { continue }
+            
+            guard !Task.isCancelled else { throw CancellationError() }
+            
+            let merged = ranges
+                .filter { !$0.isEmpty }
+                .merged
+            
+            highlights += merged
+                .subtracting(occupied)
+                .map { ValueRange(value: type, range: $0) }
+            occupied = (occupied + merged).merged
+        }
+        
+        return highlights.sorted { $0.range.location < $1.range.location }
     }
 }

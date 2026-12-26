@@ -63,13 +63,14 @@ extension [NestableToken: SyntaxType] {
     ///   - range: The range where to parse.
     /// - Returns: The parsed highlight ranges.
     /// - Throws: `CancellationError`.
-    func parseHighlights(in string: String, range parseRange: NSRange) throws -> [SyntaxType: [NSRange]] {
+    func parseHighlights(in string: String, range parseRange: NSRange) throws(CancellationError) -> [SyntaxType: [NSRange]] {
         
         let positions: [NestableItem] = try self
-            .flatMap { token, type in
-                try Task.checkCancellation()
+            .map { token, type throws(CancellationError) in
+                guard !Task.isCancelled else { throw CancellationError() }
                 return token.positions(in: string, type: type, range: parseRange)
             }
+            .joined()
             .filter { item in
                 switch item.token {
                     case .pair(let pair, _, _, _, let escapeCharacter?) where String(escapeCharacter) != pair.end:
@@ -83,7 +84,7 @@ extension [NestableToken: SyntaxType] {
         
         guard !positions.isEmpty else { return [:] }
         
-        try Task.checkCancellation()
+        guard !Task.isCancelled else { throw CancellationError() }
         
         // find pairs in the parse range
         var highlights: [SyntaxType: [NSRange]] = [:]

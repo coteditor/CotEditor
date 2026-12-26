@@ -170,7 +170,7 @@ private extension FileWrapper {
 
 extension Syntax.FileMap {
     
-    private struct InvalidError: Error {
+    public struct InvalidError: Error {
         
         var filename: String
         var underlyingError: any Error
@@ -200,15 +200,17 @@ extension Syntax.FileMap {
     ///   - urls: File URLs of CotEditor's syntax definition files to load.
     ///   - ignoresInvalidData: If `true`, just ignores invalid files and continues scanning, otherwise throws an `InvalidError`.
     /// - Returns: Valid Syntax.FileMaps.
-    public static func load(at urls: [URL], ignoresInvalidData: Bool = false) throws -> [String: Syntax.FileMap] {
+    /// - Throws: `InvalidError` if a file is invalid and `ignoresInvalidData` is `false`.
+    public static func load(at urls: [URL], ignoresInvalidData: Bool = false) throws(InvalidError) -> [String: Syntax.FileMap] {
         
-        try urls.reduce(into: [:]) { maps, url in
+        var maps: [String: Syntax.FileMap] = [:]
+        for url in urls {
             let map: Syntax.FileMap
             do {
                 map = try Syntax.FileMap(contentsOf: url) ?? .init()
             } catch {
                 if ignoresInvalidData {
-                    return
+                    continue
                 } else {
                     throw InvalidError(filename: url.lastPathComponent, underlyingError: error)
                 }
@@ -217,5 +219,7 @@ extension Syntax.FileMap {
             let syntaxName = url.deletingPathExtension().lastPathComponent
             maps[syntaxName] = map
         }
+        
+        return maps
     }
 }

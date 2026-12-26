@@ -29,7 +29,7 @@ import SyntaxFormat
 struct SyntaxEditView: View {
     
     typealias SaveAction = (_ syntax: Syntax, _ name: String) throws -> Void
-    typealias NameValidationAction = (_ name: String) throws -> Void
+    typealias NameValidationAction = (_ name: String) throws(InvalidNameError) -> Void
     
     
     enum Pane {
