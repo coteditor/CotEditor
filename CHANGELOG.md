@@ -28,6 +28,7 @@
 - [trivial] Fix an issue where files opened at once could be added as tabs to another window when files already open or folders were opened together.
 - [trivial] Fix an issue where the app relaunched the next time it was quit after canceling the restart for the “Enable Auto Save with Versions” option.
 - [trivial] Fix an issue where a document saved while still empty could be closed when opening another file.
+- [beta] Fix an issue where `insert_final_newline` in EditorConfig files interrupted text input with an input method when autosaving, and was ignored when saving a new document for the first time.
 
 
 

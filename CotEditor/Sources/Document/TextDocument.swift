@@ -538,13 +538,17 @@ extension NSTextView: EditorCounter.Source { }
             textView.breakUndoCoalescing()
         }
         
+        // read the EditorConfig files for the new location
+        let editorConfig = (saveOperation == .saveAsOperation) ? Self.editorConfig(for: url) : self.editorConfig
+        
         // format text if needed
         if self.isEditable, let textView = self.textView as? EditorTextView {
-            if !saveOperation.isAutosave, textView.isAutomaticWhitespaceTrimmingEnabled {
+            if !saveOperation.isAutosave, editorConfig?.trimTrailingWhitespace ?? UserDefaults.standard[.autoTrimsTrailingWhitespace] {
                 textView.trimTrailingWhitespace()
             }
             
-            if self.editorConfig?.insertFinalNewline == true {
+            // -> Changing the text ends the composition in the input method.
+            if editorConfig?.insertFinalNewline == true, !textView.hasMarkedText() {
                 textView.insertFinalLineEnding()
             }
         }
@@ -579,9 +583,9 @@ extension NSTextView: EditorCounter.Source { }
                 self.fileData.withLock { $0 = data }
             }
             
-            // read the EditorConfig files for the new location
+            // apply the EditorConfig settings for the new location
             if saveOperation == .saveAsOperation {
-                self.editorConfig = Self.editorConfig(for: url)
+                self.editorConfig = editorConfig
             }
             
             // apply syntax that is inferred from the filename or the shebang
