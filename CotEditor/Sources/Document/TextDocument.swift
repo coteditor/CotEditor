@@ -520,7 +520,10 @@ extension NSTextView: EditorCounter.Source { }
         
         // check if the content can be saved with the current text encoding
         guard saveOperation.isAutosaveElsewhere || self.allowsLossySaving || self.canBeConverted() else {
-            let error = DocumentSavingError(.lossyEncoding(self.fileEncoding), attempter: self)
+            let error = DocumentSavingError(code: .lossyEncoding(self.fileEncoding), attempter: self) { [unowned self] completionHandler in
+                self.allowsLossySaving = true
+                self.save(to: url, ofType: typeName, for: saveOperation, completionHandler: completionHandler)
+            }
             return completionHandler(error)
         }
         
@@ -890,15 +893,25 @@ extension NSTextView: EditorCounter.Source { }
     
     override nonisolated func attemptRecovery(fromError error: any Error, optionIndex recoveryOptionIndex: Int, delegate: Any?, didRecoverSelector: Selector?, contextInfo: UnsafeMutableRawPointer?) {
         
-        guard (error as NSError).domain == DocumentSavingError.errorDomain else {
+        guard let error = error as? DocumentSavingError else {
             return super.attemptRecovery(fromError: error, optionIndex: recoveryOptionIndex, delegate: delegate, didRecoverSelector: didRecoverSelector, contextInfo: contextInfo)
         }
         
+        nonisolated(unsafe) let context = DelegateContext(delegate: delegate, selector: didRecoverSelector, contextInfo: contextInfo)
+        
         switch recoveryOptionIndex {
             case 0:  // == Save
+                // -> The document is regarded as saved when recovered.
                 DispatchQueue.syncOnMain {
-                    self.allowsLossySaving = true
+                    error.retryHandler { error in
+                        if let error {
+                            self.presentErrorAsSheet(error) { context.perform(flag: $0) }
+                        } else {
+                            context.perform(flag: true)
+                        }
+                    }
                 }
+                return
             case 1:  // == Show Incompatible Characters
                 Task(priority: .userInitiated) {
                     await self.showWarningInspector()
@@ -909,10 +922,7 @@ extension NSTextView: EditorCounter.Source { }
                 preconditionFailure()
         }
         
-        let didRecover = (recoveryOptionIndex == 0)
-        
-        DelegateContext(delegate: delegate, selector: didRecoverSelector, contextInfo: contextInfo)
-            .perform(flag: didRecover)
+        context.perform(flag: false)
     }
     
     
@@ -1965,13 +1975,7 @@ private struct DocumentSavingError: LocalizedError, CustomNSError {
     
     var code: Code
     var attempter: TextDocument
-    
-    
-    init(_ code: Code, attempter: TextDocument) {
-        
-        self.code = code
-        self.attempter = attempter
-    }
+    var retryHandler: @MainActor (_ completionHandler: @escaping (any Error?) -> Void) -> Void
     
     
     var errorDescription: String? {
