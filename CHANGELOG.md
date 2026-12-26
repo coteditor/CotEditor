@@ -12,11 +12,12 @@
 ### Fixes
 
 - Fix an issue in the YAML syntax where an apostrophe in a word, such as “don't”, could highlight the following lines as a string up to the next apostrophe (thanks to DaniilPak!).
-- Fix an issue where the default syntax was not applied to new documents created with AppleScript or the `cot` command.
-- Fix an issue where the text specified with the `contents` property was ignored when creating a new document with AppleScript.
 - Fix an issue in folder documents where the file preview was not updated when the file was modified by another application or renamed.
 - Fix an issue in folder documents where opening the file being previewed from outside the window, such as in the Finder, did nothing.
 - Fix an issue in folder documents where a file edited in the window and then opened from outside could close unexpectedly when selecting another file in the file browser.
+- Fix an issue where the default syntax was not applied to new documents created with AppleScript or the `cot` command.
+- Fix an issue where the text specified with the `contents` property was ignored when creating a new document with AppleScript.
+- Fix an issue where a file closed with AppleScript in a folder document remained in the window.
 - Fix an issue where the alert about inconsistent line endings appeared again every time a document that was already open was opened.
 - [trivial] Fix an issue in folder documents where the dot for unsaved changes remained in the close button after moving the edited file to the Trash or opening it in a new window.
 - [trivial] Fix an issue where files opened at once could be added as tabs to another window when files already open or folders were opened together.

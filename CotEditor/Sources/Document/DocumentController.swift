@@ -113,6 +113,17 @@ import URLUtils
     }
     
     
+    override func removeDocument(_ document: NSDocument) {
+        
+        super.removeDocument(document)
+        
+        // remove the closed document also from the folder window
+        if let member = document as? DataDocument {
+            self.directoryDocument(containing: member)?.removeMember(member)
+        }
+    }
+    
+    
     override func openUntitledDocumentAndDisplay(_ displayDocument: Bool) throws -> NSDocument {
         
         // keep the transient document when the user creates another new document
@@ -348,6 +359,19 @@ import URLUtils
     }
     
     
+    /// Returns the folder document that has the given document as a member.
+    ///
+    /// - Parameters:
+    ///   - member: The document to find.
+    /// - Returns: The folder document, or `nil` if the document is not a member of any folder document.
+    private func directoryDocument(containing member: DataDocument) -> DirectoryDocument? {
+        
+        self.documents
+            .compactMap { $0 as? DirectoryDocument }
+            .first { $0.documents.contains(member) }
+    }
+    
+    
     /// Shows the given document in the folder window if it is already opened there.
     ///
     /// - Parameters:
@@ -358,9 +382,7 @@ import URLUtils
         
         guard
             let member = document as? DataDocument,
-            let directoryDocument = self.documents
-                .compactMap({ $0 as? DirectoryDocument })
-                .first(where: { $0.documents.contains(member) })
+            let directoryDocument = self.directoryDocument(containing: member)
         else { return nil }
         
         guard let textDocument = await directoryDocument.showAsText(member) else { throw CocoaError(.userCancelled) }
