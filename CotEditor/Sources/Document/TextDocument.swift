@@ -357,10 +357,16 @@ extension NSTextView: EditorCounter.Source { }
         
         let document = try super.duplicate() as! TextDocument
         
+        // take over the characters lost in the encoding of the copied file
+        if !self.canBeConverted() {
+            document.textStorage.replaceCharacters(in: document.textStorage.range, with: self.textStorage.string)
+        }
+        
         document.setSyntax(name: self.syntaxName)
         document.lineEnding = self.lineEnding
         document.fileEncoding = self.fileEncoding
         document.isVerticalText = self.isVerticalText
+        document.viewController?.verticalLayoutOrientation = self.viewController?.verticalLayoutOrientation ?? self.isVerticalText
         document.isExecutable = self.isExecutable
         
         return document
