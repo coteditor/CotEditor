@@ -142,7 +142,6 @@ import URLUtils
         let document = try super.openUntitledDocumentAndDisplay(displayDocument)
         
         if let document = document as? TextDocument {
-            // set default syntax
             document.setSyntax(name: UserDefaults.standard[.syntax])
         }
         
@@ -333,8 +332,6 @@ import URLUtils
         switch UserDefaults.standard[.noDocumentOnLaunchOption] {
             case .untitledDocument:
                 self.newDocument(nil)
-                
-                // let the document opened next replace the automatically created one
                 if self.documents.count == 1 {
                     (self.documents.first as? TextDocument)?.isTransient = true
                 }
