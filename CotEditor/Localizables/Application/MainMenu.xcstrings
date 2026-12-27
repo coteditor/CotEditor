@@ -1888,7 +1888,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "隐藏导览栏"
+            "value" : "隐藏导航栏"
           }
         },
         "zh-Hant" : {
@@ -4982,7 +4982,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "显示导览栏"
+            "value" : "显示导航栏"
           }
         },
         "zh-Hant" : {

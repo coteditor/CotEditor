@@ -893,8 +893,8 @@
         },
         "hu" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sávok háttere:"
+            "state" : "translated",
+            "value" : "Navigációs sáv és állapotsor:"
           }
         },
         "it" : {
@@ -935,7 +935,7 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Фон панелей:"
           }
         },
@@ -953,13 +953,13 @@
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "导览栏与状态栏背景："
+            "state" : "translated",
+            "value" : "导航栏与状态栏背景："
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "導覽列與狀態列背景："
           }
         },
