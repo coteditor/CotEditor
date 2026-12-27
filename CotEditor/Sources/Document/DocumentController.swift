@@ -35,9 +35,19 @@ import URLUtils
 
 @Observable final class DocumentController: NSDocumentController {
     
+    enum LaunchActionState {
+        
+        case restoringWindows
+        case pending
+        case idle
+    }
+    
+    
     // MARK: Public Properties
     
     private(set) var currentSyntaxName: String?
+    
+    var launchActionState: LaunchActionState = .restoringWindows
     
     
     // MARK: Private Properties
@@ -134,11 +144,6 @@ import URLUtils
         if let document = document as? TextDocument {
             // set default syntax
             document.setSyntax(name: UserDefaults.standard[.syntax])
-            
-            // make document transient when it is an open or reopen event
-            if self.documents.count == 1, NSAppleEventManager.shared().isOpenEvent {
-                document.isTransient = true
-            }
         }
         
         return document
@@ -208,8 +213,9 @@ import URLUtils
         
         // be called on the open event when iCloud Drive is enabled (2024-05, macOS 14).
         // -> Otherwise, AppDelegate.applicationShouldOpenUntitledFile(_:) is called on launch.
+        //    AppKit passes no sender, and may call this after the open event is over (2026-12, macOS 27).
         
-        if NSAppleEventManager.shared().isOpenEvent {
+        if NSAppleEventManager.shared().isOpenEvent || sender == nil {
             return self.performOnLaunchAction()
         }
         
@@ -316,9 +322,22 @@ import URLUtils
     /// Performs the user-defined action on the open/reopen event.
     func performOnLaunchAction() {
         
+        // ignore requests until all documents to restore are loaded
+        guard self.launchActionState != .restoringWindows else { return }
+        
+        // wait until the app becomes active so that AppleScript can make a document first
+        self.launchActionState = NSApp.isActive ? .idle : .pending
+        
+        guard NSApp.isActive else { return }
+        
         switch UserDefaults.standard[.noDocumentOnLaunchOption] {
             case .untitledDocument:
                 self.newDocument(nil)
+                
+                // let the document opened next replace the automatically created one
+                if self.documents.count == 1 {
+                    (self.documents.first as? TextDocument)?.isTransient = true
+                }
             case .openPanel:
                 // invoke super to avoid infinite loop
                 super.openDocument(nil)

@@ -94,6 +94,7 @@ extension Logger {
     // MARK: Private Properties
     
     private var menuUpdateObservers: [Task<Void, Never>] = []
+    private var windowRestorationObserver: (any NSObjectProtocol)?
     
     private lazy var settingsWindowController = SettingsWindowController<SettingsPane>()
     private weak var aboutPanel: NSPanel?
@@ -156,6 +157,16 @@ extension Logger {
         
         _ = DocumentController.shared
         
+        self.windowRestorationObserver = NotificationCenter.default.addObserver(forName: NSApplication.didFinishRestoringWindowsNotification, object: NSApp, queue: nil) { _ in
+            MainActor.assumeIsolated {
+                guard let documentController = DocumentController.shared as? DocumentController else { return }
+                
+                // postpone the launch action until the app becomes active in case AppKit doesn't request it
+                // -> AppKit requests nothing if the app is not active yet and the saved state has no windows (2026-12, macOS 27).
+                documentController.launchActionState = NSAppleEventManager.shared().isOpenEvent ? .pending : .idle
+            }
+        }
+        
         self.prepareMainMenu()
         
         #if SPARKLE
@@ -189,6 +200,21 @@ extension Logger {
         let thisVersion = Bundle.main.bundleVersion!
         if lastVersion == nil || Int(thisVersion)! > lastVersion! {
             UserDefaults.standard[.lastVersion] = thisVersion
+        }
+    }
+    
+    
+    func applicationDidBecomeActive(_ notification: Notification) {
+        
+        guard
+            let documentController = DocumentController.shared as? DocumentController,
+            documentController.launchActionState == .pending
+        else { return }
+        
+        documentController.launchActionState = .idle
+        
+        if documentController.documents.isEmpty {
+            documentController.performOnLaunchAction()
         }
     }
     
