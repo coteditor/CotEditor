@@ -36,6 +36,11 @@
 - [beta][trivial] Fix an issue where the settings in EditorConfig files were not updated when renaming or moving a document.
 
 
+### Known Issues
+
+- The text added in CotEditor 7.3.0 is not yet localized in Czech, Korean, Polish, and Portuguese.
+
+
 
 7.3.0-beta.2 (2026-12-24)
 --------------------------
