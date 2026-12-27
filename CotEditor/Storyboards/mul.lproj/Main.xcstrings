@@ -16823,6 +16823,12 @@
             "value" : "Ga naar vorige Git-wijziging"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przejdź do poprzedniej zmiany w Git"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18309,6 +18315,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ga naar volgende Git-wijziging"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przejdź do następnej zmiany w Git"
           }
         },
         "ru" : {
@@ -28617,6 +28629,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Voeg volgnummers in…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wstaw numery sekwencyjne…"
           }
         },
         "ru" : {

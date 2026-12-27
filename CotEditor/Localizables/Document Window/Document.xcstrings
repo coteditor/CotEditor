@@ -8908,6 +8908,12 @@
             "value" : "Git-wijzigingen"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zmiany w Git"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9123,6 +9129,36 @@
             }
           }
         },
+        "pl" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dodane lub zmodyfikowane wiersze"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dodanych lub zmodyfikowanych wierszy"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dodany lub zmodyfikowany wiersz"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dodanego lub zmodyfikowanego wiersza"
+                }
+              }
+            }
+          }
+        },
         "ru" : {
           "variations" : {
             "plural" : {
@@ -9303,6 +9339,12 @@
             "value" : "Verwijderde regels"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usunięto wiersze"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9403,6 +9445,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Regel %lld"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiersz %lld"
           }
         },
         "ru" : {
@@ -9507,6 +9555,12 @@
             "value" : "Regels %1$lld tot en met %2$lld"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiersze %1$lld do %2$lld"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9606,6 +9660,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Toegevoegd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dodany"
           }
         },
         "ru" : {
@@ -9709,6 +9769,12 @@
             "value" : "Conflict"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W konflikcie"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9808,6 +9874,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Bevat wijzigingen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zawiera zmiany"
           }
         },
         "ru" : {
@@ -9911,6 +9983,12 @@
             "value" : "Gewijzigd"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zmodyfikowany"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10012,6 +10090,12 @@
             "value" : "Naam gewijzigd"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zmieniono nazwę"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10111,6 +10195,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Niet gevolgd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieśledzony"
           }
         },
         "ru" : {
@@ -17563,6 +17653,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Toon alleen bestanden met Git-wijzigingen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokazuj wyłącznie pliki ze zmianami w Git"
           }
         },
         "ru" : {

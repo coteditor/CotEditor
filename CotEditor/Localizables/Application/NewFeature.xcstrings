@@ -79,7 +79,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Przechowuj w iCloud aktualną kopię swoich ustawień, aby w każdej chwili zaimportować je na innych Twoich Macach."
+            "value" : "Przechowuj w iCloud aktualną kopię swoich ustawień, aby w każdej chwili zaimportować je na innych Twoich Macach."
           }
         },
         "pt" : {
@@ -314,6 +314,12 @@
             "value" : "Inspringing, regeleinden en meer volgen de .editorconfig-bestanden in je projecten."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wcięcia, zakończenia wierszy i inne ustawienia są zgodne z konfiguracją zapisaną w plikach .editorconfig Twoich projektów."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -413,6 +419,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Elk project zijn eigen stijl"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Każdy projekt ma swój styl"
           }
         },
         "ru" : {
@@ -516,6 +528,12 @@
             "value" : "Zie direct in de editor en de bestandskiezer welke regels en bestanden je sinds de laatste commit hebt gewijzigd."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobacz bezpośrednio w edytorze i przeglądarce plików, które wiersze i pliki zmieniły się od ostatniego commita."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -615,6 +633,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Je Git-wijzigingen in één oogopslag"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przegląd zmian w Git"
           }
         },
         "ru" : {
@@ -733,7 +757,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otwieraj pliki na komputerze zdalnym za pomocą `rmate` przez SSH i zapisuj zmiany bezpośrednio na nim."
+            "value" : "Otwieraj pliki na komputerze zdalnym za pomocą `rmate` przez SSH i zapisuj zmiany bezpośrednio na nim."
           }
         },
         "pt" : {
@@ -968,6 +992,12 @@
             "value" : "Voeg volgnummers toe aan de geselecteerde regels of bij elk invoegpunt, precies zoals je wilt opgemaakt."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dodawaj numery sekwencyjne do zaznaczonych wierszy lub w każdym punkcie wstawiania, stosując wybrane formatowanie."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1067,6 +1097,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Nummeren in een handomdraai"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Numerowanie w mgnieniu oka"
           }
         },
         "ru" : {
@@ -1185,7 +1221,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dostosuj skróty do przemieszczania punktu wstawiania, zaznaczania i usuwania tekstu, aby Twoje palce czuły się jak w domu."
+            "value" : "Dostosuj skróty do przemieszczania punktu wstawiania, zaznaczania i usuwania tekstu, aby Twoje palce czuły się jak w domu."
           }
         },
         "pt" : {

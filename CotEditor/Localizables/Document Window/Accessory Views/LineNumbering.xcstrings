@@ -295,6 +295,12 @@
             "value" : "Invoegen bij:"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miejsce wstawiania:"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -512,6 +518,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Na inspringing"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Po wcięciu"
           }
         },
         "ru" : {
@@ -990,6 +1002,12 @@
             "value" : "Begin met spaties"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spacje początkowe"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1334,6 +1352,12 @@
             "value" : "Opvulling:"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dopełnianie:"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1561,7 +1585,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Próbka:"
+            "value" : "Podgląd:"
           }
         },
         "pt" : {
@@ -1662,6 +1686,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Sla lege regels over"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pomiń puste wiersze"
           }
         },
         "ru" : {
