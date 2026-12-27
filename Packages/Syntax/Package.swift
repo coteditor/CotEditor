@@ -42,7 +42,7 @@ let package = Package(
         .package(url: "https://github.com/tree-sitter/tree-sitter-rust", from: Version(0, 24, 2)),
         .package(url: "https://github.com/tree-sitter/tree-sitter-scala", from: Version(0, 26, 15)),
         .package(url: "https://github.com/DerekStride/tree-sitter-sql", revision: "2d088525f3f986108d969dab526a0d7129281e24"),  // branch: "gh-pages" (0.3.13)
-        .package(url: "https://github.com/alex-pinkus/tree-sitter-swift", exact: Version(0, 7, 4, prereleaseIdentifiers: ["with-generated-files"])),
+        .package(url: "https://github.com/alex-pinkus/tree-sitter-swift", exact: Version(0, 7, 6, prereleaseIdentifiers: ["with-generated-files"])),
         .package(url: "https://github.com/tree-sitter/tree-sitter-typescript", from: Version(0, 23, 2)),
     ],
     targets: [
