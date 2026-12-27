@@ -1777,7 +1777,6 @@ extension NSTextView: EditorCounter.Source { }
             guard let documentWindow = self.windowForSheet else {
                 self.isExternalUpdateAlertPending = false
                 activityCompletionHandler()
-                assertionFailure()
                 return
             }
             
