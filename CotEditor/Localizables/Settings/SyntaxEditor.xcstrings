@@ -6563,7 +6563,7 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Znak ucieczki musi być pojedynczą jednostką kodową UTF-16."
           }
         },

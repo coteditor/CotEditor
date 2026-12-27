@@ -71,7 +71,7 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Funkcja systemu, która automatycznie zachowuje Twoje dokumenty podczas edycji. Nawet jeśli jest wyłączona, CotEditor tworzy w tle kopię zapasową na wypadek nieoczekiwanego zamknięcia."
           }
         },
@@ -2006,8 +2006,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Okna będą ponownie otwierane zgodnie z nowym ustawieniem dopiero po drugim ponownym uruchomieniu aplikacji."
+            "state" : "translated",
+            "value" : "Okna będą przywracane zgodnie z nowym ustawieniem dopiero po drugim ponownym uruchomieniu aplikacji."
           }
         },
         "pt" : {

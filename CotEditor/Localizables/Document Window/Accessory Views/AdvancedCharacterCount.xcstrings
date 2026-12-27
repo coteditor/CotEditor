@@ -833,8 +833,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Zliczaj znaki tak, jak postrzegają je ludzie, zgodnie z definicją w Unikodzie. Znak składający się z wielu punktów kodowych Unikodu, taki jak emoji, jest liczony jako jeden znak."
+            "state" : "translated",
+            "value" : "Zliczaj znaki tak, jak postrzegają je ludzie, zgodnie z definicją w Unikodzie. Znak składający się z wielu punktów kodowych Unikodu, np. emoji, traktuj jako jeden znak."
           }
         },
         "pt" : {
@@ -1337,8 +1337,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Zliczaj punkty kodowe Unikodu, ale każdą parę zastępczą licz jako dwa znaki."
+            "state" : "translated",
+            "value" : "Zliczaj punkty kodowe Unikodu, ale każdą parę zastępczą traktuj jako dwa znaki."
           }
         },
         "pt" : {
