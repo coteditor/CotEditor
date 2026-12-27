@@ -857,8 +857,8 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pozadí lišt:"
+            "state" : "translated",
+            "value" : "Pozadí panelů:"
           }
         },
         "de" : {
@@ -2424,7 +2424,7 @@
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Tónované"
           }
         },

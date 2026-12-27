@@ -241,6 +241,12 @@
     },
     "Insert at:" : {
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vložit na:"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -454,6 +460,12 @@
     "NumberingRule.Location.afterIndent.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Za odsazení"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -930,6 +942,12 @@
     "NumberingRule.Padding.leadingSpaces.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Úvodní mezery"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1280,6 +1298,12 @@
     },
     "Padding:" : {
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doplnění:"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1610,6 +1634,12 @@
     },
     "Skip empty lines" : {
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přeskočit prázdné řádky"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",

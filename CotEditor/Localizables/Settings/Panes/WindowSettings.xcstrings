@@ -952,6 +952,12 @@
     "Git changes" : {
       "comment" : "noun; checkbox; changes since last git commit",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Změny v Gitu"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",

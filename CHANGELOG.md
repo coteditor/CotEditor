@@ -8,6 +8,7 @@
 - [trivial] Open text piped to the `cot` command faster, and keep the text from being cleared when undoing right after that.
 - [trivial] Display opened files without waiting for another file still being loaded when an empty untitled document is open or multiple files are opened at once.
 - [trivial] Update the syntax based on the filename whenever a document is renamed, such as in the window title bar or the Finder.
+- [beta] Update Czech localization.
 
 
 ### Fixes
@@ -40,7 +41,7 @@
 
 ### Known Issues
 
-- The text added in CotEditor 7.3.0 is not yet localized in Czech, Korean, Polish, and Portuguese.
+- The text added in CotEditor 7.3.0 is not yet localized in Korean, Polish, and Portuguese.
 
 
 

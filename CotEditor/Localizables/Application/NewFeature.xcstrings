@@ -254,6 +254,12 @@
     "NewFeature.editorConfig.description" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odsazení, konce řádků a další nastavení se řídí soubory .editorconfig ve vašich projektech."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -355,6 +361,12 @@
     "NewFeature.editorConfig.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Každý projekt má vlastní pravidla"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -456,6 +468,12 @@
     "NewFeature.git.description" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přímo v editoru a v prohlížeči souborů uvidíte, které řádky a soubory se od posledního commitu změnily."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -557,6 +575,12 @@
     "NewFeature.git.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Změny v Gitu na první pohled"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -908,6 +932,12 @@
     "NewFeature.sequentialNumbers.description" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vkládejte posloupnost čísel na vybrané řádky nebo do jednotlivých pozic kurzoru ve formátu, který vám vyhovuje."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1009,6 +1039,12 @@
     "NewFeature.sequentialNumbers.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Číslování snadno a rychle"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",

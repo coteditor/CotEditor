@@ -16763,6 +16763,12 @@
       "comment" : "Class = \"NSMenuItem\"; title = \"Jump to Previous Git Change\"; ObjectID = \"cyz-6S-uQy\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přejít na předchozí změnu v Gitu"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18251,6 +18257,12 @@
       "comment" : "Class = \"NSMenuItem\"; title = \"Jump to Next Git Change\"; ObjectID = \"fQO-D3-JGj\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přejít na další změnu v Gitu"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28559,6 +28571,12 @@
       "comment" : "Class = \"NSMenuItem\"; title = \"Insert Sequential Numbers…\"; ObjectID = \"uD0-C8-9Qq\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vložit posloupnost čísel…"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",

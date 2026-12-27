@@ -8854,6 +8854,12 @@
     "Git Changes" : {
       "comment" : "noun; accessibility label",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Změny v Gitu"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8949,6 +8955,36 @@
     "GitLineChanges.changedLines.announcement" : {
       "comment" : "announced by VoiceOver when jumping to the lines changed since the last commit",
       "localizations" : {
+        "cs" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld přidané nebo změněné řádky"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld přidaného nebo změněného řádku"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld přidaný nebo změněný řádek"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld přidaných nebo změněných řádků"
+                }
+              }
+            }
+          }
+        },
         "de" : {
           "variations" : {
             "plural" : {
@@ -9243,6 +9279,12 @@
       "comment" : "announced by VoiceOver when jumping to where lines were removed since the last commit",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odstraněné řádky"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9345,6 +9387,12 @@
       "comment" : "noun; %lld is line number",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Řádek %lld"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9447,6 +9495,12 @@
       "comment" : "noun; %lld are line numbers",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Řádky %1$lld až %2$lld"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9548,6 +9602,12 @@
     "GitWorkingTreeStatus.Mark.added.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přidáno"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9649,6 +9709,12 @@
     "GitWorkingTreeStatus.Mark.conflicted.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V konfliktu"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9750,6 +9816,12 @@
     "GitWorkingTreeStatus.Mark.containsChanges.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obsahuje změny"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9851,6 +9923,12 @@
     "GitWorkingTreeStatus.Mark.modified.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Změněno"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9952,6 +10030,12 @@
     "GitWorkingTreeStatus.Mark.renamed.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přejmenováno"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10053,6 +10137,12 @@
     "GitWorkingTreeStatus.Mark.untracked.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nesledováno"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17511,6 +17601,12 @@
     "Show only files with Git changes" : {
       "comment" : "tooltip",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobrazit pouze soubory se změnami v Gitu"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",

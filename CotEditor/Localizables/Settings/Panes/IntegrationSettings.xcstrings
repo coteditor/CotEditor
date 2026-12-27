@@ -240,6 +240,12 @@
     },
     "Choose a folder for CotEditor to read." : {
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyberte složku, ze které má CotEditor číst."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -334,6 +340,12 @@
     },
     "Choose the file that lists the files for Git to ignore in all repositories." : {
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyberte soubor se seznamem souborů, které má Git ignorovat ve všech repozitářích."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -796,6 +808,12 @@
     },
     "CotEditor reads Git repositories and EditorConfig files only in these folders and the folders opened in the file browser. Add a folder that contains your projects, such as the Developer folder." : {
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CotEditor čte repozitáře Gitu a soubory EditorConfig pouze v těchto složkách a ve složkách otevřených v prohlížeči souborů. Přidejte složku obsahující vaše projekty, například složku Developer."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -891,6 +909,12 @@
     "EditorConfig:" : {
       "comment" : "label; EditorConfig is a file format name",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EditorConfig:"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -985,6 +1009,12 @@
     },
     "Folder access:" : {
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přístup ke složkám:"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1079,6 +1109,12 @@
     },
     "Git was not found." : {
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git nebyl nalezen."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1292,6 +1328,12 @@
     "Global Git ignore file:" : {
       "comment" : "label; “ignore file” is a Git term, as in .gitignore",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Globální soubor pro ignorování v Gitu:"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1386,6 +1428,12 @@
     },
     "Install Xcode or Command Line Tools to use this feature." : {
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chcete-li tuto funkci používat, nainstalujte Xcode nebo nástroje příkazového řádku."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1955,6 +2003,12 @@
     "Prefer settings from .editorconfig files" : {
       "comment" : "verb; checkbox",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upřednostňovat nastavení ze souborů .editorconfig"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2290,7 +2344,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Složku se nepodařilo najít."
+            "value" : "Složku nelze najít."
           }
         },
         "de" : {
@@ -2405,6 +2459,12 @@
     },
     "Use editor settings defined for each project when available." : {
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Používat nastavení editoru definovaná pro daný projekt, pokud jsou k dispozici."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2500,6 +2560,12 @@
     "Use Settings in Git Config" : {
       "comment" : "menu item; “Git Config” is a Git term, as in .gitconfig",
       "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Použít nastavení z Git Config"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
