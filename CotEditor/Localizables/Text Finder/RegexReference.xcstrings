@@ -2070,7 +2070,7 @@
         },
         "ko" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "첫 번째 캡처 그룹"
           }
         },
@@ -2306,7 +2306,7 @@
         },
         "ko" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "줄 바꿈"
           }
         },

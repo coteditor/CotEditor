@@ -8908,6 +8908,12 @@
             "value" : "Gitの変更箇所"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git 변경 사항"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -9141,6 +9147,18 @@
             }
           }
         },
+        "ko" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "추가되거나 수정된 줄 %lld개"
+                }
+              }
+            }
+          }
+        },
         "nl" : {
           "variations" : {
             "plural" : {
@@ -9339,6 +9357,12 @@
             "value" : "削除した行"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "삭제된 줄"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -9445,6 +9469,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld行目"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld번째 줄"
           }
         },
         "nl" : {
@@ -9555,6 +9585,12 @@
             "value" : "%1$lld行目から%2$lld行目"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld번째 줄부터 %2$lld번째 줄까지"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -9660,6 +9696,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "追加"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추가됨"
           }
         },
         "nl" : {
@@ -9769,6 +9811,12 @@
             "value" : "競合"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "충돌"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -9874,6 +9922,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "変更を含む"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "변경 사항 포함"
           }
         },
         "nl" : {
@@ -9983,6 +10037,12 @@
             "value" : "変更あり"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수정됨"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -10090,6 +10150,12 @@
             "value" : "名前変更"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이름이 변경됨"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -10195,6 +10261,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未追跡"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추적되지 않음"
           }
         },
         "nl" : {
@@ -17653,6 +17725,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gitの変更があるファイルのみを表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git 변경 사항이 있는 파일만 보기"
           }
         },
         "nl" : {

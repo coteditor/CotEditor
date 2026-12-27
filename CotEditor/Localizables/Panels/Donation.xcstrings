@@ -680,8 +680,8 @@
         },
         "ko" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "후원의 표시로, 지속 후원이 활성화되어 있는 동안 상태 막대에 커피 배지가 나타납니다."
+            "state" : "translated",
+            "value" : "정기 후원 기간에는 후원의 표시로 상태 막대에 커피 배지가 나타납니다."
           }
         },
         "nl" : {
@@ -916,8 +916,8 @@
         },
         "ko" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "CotEditor는 모든 기능을 무료로 제공합니다. 개발자에게 커피를 대접하여 프로젝트를 후원할 수 있습니다."
+            "state" : "translated",
+            "value" : "CotEditor의 모든 기능은 누구나 무료로 사용할 수 있습니다. 개발자에게 커피 한 잔을 대접해 프로젝트를 후원할 수 있습니다."
           }
         },
         "nl" : {

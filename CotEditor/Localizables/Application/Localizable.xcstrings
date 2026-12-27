@@ -8687,7 +8687,7 @@
         },
         "ko" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "드롭한 파일의 상위 폴더 이름"
           }
         },

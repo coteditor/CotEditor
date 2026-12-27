@@ -314,6 +314,12 @@
             "value" : "インデントや改行コードなどをプロジェクトの.editorconfigファイルに合わせられるようになりました。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "들여쓰기와 줄 끝 등의 편집 설정이 프로젝트의 .editorconfig 파일을 따릅니다."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -419,6 +425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "プロジェクトごとのスタイルで"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "프로젝트마다 다른 편집 스타일"
           }
         },
         "nl" : {
@@ -528,6 +540,12 @@
             "value" : "最後のコミットから変更した行やファイルに、エディタとファイルブラウザでマークが付くようになりました。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "마지막 커밋 이후 변경한 줄과 파일을 편집기와 파일 브라우저에서 바로 확인할 수 있습니다."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -633,6 +651,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gitの変更箇所をひと目で"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git 변경 사항을 한눈에"
           }
         },
         "nl" : {
@@ -992,6 +1016,12 @@
             "value" : "選択した行や各挿入ポイントに、好みの書式で連番を挿入できるようになりました。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 줄이나 각 삽입점에 원하는 형식으로 연속 번호를 삽입할 수 있습니다."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -1097,6 +1127,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "連番をかんたんに挿入"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "손쉽게 번호 매기기"
           }
         },
         "nl" : {

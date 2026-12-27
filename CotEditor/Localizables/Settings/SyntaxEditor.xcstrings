@@ -6551,7 +6551,7 @@
         },
         "ko" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "이스케이프 문자는 단일 UTF-16 코드 유닛이어야 합니다."
           }
         },

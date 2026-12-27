@@ -16823,6 +16823,12 @@
             "value" : "前のGitの変更箇所へジャンプ"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 Git 변경 사항으로 이동"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -18315,6 +18321,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "次のGitの変更箇所へジャンプ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음 Git 변경 사항으로 이동"
           }
         },
         "nl" : {
@@ -28629,6 +28641,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "連番を挿入…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연속 번호 삽입…"
           }
         },
         "nl" : {

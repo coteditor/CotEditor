@@ -295,6 +295,12 @@
             "value" : "挿入位置:"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "삽입 위치:"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -518,6 +524,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "インデントのあと"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "들여쓰기 뒤"
           }
         },
         "nl" : {
@@ -1002,6 +1014,12 @@
             "value" : "桁合わせのスペース"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "숫자 앞의 공백"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -1352,6 +1370,12 @@
             "value" : "桁合わせ:"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자릿수 채우기:"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -1686,6 +1710,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "空行をスキップ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빈 줄 건너뛰기"
           }
         },
         "nl" : {

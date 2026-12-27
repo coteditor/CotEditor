@@ -294,6 +294,12 @@
             "value" : "CotEditorによる読み取りを許可するフォルダを選択してください。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CotEditor가 읽을 폴더를 선택하십시오."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -392,6 +398,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "すべてのリポジトリに適用するignoreファイルを選択してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git이 모든 저장소에서 무시할 파일의 목록이 담긴 파일을 선택하십시오."
           }
         },
         "nl" : {
@@ -862,6 +874,12 @@
             "value" : "CotEditorは、これらのフォルダとファイルブラウザで開いたフォルダにあるGitリポジトリとEditorConfigファイルだけを読み取ります。“Developer”フォルダのように、プロジェクトをまとめて置いているフォルダを追加してください。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CotEditor는 이 목록에 있는 폴더와 파일 브라우저에서 연 폴더에서만 Git 저장소 및 EditorConfig 파일을 읽습니다. 개발자(Developer) 폴더처럼 프로젝트가 들어 있는 폴더를 추가하십시오."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -958,6 +976,12 @@
           }
         },
         "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EditorConfig:"
+          }
+        },
+        "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "EditorConfig:"
@@ -1063,6 +1087,12 @@
             "value" : "フォルダアクセス:"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "폴더 접근:"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -1161,6 +1191,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gitが見つかりません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git을 찾을 수 없습니다."
           }
         },
         "nl" : {
@@ -1382,6 +1418,12 @@
             "value" : "グローバルなGit ignoreファイル:"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전역 Git 무시 파일:"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -1480,6 +1522,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "この機能を使うには、XcodeまたはCommand Line Toolsをインストールしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 기능을 사용하려면 Xcode 또는 명령어 라인 도구(Command Line Tools)를 설치하십시오."
           }
         },
         "nl" : {
@@ -2057,6 +2105,12 @@
             "value" : ".editorconfigファイルの設定を優先"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ".editorconfig 파일의 설정 우선 사용"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -2513,6 +2567,12 @@
             "value" : "プロジェクトごとに定義されたエディタの設定がある場合はその設定を使用します。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "프로젝트에 편집기 설정이 정의되어 있으면 해당 설정을 사용합니다."
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -2612,6 +2672,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "git configの設定を使用"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git 구성 파일의 설정 사용"
           }
         },
         "nl" : {

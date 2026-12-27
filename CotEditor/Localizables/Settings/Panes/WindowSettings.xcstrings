@@ -1006,6 +1006,12 @@
             "value" : "Gitの変更箇所"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git 변경 사항"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
