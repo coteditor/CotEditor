@@ -317,7 +317,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "들여쓰기와 줄 끝 등의 편집 설정이 프로젝트의 .editorconfig 파일을 따릅니다."
+            "value" : "들여쓰기와 줄바꿈 등의 편집 설정이 프로젝트의 .editorconfig 파일을 따릅니다."
           }
         },
         "nl" : {
