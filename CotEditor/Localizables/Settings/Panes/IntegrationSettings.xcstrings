@@ -865,7 +865,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CotEditor odczytuje repozytoria Git i pliki konfiguracji edytora wyłącznie z tych folderów oraz folderów otwartych w przeglądarce plików. Dodaj foldery, w którym przechowujesz swoje projekty, np. „Developer”."
+            "value" : "CotEditor odczytuje repozytoria Git i pliki konfiguracji edytora wyłącznie z tych folderów oraz folderów otwartych w przeglądarce plików. Dodaj foldery, w których przechowujesz swoje projekty, np. „Developer”."
           }
         },
         "ru" : {
