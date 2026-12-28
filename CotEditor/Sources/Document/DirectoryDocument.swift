@@ -654,24 +654,31 @@ final class DirectoryDocument: NSDocument {
             }
         }
         
-        if let document = self.documents.first(where: { $0.fileURL == fileURL }) {
-            if let document = document as? TextDocument {
-                // detach the document from the receiver and create a new window for it
-                self.removeMember(document)
-                document.windowController = nil
-                document.makeWindowControllers()
-                document.showWindows()
-                return
-            }
-            
-            // reopen the file as a normal document
-            // -> A PreviewDocument cannot create its own window.
-            document.close()
+        let document = self.documents.first { $0.fileURL == fileURL }
+        
+        if let document = document as? TextDocument {
+            // detach the document from the receiver and create a new window for it
+            self.removeMember(document)
+            document.windowController = nil
+            document.makeWindowControllers()
+            document.showWindows()
+            return
         }
+        
+        // reopen the previewed file as a normal document
+        // -> A PreviewDocument cannot create its own window.
+        document?.close()
         
         NSDocumentController.shared.openDocument(withContentsOf: fileURL, display: true) { [weak self] _, _, error in
             if let error {
                 self?.presentError(error)
+                
+                // restore the closed preview
+                if document != nil {
+                    Task {
+                        await self?.openDocument(at: fileURL, recordsHistory: false)
+                    }
+                }
             }
         }
     }
