@@ -12,19 +12,11 @@
 ; ----------------------------
 
 [
-  "actor"
   "associatedtype"
   "protocol"
   "extension"
-  "indirect"
-  "nonisolated"
-  "override"
-  "convenience"
-  "required"
   "some"
   "any"
-  "weak"
-  "unowned"
   "didSet"
   "willSet"
   "subscript"
@@ -68,8 +60,10 @@
 (import_declaration
   "import" @keywords)
 
+(class_declaration
+  ["actor" "indirect"] @keywords)
 (enum_entry
-  "case" @keywords)
+  ["indirect" "case"] @keywords)
 
 (for_statement
   "for" @keywords)
@@ -142,6 +136,7 @@
   (property_modifier)
   (parameter_modifier)
   (inheritance_modifier)
+  (ownership_modifier)
   (mutation_modifier)
   (property_behavior_modifier)
 ] @keywords

@@ -5,7 +5,7 @@
 
 ### Improvements
 
-- Update tree-sitter-swift to 0.7.6.
+- Update tree-sitter-swift to 0.7.6 and improve parsing of the Swift syntax..
 - [trivial] Open text piped to the `cot` command faster, and keep the text from being cleared when undoing right after that.
 - [trivial] Display opened files without waiting for another file still being loaded when an empty untitled document is open or multiple files are opened at once.
 - [trivial] Update the syntax based on the filename whenever a document is renamed, such as in the window title bar or the Finder.

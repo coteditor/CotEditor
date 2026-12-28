@@ -211,6 +211,11 @@ struct TreeSitterHighlightTests {
             consume()
             let of = 1
             let value = of
+            weak var owner: Owner?
+            indirect enum Tree { indirect case node(Tree) }
+            let required = weak
+            actor Store { }
+            let actor = Store()
             """#
         
         let config = try self.registry.configuration(for: .swift)
@@ -224,6 +229,10 @@ struct TreeSitterHighlightTests {
             #expect(!captures.contains(Capture(type: .keywords, text: identifier)))
         }
         #expect(!captures.contains(Capture(type: .keywords, text: "of")))
+        #expect(captures.count { $0 == Capture(type: .keywords, text: "weak") } == 1)
+        #expect(captures.count { $0 == Capture(type: .keywords, text: "indirect") } == 2)
+        #expect(!captures.contains(Capture(type: .keywords, text: "required")))
+        #expect(captures.count { $0 == Capture(type: .keywords, text: "actor") } == 1)
     }
     
     

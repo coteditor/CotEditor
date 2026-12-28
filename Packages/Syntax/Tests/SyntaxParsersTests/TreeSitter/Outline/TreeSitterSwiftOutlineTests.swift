@@ -123,6 +123,8 @@ struct TreeSitterSwiftOutlineTests {
                 
                 func protocolMethod(value: Int, at index: Int)
             }
+            
+            func defaults(a: Int = 0, b: Int = 0, c: Int = 0) { }
         """#
         let nsSource = source as NSString
         
@@ -138,6 +140,7 @@ struct TreeSitterSwiftOutlineTests {
             "deinit",
             "Bar",
             "protocolMethod(value:at:)",
+            "defaults(a:b:c:)",
         ])
         #expect(outline.map(\.kind) == [
             .container,
@@ -149,8 +152,9 @@ struct TreeSitterSwiftOutlineTests {
             .function,
             .container,
             .function,
+            .function,
         ])
-        #expect(outline.map(\.indent.level) == [0, 1, 1, 1, 1, 1, 1, 0, 1])
+        #expect(outline.map(\.indent.level) == [0, 1, 1, 1, 1, 1, 1, 0, 1, 0])
         #expect(nsSource.substring(with: outline[1].range) == "plain()")
         #expect(nsSource.substring(with: outline[2].range) == "labeled(value: Int, at index: Int)")
         #expect(nsSource.substring(with: outline[3].range) == "mixed(_ value: Int, label other: String)")

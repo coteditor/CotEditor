@@ -108,8 +108,8 @@ private extension SwiftOutlineFormatter {
         let baseName = (title == "init")
             ? Self.initializerBaseName(in: signatureText) ?? title
             : title
-        let labels = match.captures(named: "outline.signature.parameter")
-            .compactMap { Self.parameterLabel(for: $0.node, source: source) }
+        let labels = Self.parameterNodes(for: match)
+            .compactMap { Self.parameterLabel(for: $0, source: source) }
         
         return labels.isEmpty
             ? "\(baseName)()"
@@ -124,6 +124,21 @@ private extension SwiftOutlineFormatter {
     private static func initializerBaseName(in signatureText: String) -> String? {
         
         signatureText.firstMatch(of: /^init[!?]?/).map { String($0.output) }
+    }
+    
+    
+    /// Returns the parameter nodes of the Swift function-like declaration.
+    ///
+    /// - Parameters:
+    ///   - match: The resolved query match.
+    /// - Returns: The parameter nodes.
+    private static func parameterNodes(for match: QueryMatch) -> [Node] {
+        
+        guard let declaration = match.outlineNode?.parent else { return [] }
+        
+        return (0..<declaration.namedChildCount)
+            .compactMap(declaration.namedChild(at:))
+            .filter { $0.nodeType == "parameter" }
     }
     
     
