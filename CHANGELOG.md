@@ -30,10 +30,12 @@
 - Fix an issue where the text specified with the `contents` property was ignored when creating a new document with AppleScript.
 - Fix an issue where a file closed with AppleScript in a folder document remained in the window.
 - Fix an issue where the alert about inconsistent line endings appeared again every time a document that was already open was opened.
+- Fix an issue where the alert about non-text files appeared needlessly, such as when choosing “Open as Plain Text” in the file preview or opening a package as a folder.
 - [trivial] Fix an issue where a disconnected remote document remained open, and the option to make the file executable was ignored, when choosing “Save Available Text” while closing it.
 - [trivial] Fix an issue in folder documents where the dot for unsaved changes remained in the close button after moving the edited file to the Trash or opening it in a new window.
 - [trivial] Fix an issue in folder documents where opening a file being edited in another folder window did not bring that window to the front if the file was not displayed there.
 - [trivial] Fix an issue where files opened at once could be added as tabs to another window when files already open or folders were opened together.
+- [trivial] Fix an issue where the alert about large files was not displayed for non-text files.
 - [trivial] Fix an issue where the “When nothing else is open” setting was not applied properly on launch under certain rare conditions.
 - [trivial] Fix an issue where the app relaunched the next time it was quit after canceling the restart for the “Enable Auto Save with Versions” option.
 - [trivial] Fix an issue where a document saved while still empty could be closed when opening another file.

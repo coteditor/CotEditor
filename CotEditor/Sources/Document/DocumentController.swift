@@ -104,6 +104,17 @@ import URLUtils
             return try await super.openDocument(withContentsOf: url, display: displayDocument)
         }
         
+        // ask user before opening a possible binary file as text
+        // -> A file previewed in a folder window is opened as text only when displaying it.
+        let existingDocument = self.document(for: url)
+        if existingDocument == nil || (displayDocument && existingDocument is PreviewDocument) {
+            do {
+                try self.checkFileType(at: url)
+            } catch {
+                guard self.presentError(error) else { throw CocoaError(.userCancelled) }
+            }
+        }
+        
         let (openedDocument, documentWasAlreadyOpen) = try await super.openDocument(withContentsOf: url, display: false)
         
         guard displayDocument else { return (openedDocument, documentWasAlreadyOpen) }
@@ -153,10 +164,10 @@ import URLUtils
         
         // [caution] This method may be called from a background thread due to concurrent-opening.
         
+        // ask user before opening an enormously large file
         do {
-            try self.checkOpeningSafetyOfDocument(at: url, type: typeName)
+            try self.checkFileSize(at: url)
         } catch {
-            // ask user for opening file
             try DispatchQueue.syncOnMain {
                 guard self.presentError(error) else { throw CocoaError(.userCancelled) }
             }
@@ -427,30 +438,41 @@ import URLUtils
     }
     
     
-    /// Checks file before creating a new document instance.
+    /// Checks whether the file is possibly binary.
     ///
     /// - Parameters:
-    ///   - url: The location of the new document object.
-    ///   - typeName: The type of the document.
-    private func checkOpeningSafetyOfDocument(at url: URL, type typeName: String) throws(DocumentOpeningError) {
+    ///   - url: The location of the file to open.
+    /// - Throws: `DocumentOpeningError` if the file is possibly binary.
+    private func checkFileType(at url: URL) throws(DocumentOpeningError) {
         
-        // check if the file is possible binary
-        if SyntaxManager.shared.settingName(documentName: url.lastPathComponent) == nil,
-           let type = UTType(typeName),
-           !type.isPlainText,
-           [.image, .audiovisualContent, .archive].contains(where: type.conforms(to:))
-        {
-            throw DocumentOpeningError(.binaryFile(type: type), url: url)
-        }
+        guard
+            SyntaxManager.shared.settingName(documentName: url.lastPathComponent) == nil,
+            let typeName = try? self.typeForContents(of: url),
+            let type = UTType(typeName),
+            !type.isPlainText,
+            [.image, .audiovisualContent, .archive].contains(where: type.conforms(to:))
+        else { return }
         
-        // check if the file is enormously large
+        throw DocumentOpeningError(.binaryFile(type: type), url: url)
+    }
+    
+    
+    /// Checks whether the file is enormously large.
+    ///
+    /// - Parameters:
+    ///   - url: The location of the file to open.
+    /// - Throws: `DocumentOpeningError` if the file is enormously large.
+    private func checkFileSize(at url: URL) throws(DocumentOpeningError) {
+        
         let fileSizeThreshold = UserDefaults.standard[.largeFileAlertThreshold]
-        if fileSizeThreshold > 0,
-           let fileSize = (try? url.resourceValues(forKeys: [.fileSizeKey]))?.fileSize,
-           fileSize > fileSizeThreshold
-        {
-            throw DocumentOpeningError(.tooLarge(size: Int64(fileSize)), url: url)
-        }
+        
+        guard
+            fileSizeThreshold > 0,
+            let fileSize = (try? url.resourceValues(forKeys: [.fileSizeKey]))?.fileSize,
+            fileSize > fileSizeThreshold
+        else { return }
+        
+        throw DocumentOpeningError(.tooLarge(size: Int64(fileSize)), url: url)
     }
 }
 
