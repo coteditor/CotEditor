@@ -7847,7 +7847,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Složku se nepodařilo najít."
+            "value" : "Složku nelze najít."
           }
         },
         "de" : {
