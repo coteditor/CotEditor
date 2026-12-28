@@ -755,7 +755,7 @@ final class DirectoryDocument: NSDocument {
         
         if SyntaxManager.shared.settingName(documentName: url.lastPathComponent) != nil { return true }
         
-        return url.pathExtension.isEmpty
+        return url.pathExtension.isEmpty && type == .data
     }
     
     
