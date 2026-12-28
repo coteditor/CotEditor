@@ -8699,7 +8699,7 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Nazwa folderu nadrzędnego upuszczonego pliku."
           }
         },

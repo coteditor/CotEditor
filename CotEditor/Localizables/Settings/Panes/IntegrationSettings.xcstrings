@@ -306,6 +306,12 @@
             "value" : "Kies een map die CotEditor mag lezen."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz foldery, do których CotEditor ma mieć dostęp do odczytu"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -410,6 +416,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Kies het bestand waarin staat welke bestanden Git in alle repository’s moet negeren."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz plik określający, które pliki Git ma ignorować we wszystkich repozytoriach"
           }
         },
         "ru" : {
@@ -886,6 +898,12 @@
             "value" : "CotEditor leest Git-repository’s en EditorConfig-bestanden alleen in deze mappen en in de mappen die in de bestandskiezer zijn geopend. Voeg een map toe die je projecten bevat, zoals de map 'Developer'."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CotEditor odczytuje repozytoria Git i pliki konfiguracji edytora wyłącznie z tych folderów oraz folderów otwartych w przeglądarce plików. Dodaj foldery, w których przechowujesz swoje projekty, np. „Developer”."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -991,6 +1009,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "EditorConfig:"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konfiguracja edytora:"
           }
         },
         "ru" : {
@@ -1099,6 +1123,12 @@
             "value" : "Maptoegang:"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dostęp do folderów:"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1203,6 +1233,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Git is niet gevonden."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie znaleziono programu Git."
           }
         },
         "ru" : {
@@ -1430,6 +1466,12 @@
             "value" : "Globaal Git-ignore-bestand:"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Globalny plik ignorowania Git:"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1534,6 +1576,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Installeer Xcode of de commandoregeltools om deze functie te gebruiken."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aby korzystać z tej funkcji, zainstaluj Xcode lub Narzędzia wiersza polecenia (Command Line Tools)."
           }
         },
         "ru" : {
@@ -2117,6 +2165,12 @@
             "value" : "Geef voorkeur aan instellingen uit .editorconfig-bestanden"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preferuj ustawienia z plików .editorconfig"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2579,6 +2633,12 @@
             "value" : "Gebruik editorinstellingen die per project zijn vastgelegd, indien beschikbaar."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Korzystaj z ustawień edytora określonych dla poszczególnych projektów, jeśli są dostępne."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2684,6 +2744,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Gebruik instellingen uit git config"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Użyj ustawień z konfiguracji Git"
           }
         },
         "ru" : {

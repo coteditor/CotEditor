@@ -692,8 +692,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Na znak Twojego wsparcia, dopóki stałe wsparcie jest aktywne, na pasku statusu wyświetla się odznaka kawy."
+            "state" : "translated",
+            "value" : "Na znak Twojego wsparcia, dopóki stałe wsparcie jest aktywne, na pasku statusu wyświetlana jest odznaka kawy."
           }
         },
         "pt" : {
@@ -928,7 +928,7 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "CotEditor udostępnia wszystkie funkcje za darmo dla każdego.\nMożesz wesprzeć ten projekt, stawiając programiście kawę."
           }
         },

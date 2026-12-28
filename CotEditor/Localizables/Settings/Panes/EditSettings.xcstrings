@@ -1140,8 +1140,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Uwzględniaj wiersze zawierające tylko znaki odstępu"
+            "state" : "translated",
+            "value" : "Uwzględniaj wiersze zawierające wyłącznie znaki odstępu"
           }
         },
         "pt" : {

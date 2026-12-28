@@ -1018,6 +1018,12 @@
             "value" : "Git-wijzigingen"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zmiany w Git"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",

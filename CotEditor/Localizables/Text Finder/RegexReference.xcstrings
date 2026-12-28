@@ -2082,7 +2082,7 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "pierwsza grupa przechwytująca"
           }
         },
@@ -2318,7 +2318,7 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "podział wiersza"
           }
         },

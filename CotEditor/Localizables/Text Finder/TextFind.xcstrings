@@ -5866,8 +5866,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Określ granice wyrazów zgodnie z Załącznikiem standardu Unicode #29"
+            "state" : "translated",
+            "value" : "Wyznaczaj granice wyrazów zgodnie z załącznikiem nr 29 do standardu Unicode."
           }
         },
         "pt" : {
