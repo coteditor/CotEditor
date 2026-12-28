@@ -724,7 +724,12 @@ final class DirectoryDocument: NSDocument {
         // symbolic link and alias file
         if type.conforms(to: .resolvable) { return false }
         
-        if type.conforms(to: .unixExecutable) { return false }
+        if type.conforms(to: .unixExecutable) {
+            // open only scripts that start with a shebang and contain no binary data
+            guard let data = try? Data(contentsOf: url, options: .mappedIfSafe) else { return false }
+            
+            return data.starts(with: "#!".utf8) && !data.prefix(8_192).contains(0)
+        }
         
         if type.conforms(to: .propertyList) {
             // detect binary property list from the magic number
