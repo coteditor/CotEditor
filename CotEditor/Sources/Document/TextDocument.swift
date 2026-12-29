@@ -1623,22 +1623,17 @@ extension NSTextView: EditorCounter.Source { }
             }
             
             Task {
+                defer { finishActivity() }
+                
                 let returnCode = await alert.beginSheetModal(for: documentWindow)
                 switch returnCode {
                     case .alertFirstButtonReturn:  // = Convert
-                        if !self.canBeConverted(to: fileEncoding) {
-                            let error = LossyEncodingError(encoding: fileEncoding)
-                            self.presentErrorAsSheet(error) { [unowned self] didRecover in
-                                if didRecover {
-                                    self.changeEncoding(to: fileEncoding)
-                                    self.showWarningInspector()
-                                }
-                                finishActivity()
-                            }
-                            return
+                        if self.canBeConverted(to: fileEncoding) {
+                            self.changeEncoding(to: fileEncoding)
+                        } else if await self.presentErrorAsSheet(LossyEncodingError(encoding: fileEncoding)) {
+                            self.changeEncoding(to: fileEncoding)
+                            self.showWarningInspector()
                         }
-                        self.changeEncoding(to: fileEncoding)
-                        finishActivity()
                         
                     case .alertSecondButtonReturn:  // = Reinterpret
                         // ask whether discard unsaved changes
@@ -1657,23 +1652,19 @@ extension NSTextView: EditorCounter.Source { }
                             
                             let returnCode = await alert.beginSheetModal(for: documentWindow)
                             
-                            guard returnCode == .alertSecondButtonReturn else {  // = Discard Changes
-                                finishActivity()
-                                return
-                            }
+                            guard returnCode == .alertSecondButtonReturn else { return }  // = Discard Changes
                         }
                         
                         // reinterpret
                         do {
                             try self.reinterpret(encoding: fileEncoding.encoding)
-                            finishActivity()
                         } catch {
                             NSSound.beep()
-                            self.presentErrorAsSheet(error) { _ in finishActivity() }
+                            await self.presentErrorAsSheet(error)
                         }
                         
                     default:  // = Cancel (or the sheet was dismissed programmatically)
-                        finishActivity()
+                        break
                 }
             }
         }

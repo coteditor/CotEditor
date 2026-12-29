@@ -330,14 +330,12 @@ final class DirectoryDocument: NSDocument {
                 return true
                 
             } else {
-                return await withCheckedContinuation { continuation in
-                    self.presentErrorAsSheet(DirectoryDocumentError.alreadyOpen(fileURL)) { _ in
-                        // bring the window to the front by showing the file there if it is a folder window
-                        NSDocumentController.shared.openDocument(withContentsOf: fileURL, display: true) { _, _, _ in
-                            continuation.resume(returning: false)
-                        }
-                    }
-                }
+                await self.presentErrorAsSheet(DirectoryDocumentError.alreadyOpen(fileURL))
+                
+                // bring the window to the front by showing the file there if it is a folder window
+                _ = try? await NSDocumentController.shared.openDocument(withContentsOf: fileURL, display: true)
+                
+                return false
             }
         }
         
@@ -350,7 +348,7 @@ final class DirectoryDocument: NSDocument {
                 ? try NSDocumentController.shared.makeDocument(withContentsOf: fileURL, ofType: contentType.identifier)
                 : try PreviewDocument(contentsOf: fileURL, ofType: contentType.identifier)
         } catch {
-            self.presentErrorAsSheet(error)
+            await self.presentErrorAsSheet(error)
             return false
         }
         

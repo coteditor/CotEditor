@@ -187,6 +187,19 @@ extension NSDocument {
     }
     
     
+    /// Presents an error alert as document modal sheet and waits for the answer.
+    ///
+    /// - Parameters:
+    ///   - error: The error to present.
+    /// - Returns: `true` if the error was recovered; otherwise, `false`.
+    @discardableResult final func presentErrorAsSheet(_ error: some Error) async -> Bool {
+        
+        await withCheckedContinuation { continuation in
+            self.presentErrorAsSheet(error) { continuation.resume(returning: $0) }
+        }
+    }
+    
+    
     // MARK: Private Methods
     
     /// Performs didRecoverBlock after recovering presented error.
