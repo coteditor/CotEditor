@@ -28,7 +28,7 @@ public import Foundation
 public import ValueRange
 import StringUtils
 
-public extension RangeReplaceableCollection where Self: RandomAccessCollection {
+public extension [ValueRange<LineEnding>] {
     
     /// Replace the elements in the specified range with the given items.
     ///
@@ -38,24 +38,15 @@ public extension RangeReplaceableCollection where Self: RandomAccessCollection {
     ///   - items: The items to replace with.
     ///   - editedRange: The edited range.
     ///   - delta: The change in length.
-    mutating func replace<Value>(items: [Element], in editedRange: NSRange, changeInLength delta: Int) where Element == ValueRange<Value> {
+    mutating func replace(items: [Element], in editedRange: NSRange, changeInLength delta: Int) {
         
         let lowerEditedIndex = self.partitioningIndex { $0.lowerBound >= editedRange.lowerBound }
-        
-        guard lowerEditedIndex < self.endIndex else {
-            self += items
-            return
-        }
-        
         let upperEditedIndex = self.partitioningIndex(in: lowerEditedIndex..<self.endIndex) { $0.lowerBound >= editedRange.upperBound - delta }
-        if upperEditedIndex < self.endIndex {
-            let shiftedElements = self[upperEditedIndex...].map { $0.shifted(by: delta) }
-            self.replaceSubrange(lowerEditedIndex..., with: shiftedElements)
-        } else {
-            self.removeSubrange(lowerEditedIndex...)
-        }
         
-        self.insert(contentsOf: items, at: lowerEditedIndex)
+        for index in upperEditedIndex..<self.endIndex {
+            self[index].shift(by: delta)
+        }
+        self.replaceSubrange(lowerEditedIndex..<upperEditedIndex, with: items)
     }
     
     
@@ -65,7 +56,7 @@ public extension RangeReplaceableCollection where Self: RandomAccessCollection {
     ///
     /// - Parameter location: The start location to look up.
     /// - Returns: `true` if an element starts at `location`; otherwise `false`.
-    func contains<Value>(rangeStartingAt location: Int) -> Bool where Element == ValueRange<Value> {
+    func contains(rangeStartingAt location: Int) -> Bool {
         
         let index = self.partitioningIndex { $0.lowerBound >= location }
         
