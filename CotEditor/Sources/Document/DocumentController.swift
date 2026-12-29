@@ -45,16 +45,17 @@ import URLUtils
     
     // MARK: Public Properties
     
-    private(set) var currentSyntaxName: String?
+    var currentSyntaxName: String?  { self.frontmostDocument?.syntaxName }
     
     var launchActionState: LaunchActionState = .restoringWindows
     
     
     // MARK: Private Properties
     
+    private var frontmostDocument: TextDocument?  // strong reference for observation
+    
     private var mainWindowObserver: AnyCancellable?
     private var fileDocumentObserver: AnyCancellable?
-    private var syntaxObserver: Task<Void, Never>?
     
     
     // MARK: Lifecycle
@@ -65,20 +66,20 @@ import URLUtils
         
         self.autosavingDelay = 5.0
         
-        // observe the frontmost syntax change
+        // observe the frontmost document change
         self.mainWindowObserver = NSApp.publisher(for: \.mainWindow)
             .debounce(for: .seconds(0.1), scheduler: RunLoop.main)
             .map { $0?.windowController as? DocumentWindowController }
             .sink { [unowned self] windowController in
                 guard let windowController else {
                     self.fileDocumentObserver = nil
-                    self.observeSyntax(of: nil)
+                    self.frontmostDocument = nil
                     return
                 }
                 
                 self.fileDocumentObserver = windowController.publisher(for: \.fileDocument, options: .initial)
                     .debounce(for: .seconds(0.1), scheduler: RunLoop.main)
-                    .sink { [unowned self] in self.observeSyntax(of: $0 as? TextDocument) }
+                    .sink { [unowned self] in self.frontmostDocument = $0 as? TextDocument }
             }
     }
     
@@ -284,6 +285,7 @@ import URLUtils
     ///   - content: The text to fill in the created document.
     ///   - title: The document title to display in the window, or `nil` to leave it as untitled.
     /// - Returns: Returns the new TextDocument object.
+    /// - Throws: An error if the document could not be created.
     @discardableResult func openUntitledDocument(content: String, title: String? = nil) throws -> TextDocument {
         
         let document = try self.transientDocument ?? self.openUntitledDocumentAndDisplay(false) as! TextDocument
@@ -418,26 +420,6 @@ import URLUtils
     }
     
     
-    /// Observes the given document's syntax as the current syntax.
-    ///
-    /// - Parameter document: The document to observe.
-    private func observeSyntax(of document: TextDocument?) {
-        
-        self.syntaxObserver?.cancel()
-        
-        if let document {
-            self.syntaxObserver = Task { [weak self, document] in
-                for await syntaxName in Observations({ document.syntaxName }) {
-                    self?.currentSyntaxName = syntaxName
-                }
-            }
-        } else {
-            self.syntaxObserver = nil
-            self.currentSyntaxName = nil
-        }
-    }
-    
-    
     /// Checks whether the file is possibly binary.
     ///
     /// - Parameters:
@@ -453,7 +435,7 @@ import URLUtils
             [.image, .audiovisualContent, .archive].contains(where: type.conforms(to:))
         else { return }
         
-        throw DocumentOpeningError(.binaryFile(type: type), url: url)
+        throw DocumentOpeningError(code: .binaryFile(type: type), url: url)
     }
     
     
@@ -472,7 +454,7 @@ import URLUtils
             fileSize > fileSizeThreshold
         else { return }
         
-        throw DocumentOpeningError(.tooLarge(size: Int64(fileSize)), url: url)
+        throw DocumentOpeningError(code: .tooLarge(size: Int64(fileSize)), url: url)
     }
 }
 
@@ -489,13 +471,6 @@ private struct DocumentOpeningError: LocalizedError, RecoverableError {
     
     var code: Code
     var url: URL
-    
-    
-    init(_ code: Code, url: URL) {
-        
-        self.code = code
-        self.url = url
-    }
     
     
     var errorDescription: String? {
