@@ -64,19 +64,18 @@ public extension [ValueRange<LineEnding>] {
         
         return self[index].lowerBound == location
     }
-}
-
-
-public extension Sequence {
     
-    /// Returns the Value mostly occurred in the collection.
+    
+    /// Returns the line ending mostly occurred in the collection.
     ///
-    /// - Returns: The most frequent value, or `nil` if the sequence is empty.
-    func majorValue<Value: Hashable>() -> Value? where Element == ValueRange<Value> {
+    /// This API assumes the elements are sorted by range location.
+    ///
+    /// - Returns: The most frequent line ending, the first one if several occur equally, or `nil` if the collection is empty.
+    func majorValue() -> LineEnding? {
         
-        Dictionary(grouping: self, by: \.value)
-            .sorted(using: KeyPathComparator(\.value.first?.lowerBound))
-            .max { $0.value.count < $1.value.count }?
-            .key
+        let counts = self.reduce(into: [LineEnding: Int]()) { $0[$1.value, default: 0] += 1 }
+        let maxCount = counts.values.max()
+        
+        return self.first { counts[$0.value] == maxCount }?.value
     }
 }
