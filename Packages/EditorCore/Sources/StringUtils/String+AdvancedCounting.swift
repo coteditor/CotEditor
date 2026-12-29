@@ -9,7 +9,7 @@
 //
 //  ---------------------------------------------------------------------------
 //
-//  © 2014-2025 1024jp
+//  © 2014-2026 1024jp
 //
 //  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
@@ -70,10 +70,10 @@ public extension String {
         var string = self
         
         if options.ignoresNewlines {
-            string.replace(/\R/, with: "")
+            string.removeAll(where: \.isNewline)
         }
         if options.ignoresWhitespaces {
-            string.replace(/[\t\p{Zs}]/, with: "")
+            string.removeAll { $0.isWhitespace && !$0.isNewline }
         }
         if options.treatsConsecutiveWhitespaceAsSingle,
            !options.ignoresNewlines || !options.ignoresWhitespaces
