@@ -434,7 +434,7 @@ extension String {
     /// - Returns: An array of ranges representing trailing whitespace segments.
     func rangesOfTrailingWhitespace(ignoringEmptyLines: Bool) -> [NSRange] {
         
-        let pattern = ignoringEmptyLines ? "(?<!^|[ \t])[ \t]++$" : "[ \t]++$"
+        let pattern = ignoringEmptyLines ? "(?<!^|[ \t])[ \t]++$" : "(?<![ \t])[ \t]++$"
         let regex = try! NSRegularExpression(pattern: pattern, options: .anchorsMatchLines)
         
         return regex.matches(in: self, range: self.nsRange).map(\.range)
