@@ -33,20 +33,28 @@ public extension String {
     /// This method does not support Unicode scalar escape (`\u{n}`).
     var unescaped: String {
         
-        self.replacing(/\\([0tnr"'\\])/.matchingSemantics(.unicodeScalar)) { match in
+        var result = String.UnicodeScalarView()
+        var scalars = self.unicodeScalars.makeIterator()
+        
+        while let scalar = scalars.next() {
+            guard scalar == "\\", let next = scalars.next() else {
+                result.append(scalar)
+                continue
+            }
+            
             // -> According to the Swift documentation, these are the all combinations with backslash.
             //    cf. https://docs.swift.org/swift-book/LanguageGuide/StringsAndCharacters.html#ID295
-            switch match.1 {
-                case "0": "\0"  // null character
-                case "t": "\t"  // horizontal tab
-                case "n": "\n"  // line feed
-                case "r": "\r"  // carriage return
-                case "\"": "\""  // double quotation mark
-                case "'": "'"  // single quotation mark
-                case "\\": "\\"  // backslash
-                default: fatalError()
+            switch next {
+                case "0": result.append("\0")  // null character
+                case "t": result.append("\t")  // horizontal tab
+                case "n": result.append("\n")  // line feed
+                case "r": result.append("\r")  // carriage return
+                case "\"", "'", "\\": result.append(next)  // quotation marks and backslash
+                default: result.append(contentsOf: [scalar, next])
             }
         }
+        
+        return String(result)
     }
 }
 
