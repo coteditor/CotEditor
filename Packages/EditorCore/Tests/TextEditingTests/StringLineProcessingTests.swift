@@ -512,6 +512,15 @@ struct StringLineProcessingTests {
         #expect(emptyLineContext.strings == [" "])
         #expect(emptyLineContext.ranges == [NSRange(2, 4)])
     }
+    
+    
+    @Test func joinLinesAcrossHugeWhitespace() {
+        
+        let string = "a" + String(repeating: "\n", count: 1_100_000) + "b"
+        
+        #expect(string.joinLines(in: [string.nsRange]).strings == ["a b"])
+        #expect(string.joinLines(after: [NSRange(0, 0)]).ranges == [NSRange(1, 1_100_000)])
+    }
 }
 
 

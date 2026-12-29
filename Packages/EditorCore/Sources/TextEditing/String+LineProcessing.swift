@@ -27,6 +27,10 @@
 public import Foundation
 import StringUtils
 
+// -> For long whitespace, the lookbehind avoids quadratic time, and `[\s]` instead of `\s` avoids the stack limit of ICU.
+private let lineBreakPattern = #"(?:\G|(?<!\s))[\s]*\R[\s]*"#
+
+
 public extension String {
     
     /// Moves the lines intersecting the given ranges up.
@@ -286,7 +290,7 @@ public extension String {
         
         let replacementStrings = ranges
             .map { (self as NSString).substring(with: $0) }
-            .map { $0.replacing(/\s*\R\s*/, with: " ") }
+            .map { $0.replacingOccurrences(of: lineBreakPattern, with: " ", options: .regularExpression) }
         var selectedRanges: [NSRange] = []
         var offset = 0
         for (range, replacementString) in zip(ranges, replacementStrings) {
@@ -306,7 +310,7 @@ public extension String {
         
         let lineRanges = (self as NSString).lineRanges(for: ranges)
         let replacementRanges = lineRanges
-            .map { (self as NSString).range(of: #"\s*\R\s*"#, options: .regularExpression, range: NSRange($0.lowerBound..<self.length)) }
+            .map { (self as NSString).range(of: lineBreakPattern, options: .regularExpression, range: NSRange($0.lowerBound..<self.length)) }
             .filter { !$0.isNotFound }  // when in the last line
             .merged
         let replacementStrings = Array(repeating: " ", count: replacementRanges.count)
