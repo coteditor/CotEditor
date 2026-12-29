@@ -24,7 +24,7 @@
 //  limitations under the License.
 //
 
-public import Foundation
+import Foundation
 
 public extension StringProtocol {
     
@@ -47,51 +47,5 @@ public extension StringProtocol {
     func columnNumber(at index: Index) -> Int {
         
         self.distance(from: self.lineStartIndex(at: index), to: index)
-    }
-}
-
-
-// MARK: NSRange based
-
-public extension String {
-    
-    /// Calculates the line number at the given character index (1-based).
-    ///
-    /// - Parameter location: The UTF16-based character index.
-    /// - Returns: The line number.
-    func lineNumber(at location: Int) -> Int {
-        
-        guard !self.isEmpty, location > 0 else { return 1 }
-        
-        return self.numberOfLines(in: NSRange(location: 0, length: location), includesLastBreak: true)
-    }
-    
-    
-    /// Counts the number of lines in the given range.
-    ///
-    /// - Parameters:
-    ///   - range: The character range to count lines, or when `nil`, the entire range.
-    ///   - includesLastBreak: The flag to count the new line character at the end.
-    /// - Returns: The number of lines.
-    func numberOfLines(in range: NSRange? = nil, includesLastBreak: Bool = false) -> Int {
-        
-        let range = range ?? self.nsRange
-        
-        if self.isEmpty || range.isEmpty { return 0 }
-        
-        let string = self as NSString
-        var count = 0
-        unsafe string.enumerateSubstrings(in: range, options: [.byLines, .substringNotRequired]) { _, _, _, _ in
-            count += 1
-        }
-        
-        if includesLastBreak,
-           string.character(at: range.upperBound - 1).isLineEnding,
-           !string.isInsideCRLF(at: range.upperBound)
-        {
-            count += 1
-        }
-        
-        return count
     }
 }

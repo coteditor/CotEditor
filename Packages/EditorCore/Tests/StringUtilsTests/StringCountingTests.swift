@@ -53,82 +53,33 @@ struct StringCountingTests {
     }
     
     
-    @Test func numberOfLinesInNSRange() {
-        
-        let testString = "a\nb c\n\n"
-        
-        #expect(testString.numberOfLines(in: NSRange(0..<0)) == 0)   // ""
-        #expect(testString.numberOfLines(in: NSRange(0..<1)) == 1)   // "a"
-        #expect(testString.numberOfLines(in: NSRange(0..<2)) == 1)   // "a\n"
-        #expect(testString.numberOfLines(in: NSRange(0..<6)) == 2)   // "a\nb c\n"
-        #expect(testString.numberOfLines(in: NSRange(0..<7)) == 3)   // "a\nb c\n\n"
-        
-        #expect("\u{FEFF}".numberOfLines(in: NSRange(0..<1)) == 1)  // "\u{FEFF}"
-        #expect("\u{FEFF}\nb".numberOfLines(in: NSRange(0..<3)) == 2)  // "\u{FEFF}\nb"
-        #expect("a\u{FEFF}\nb".numberOfLines(in: NSRange(1..<4)) == 2)  // "\u{FEFF}\nb"
-        #expect("a\u{FEFF}\u{FEFF}\nb".numberOfLines(in: NSRange(1..<5)) == 2)  // "\u{FEFF}\nb"
-    }
-    
-    
-    @Test func numberOfLinesInNSRangeIncludingLastBreak() {
-        
-        let testString = "a\nb c\n\n"
-        
-        #expect(testString.numberOfLines(in: NSRange(0..<0), includesLastBreak: true) == 0)   // ""
-        #expect(testString.numberOfLines(in: NSRange(0..<1), includesLastBreak: true) == 1)   // "a"
-        #expect(testString.numberOfLines(in: NSRange(0..<2), includesLastBreak: true) == 2)   // "a\n"
-        #expect(testString.numberOfLines(in: NSRange(0..<6), includesLastBreak: true) == 3)   // "a\nb c\n"
-        #expect(testString.numberOfLines(in: NSRange(0..<7), includesLastBreak: true) == 4)   // "a\nb c\n\n"
-        
-        let crlfString = "a\r\nb"
-        
-        #expect(crlfString.numberOfLines(in: NSRange(0..<2), includesLastBreak: true) == 1)  // "a\r"
-        #expect(crlfString.numberOfLines(in: NSRange(0..<3), includesLastBreak: true) == 2)  // "a\r\n"
-    }
-    
-    
     @Test func lineNumberAtLocation() {
         
-        let testString = "a\nb c\n\n"
+        let string = "a\nb c\n\n" as NSString
         
-        #expect(testString.lineNumber(at: 0) == 1)
-        #expect(testString.lineNumber(at: 1) == 1)
-        #expect(testString.lineNumber(at: 2) == 2)
-        #expect(testString.lineNumber(at: 5) == 2)
-        #expect(testString.lineNumber(at: 6) == 3)
-        #expect(testString.lineNumber(at: 7) == 4)
+        #expect(string.lineNumber(at: 0) == 1)
+        #expect(string.lineNumber(at: 1) == 1)
+        #expect(string.lineNumber(at: 2) == 2)
+        #expect(string.lineNumber(at: 5) == 2)
+        #expect(string.lineNumber(at: 6) == 3)
+        #expect(string.lineNumber(at: 7) == 4)
         
-        let crlfString = "a\r\nb"
+        let crlfString = "a\r\nb" as NSString
+        
         #expect(crlfString.lineNumber(at: 0) == 1)
         #expect(crlfString.lineNumber(at: 1) == 1)
         #expect(crlfString.lineNumber(at: 2) == 1)  // LF-side index of CRLF
         #expect(crlfString.lineNumber(at: 3) == 2)
         #expect(crlfString.lineNumber(at: 4) == 2)
-        
-        let nsString = testString as NSString
-        #expect(nsString.lineNumber(at: 0) == testString.lineNumber(at: 0))
-        #expect(nsString.lineNumber(at: 1) == testString.lineNumber(at: 1))
-        #expect(nsString.lineNumber(at: 2) == testString.lineNumber(at: 2))
-        #expect(nsString.lineNumber(at: 5) == testString.lineNumber(at: 5))
-        #expect(nsString.lineNumber(at: 6) == testString.lineNumber(at: 6))
-        #expect(nsString.lineNumber(at: 7) == testString.lineNumber(at: 7))
-        
-        let nsCRLFString = crlfString as NSString
-        #expect(nsCRLFString.lineNumber(at: 0) == crlfString.lineNumber(at: 0))
-        #expect(nsCRLFString.lineNumber(at: 1) == crlfString.lineNumber(at: 1))
-        #expect(nsCRLFString.lineNumber(at: 2) == crlfString.lineNumber(at: 2))
-        #expect(nsCRLFString.lineNumber(at: 3) == crlfString.lineNumber(at: 3))
-        #expect(nsCRLFString.lineNumber(at: 4) == crlfString.lineNumber(at: 4))
     }
     
     
     @Test func lineNumberAfterFormFeed() {
         
         // FF breaks lines only visually and is not a line ending
-        let string = "a\u{0C}b"
+        let string = "a\u{0C}b" as NSString
         
         #expect(string.lineNumber(at: 2) == 1)
-        #expect((string as NSString).lineNumber(at: 2) == 1)
     }
     
     

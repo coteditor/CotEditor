@@ -168,10 +168,9 @@ private enum OSAUnicodeNormalizationType: String {
             guard let textView = self.textView else { return nil }
             
             let selectedRange = textView.selectedRange
-            let string = textView.string
             
-            let start = string.lineNumber(at: selectedRange.lowerBound)
-            let end = string.lineNumber(at: max(selectedRange.upperBound - 1, selectedRange.lowerBound))
+            let start = textView.lineNumber(at: selectedRange.lowerBound)
+            let end = textView.lineNumber(at: max(selectedRange.upperBound - 1, selectedRange.lowerBound))
             
             return [start, end - start + 1]
         }

@@ -59,10 +59,10 @@ struct LazyLineEndingCachingTests {
     
     @Test func calculateNumberOfLines() {
         
-        for string in ["", "a", "\n", "\n\n", "a\nb", "a\nb\n", "a\r\nb\r\n"] {
+        for (string, expected) in ["": 0, "a": 1, "\n": 1, "\n\n": 2, "a\nb": 2, "a\nb\n": 2, "a\r\nb\r\n": 2] {
             let counter = LineCounter(string: string)
             
-            #expect(counter.numberOfLines == string.numberOfLines(),
+            #expect(counter.numberOfLines == expected,
                     "With string \"\(string)\"")
         }
     }

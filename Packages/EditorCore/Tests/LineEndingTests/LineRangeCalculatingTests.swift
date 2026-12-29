@@ -75,7 +75,7 @@ struct LineRangeCalculatingTests {
             let calculator = Calculator(string: string)
             
             for index in (0..<string.utf16.count).shuffled() {
-                #expect(calculator.lineNumber(at: index) == string.lineNumber(at: index))
+                #expect(calculator.lineNumber(at: index) == (string as NSString).lineNumber(at: index))
             }
         }
     }
@@ -83,12 +83,12 @@ struct LineRangeCalculatingTests {
     
     @Suite struct NumberOfLinesTests {
         
-        @Test(arguments: ["", "a", "\n", "\n\n", "a\nb", "a\nb\n", "a\r\nb\r\n"])
-        func count(string: String) {
+        @Test(arguments: ["": 0, "a": 1, "\n": 1, "\n\n": 2, "a\nb": 2, "a\nb\n": 2, "a\r\nb\r\n": 2])
+        func count(string: String, expected: Int) {
             
             let calculator = Calculator(string: string)
             
-            #expect(calculator.numberOfLines == string.numberOfLines())
+            #expect(calculator.numberOfLines == expected)
         }
         
         
