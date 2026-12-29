@@ -106,7 +106,7 @@ public extension String {
         
         guard let ranges = self.abbreviatedMatchedRanges(with: searchString, incomplete: true) else { return nil }
         
-        let remaining = String(searchString.suffix(searchString.count - ranges.count))
+        let remaining = String(searchString.dropFirst(ranges.count))
         
         // just simply calculate the length...
         let score = self.distance(from: ranges.first!.lowerBound, to: ranges.last!.upperBound)
