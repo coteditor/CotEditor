@@ -127,9 +127,7 @@ public struct EditedRangeSet: Sendable {
     ///   - indexSet: The ranges to add.
     public mutating func formUnion(_ indexSet: IndexSet) {
         
-        for range in indexSet.rangeView {
-            self.append(editedRange: NSRange(range), changeInLength: 0)
-        }
+        self.ranges = (self.ranges + indexSet.rangeView.map(NSRange.init)).merged
     }
     
     
