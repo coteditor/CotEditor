@@ -37,6 +37,7 @@
 - [trivial] Fix an issue in folder documents where the file preview disappeared after canceling opening the file in a new window.
 - [trivial] Fix an issue where files opened at once could be added as tabs to another window when files already open or folders were opened together.
 - [trivial] Fix an issue where the alert about large files was not displayed for non-text files.
+- [trivial] Fix an issue where the manually selected syntax and text encoding of a newly created document could be reset when the file was modified by another application.
 - [trivial] Fix an issue where the “When nothing else is open” setting was not applied properly on launch under certain rare conditions.
 - [trivial] Fix an issue where the app relaunched the next time it was quit after canceling the restart for the “Enable Auto Save with Versions” option.
 - [trivial] Fix an issue where a document saved while still empty could be closed when opening another file.

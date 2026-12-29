@@ -98,7 +98,6 @@ extension NSTextView: EditorCounter.Source { }
     
     // MARK: Private Properties
     
-    private let isInitialized: Mutex<Bool> = .init(false)
     private let readingEncoding: Mutex<String.Encoding?> = .init(nil)  // encoding to read document file
     private let fileData: Mutex<Data?> = .init(nil)
     private var shouldSaveEncodingXattr = true
@@ -384,7 +383,7 @@ extension NSTextView: EditorCounter.Source { }
         let data = try Data(contentsOf: url)  // FILE_READ
         let attributes = try FileManager.default.attributesOfItem(atPath: url.path(percentEncoded: false))  // FILE_READ
         let extendedAttributes = ExtendedFileAttributes(dictionary: attributes)
-        let isInitialized = self.isInitialized.withLock(\.self)
+        let isFirstReading = self.fileData.withLock { $0 == nil }
         let openOptions = PendingOpenOptions.options(for: url)
         let editorConfig = self.fileURL.flatMap(Self.editorConfig(for:))
         let specifiedEncoding = self.readingEncoding.withLock(\.self) ?? openOptions?.encoding
@@ -395,7 +394,7 @@ extension NSTextView: EditorCounter.Source { }
             }
             
             var encodingCandidates = UserDefaults.standard.fileEncodingCandidates
-            if isInitialized {  // prioritize the current encoding
+            if !isFirstReading {  // prioritize the current encoding
                 let currentEncoding = DispatchQueue.syncOnMain { self.fileEncoding.encoding }
                 encodingCandidates.insert(currentEncoding, at: 0)
             }
@@ -464,11 +463,8 @@ extension NSTextView: EditorCounter.Source { }
             self.lineEnding = self.lineEndingScanner.lineEndings.majorValue() ?? editorConfig?.endOfLine?.lineEnding ?? self.lineEnding  // keep default if no line endings are found
             
             // determine syntax (only on the first file open)
-            if !isInitialized {
-                if let syntaxName = SyntaxManager.shared.settingName(documentName: url.lastPathComponent, content: string) {
-                    self.setSyntax(name: syntaxName)
-                }
-                self.isInitialized.withLock { $0 = true }
+            if isFirstReading, let syntaxName = SyntaxManager.shared.settingName(documentName: url.lastPathComponent, content: string) {
+                self.setSyntax(name: syntaxName)
             }
             
             self.viewController?.invalidateStyleInTextStorage()
