@@ -179,7 +179,7 @@ import URLUtils
             try super.makeDocument(withContentsOf: url, ofType: typeName)
         }
         
-        (document as? TextDocument)?.didMakeDocumentForExistingFile(url: url)
+        (document as? TextDocument)?.didMakeDocumentForExistingFile()
         
         return document
     }

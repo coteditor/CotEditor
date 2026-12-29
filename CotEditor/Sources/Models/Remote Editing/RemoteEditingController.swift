@@ -168,7 +168,7 @@ import LineEnding
         {
             document.setSyntax(name: name)
         }
-        document.didMakeDocumentForExistingFile(url: url)
+        document.didMakeDocumentForExistingFile()
         
         let documentController = DocumentController.shared as! DocumentController
         documentController.addDocument(document)

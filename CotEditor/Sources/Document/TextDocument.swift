@@ -143,7 +143,6 @@ extension NSTextView: EditorCounter.Source { }
         self.counter.source = { [weak self] in self?.textView }
         self.gitChangeScanner.source = { [weak self] in
             guard let self, let fileURL = self.fileURL else { return nil }
-            
             return (fileURL, self.fileEncoding.encoding)
         }
         
@@ -298,7 +297,15 @@ extension NSTextView: EditorCounter.Source { }
             NotificationCenter.default.post(DidMakeWindowMessage(), subject: self)
         }
         
-        self.applyContentToWindow()
+        // update view
+        if self.isVerticalText, let viewController {
+            viewController.verticalLayoutOrientation = true
+        }
+        
+        // show alert if line endings are inconsistent
+        if !self.lineEndingScanner.inconsistentLineEndings.isEmpty, !self.isBrowsingVersions {
+            self.showInconsistentLineEndingAlert()
+        }
     }
     
     
@@ -348,11 +355,18 @@ extension NSTextView: EditorCounter.Source { }
             }
         }
         
-        let selection = self.editorSelection
+        let selections = self.textViews.map(\.selectedRanges)
         
         try super.revert(toContentsOf: url, ofType: typeName)
         
-        self.restoreEditorSelection(selection)
+        // restore the selections within the new content
+        let length = self.textStorage.length
+        for (textView, selectedRanges) in zip(self.textViews, selections) {
+            textView.selectedRanges = selectedRanges
+                .map(\.rangeValue)
+                .map { NSRange(min($0.lowerBound, length)..<min($0.upperBound, length)) }
+                .uniqued as [NSValue]
+        }
     }
     
     
@@ -386,7 +400,7 @@ extension NSTextView: EditorCounter.Source { }
         let isFirstReading = self.fileData.withLock { $0 == nil }
         let openOptions = PendingOpenOptions.options(for: url)
         let editorConfig = self.fileURL.flatMap(Self.editorConfig(for:))
-        let specifiedEncoding = self.readingEncoding.withLock(\.self) ?? openOptions?.encoding
+        let specifiedEncoding = self.readingEncoding.withLock { $0.take() } ?? openOptions?.encoding
         
         let strategy: String.DecodingStrategy = {
             if let encoding = specifiedEncoding {
@@ -403,9 +417,6 @@ extension NSTextView: EditorCounter.Source { }
                                     xattrEncoding: extendedAttributes.encoding,
                                     respectsDeclaration: UserDefaults.standard[.referToEncodingTag]))
         }()
-        
-        // .readingEncoding is only valid once
-        self.readingEncoding.withLock { $0 = nil }
         
         let (string, fileEncoding) = try String.string(data: data, decodingStrategy: strategy)
         
@@ -569,10 +580,7 @@ extension NSTextView: EditorCounter.Source { }
         self.lastAdditionalFileAttributes.withLock { $0 = additionalFileAttributes }
         
         self.saveFile(to: url, ofType: typeName, for: saveOperation) { [unowned self, url] error in
-            let data = self.pendingFileData.withLock { value in
-                defer { value = nil }
-                return value
-            }
+            let data = self.pendingFileData.withLock { $0.take() }
             if error != nil {
                 return completionHandler(error)
             }
@@ -583,19 +591,17 @@ extension NSTextView: EditorCounter.Source { }
                 self.fileData.withLock { $0 = data }
             }
             
-            // apply the EditorConfig settings for the new location
             if saveOperation == .saveAsOperation {
+                // apply the EditorConfig settings for the new location
                 self.editorConfig = editorConfig
-            }
-            
-            // apply syntax that is inferred from the filename or the shebang
-            if saveOperation == .saveAsOperation,
-               let syntaxName = SyntaxManager.shared.settingName(documentName: url.lastPathComponent, content: self.textStorage.string)
-            {
+                
+                // apply syntax that is inferred from the filename or the shebang
                 // -> Due to the async-saving, self.textStorage can be changed from the actual saved content.
                 //    But we don't care about that.
                 // -> The fileURL has already updated to the new one.
-                self.setSyntax(name: syntaxName)
+                if let syntaxName = SyntaxManager.shared.settingName(documentName: url.lastPathComponent, content: self.textStorage.string) {
+                    self.setSyntax(name: syntaxName)
+                }
             }
             
             self.finishSaving(data: data, for: saveOperation, completionHandler: completionHandler)
@@ -788,7 +794,7 @@ extension NSTextView: EditorCounter.Source { }
         printView.baseWritingDirection = viewController.writingDirection
         printView.tabWidth = viewController.tabWidth
         printView.ligature = self.textView?.ligature ?? .standard
-        printView.font = viewController.font?.withSize(UserDefaults.standard[.printFontSize])
+        printView.font = viewController.font?.withSize(defaults[.printFontSize])
         
         if let highlights = self.textStorage.layoutManagers.first?.syntaxHighlights(), !highlights.isEmpty {
             printView.layoutManager?.apply(highlights: highlights, theme: nil, in: printView.string.range)
@@ -847,13 +853,10 @@ extension NSTextView: EditorCounter.Source { }
         // [caution] Despite lack of the `nonisolated` label, this method can be called
         //           from a background thread when the document is reopened with unsaved contents.
         
-        DispatchQueue.syncOnMain {
-            self.isTransient = false
-        }
-        
         super.updateChangeCount(change)
         
         DispatchQueue.syncOnMain {
+            self.isTransient = false
             NotificationCenter.default.post(DidUpdateChangeMessage(), subject: self)
         }
     }
@@ -1039,20 +1042,6 @@ extension NSTextView: EditorCounter.Source { }
     }
     
     
-    /// Opens an existing document file (alternative method for `init(contentsOf:ofType:)`).
-    ///
-    /// - Parameter url: The URL of the opening file.
-    nonisolated func didMakeDocumentForExistingFile(url: URL) {
-        
-        // [caution] This method may be called from a background thread due to concurrent-opening.
-        // -> This method won't be invoked on Resume. (2015-01)
-        
-        Task {
-            await ScriptManager.shared.dispatch(event: .documentOpened, document: self.objectSpecifier)
-        }
-    }
-    
-    
     // MARK: Public Methods
     
     /// The view controller represents document.
@@ -1086,6 +1075,18 @@ extension NSTextView: EditorCounter.Source { }
             lastModifiedDate: self.hasUnautosavedChanges ? .now : self.fileModificationDate,
             syntaxName: self.syntaxName
         )
+    }
+    
+    
+    /// Invoked when the document was made for an existing file.
+    nonisolated func didMakeDocumentForExistingFile() {
+        
+        // [caution] This method may be called from a background thread due to concurrent-opening.
+        // -> This method won't be invoked on Resume. (2015-01)
+        
+        Task {
+            await ScriptManager.shared.dispatch(event: .documentOpened, document: self.objectSpecifier)
+        }
     }
     
     
@@ -1281,7 +1282,7 @@ extension NSTextView: EditorCounter.Source { }
     
     // MARK: Action Messages
     
-    /// Changes the document text encoding with sender's tag.
+    /// Changes the document text encoding with sender's represented object.
     @IBAction func changeEncoding(_ sender: NSMenuItem) {
         
         guard let fileEncoding = sender.representedObject as? FileEncoding else { return assertionFailure() }
@@ -1299,7 +1300,7 @@ extension NSTextView: EditorCounter.Source { }
     }
     
     
-    /// Changes the syntax.
+    /// Changes the syntax with sender's represented object.
     @IBAction func changeSyntax(_ sender: NSMenuItem) {
         
         guard let name = sender.representedObject as? String else { return assertionFailure() }
@@ -1449,23 +1450,6 @@ extension NSTextView: EditorCounter.Source { }
         // manually invoke the original delegate
         let context: DelegateContext = bridgeUnwrapped(contextInfo)
         context.perform(from: document, flag: didSave)
-    }
-    
-    
-    /// Transfers the file information to UI.
-    private func applyContentToWindow() {
-        
-        guard let viewController = self.viewController else { return }
-        
-        // update view
-        if self.isVerticalText {
-            viewController.verticalLayoutOrientation = true
-        }
-        
-        // show alert if line endings are inconsistent
-        if !self.lineEndingScanner.inconsistentLineEndings.isEmpty, !self.isBrowsingVersions {
-            self.showInconsistentLineEndingAlert()
-        }
     }
     
     
@@ -1825,43 +1809,6 @@ extension NSTextView: EditorCounter.Source { }
     private func showWarningInspector() {
         
         (self.windowController?.contentViewController as? WindowContentViewController)?.showInspector(pane: .warnings)
-    }
-}
-
-
-// MARK: Editor Selection
-
-private extension TextDocument {
-    
-    typealias EditorSelection = [[NSValue]]
-    
-    
-    /// The current selection in the text views, or `nil` if no text view exists.
-    var editorSelection: EditorSelection {
-        
-        self.textViews.map(\.selectedRanges)
-    }
-    
-    
-    /// Applies the previous selection to the text views by taking diff into account.
-    ///
-    /// - Parameter state: The selection snapshot to apply.
-    func restoreEditorSelection(_ state: EditorSelection) {
-        
-        guard
-            !state.isEmpty,
-            state.count == self.textViews.count,
-            self.textStorage.length > 0
-        else { return }
-        
-        let length = self.textStorage.length
-        
-        for (textView, selectedRanges) in zip(self.textViews, state) where !selectedRanges.isEmpty {
-            textView.selectedRanges = selectedRanges
-                .map(\.rangeValue)
-                .map { NSRange(min($0.lowerBound, length)..<min($0.upperBound, length)) }
-                .uniqued as [NSValue]
-        }
     }
 }
 
