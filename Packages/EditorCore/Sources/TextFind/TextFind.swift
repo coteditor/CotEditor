@@ -497,7 +497,7 @@ public struct TextFind: Equatable, Sendable {
             if result == nil {
                 // -> Progress callbacks arrive at every scan position, so check cancellation only occasionally to keep the overhead low.
                 progressCount &+= 1
-                guard progressCount.isMultiple(of: 256) else { return }
+                guard progressCount.isMultiple(of: 16) else { return }
             }
             
             guard !Task.isCancelled else {
