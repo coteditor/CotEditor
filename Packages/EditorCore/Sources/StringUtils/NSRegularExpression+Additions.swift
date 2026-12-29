@@ -39,18 +39,7 @@ public extension NSRegularExpression {
     final func cancellableMatches(in string: String, options: MatchingOptions = [], range: NSRange) throws(CancellationError) -> [NSTextCheckingResult] {
         
         var matches: [NSTextCheckingResult] = []
-        unsafe self.enumerateMatches(in: string, options: options.union(.reportProgress), range: range) { match, _, stopPointer in
-            if Task.isCancelled {
-                unsafe stopPointer.pointee = ObjCBool(true)
-                return
-            }
-            
-            if let match {
-                matches.append(match)
-            }
-        }
-        
-        guard !Task.isCancelled else { throw CancellationError() }
+        try self.enumerateCancellableMatches(in: string, options: options, range: range) { matches.append($0) }
         
         return matches
     }
@@ -67,19 +56,43 @@ public extension NSRegularExpression {
     final func cancellableMatchRanges(in string: String, options: MatchingOptions = [], range: NSRange) throws(CancellationError) -> [NSRange] {
         
         var ranges: [NSRange] = []
+        try self.enumerateCancellableMatches(in: string, options: options, range: range) { ranges.append($0.range) }
+        
+        return ranges
+    }
+    
+    
+    // MARK: Private Methods
+    
+    /// Enumerates the matches of the regular expression in the string until the current task is cancelled.
+    ///
+    /// - Parameters:
+    ///   - string: The string to search.
+    ///   - options: The matching options to use.
+    ///   - range: The range of the string to search.
+    ///   - block: The block to receive each match.
+    ///   - match: The match found.
+    /// - Throws: `CancellationError`.
+    private final func enumerateCancellableMatches(in string: String, options: MatchingOptions, range: NSRange, using block: (_ match: NSTextCheckingResult) -> Void) throws(CancellationError) {
+        
+        var progressCount = 0
         unsafe self.enumerateMatches(in: string, options: options.union(.reportProgress), range: range) { match, _, stopPointer in
-            if Task.isCancelled {
-                unsafe stopPointer.pointee = ObjCBool(true)
+            if match == nil {
+                // -> Progress callbacks arrive at every scan position, so check cancellation only occasionally to keep the overhead low.
+                progressCount &+= 1
+                guard progressCount.isMultiple(of: 16) else { return }
+            }
+            
+            guard !Task.isCancelled else {
+                unsafe stopPointer.pointee = true
                 return
             }
             
             if let match {
-                ranges.append(match.range)
+                block(match)
             }
         }
         
         guard !Task.isCancelled else { throw CancellationError() }
-        
-        return ranges
     }
 }
