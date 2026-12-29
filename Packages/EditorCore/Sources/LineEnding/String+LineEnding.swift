@@ -36,21 +36,20 @@ public extension String {
     /// - Returns: Ranges of line endings.
     func lineEndingRanges(in range: NSRange? = nil) -> [ValueRange<LineEnding>] {
         
-        guard !self.isEmpty else { return [] }
-        
         var lineEndingRanges: [ValueRange<LineEnding>] = []
         let string = self as NSString
         let range = range ?? NSRange(..<string.length)
         
-        unsafe string.enumerateSubstrings(in: range, options: [.byLines, .substringNotRequired]) { _, substringRange, enclosingRange, _ in
-            guard enclosingRange.length > 0 else { return }
+        var end = range.lowerBound
+        var contentsEnd = 0
+        while end < range.upperBound {
+            unsafe string.getLineStart(nil, end: &end, contentsEnd: &contentsEnd, for: NSRange(location: end, length: 0))
             
-            let lineEndingRange = NSRange(substringRange.upperBound..<enclosingRange.upperBound)
-            
+            // -> The boundary of the given range can lie between CRLF.
             guard
-                lineEndingRange.length > 0,
+                let lineEndingRange = NSRange(contentsEnd..<end).intersection(range),
                 let lineEnding = LineEnding(codeUnitsIn: lineEndingRange, of: string)
-            else { return }
+            else { continue }
             
             lineEndingRanges.append(.init(value: lineEnding, range: lineEndingRange))
         }
