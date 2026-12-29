@@ -190,15 +190,14 @@ public extension String {
         for delimiters in delimiters.blockDelimiters {
             let blockTargetRanges = self.blockCommentTargetRanges(delimiters, for: selectedRanges)
             if let ranges = self.rangesOfBlockDelimiters(delimiters, appendsSpacer: false, ranges: blockTargetRanges) {
-                return partly ? true : (ranges.count == (2 * blockTargetRanges.count))
+                return partly || ranges.count == 2 * blockTargetRanges.count
             }
         }
         
         for delimiter in delimiters.inlineDelimiters {
             let inlineTargetRanges = self.inlineCommentTargetRanges(delimiter, for: selectedRanges)
             if let ranges = self.rangesOfInlineDelimiter(delimiter.begin, appendsSpacer: false, ranges: inlineTargetRanges) {
-                let lineRanges = inlineTargetRanges.flatMap(self.lineContentsRanges(for:)).uniqued
-                return partly ? true : (ranges.count == lineRanges.count)
+                return partly || ranges.count == inlineTargetRanges.flatMap(self.lineContentsRanges(for:)).uniqued.count
             }
         }
         
