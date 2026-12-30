@@ -156,6 +156,7 @@ private struct ThemeListView: View {
     
     @State private var isExporterPresented = false
     @State private var isImporterPresented = false
+    @State private var pendingURLs: [URL] = []
     @State private var importingError: ImportDuplicationError?
     @State private var error: any Error?
     
@@ -212,6 +213,12 @@ private struct ThemeListView: View {
             }
         }
         .onChange(of: self.manager.settingNames, initial: true) { _, newValue in self.settingNames = newValue }
+        .onChange(of: self.importingError == nil && self.error == nil) { _, newValue in
+            // resume the import interrupted by an alert
+            if newValue {
+                self.importSettings(at: self.pendingURLs)
+            }
+        }
         .fileImporter(isPresented: $isImporterPresented, allowedContentTypes: [.cotTheme], allowsMultipleSelection: true) { result in
             switch result {
                 case .success(let urls):
@@ -410,7 +417,9 @@ private struct ThemeListView: View {
     /// - Parameter urls: The file URLs to import.
     private func importSettings(at urls: [URL]) {
         
-        for url in urls where url.isFileURL {
+        for (index, url) in urls.enumerated() where url.isFileURL {
+            self.pendingURLs = Array(urls[(index + 1)...])
+            
             let accessing = url.startAccessingSecurityScopedResource()
             defer {
                 if accessing { url.stopAccessingSecurityScopedResource() }

@@ -41,6 +41,7 @@ struct MultipleReplaceListView: View {
     
     @State private var isExporterPresented = false
     @State private var isImporterPresented = false
+    @State private var pendingURLs: [URL] = []
     @State private var importingError: ImportDuplicationError?
     @State private var error: any Error?
     
@@ -95,6 +96,12 @@ struct MultipleReplaceListView: View {
         .onChange(of: self.settingNames.isEmpty) { _, newValue in
             if newValue {
                 self.createUntitledSetting()
+            }
+        }
+        .onChange(of: self.importingError == nil && self.error == nil) { _, newValue in
+            // resume the import interrupted by an alert
+            if newValue {
+                self.importSettings(at: self.pendingURLs)
             }
         }
         .fileImporter(isPresented: $isImporterPresented, allowedContentTypes: [.cotReplacement, .tabSeparatedText], allowsMultipleSelection: true) { result in
@@ -290,7 +297,9 @@ struct MultipleReplaceListView: View {
     /// - Parameter urls: The file URLs to import.
     private func importSettings(at urls: [URL]) {
         
-        for url in urls where url.isFileURL {
+        for (index, url) in urls.enumerated() where url.isFileURL {
+            self.pendingURLs = Array(urls[(index + 1)...])
+            
             let accessing = url.startAccessingSecurityScopedResource()
             defer {
                 if accessing { url.stopAccessingSecurityScopedResource() }

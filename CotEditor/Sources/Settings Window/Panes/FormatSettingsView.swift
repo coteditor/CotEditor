@@ -242,6 +242,7 @@ private struct SyntaxListView: View {
     @State private var isImporterPresented = false
     @State private var isListCustomizationViewPresented = false
     @State private var isFileMappingConflictPresented = false
+    @State private var pendingURLs: [URL] = []
     @State private var importingError: ImportDuplicationError?
     @State private var error: any Error?
     
@@ -341,6 +342,12 @@ private struct SyntaxListView: View {
         }
         .onDisappear {
             self.settingUpdateObserver = nil
+        }
+        .onChange(of: self.importingError == nil && self.error == nil) { _, newValue in
+            // resume the import interrupted by an alert
+            if newValue {
+                self.importSettings(at: self.pendingURLs)
+            }
         }
         .fileImporter(isPresented: $isImporterPresented, allowedContentTypes: [.cotSyntax, .yaml], allowsMultipleSelection: true) { result in
             switch result {
@@ -573,7 +580,9 @@ private struct SyntaxListView: View {
     /// - Parameter urls: The file URLs to import.
     private func importSettings(at urls: [URL]) {
         
-        for url in urls where url.isFileURL {
+        for (index, url) in urls.enumerated() where url.isFileURL {
+            self.pendingURLs = Array(urls[(index + 1)...])
+            
             let accessing = url.startAccessingSecurityScopedResource()
             defer {
                 if accessing { url.stopAccessingSecurityScopedResource() }

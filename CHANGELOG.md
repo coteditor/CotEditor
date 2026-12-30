@@ -35,6 +35,7 @@
 - [trivial] Fix an issue in the Multiple Replace window where Highlight All left the previous highlights in the document when no matches were found.
 - [trivial] Fix an issue in the Multiple Replace window where the Undo command could remain available but do nothing after switching definitions.
 - [trivial] Fix an issue where reloading themes or Multiple Replace definitions did not update the selected one.
+- [trivial] Fix an issue where importing multiple themes, syntaxes, or Multiple Replace definitions at once stopped when one of them was broken or already existed.
 - [trivial] Fix an issue in folder documents where the dot for unsaved changes remained in the close button after moving the edited file to the Trash or opening it in a new window.
 - [trivial] Fix an issue where files opened at once could be added as tabs to another window when some of them were folders or already open.
 - [trivial] Fix an issue where the alert about large files was not displayed for non-text files.
