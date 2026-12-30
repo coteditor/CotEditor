@@ -51,7 +51,7 @@ struct ThemeView: View {
     var body: some View {
         
         HStack(spacing: 0) {
-            ThemeListView(manager: self.manager, selection: $selection)
+            ThemeListView(manager: self.manager, selection: $selection, didReload: self.selectDefaultTheme)
             
             Divider()
             
@@ -146,6 +146,7 @@ private struct ThemeListView: View {
     var manager: ThemeManager
     
     @Binding var selection: String
+    var didReload: () -> Void
     
     
     @State private var settingNames: [String] = []
@@ -396,6 +397,7 @@ private struct ThemeListView: View {
                 Button(.init("Reload All Themes", table: "ThemeEditor", comment: "verb; menu item"), systemImage: "arrow.clockwise") {
                     Task {
                         await self.manager.invalidateUserSettings()
+                        self.didReload()
                     }
                 }
             }

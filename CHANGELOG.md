@@ -34,7 +34,7 @@
 - Fix an issue where a file closed with AppleScript in a folder document remained in the window.
 - Fix an issue where the alert about inconsistent line endings appeared again every time a document that was already open was opened.
 - Fix an issue where the alert about non-text files appeared needlessly, such as when choosing “Open as Plain Text” in the file preview or opening a package as a folder.
-- [trivial] Fix an issue where “Reload All Definitions” in the Multiple Replace window did not update the selected definition, so further edits could overwrite external changes.
+- [trivial] Fix an issue where reloading themes or Multiple Replace definitions did not update the selected one.
 - [trivial] Fix an issue where closing the Multiple Replace window or quitting CotEditor while editing a rule could leave the change unsaved.
 - [trivial] Fix an issue in the Multiple Replace window where duplicating or exporting a definition right after editing it could omit the latest changes.
 - [trivial] Fix an issue in the Multiple Replace window where a rule could be overwritten with another one after deleting rules or undoing a change while editing.
