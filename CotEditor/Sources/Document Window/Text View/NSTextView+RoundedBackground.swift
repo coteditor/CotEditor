@@ -99,11 +99,11 @@ extension NSTextView {
         for rect in rects {
             let corners: RectCorner = switch rect {
                 case _ where rects.count == 1: .allCorners
-                case rects.first:              [.topLeft, .bottomLeft]
-                case rects.last:               [.topRight, .bottomRight]
-                default:                       []
+                case rects.first: [.topLeft, .bottomLeft]
+                case rects.last: [.topRight, .bottomRight]
+                default: []
             }
-            let radius = rect.height / 4
+            let radius = rect.height / 5
             
             paths.append(NSBezierPath(roundedRect: rect, byRoundingCorners: corners, cornerRadius: radius))
         }
