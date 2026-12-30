@@ -169,7 +169,7 @@ private struct MultipleReplaceTableView: NSViewControllerRepresentable {
         nsViewController.commitEditing()
         
         // -> The undo manager belongs to the window and outlives the controller.
-        nsViewController.undoManager?.removeAllActions(withTarget: nsViewController)
+        nsViewController.undoManager?.removeAllActions()
     }
 }
 
@@ -459,7 +459,7 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
         self.proxy.hasInvalidRule = false
         self.proxy.resultMessage = nil
         
-        self.undoManager?.removeAllActions(withTarget: self)
+        self.undoManager?.removeAllActions()
         self.tableView.reloadData()
         
         self.invalidateSelection()

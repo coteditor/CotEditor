@@ -41,6 +41,7 @@
 - [trivial] Fix an issue in the Multiple Replace window where a change in a rule was lost when selecting another definition right after making it.
 - [trivial] Fix an issue in the Multiple Replace window where the text being entered in a rule was lost when changing the advanced options.
 - [trivial] Fix an issue where “Highlight All” in the Multiple Replace window left previous highlights in the document when no matches were found.
+- [trivial] Fix an issue in the Multiple Replace window where the Undo command could remain available but do nothing after switching definitions.
 - [trivial] Fix an issue where a disconnected remote document remained open, and the option to make the file executable was ignored, when choosing “Save Available Text” while closing it.
 - [trivial] Fix an issue in folder documents where the dot for unsaved changes remained in the close button after moving the edited file to the Trash or opening it in a new window.
 - [trivial] Fix an issue in folder documents where opening a file being edited in another folder window did not bring that window to the front if the file was not displayed there.
