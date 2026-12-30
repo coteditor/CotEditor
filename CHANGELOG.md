@@ -32,6 +32,7 @@
 - Fix an issue where a file closed with AppleScript in a folder document remained in the window.
 - Fix an issue where the alert about inconsistent line endings appeared again every time a document that was already open was opened.
 - Fix an issue where the alert about non-text files appeared needlessly, such as when choosing “Open as Plain Text” in the file preview or opening a package as a folder.
+- [trivial] Fix an issue in the Multiple Replace window where a change in a rule was lost when selecting another definition right after making it.
 - [trivial] Fix an issue where a disconnected remote document remained open, and the option to make the file executable was ignored, when choosing “Save Available Text” while closing it.
 - [trivial] Fix an issue in folder documents where the dot for unsaved changes remained in the close button after moving the edited file to the Trash or opening it in a new window.
 - [trivial] Fix an issue in folder documents where opening a file being edited in another folder window did not bring that window to the front if the file was not displayed there.

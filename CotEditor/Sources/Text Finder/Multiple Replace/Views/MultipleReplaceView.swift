@@ -296,7 +296,12 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     ///   - setting: The setting to replace.
     func change(settingName: String?, setting: MultipleReplace) {
         
-        guard settingName != self.settingName || setting != self.definition else { return }
+        // keep the edits waiting to be saved
+        // -> SwiftUI can pass the previous setting again before switching to another one.
+        guard
+            settingName != self.settingName ||
+            (setting != self.definition && !self.updateNotificationDebouncer.isScheduled)
+        else { return }
         
         self.endEditing()
         if settingName != self.settingName {
