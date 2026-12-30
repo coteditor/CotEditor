@@ -790,7 +790,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "उन्नत खोज विकल्प"
+            "value" : "एडवांस खोज विकल्प"
           }
         },
         "hu" : {
@@ -838,19 +838,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дополнительные опции поиска"
+            "value" : "Дополнительные параметры поиска"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gelişmiş Bulma Ayarları"
+            "value" : "İleri Düzey Bulma Ayarları"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розширені параметри пошуку"
+            "value" : "Експертні параметри пошуку"
           }
         },
         "zh-Hans" : {
@@ -909,7 +909,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "उन्नत विकल्प"
+            "value" : "एडवांस विकल्प"
           }
         },
         "hu" : {
@@ -957,19 +957,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дополнительные опции"
+            "value" : "Дополнительные параметры"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gelişmiş seçenekler"
+            "value" : "İleri düzey seçenekler"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розширені параметри"
+            "value" : "Експертні параметри"
           }
         },
         "zh-Hans" : {
@@ -6829,7 +6829,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "선택된 부분에서"
+            "value" : "선택 부분"
           }
         },
         "nl" : {
@@ -6853,7 +6853,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В выделенном"
+            "value" : "В выбранном"
           }
         },
         "tr" : {
@@ -8828,7 +8828,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "उन्नत विकल्प दिखाएँ"
+            "value" : "एडवांस विकल्प दिखाएँ"
           }
         },
         "hu" : {
@@ -8876,19 +8876,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Показать дополнительные настройки"
+            "value" : "Показать дополнительные параметры"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gelişmiş seçenekleri göster"
+            "value" : "İleri düzey seçenekleri göster"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Показати розширені параметри"
+            "value" : "Показати експертні параметри"
           }
         },
         "zh-Hans" : {
@@ -9345,7 +9345,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‘선택된 부분에서’ 옵션이 켜져 있지만 선택된 부분이 없습니다."
+            "value" : "‘선택 부분’ 옵션이 켜져 있지만 선택된 부분이 없습니다."
           }
         },
         "nl" : {
@@ -9369,7 +9369,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Параметр «В выделенном» включен, но в документе ничего не выделено."
+            "value" : "Параметр «В выбранном» включен, но в документе ничего не выделено."
           }
         },
         "tr" : {
@@ -9470,7 +9470,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "문서에서 찾기 영역을 선택하거나 ‘선택된 부분에서’ 옵션을 끄십시오."
+            "value" : "문서에서 찾기 영역을 선택하거나 ‘선택 부분’ 옵션을 끄십시오."
           }
         },
         "nl" : {
@@ -9494,7 +9494,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выделите область поиска в документе или отключите параметр «В выделенном»."
+            "value" : "Выделите область поиска в документе или отключите параметр «В выбранном»."
           }
         },
         "tr" : {
