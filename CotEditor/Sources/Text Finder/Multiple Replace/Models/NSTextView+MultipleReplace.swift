@@ -61,16 +61,17 @@ extension NSTextView {
         
         // perform
         let ranges = try await foundRanges.get()
+        guard progress.state != .cancelled else { throw CancellationError() }
         
         self.isEditable = wasEditable
         
-        if progress.count > 0 {
-            // apply to the text view
-            if let textStorage {
-                NotificationCenter.default.post(TextFinder.ClearFindAllHighlightsMessage(), subject: textStorage)
-            }
-            self.updateBackgroundColor(.textHighlighterColor, ranges: ranges)
-        } else {
+        // apply to the text view
+        if let textStorage {
+            NotificationCenter.default.post(TextFinder.ClearFindAllHighlightsMessage(), subject: textStorage)
+        }
+        self.updateBackgroundColor(.textHighlighterColor, ranges: ranges)
+        
+        if ranges.isEmpty {
             NSSound.beep()
         }
         

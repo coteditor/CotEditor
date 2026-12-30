@@ -419,6 +419,20 @@ import Testing
     }
     
     
+    @Test func multipleReplaceClearsHighlightsWhenNoMatches() async throws {
+        
+        let textView = TestTextView(string: "apple")
+        let matching = MultipleReplace(replacements: [.init(findString: "apple")])
+        let missing = MultipleReplace(replacements: [.init(findString: "pear")])
+        
+        _ = try await textView.highlight(matching, inSelection: false)
+        try #require(textView.hasTemporaryBackgroundColor)
+        
+        _ = try await textView.highlight(missing, inSelection: false)
+        #expect(!textView.hasTemporaryBackgroundColor)
+    }
+    
+    
     @Test func findAllLineContents() async {
         
         let longLine = String(repeating: "-", count: 2000) + "HIT" + String(repeating: "-", count: 2000)
