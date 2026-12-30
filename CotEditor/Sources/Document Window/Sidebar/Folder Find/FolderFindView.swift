@@ -349,6 +349,7 @@ private struct FolderFindMetricsBarView: View {
                 TimelineView(.periodic(from: .now, by: 0.1)) { _ in
                     let metrics = progress.snapshot
                     MessageView(metrics: metrics, isTruncated: metrics.hasUnsearchedFiles)
+                        .accessibilityAddTraits(.updatesFrequently)
                 }
                 
             case .finished(let summary):
