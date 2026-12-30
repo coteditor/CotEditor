@@ -33,11 +33,11 @@ struct MultipleReplaceView: View {
     
     var settingName: String
     var setting: MultipleReplace
+    var proxy: MultipleReplaceTableProxy
     var updateHandler: (String, MultipleReplace) -> Void
     
     @AppStorage(.findInSelection) private var inSelection: Bool
     
-    @State private var proxy = MultipleReplaceTableProxy()
     @State private var isSettingsPresented = false
     
     
@@ -310,6 +310,15 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     }
     
     
+    override func discardEditing() {
+        
+        super.discardEditing()
+        
+        self.endEditing()
+        self.updateNotificationDebouncer.cancel()
+    }
+    
+    
     // MARK: Actions
     
     func validateUserInterfaceItem(_ item: any NSValidatedUserInterfaceItem) -> Bool {
@@ -419,18 +428,16 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     ///   - setting: The setting to edit.
     func change(settingName: String, setting: MultipleReplace) {
         
-        // keep the edits waiting to be saved
-        // -> SwiftUI can pass the previous setting again before switching to another one.
-        guard
-            settingName != self.settingName ||
-            (setting != self.definition && !self.updateNotificationDebouncer.isScheduled)
-        else { return }
-        
-        self.endEditing()
-        if settingName != self.settingName {
-            self.updateNotificationDebouncer.fire()
+        if settingName == self.settingName {
+            // -> SwiftUI can pass the previous setting while switching definitions.
+            guard
+                !self.updateNotificationDebouncer.isScheduled,
+                setting != self.definition
+            else { return }
+            
+            self.discardEditing()
         } else {
-            self.updateNotificationDebouncer.cancel()
+            self.commitEditing()
         }
         
         self.settingName = settingName
@@ -514,9 +521,8 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
                 }
                 
             case .removed(let name) where name == self.settingName:
-                self.endEditing()
+                self.discardEditing()
                 self.settingName = nil
-                self.updateNotificationDebouncer.cancel()
                 
             default:
                 break

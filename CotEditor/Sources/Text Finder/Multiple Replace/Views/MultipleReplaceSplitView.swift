@@ -33,6 +33,7 @@ struct MultipleReplaceSplitView: View {
     private let manager: ReplacementManager = .shared
     
     @AppStorage(.selectedMultipleReplaceSettingName) private var selection: String?
+    @State private var proxy = MultipleReplaceTableProxy()
     @State private var settingName: String?
     @State private var setting: MultipleReplace = .init()
     @State private var error: SettingFileError?
@@ -43,12 +44,12 @@ struct MultipleReplaceSplitView: View {
     var body: some View {
         
         NavigationSplitView(columnVisibility: .constant(.all)) {
-            MultipleReplaceListView(selection: $selection, manager: self.manager)
+            MultipleReplaceListView(selection: $selection, manager: self.manager, didReload: self.reloadSelection)
                 .environment(\.sidebarRowSize, .medium)
                 .navigationSplitViewColumnWidth(min: 80, ideal: 200)
         } detail: {
             if let settingName {
-                MultipleReplaceView(settingName: settingName, setting: self.setting) { name, setting in
+                MultipleReplaceView(settingName: settingName, setting: self.setting, proxy: self.proxy) { name, setting in
                     if name == self.settingName {
                         self.setting = setting
                     }
@@ -67,18 +68,11 @@ struct MultipleReplaceSplitView: View {
                 }
             }
         }
-        .onChange(of: self.selection, initial: true) { _, newValue in
-            guard let newValue else {
-                self.settingName = nil
-                self.setting = .init()
-                return
-            }
-            self.changeSetting(to: newValue)
-        }
+        .onChange(of: self.selection, initial: true) { self.reloadSelection() }
         .onAppear {
             self.settingUpdateObserver = NotificationCenter.default.addObserver(of: self.manager, for: DidManagerUpdateSettingMessage.self) { message in
                 guard let name = message.change.new, name == self.selection else { return }
-                self.changeSetting(to: name)
+                self.reloadSelection()
             }
         }
         .onDisappear {
@@ -105,25 +99,35 @@ struct MultipleReplaceSplitView: View {
     }
     
     
-    /// Changes the editor to the setting of the passed-in name.
-    ///
-    /// - Parameter name: The name of the setting.
-    private func changeSetting(to name: String) {
+    /// Reloads the selected definition, keeping pending edits if the file is unchanged.
+    private func reloadSelection() {
         
-        let setting: MultipleReplace
-        do {
-            setting = try self.manager.setting(name: name)
-        } catch {
+        guard let selection else {
             self.settingName = nil
             self.setting = .init()
-            self.error = error
             return
         }
         
-        guard name != self.settingName || setting != self.setting else { return }
+        let isReload = selection == self.settingName
+        do {
+            let setting = try self.manager.setting(name: selection)
+            guard !isReload || setting != self.setting else { return }
+            
+            self.settingName = selection
+            self.setting = setting
+            self.error = nil
+        } catch {
+            self.settingName = nil
+            self.setting = .init()
+            if self.manager.settingNames.contains(selection) {
+                self.error = error
+            } else {
+                self.selection = nil
+            }
+        }
         
-        self.settingName = name
-        self.setting = setting
-        self.error = nil
+        if isReload {
+            self.proxy.controller?.discardEditing()
+        }
     }
 }

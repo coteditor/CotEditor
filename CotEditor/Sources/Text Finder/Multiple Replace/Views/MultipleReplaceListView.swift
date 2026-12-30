@@ -30,6 +30,7 @@ struct MultipleReplaceListView: View {
     
     @Binding var selection: String?
     var manager: ReplacementManager = .shared
+    var didReload: () -> Void = { }
     
     
     @State private var settingNames: [String] = []
@@ -260,6 +261,7 @@ struct MultipleReplaceListView: View {
                 Button(.init("Reload All Definitions", table: "MultipleReplace", comment: "verb; menu item"), systemImage: "arrow.clockwise") {
                     Task {
                         await self.manager.invalidateUserSettings()
+                        self.didReload()
                     }
                 }
             }
