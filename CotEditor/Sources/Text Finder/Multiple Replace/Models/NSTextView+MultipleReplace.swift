@@ -34,7 +34,7 @@ extension NSTextView {
     /// Highlights all matches in the textView.
     ///
     /// - Parameters:
-    ///   - definition: The text view where highlighting text.
+    ///   - definition: The replacement rules whose matches to highlight.
     ///   - inSelection: Whether find string only in selectedRanges.
     /// - Returns: A result message.
     /// - Throws: `CancellationError`.
@@ -87,7 +87,7 @@ extension NSTextView {
     /// Replaces all matches in the textView.
     ///
     /// - Parameters:
-    ///   - definition: The text view where highlighting text.
+    ///   - definition: The replacement rules to apply.
     ///   - inSelection: Whether find string only in selectedRanges.
     /// - Returns: A result message.
     /// - Throws: `CancellationError`.

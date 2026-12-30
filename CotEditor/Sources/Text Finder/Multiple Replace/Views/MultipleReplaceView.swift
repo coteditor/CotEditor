@@ -331,7 +331,7 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     
     // MARK: Public Methods
     
-    /// Adds a new replacement rule at the end.
+    /// Adds a new replacement rule below the selection, or at the end if no rule is selected.
     func add() {
         
         self.endEditing()
@@ -379,7 +379,7 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     }
     
     
-    /// Performs replacement with current set.
+    /// Replaces all matches in the target textView.
     func replaceAll() {
         
         self.endEditing()
@@ -400,11 +400,11 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     }
     
     
-    /// Sets another replacement definition.
+    /// Changes the replacement definition to edit.
     ///
     /// - Parameters:
-    ///   - settingName: The name of the setting to replace.
-    ///   - setting: The setting to replace.
+    ///   - settingName: The name of the setting to edit, or `nil` if no setting is selected.
+    ///   - setting: The setting to edit.
     func change(settingName: String?, setting: MultipleReplace) {
         
         // keep the edits waiting to be saved
@@ -450,8 +450,8 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     
     // MARK: Private Methods
     
-    /// Target text view.
-    var client: NSTextView? {
+    /// The text view to find in.
+    private var client: NSTextView? {
         
         NSApp.mainWindow?.firstResponder
             .map { sequence(first: $0, next: \.nextResponder) }?
@@ -477,10 +477,10 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     }
     
     
-    /// Notifies the update to delegate.
+    /// Passes the edited definition to the update handler.
     private func notifyUpdate() {
         
-        guard let settingName = self.settingName else { return }
+        guard let settingName else { return }
         
         self.updateHandler(settingName, self.definition)
     }
@@ -561,6 +561,24 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     }
     
     
+    /// Registers the operation to undo a change of the rules.
+    ///
+    /// - Parameters:
+    ///   - actionName: The name of the action to undo.
+    ///   - handler: The operation to undo the change.
+    private func registerUndo(actionName: String, handler: @escaping @MainActor (MultipleReplaceViewController) -> Void) {
+        
+        guard let undoManager else { return }
+        
+        undoManager.registerUndo(withTarget: self, handler: handler)
+        
+        // keep the name of the original action while undoing
+        if !undoManager.isUndoing {
+            undoManager.setActionName(actionName)
+        }
+    }
+    
+    
     /// Performs undoable insertion of replacement definitions.
     ///
     /// - Parameters:
@@ -570,14 +588,8 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
         
         assert(replacements.count == rowIndexes.count)
         
-        // register undo
-        if let undoManager = self.undoManager {
-            undoManager.registerUndo(withTarget: self) { target in
-                target.removeReplacements(at: rowIndexes)
-            }
-            if !undoManager.isUndoing {
-                undoManager.setActionName(String(localized: "Insert Rule", table: "MultipleReplace", comment: "verb; undo action name"))
-            }
+        self.registerUndo(actionName: String(localized: "Insert Rule", table: "MultipleReplace", comment: "verb; undo action name")) { target in
+            target.removeReplacements(at: rowIndexes)
         }
         
         // update data
@@ -596,14 +608,9 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     /// - Parameter rowIndexes: Rows of definitions to remove.
     private func removeReplacements(at rowIndexes: IndexSet) {
         
-        // register undo
-        if let undoManager = self.undoManager {
-            undoManager.registerUndo(withTarget: self) { [replacements = self.definition.replacements.elements(at: rowIndexes)] target in
-                target.insertReplacements(replacements, at: rowIndexes)
-            }
-            if !undoManager.isUndoing {
-                undoManager.setActionName(String(localized: "Delete Rules", table: "MultipleReplace", comment: "verb; undo action name"))
-            }
+        let replacements = self.definition.replacements.elements(at: rowIndexes)
+        self.registerUndo(actionName: String(localized: "Delete Rules", table: "MultipleReplace", comment: "verb; undo action name")) { target in
+            target.insertReplacements(replacements, at: rowIndexes)
         }
         
         // update view
@@ -626,14 +633,9 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
         
         assert(replacements.count == rowIndexes.count)
         
-        // register undo
-        if let undoManager = self.undoManager {
-            undoManager.registerUndo(withTarget: self) { [replacements = self.definition.replacements.elements(at: rowIndexes)] target in
-                target.updateReplacements(replacements, at: rowIndexes)
-            }
-            if !undoManager.isUndoing {
-                undoManager.setActionName(String(localized: "Edit Rule", table: "MultipleReplace", comment: "verb; undo action name"))
-            }
+        let oldReplacements = self.definition.replacements.elements(at: rowIndexes)
+        self.registerUndo(actionName: String(localized: "Edit Rule", table: "MultipleReplace", comment: "verb; undo action name")) { target in
+            target.updateReplacements(oldReplacements, at: rowIndexes)
         }
         
         // update data
@@ -659,20 +661,14 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
         
         assert(sourceRows.count == destinationRows.count)
         
-        // register undo
-        if let undoManager = self.undoManager {
-            undoManager.registerUndo(withTarget: self) { target in
-                target.moveReplacements(from: destinationRows, to: sourceRows)
-            }
-            if !undoManager.isUndoing {
-                undoManager.setActionName(String(localized: "Move Rules", table: "MultipleReplace", comment: "verb; undo action name"))
-            }
+        self.registerUndo(actionName: String(localized: "Move Rules", table: "MultipleReplace", comment: "verb; undo action name")) { target in
+            target.moveReplacements(from: destinationRows, to: sourceRows)
         }
         
         // update data
-        let draggingItems = self.definition.replacements.elements(at: sourceRows)
+        let replacements = self.definition.replacements.elements(at: sourceRows)
         self.definition.replacements.remove(in: sourceRows)
-        self.definition.replacements.insert(draggingItems, at: destinationRows)
+        self.definition.replacements.insert(replacements, at: destinationRows)
         
         // update view
         self.tableView.beginUpdates()
@@ -931,54 +927,38 @@ extension MultipleReplaceViewController: NSTableViewDelegate {
         guard row >= 0, column >= 0 else { return }
         
         // update all selected checkboxes in the same column
-        let rowIndex = IndexSet(integer: row)
         let rowIndexes = (sender is NSButton && self.tableView.selectedRowIndexes.contains(row))
-            ? rowIndex.union(self.tableView.selectedRowIndexes)
-            : rowIndex
+            ? self.tableView.selectedRowIndexes
+            : [row]
         
         let identifier = self.tableView.tableColumns[column].identifier
+        let text = sender.stringValue
+        let isOn = (sender as? NSButton)?.state == .on
         
-        let replacements: [Replacement] = rowIndexes
-            .map { self.definition.replacements[$0] }
-            .map { replacement in
-                var replacement = replacement
-                
-                switch sender {
-                    case let textField as NSTextField:
-                        let value = textField.stringValue
-                        switch identifier {
-                            case .findString:
-                                replacement.findString = value
-                            case .replacementString:
-                                replacement.replacementString = value
-                            case .description:
-                                replacement.description = value.isEmpty ? nil : value
-                            default:
-                                preconditionFailure()
-                        }
-                        
-                    case let checkbox as NSButton:
-                        let value = (checkbox.state == .on)
-                        switch identifier {
-                            case .isEnabled:
-                                replacement.isEnabled = value
-                            case .ignoresCase:
-                                replacement.ignoresCase = value
-                            case .usesRegularExpression:
-                                replacement.usesRegularExpression = value
-                            default:
-                                preconditionFailure()
-                        }
-                        
-                    default:
-                        preconditionFailure()
-                }
-                
-                return replacement
+        let currentReplacements = self.definition.replacements.elements(at: rowIndexes)
+        let replacements = currentReplacements.map { replacement in
+            var replacement = replacement
+            switch identifier {
+                case .isEnabled:
+                    replacement.isEnabled = isOn
+                case .findString:
+                    replacement.findString = text
+                case .replacementString:
+                    replacement.replacementString = text
+                case .ignoresCase:
+                    replacement.ignoresCase = isOn
+                case .usesRegularExpression:
+                    replacement.usesRegularExpression = isOn
+                case .description:
+                    replacement.description = text.isEmpty ? nil : text
+                default:
+                    preconditionFailure()
             }
+            return replacement
+        }
         
         // -> Text fields send the action also when the editing ends without changes.
-        guard replacements != self.definition.replacements.elements(at: rowIndexes) else { return }
+        guard replacements != currentReplacements else { return }
         
         self.updateReplacements(replacements, at: rowIndexes)
     }
@@ -1035,15 +1015,12 @@ extension MultipleReplaceViewController: NSTableViewDataSource {
     /// Items are dropped somewhere.
     func tableView(_ tableView: NSTableView, draggingSession session: NSDraggingSession, endedAt screenPoint: NSPoint, operation: NSDragOperation) {
         
-        switch operation {
-            case .delete:  // ended at the Trash
-                guard let rows = session.draggingPasteboard.rows else { return }
-                
-                self.removeReplacements(at: rows)
-                
-            default:
-                break
-        }
+        guard
+            operation == .delete,  // ended at the Trash
+            let rows = session.draggingPasteboard.rows
+        else { return }
+        
+        self.removeReplacements(at: rows)
     }
 }
 
