@@ -239,7 +239,7 @@ private struct FindPanelFieldAccessoryView: View {
                 Text(result)
                     .monospacedDigit()
                     .padding(.horizontal, 2)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.secondary)
                     .background(.background)
                     .clipShape(.rect(cornerRadius: 2))
             }
