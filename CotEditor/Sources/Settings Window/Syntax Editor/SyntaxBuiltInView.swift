@@ -33,17 +33,15 @@ struct SyntaxBuiltInView: View {
             ContentUnavailableView {
                 Label {
                     Text("Managed by the app", tableName: "SyntaxEditor")
-                        .font(.system(size: 18))
-                        .fontWeight(.semibold)
                 } icon: {
                     Image(systemName: "pencil.slash")
                         .resizable()
                         .scaledToFit()
                         .frame(height: 64)
                 }
-                
             } description: {
                 Text(.init("SyntaxBuiltInView.description", defaultValue: "This language uses a structure-based, general-purpose parser called tree-sitter for syntax analysis.\nBecause the extraction rules are managed by the app, you can’t customize them.", table: "SyntaxEditor"))
+                    .font(.body)
             }
             .frame(maxHeight: .infinity, alignment: .center)
             

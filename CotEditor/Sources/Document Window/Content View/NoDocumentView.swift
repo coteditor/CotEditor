@@ -46,13 +46,10 @@ struct NoDocumentView: View {
         ContentUnavailableView {
             Label {
                 Text("No document selected", tableName: "Document")
-                    .font(.system(size: 16))
-                    .fontWeight(.medium)
             } icon: {
                 Image(systemName: "document")
                     .resizable()
                     .scaledToFit()
-                    .fontWeight(.light)
                     .frame(height: 64)
             }
         }
