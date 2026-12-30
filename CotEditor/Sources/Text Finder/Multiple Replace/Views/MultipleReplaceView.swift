@@ -570,7 +570,10 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
         
         guard let undoManager else { return }
         
-        undoManager.registerUndo(withTarget: self, handler: handler)
+        undoManager.registerUndo(withTarget: self) { target in
+            target.endEditing()  // finish editing before the edited row moves or disappears
+            handler(target)
+        }
         
         // keep the name of the original action while undoing
         if !undoManager.isUndoing {
@@ -613,11 +616,11 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
             target.insertReplacements(replacements, at: rowIndexes)
         }
         
-        // update view
-        self.tableView.removeRows(at: rowIndexes, withAnimation: [.slideUp, .effectFade])
-        
         // update data
         self.definition.replacements.remove(in: rowIndexes)
+        
+        // update view
+        self.tableView.removeRows(at: rowIndexes, withAnimation: [.slideUp, .effectFade])
         
         // notify modification
         self.updateNotificationDebouncer.schedule()

@@ -34,6 +34,7 @@
 - Fix an issue where a file closed with AppleScript in a folder document remained in the window.
 - Fix an issue where the alert about inconsistent line endings appeared again every time a document that was already open was opened.
 - Fix an issue where the alert about non-text files appeared needlessly, such as when choosing “Open as Plain Text” in the file preview or opening a package as a folder.
+- [trivial] Fix an issue in the Multiple Replace window where a rule could be overwritten with another one after deleting rules or undoing a change while editing.
 - [trivial] Fix an issue in the Multiple Replace window where a change in a rule was lost when selecting another definition right after making it.
 - [trivial] Fix an issue in the Multiple Replace window where the text being entered in a rule was lost when changing the advanced options.
 - [trivial] Fix an issue where a disconnected remote document remained open, and the option to make the file executable was ignored, when choosing “Save Available Text” while closing it.
