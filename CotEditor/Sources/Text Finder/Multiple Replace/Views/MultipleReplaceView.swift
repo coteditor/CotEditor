@@ -118,6 +118,9 @@ struct MultipleReplaceView: View {
         }
         .padding(.top, 10)
         .scenePadding([.horizontal, .bottom])
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)) { _ in
+            self.proxy.controller?.commitEditing()
+        }
     }
 }
 
@@ -289,12 +292,23 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     }
     
     
-    override func viewDidDisappear() {
+    override func viewWillAppear() {
         
-        super.viewDidDisappear()
+        super.viewWillAppear()
         
-        self.updateNotificationDebouncer.fire()
+        // -> AppKit does not post willTerminateNotification while sudden termination is enabled.
+        ProcessInfo.processInfo.disableSuddenTermination()
+    }
+    
+    
+    override func viewWillDisappear() {
+        
+        super.viewWillDisappear()
+        
+        self.commitEditing()
         self.proxy.resultMessage = nil
+        
+        ProcessInfo.processInfo.enableSuddenTermination()
     }
     
     
