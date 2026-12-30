@@ -44,7 +44,7 @@ struct MultipleReplaceSplitView: View {
     var body: some View {
         
         NavigationSplitView(columnVisibility: .constant(.all)) {
-            MultipleReplaceListView(selection: $selection, manager: self.manager, didReload: self.reloadSelection)
+            MultipleReplaceListView(selection: $selection, manager: self.manager, proxy: self.proxy, didReload: self.reloadSelection)
                 .environment(\.sidebarRowSize, .medium)
                 .navigationSplitViewColumnWidth(min: 80, ideal: 200)
         } detail: {

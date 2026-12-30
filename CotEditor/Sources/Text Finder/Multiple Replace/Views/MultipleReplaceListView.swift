@@ -30,6 +30,7 @@ struct MultipleReplaceListView: View {
     
     @Binding var selection: String?
     var manager: ReplacementManager = .shared
+    var proxy: MultipleReplaceTableProxy
     var didReload: () -> Void = { }
     
     
@@ -203,6 +204,8 @@ struct MultipleReplaceListView: View {
                    : .init("Action.duplicate.named.label", defaultValue: "Duplicate “\(selection)”"),
                    systemImage: "plus.square.on.square")
             {
+                self.proxy.controller?.commitEditing()
+                
                 do {
                     try self.manager.duplicateSetting(name: selection)
                 } catch {
@@ -229,6 +232,8 @@ struct MultipleReplaceListView: View {
                    : .init("Action.export.ellipsis.named.label", defaultValue: "Export “\(selection)”…"),
                    systemImage: "square.and.arrow.up")
             {
+                self.proxy.controller?.commitEditing()
+                
                 if let url = self.manager.urlForUserSetting(name: selection) {
                     self.exportingItem = TransferableReplacement(name: selection, url: url)
                     self.isExporterPresented = true
@@ -324,5 +329,5 @@ private struct TransferableReplacement: TransferableFile {
 #Preview(traits: .fixedLayout(width: 140, height: 300)) {
     @Previewable @State var selection: String?
     
-    MultipleReplaceListView(selection: $selection, manager: .shared)
+    MultipleReplaceListView(selection: $selection, manager: .shared, proxy: .init())
 }

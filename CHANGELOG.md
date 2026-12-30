@@ -36,6 +36,7 @@
 - Fix an issue where the alert about non-text files appeared needlessly, such as when choosing “Open as Plain Text” in the file preview or opening a package as a folder.
 - [trivial] Fix an issue where “Reload All Definitions” in the Multiple Replace window did not update the selected definition, so further edits could overwrite external changes.
 - [trivial] Fix an issue where closing the Multiple Replace window or quitting CotEditor while editing a rule could leave the change unsaved.
+- [trivial] Fix an issue in the Multiple Replace window where duplicating or exporting a definition right after editing it could omit the latest changes.
 - [trivial] Fix an issue in the Multiple Replace window where a rule could be overwritten with another one after deleting rules or undoing a change while editing.
 - [trivial] Fix an issue in the Multiple Replace window where a change in a rule was lost when selecting another definition right after making it.
 - [trivial] Fix an issue in the Multiple Replace window where the text being entered in a rule was lost when changing the advanced options.
