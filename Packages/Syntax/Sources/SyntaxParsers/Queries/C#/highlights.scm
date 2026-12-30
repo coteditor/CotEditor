@@ -108,6 +108,7 @@
 (fixed_statement "fixed" @keywords)
 (unsafe_statement "unsafe" @keywords)
 (unsafe_expression "unsafe" @keywords)
+(scoped_type "scoped" @keywords)
 (ref_type "readonly" @keywords)
 (function_pointer_parameter "readonly" @keywords)
 
@@ -141,6 +142,7 @@
 (join_clause name: (identifier) @variables)
 (join_into_clause name: (identifier) @variables)
 (query_expression name: (identifier) @variables)
+(parenthesized_variable_designation name: (identifier) @variables)
 (foreach_statement left: (identifier) @variables)
 
 
