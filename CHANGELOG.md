@@ -8,8 +8,8 @@
 - Open UNIX executable files with a shebang as plain text when selecting them in the file browser.
 - Update tree-sitter-c-sharp to 0.25.1.
 - Update tree-sitter-swift to 0.7.6 and improve parsing of the Swift syntax.
-- [trivial] Open text piped to the `cot` command faster, and keep the text from being cleared when undoing right after that.
-- [trivial] Display opened files without waiting for another file still being loaded when an empty untitled document is open or multiple files are opened at once.
+- [trivial] Prevent the Undo command from clearing the text piped to the `cot` command.
+- [trivial] Display each opened file as soon as it is loaded without waiting for the others.
 - [trivial] Update the syntax based on the filename whenever a document is renamed, such as in the window title bar or the Finder.
 - [beta] Improve overall stability and performance.
 - [beta] Update Czech, Korean, and Polish localizations.
@@ -18,42 +18,31 @@
 
 ### Fixes
 
-- Fix an issue in the YAML syntax where an apostrophe in a word, such as “don't”, could highlight the following lines as a string up to the next apostrophe (thanks to DaniilPak!).
-- Fix an issue where choosing “Save Available Text” in the alert about incompatible characters did not save the document, and could even close it without saving.
-- Fix an issue where CotEditor’s version could be lost when closing the document, or the same alert could appear again, after choosing to keep it in the alert about a change by another application.
+- Fix an issue in the YAML syntax where an apostrophe in a word, such as “don't”, could cause the following lines to be highlighted as a string (thanks to DaniilPak!).
+- Fix several issues with choosing “Save Available Text” in the alert about incompatible characters, such as leaving the document unsaved or closing it without saving.
+- Fix an issue where choosing “Keep CotEditor’s Version” in the external modification alert could lose the changes when closing the document, or display the same alert again.
 - Fix an issue where duplicating a document replaced incompatible characters without warning and displayed vertical text horizontally.
-- Fix an issue where saving an executable file reverted the changes that another application had made to its permissions while the file was open.
-- Fix an issue where unsent changes in a disconnected remote document were lost without confirmation when quitting CotEditor while the “Reopen windows from last session” option is off.
-- Fix an issue where a remote document was marked as saved even if sending the changes failed, and could be closed without confirmation, while the “Enable Auto Save with Versions” option is off.
-- Fix an issue in folder documents where the file preview was not updated when the file was modified by another application or renamed.
-- Fix an issue in folder documents where opening the file being previewed from outside the window, such as in the Finder, did nothing.
-- Fix an issue in folder documents where a file edited in the window and then opened from outside could close unexpectedly when selecting another file in the file browser.
-- Fix an issue where an extra blank document could be created when launching CotEditor by creating a new document with AppleScript or the `cot` command.
-- Fix an issue where the default syntax was not applied to new documents created with AppleScript or the `cot` command.
-- Fix an issue where the text specified with the `contents` property was ignored when creating a new document with AppleScript.
-- Fix an issue where a file closed with AppleScript in a folder document remained in the window.
-- Fix an issue where the alert about inconsistent line endings appeared again every time a document that was already open was opened.
+- Fix an issue where saving an executable file reverted permission changes made by another app while the file was open.
+- Fix several issues with the file preview in folder documents, such as not being updated when the file was modified by another app or renamed.
+- Fix several issues in folder documents where a file already open in the window could not be opened from outside, such as from the Finder, or closed unexpectedly afterward.
+- Fix an issue where the alert about inconsistent line endings appeared again when opening a document that was already open.
 - Fix an issue where the alert about non-text files appeared needlessly, such as when choosing “Open as Plain Text” in the file preview or opening a package as a folder.
-- [trivial] Fix an issue where reloading themes or Multiple Replace definitions did not update the selected one.
-- [trivial] Fix an issue where closing the Multiple Replace window or quitting CotEditor while editing a rule could leave the change unsaved.
-- [trivial] Fix an issue in the Multiple Replace window where duplicating or exporting a definition right after editing it could omit the latest changes.
-- [trivial] Fix an issue in the Multiple Replace window where a rule could be overwritten with another one after deleting rules or undoing a change while editing.
-- [trivial] Fix an issue in the Multiple Replace window where a change in a rule was lost when selecting another definition right after making it.
-- [trivial] Fix an issue in the Multiple Replace window where the text being entered in a rule was lost when changing the advanced options.
-- [trivial] Fix an issue where “Highlight All” in the Multiple Replace window left previous highlights in the document when no matches were found.
+- Fix several issues when creating new documents with AppleScript or the `cot` command, such as the default syntax not being applied, the `contents` property being ignored, or an extra blank document being created on launch.
+- Fix an issue in folder documents where a file closed with AppleScript remained in the window.
+- Fix an issue where unsent changes in a disconnected remote document were lost without confirmation when quitting CotEditor while the “Reopen windows from last session” option is off.
+- Fix an issue where a remote document was marked as saved even if sending the changes failed, while the “Enable Auto Save with Versions” option is off.
+- [trivial] Fix several issues in the Multiple Replace window where changes in rules could be lost or overwrite another rule, such as when selecting another definition, deleting rules, or closing the window while editing.
+- [trivial] Fix an issue in the Multiple Replace window where Highlight All left the previous highlights in the document when no matches were found.
 - [trivial] Fix an issue in the Multiple Replace window where the Undo command could remain available but do nothing after switching definitions.
-- [trivial] Fix an issue where a disconnected remote document remained open, and the option to make the file executable was ignored, when choosing “Save Available Text” while closing it.
+- [trivial] Fix an issue where reloading themes or Multiple Replace definitions did not update the selected one.
 - [trivial] Fix an issue in folder documents where the dot for unsaved changes remained in the close button after moving the edited file to the Trash or opening it in a new window.
-- [trivial] Fix an issue in folder documents where opening a file being edited in another folder window did not bring that window to the front if the file was not displayed there.
-- [trivial] Fix an issue in folder documents where the file preview disappeared after canceling opening the file in a new window.
-- [trivial] Fix an issue where files opened at once could be added as tabs to another window when files already open or folders were opened together.
+- [trivial] Fix an issue where files opened at once could be added as tabs to another window when some of them were folders or already open.
 - [trivial] Fix an issue where the alert about large files was not displayed for non-text files.
-- [trivial] Fix an issue where the manually selected syntax and text encoding of a newly created document could be reset when the file was modified by another application.
-- [trivial] Fix an issue where the “When nothing else is open” setting was not applied properly on launch under certain rare conditions.
-- [trivial] Fix an issue where the app relaunched the next time it was quit after canceling the restart for the “Enable Auto Save with Versions” option.
+- [trivial] Fix an issue where the manually selected syntax and text encoding of a newly created document could be reset when the file was modified by another app.
+- [trivial] Fix an issue where the “When nothing else is open” setting was occasionally not applied on launch.
+- [trivial] Fix an issue where canceling the restart for the “Enable Auto Save with Versions” option caused the app to relaunch the next time it was quit.
 - [trivial] Fix an issue where a document saved while still empty could be closed when opening another file.
-- [beta] Fix an issue where `insert_final_newline` in EditorConfig files interrupted text input with an input method when autosaving, and was ignored when saving a new document for the first time.
-- [beta][trivial] Fix an issue where the settings in EditorConfig files were not updated when renaming or moving a document.
+- [beta] Fix several issues with EditorConfig support, such as `insert_final_newline` interrupting text input with an input method when autosaving, or the settings not being updated when renaming or moving a document.
 
 
 ### Known Issues
