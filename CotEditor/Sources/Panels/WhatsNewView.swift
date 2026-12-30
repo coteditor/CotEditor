@@ -30,6 +30,7 @@ struct WhatsNewView: View {
     
     var releases: [FeatureRelease]
     
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dismiss) private var dismiss
     
     @Namespace private var namespace
@@ -116,7 +117,7 @@ struct WhatsNewView: View {
             .controlSize(.extraLarge)
             .scenePadding(.horizontal)
         }
-        .animation(.default, value: self.selection)
+        .animation(self.reduceMotion ? nil : .default, value: self.selection)
         .focusScope(self.namespace)
         .scenePadding(.vertical)
         .frame(width: 470)
