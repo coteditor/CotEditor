@@ -13,6 +13,7 @@
 - [trivial] Update the syntax based on the filename whenever a document is renamed, such as in the window title bar or the Finder.
 - [beta] Improve overall stability and performance.
 - [beta] Update Czech, Korean, and Polish localizations.
+- [beta][non-AppStore ver.] Update Sparkle from 2.11.1 to 2.11.2.
 
 
 ### Fixes
