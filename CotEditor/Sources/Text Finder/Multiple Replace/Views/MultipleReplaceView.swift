@@ -31,7 +31,7 @@ import TextFind
 
 struct MultipleReplaceView: View {
     
-    var settingName: String?
+    var settingName: String
     var setting: MultipleReplace
     var updateHandler: (String, MultipleReplace) -> Void
     
@@ -138,7 +138,7 @@ private struct MultipleReplaceTableView: NSViewControllerRepresentable {
     
     typealias NSViewControllerType = MultipleReplaceViewController
     
-    var settingName: String?
+    var settingName: String
     var setting: MultipleReplace
     var proxy: MultipleReplaceTableProxy
     var updateHandler: (String, MultipleReplace) -> Void
@@ -155,7 +155,18 @@ private struct MultipleReplaceTableView: NSViewControllerRepresentable {
     
     func updateNSViewController(_ nsViewController: MultipleReplaceViewController, context: Context) {
         
+        // -> A handler invoked during a view update refers to the state at the time when it was created.
+        nsViewController.updateHandler = self.updateHandler
         nsViewController.change(settingName: self.settingName, setting: self.setting)
+    }
+    
+    
+    static func dismantleNSViewController(_ nsViewController: MultipleReplaceViewController, coordinator: ()) {
+        
+        nsViewController.commitEditing()
+        
+        // -> The undo manager belongs to the window and outlives the controller.
+        nsViewController.undoManager?.removeAllActions(withTarget: nsViewController)
     }
 }
 
@@ -167,13 +178,14 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     
     // MARK: Public Properties
     
+    var updateHandler: (String, MultipleReplace) -> Void
+    
     var settings: MultipleReplace.Settings  { self.definition.settings }
     
     
     // MARK: Private Properties
     
     private let proxy: MultipleReplaceTableProxy
-    private let updateHandler: (String, MultipleReplace) -> Void
     private var settingName: String?
     
     private var definition = MultipleReplace()
@@ -403,9 +415,9 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     /// Changes the replacement definition to edit.
     ///
     /// - Parameters:
-    ///   - settingName: The name of the setting to edit, or `nil` if no setting is selected.
+    ///   - settingName: The name of the setting to edit.
     ///   - setting: The setting to edit.
-    func change(settingName: String?, setting: MultipleReplace) {
+    func change(settingName: String, setting: MultipleReplace) {
         
         // keep the edits waiting to be saved
         // -> SwiftUI can pass the previous setting again before switching to another one.

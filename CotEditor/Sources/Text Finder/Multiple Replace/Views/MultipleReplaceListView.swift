@@ -143,7 +143,7 @@ struct MultipleReplaceListView: View {
                     self.error = error
                     return
                 }
-                self.selection = self.settingNames.first
+                self.selection = self.manager.settingNames.first
             }
         } message: { _ in
             Text(.init("DeletionConfirmation.message", defaultValue: "This action cannot be undone."))

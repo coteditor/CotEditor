@@ -47,11 +47,24 @@ struct MultipleReplaceSplitView: View {
                 .environment(\.sidebarRowSize, .medium)
                 .navigationSplitViewColumnWidth(min: 80, ideal: 200)
         } detail: {
-            MultipleReplaceView(settingName: self.settingName, setting: self.setting) { name, setting in
-                if name == self.settingName {
-                    self.setting = setting
+            if let settingName {
+                MultipleReplaceView(settingName: settingName, setting: self.setting) { name, setting in
+                    if name == self.settingName {
+                        self.setting = setting
+                    }
+                    self.save(setting: setting, name: name)
                 }
-                self.save(setting: setting, name: name)
+            } else {
+                ContentUnavailableView {
+                    Label {
+                        Text("No definition selected", tableName: "MultipleReplace")
+                    } icon: {
+                        Image(systemName: "list.bullet.rectangle")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(height: 48)
+                    }
+                }
             }
         }
         .onChange(of: self.selection, initial: true) { _, newValue in
