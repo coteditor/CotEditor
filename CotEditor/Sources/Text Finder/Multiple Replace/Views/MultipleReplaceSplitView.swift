@@ -47,7 +47,7 @@ struct MultipleReplaceSplitView: View {
                 .environment(\.sidebarRowSize, .medium)
                 .navigationSplitViewColumnWidth(min: 80, ideal: 200)
         } detail: {
-            MultipleReplaceView(settingName: self.settingName, setting: $setting) { name, setting in
+            MultipleReplaceView(settingName: self.settingName, setting: self.setting) { name, setting in
                 if name == self.settingName {
                     self.setting = setting
                 }

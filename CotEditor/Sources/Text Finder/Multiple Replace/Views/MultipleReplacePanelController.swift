@@ -8,7 +8,7 @@
 //
 //  ---------------------------------------------------------------------------
 //
-//  © 2023-2025 1024jp
+//  © 2023-2026 1024jp
 //
 //  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
@@ -43,6 +43,7 @@ final class MultipleReplacePanelController: NSWindowController {
         window.level = .floating
         window.titlebarAppearsTransparent = true
         window.standardWindowButton(.zoomButton)?.isEnabled = false
+        window.setContentSize(NSSize(width: 840, height: 280))
         window.title = String(localized: "Multiple Replace", table: "MultipleReplace", comment: "window title")
         
         self.init(window: window)

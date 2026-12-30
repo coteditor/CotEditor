@@ -6532,7 +6532,7 @@
       }
     },
     "Highlight All" : {
-      "comment" : "verb; menu item",
+      "comment" : "verb; button\nverb; menu item",
       "localizations" : {
         "cs" : {
           "stringUnit" : {

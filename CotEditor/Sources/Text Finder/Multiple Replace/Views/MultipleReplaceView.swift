@@ -28,20 +28,129 @@ import SwiftUI
 import Defaults
 import TextFind
 
-struct MultipleReplaceView: NSViewControllerRepresentable {
+struct MultipleReplaceView: View {
+    
+    var settingName: String?
+    var setting: MultipleReplace
+    var updateHandler: (String, MultipleReplace) -> Void
+    
+    @AppStorage(.findInSelection) private var inSelection: Bool
+    
+    @State private var proxy = MultipleReplaceTableProxy()
+    @State private var isSettingsPresented = false
+    
+    
+    var body: some View {
+        
+        VStack(alignment: .leading) {
+            Text("Replace using these rules in order, from top to bottom:", tableName: "MultipleReplace")
+            
+            MultipleReplaceTableView(settingName: self.settingName, setting: self.setting, proxy: self.proxy, updateHandler: self.updateHandler)
+                .frame(minHeight: 120)
+            
+            HStack(alignment: .firstTextBaseline) {
+                ControlGroup {
+                    Button(.init("Action.add.label", defaultValue: "Add"), systemImage: "plus") {
+                        self.proxy.controller?.add()
+                    }
+                    .help(.init("Action.add.tooltip", defaultValue: "Add new item"))
+                    
+                    Button(.init("Action.delete.label", defaultValue: "Delete"), systemImage: "minus") {
+                        self.proxy.controller?.remove()
+                    }
+                    .help(.init("Action.delete.tooltip", defaultValue: "Delete selected items"))
+                    .disabled(!self.proxy.hasSelection)
+                }
+                
+                Spacer()
+                
+                if self.proxy.hasInvalidRule {
+                    Label(.init("Invalid rules will be skipped.", table: "MultipleReplace"), systemImage: "exclamationmark.triangle")
+                        .symbolVariant(.fill)
+                        .symbolRenderingMode(.multicolor)
+                        .controlSize(.small)
+                }
+                
+                Button(.init("Advanced options", table: "TextFind", comment: "accessibility label"), systemImage: "ellipsis") {
+                    self.isSettingsPresented.toggle()
+                }
+                .help(.init("Show advanced options", table: "TextFind", comment: "tooltip"))
+                .symbolVariant(.circle)
+                .labelStyle(.iconOnly)
+                .popover(isPresented: $isSettingsPresented, arrowEdge: .trailing) {
+                    if let controller = self.proxy.controller {
+                        MultipleReplaceSettingsView(settings: controller.settings) { controller.change(settings: $0) }
+                            .scenePadding()
+                    }
+                }
+            }
+            
+            HStack(alignment: .firstTextBaseline) {
+                HelpLink(anchor: "howto_multiple_replace")
+                
+                Spacer()
+                
+                Text(self.proxy.resultMessage ?? "")
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .controlSize(.small)
+                    .frame(minWidth: 72, alignment: .trailing)
+                
+                Toggle(.init("In Selection", table: "TextFind", comment: "checkbox"), isOn: $inSelection)
+                    .help(.init("Select to replace only in the selection.", table: "MultipleReplace", comment: "tooltip"))
+                    .controlSize(.small)
+                    .fixedSize()
+                
+                Button(.init("Highlight All", table: "TextFind", comment: "verb; button")) {
+                    self.proxy.controller?.highlightAll()
+                }
+                .help(.init("Highlight all matches of the replacement rules.", table: "MultipleReplace", comment: "tooltip"))
+                .fixedSize()
+                
+                Button(.init("Replace All", table: "TextFind", comment: "verb; button")) {
+                    self.proxy.controller?.replaceAll()
+                }
+                .help(.init("Replace all matches according to the replacement rules.", table: "MultipleReplace", comment: "tooltip"))
+                .fixedSize()
+            }
+            .padding(.top, 12)
+        }
+        .padding(.top, 10)
+        .scenePadding([.horizontal, .bottom])
+    }
+}
+
+
+// MARK: - Table
+
+@MainActor @Observable final class MultipleReplaceTableProxy {
+    
+    fileprivate(set) var hasSelection = false
+    fileprivate(set) var hasInvalidRule = false
+    fileprivate(set) var resultMessage: String?
+    
+    @ObservationIgnored fileprivate(set) weak var controller: MultipleReplaceViewController?
+}
+
+
+private struct MultipleReplaceTableView: NSViewControllerRepresentable {
     
     typealias NSViewControllerType = MultipleReplaceViewController
     
     var settingName: String?
-    @Binding var setting: MultipleReplace
+    var setting: MultipleReplace
+    var proxy: MultipleReplaceTableProxy
     var updateHandler: (String, MultipleReplace) -> Void
     
     
     func makeNSViewController(context: Context) -> MultipleReplaceViewController {
         
-        NSStoryboard(name: "MultipleReplaceView", bundle: nil).instantiateInitialController { coder in
-            MultipleReplaceViewController(coder: coder, updateHandler: self.updateHandler)
+        let viewController: MultipleReplaceViewController = NSStoryboard(name: "MultipleReplaceView", bundle: nil).instantiateInitialController { coder in
+            MultipleReplaceViewController(coder: coder, proxy: self.proxy, updateHandler: self.updateHandler)
         }!
+        self.proxy.controller = viewController
+        
+        return viewController
     }
     
     
@@ -57,8 +166,14 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     private typealias Replacement = MultipleReplace.Replacement
     
     
+    // MARK: Public Properties
+    
+    var settings: MultipleReplace.Settings  { self.definition.settings }
+    
+    
     // MARK: Private Properties
     
+    private let proxy: MultipleReplaceTableProxy
     private let updateHandler: (String, MultipleReplace) -> Void
     private var settingName: String?
     
@@ -66,17 +181,14 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     private lazy var updateNotificationDebouncer = Debouncer(delay: .seconds(1)) { [weak self] in self?.notifyUpdate() }
     private var settingUpdateObserver: NotificationCenter.ObservationToken?
     
-    @objc private dynamic var hasInvalidSetting = false
-    @objc private dynamic var resultMessage: String?
-    
     @IBOutlet private weak var tableView: NSTableView?
-    @IBOutlet private weak var addRemoveButton: NSSegmentedControl?
     
     
     // MARK: Lifecycle
     
-    required init?(coder: NSCoder, updateHandler: @escaping (String, MultipleReplace) -> Void) {
+    required init?(coder: NSCoder, proxy: MultipleReplaceTableProxy, updateHandler: @escaping (String, MultipleReplace) -> Void) {
         
+        self.proxy = proxy
         self.updateHandler = updateHandler
         
         super.init(coder: coder)
@@ -117,9 +229,6 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
             column.headerCell.setAccessibilityLabel(column.headerToolTip)
         }
         
-        self.addRemoveButton?.setToolTip(String(localized: "Action.add.tooltip", defaultValue: "Add new item"), forSegment: 0)
-        self.addRemoveButton?.setToolTip(String(localized: "Action.delete.tooltip", defaultValue: "Delete selected items"), forSegment: 1)
-        
         self.settingUpdateObserver = NotificationCenter.default.addObserver(of: ReplacementManager.shared, for: DidManagerUpdateSettingMessage.self) { [weak self] message in
             self?.didUpdateSetting(message.change)
         }
@@ -131,7 +240,7 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
         super.viewDidDisappear()
         
         self.updateNotificationDebouncer.fire()
-        self.resultMessage = nil
+        self.proxy.resultMessage = nil
     }
     
     
@@ -152,8 +261,6 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     func validateUserInterfaceItem(_ item: any NSValidatedUserInterfaceItem) -> Bool {
         
         switch item.action {
-            case #selector(batchReplaceAll):
-                return self.client?.isEditable == true
             case #selector(moveRulesUp):
                 return self.canMoveRules(at: self.clickedRows, down: false)
             case #selector(moveRulesDown):
@@ -166,19 +273,24 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     }
     
     
-    /// The segmented control for the add/remove actions was clicked.
-    @IBAction func addRemove(_ sender: NSSegmentedControl) {
+    /// Moves the clicked rules up by one row.
+    @IBAction func moveRulesUp(_ sender: Any?) {
         
-        switch sender.selectedSegment {
-            case 0: self.add(sender)
-            case 1: self.remove(sender)
-            default: preconditionFailure()
-        }
+        self.moveRules(at: self.clickedRows, down: false)
     }
     
     
+    /// Moves the clicked rules down by one row.
+    @IBAction func moveRulesDown(_ sender: Any?) {
+        
+        self.moveRules(at: self.clickedRows, down: true)
+    }
+    
+    
+    // MARK: Public Methods
+    
     /// Adds a new replacement rule at the end.
-    @IBAction func add(_ sender: Any?) {
+    func add() {
         
         self.endEditing()
         
@@ -198,7 +310,7 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     
     
     /// Removes selected replacement rules.
-    @IBAction func remove(_ sender: Any?) {
+    func remove() {
         
         self.endEditing()
         
@@ -209,69 +321,34 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
         self.removeReplacements(at: rowIndexes)
         
         if self.definition.replacements.isEmpty {
-            self.add(nil)
+            self.add()
         }
-    }
-    
-    
-    /// Moves the clicked rules up by one row.
-    @IBAction func moveRulesUp(_ sender: Any?) {
-        
-        self.moveRules(at: self.clickedRows, down: false)
-    }
-    
-    
-    /// Moves the clicked rules down by one row.
-    @IBAction func moveRulesDown(_ sender: Any?) {
-        
-        self.moveRules(at: self.clickedRows, down: true)
-    }
-    
-    
-    /// Shows the advanced options view.
-    @IBAction func showOptions(_ sender: NSButton) {
-        
-        if let viewController = self.presentedViewControllers?.first(where: { $0 is NSHostingController<MultipleReplaceSettingsView> }) {
-            return self.dismiss(viewController)
-        }
-        
-        let view = MultipleReplaceSettingsView(settings: self.definition.settings) { settings in
-            guard self.definition.settings != settings else { return }
-            
-            self.definition.settings = settings
-            self.tableView?.reloadData()  // update regex highlight for replacement string
-            self.updateNotificationDebouncer.schedule()
-        }
-        .scenePadding()
-        let viewController = NSHostingController(rootView: view)
-        
-        self.present(viewController, asPopoverRelativeTo: sender.bounds, of: sender, preferredEdge: .maxX, behavior: .transient)
     }
     
     
     /// Highlights all matches in the target textView.
-    @IBAction func highlight(_ sender: Any?) {
+    func highlightAll() {
         
         self.endEditing()
-        self.hasInvalidSetting = !self.definition.validate()
-        self.resultMessage = nil
+        self.proxy.hasInvalidRule = !self.definition.validate()
+        self.proxy.resultMessage = nil
         
         guard let textView = self.client else { return NSSound.beep() }
         
         let inSelection = UserDefaults.standard[.findInSelection]
         
         Task {
-            self.resultMessage = try? await textView.highlight(self.definition, inSelection: inSelection)
+            self.proxy.resultMessage = try? await textView.highlight(self.definition, inSelection: inSelection)
         }
     }
     
     
     /// Performs replacement with current set.
-    @IBAction func batchReplaceAll(_ sender: Any?) {
+    func replaceAll() {
         
         self.endEditing()
-        self.hasInvalidSetting = !self.definition.validate()
-        self.resultMessage = nil
+        self.proxy.hasInvalidRule = !self.definition.validate()
+        self.proxy.resultMessage = nil
         
         guard
             let textView = self.client,
@@ -282,12 +359,10 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
         let inSelection = UserDefaults.standard[.findInSelection]
         
         Task {
-            self.resultMessage = try? await textView.replaceAll(self.definition, inSelection: inSelection)
+            self.proxy.resultMessage = try? await textView.replaceAll(self.definition, inSelection: inSelection)
         }
     }
     
-    
-    // MARK: Public Methods
     
     /// Sets another replacement definition.
     ///
@@ -312,13 +387,28 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
         
         self.settingName = settingName
         self.definition = setting
-        self.hasInvalidSetting = false
-        self.resultMessage = nil
+        self.proxy.hasInvalidRule = false
+        self.proxy.resultMessage = nil
         
         self.undoManager?.removeAllActions(withTarget: self)
         self.tableView?.reloadData()
         
-        self.invalidateRemoveButton()
+        self.invalidateSelection()
+    }
+    
+    
+    /// Changes the advanced find options.
+    ///
+    /// - Parameters:
+    ///   - settings: The options to set.
+    func change(settings: MultipleReplace.Settings) {
+        
+        guard self.definition.settings != settings else { return }
+        
+        self.endEditing()
+        self.definition.settings = settings
+        self.tableView?.reloadData()  // update regex highlight for replacement string
+        self.updateNotificationDebouncer.schedule()
     }
     
     
@@ -429,11 +519,10 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     }
     
     
-    /// Validates the availability of the remove button.
-    private func invalidateRemoveButton() {
+    /// Updates whether any rule is selected.
+    private func invalidateSelection() {
         
-        let canRemove = self.tableView?.selectedRowIndexes.isEmpty == false
-        self.addRemoveButton?.setEnabled(canRemove, forSegment: 1)
+        self.proxy.hasSelection = self.tableView?.selectedRowIndexes.isEmpty == false
     }
     
     
@@ -595,7 +684,7 @@ extension MultipleReplaceViewController: NSTableViewDelegate {
     /// Invoked when the selection did change.
     func tableViewSelectionDidChange(_ notification: Notification) {
         
-        self.invalidateRemoveButton()
+        self.invalidateSelection()
     }
     
     

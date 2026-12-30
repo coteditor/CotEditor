@@ -29,7 +29,7 @@ import TextFind
 struct MultipleReplaceSettingsView: View {
     
     @State var settings: MultipleReplace.Settings
-    var completionHandler: (MultipleReplace.Settings) -> Void = { _ in }
+    var updateHandler: (MultipleReplace.Settings) -> Void = { _ in }
     
     
     // MARK: View
@@ -61,8 +61,8 @@ struct MultipleReplaceSettingsView: View {
                 )
             }
         }
-        .onDisappear {
-            self.completionHandler(self.settings)
+        .onChange(of: self.settings) { _, newValue in
+            self.updateHandler(newValue)
         }
         .controlSize(.small)
     }
