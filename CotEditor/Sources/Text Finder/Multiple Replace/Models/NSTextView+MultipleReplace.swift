@@ -61,6 +61,7 @@ extension NSTextView {
         
         // perform
         let ranges = try await foundRanges.get()
+        
         guard progress.state != .cancelled else { throw CancellationError() }
         
         self.isEditable = wasEditable
