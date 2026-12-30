@@ -49,21 +49,21 @@ struct SyntaxHighlightEditView: View {
             
             // create a table with wrapped values and then find the editable item again in each column to enable sorting (2025-07, macOS 26)
             Table(self.items, selection: $selection, sortOrder: $sortOrder) {
-                TableColumn(.init("RE", table: "SyntaxEditor", comment: "table column header (RE for Regular Expression)"), value: \.value.isRegularExpression, comparator: BoolComparator()) { wrappedItem in
+                TableColumn(.init("ColumnHeader.re.label", defaultValue: "RE", comment: "RE for Regular Expression"), value: \.value.isRegularExpression, comparator: BoolComparator()) { wrappedItem in
                     if let item = self.item(with: wrappedItem.id, in: itemIndexes) {
                         Toggle(isOn: $items.selectionBinding(for: item, selection: $selection, keyPath: \.value.isRegularExpression), label: EmptyView.init)
-                            .help(.init("Regular Expression", table: "SyntaxEditor", comment: "tooltip for RE checkbox"))
-                            .accessibilityLabel(.init("Regular Expression", table: "SyntaxEditor", comment: "tooltip for RE checkbox"))
+                            .help(.init("ColumnHeader.re.tooltip", defaultValue: "Regular Expression"))
+                            .accessibilityLabel(.init("ColumnHeader.re.tooltip", defaultValue: "Regular Expression"))
                     }
                 }
                 .width(24)
                 .alignment(.center)
                 
-                TableColumn(.init("IC", table: "SyntaxEditor", comment: "table column header (IC for Ignore Case)"), value: \.value.ignoreCase, comparator: BoolComparator()) { wrappedItem in
+                TableColumn(.init("ColumnHeader.ic.label", defaultValue: "IC", comment: "IC for Ignore Case"), value: \.value.ignoreCase, comparator: BoolComparator()) { wrappedItem in
                     if let item = self.item(with: wrappedItem.id, in: itemIndexes) {
                         Toggle(isOn: $items.selectionBinding(for: item, selection: $selection, keyPath: \.value.ignoreCase), label: EmptyView.init)
-                            .help(.init("Ignore Case", table: "SyntaxEditor", comment: "tooltip for IC checkbox"))
-                            .accessibilityLabel(.init("Ignore Case", table: "SyntaxEditor", comment: "tooltip for IC checkbox"))
+                            .help(.init("ColumnHeader.ic.tooltip", defaultValue: "Ignore Case"))
+                            .accessibilityLabel(.init("ColumnHeader.ic.tooltip", defaultValue: "Ignore Case"))
                     }
                 }
                 .width(24)
@@ -105,7 +105,7 @@ struct SyntaxHighlightEditView: View {
                 }
                 .alignment(.center)
                 
-                TableColumn(.init("Description", table: "SyntaxEditor", comment: "table column header"), sortUsing: KeyPathComparator(\.value.description)) { wrappedItem in
+                TableColumn(.init("ColumnHeader.description.label", defaultValue: "Description"), sortUsing: KeyPathComparator(\.value.description)) { wrappedItem in
                     if let item = self.item(with: wrappedItem.id, in: itemIndexes) {
                         TextField(text: item.value.description ?? "", label: EmptyView.init)
                     }

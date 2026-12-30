@@ -223,7 +223,7 @@ private struct StringDelimitersEditView: View {
                 )
                 TextField(text: binding, label: EmptyView.init)
             }
-            TableColumn(.init("Description", table: "SyntaxEditor", comment: "table column header")) { $item in
+            TableColumn(.init("ColumnHeader.description.label", defaultValue: "Description")) { $item in
                 TextField(text: $item.value.description ?? "", label: EmptyView.init)
             }
         }
@@ -267,7 +267,7 @@ private struct CharacterDelimitersEditView: View {
                 )
                 TextField(text: binding, label: EmptyView.init)
             }
-            TableColumn(.init("Description", table: "SyntaxEditor", comment: "table column header")) { $item in
+            TableColumn(.init("ColumnHeader.description.label", defaultValue: "Description")) { $item in
                 TextField(text: $item.value.description ?? "", label: EmptyView.init)
             }
         }
@@ -297,10 +297,10 @@ private struct BlockEditView: View {
     var body: some View {
         
         Table($items, selection: $selection) {
-            TableColumn(.init("IC", table: "SyntaxEditor", comment: "table column header (IC for Ignore Case)")) { $item in
+            TableColumn(.init("ColumnHeader.ic.label", defaultValue: "IC", comment: "IC for Ignore Case")) { $item in
                 Toggle(isOn: $items.selectionBinding(for: $item, selection: $selection, keyPath: \.value.ignoreCase), label: EmptyView.init)
-                    .help(.init("Ignore Case", table: "SyntaxEditor", comment: "tooltip for IC checkbox"))
-                    .accessibilityLabel(.init("Ignore Case", table: "SyntaxEditor", comment: "tooltip for IC checkbox"))
+                    .help(.init("ColumnHeader.ic.tooltip", defaultValue: "Ignore Case"))
+                    .accessibilityLabel(.init("ColumnHeader.ic.tooltip", defaultValue: "Ignore Case"))
             }
             .width(34)
             .alignment(.center)
@@ -311,7 +311,7 @@ private struct BlockEditView: View {
             TableColumn(.init("End String", table: "SyntaxEditor", comment: "table column header")) { $item in
                 TextField(text: $item.value.end ?? "", label: EmptyView.init)
             }
-            TableColumn(.init("Description", table: "SyntaxEditor", comment: "table column header")) { $item in
+            TableColumn(.init("ColumnHeader.description.label", defaultValue: "Description")) { $item in
                 TextField(text: $item.value.description ?? "", label: EmptyView.init)
             }
         }

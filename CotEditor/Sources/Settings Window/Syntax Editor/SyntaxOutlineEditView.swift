@@ -44,10 +44,10 @@ struct SyntaxOutlineEditView: View {
         
         VStack(alignment: .leading) {
             Table($items, selection: $selection) {
-                TableColumn(.init("IC", table: "SyntaxEditor", comment: "table column header (IC for Ignore Case)")) { $item in
+                TableColumn(.init("ColumnHeader.ic.label", defaultValue: "IC", comment: "IC for Ignore Case")) { $item in
                     Toggle(isOn: $item.value.ignoreCase, label: EmptyView.init)
-                        .help(.init("Ignore Case", table: "SyntaxEditor", comment: "tooltip for IC checkbox"))
-                        .accessibilityLabel(.init("Ignore Case", table: "SyntaxEditor", comment: "tooltip for IC checkbox"))
+                        .help(.init("ColumnHeader.ic.tooltip", defaultValue: "Ignore Case"))
+                        .accessibilityLabel(.init("ColumnHeader.ic.tooltip", defaultValue: "Ignore Case"))
                 }
                 .width(24)
                 .alignment(.center)
@@ -83,7 +83,7 @@ struct SyntaxOutlineEditView: View {
                 }
                 .width(min: 40, ideal: 140)
                 
-                TableColumn(.init("Description", table: "SyntaxEditor", comment: "table column header")) { $item in
+                TableColumn(.init("ColumnHeader.description.label", defaultValue: "Description")) { $item in
                     TextField(text: $item.value.description ?? "", label: EmptyView.init)
                 }
                 .width(min: 40, ideal: 100)

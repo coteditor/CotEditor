@@ -235,15 +235,15 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
             NSTableColumn(.replacementString,
                           title: String(localized: "Replace With", table: "MultipleReplace", comment: "table column header")),
             NSTableColumn(.usesRegularExpression,
-                          title: String(localized: "RE", table: "MultipleReplace", comment: "table column header (RE for Regular Expression)"),
-                          toolTip: String(localized: "Regular Expression", table: "MultipleReplace", comment: "tooltip for RE checkbox"),
+                          title: String(localized: "ColumnHeader.re.label", defaultValue: "RE", comment: "RE for Regular Expression"),
+                          toolTip: String(localized: "ColumnHeader.re.tooltip", defaultValue: "Regular Expression"),
                           fixedWidth: 28),
             NSTableColumn(.ignoresCase,
-                          title: String(localized: "IC", table: "MultipleReplace", comment: "table column header (IC for Ignore Case)"),
-                          toolTip: String(localized: "Ignore Case", table: "MultipleReplace", comment: "tooltip for IC checkbox"),
+                          title: String(localized: "ColumnHeader.ic.label", defaultValue: "IC", comment: "IC for Ignore Case"),
+                          toolTip: String(localized: "ColumnHeader.ic.tooltip", defaultValue: "Ignore Case"),
                           fixedWidth: 28),
             NSTableColumn(.description,
-                          title: String(localized: "Description", table: "MultipleReplace", comment: "table column header")),
+                          title: String(localized: "ColumnHeader.description.label", defaultValue: "Description")),
         ]
         for column in columns {
             tableView.addTableColumn(column)

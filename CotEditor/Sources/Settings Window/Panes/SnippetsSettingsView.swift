@@ -201,7 +201,7 @@ private struct FileDropView: View {
                         .help(.init("File extensions of dropped files (comma-separated).", table: "SnippetsSettings", comment: "tooltip"))
                 }
                 
-                TableColumn(.init("Description", table: "SnippetsSettings", comment: "table column header")) { $item in
+                TableColumn(.init("ColumnHeader.description.label", defaultValue: "Description")) { $item in
                     TextField(text: $item.description ?? "", label: EmptyView.init)
                 }
             } rows: {
