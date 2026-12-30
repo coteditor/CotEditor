@@ -156,7 +156,7 @@ final class RegularExpressionTextField: NSTextField {
     
     // MARK: Public Properties
     
-    @objc dynamic var isRegexHighlighted = true {
+    var isRegexHighlighted = true {
         
         didSet {
             guard isRegexHighlighted != oldValue else { return }
@@ -177,9 +177,6 @@ final class RegularExpressionTextField: NSTextField {
             self.invalidateFieldEditor()
         }
     }
-    
-    var unescapesReplacement: Bool = false  { didSet { self.invalidateMode() } }
-    @IBInspectable var isReplacement: Bool = false  { didSet { self.invalidateMode() } }
     
     
     // MARK: Private Properties
@@ -238,13 +235,6 @@ final class RegularExpressionTextField: NSTextField {
     
     
     // MARK: Private Methods
-    
-    /// Updates the formatter's mode.
-    private func invalidateMode() {
-        
-        self.regexFormatter.mode = self.isReplacement ? .replacement(unescapes: self.unescapesReplacement) : .search
-    }
-    
     
     /// Updates the syntax highlight in the field editor.
     private func invalidateFieldEditor() {

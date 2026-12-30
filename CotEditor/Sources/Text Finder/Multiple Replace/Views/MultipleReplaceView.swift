@@ -26,6 +26,7 @@
 import AppKit
 import SwiftUI
 import Defaults
+import RegexHighlighting
 import TextFind
 
 struct MultipleReplaceView: View {
@@ -145,9 +146,7 @@ private struct MultipleReplaceTableView: NSViewControllerRepresentable {
     
     func makeNSViewController(context: Context) -> MultipleReplaceViewController {
         
-        let viewController: MultipleReplaceViewController = NSStoryboard(name: "MultipleReplaceView", bundle: nil).instantiateInitialController { coder in
-            MultipleReplaceViewController(coder: coder, proxy: self.proxy, updateHandler: self.updateHandler)
-        }!
+        let viewController = MultipleReplaceViewController(proxy: self.proxy, updateHandler: self.updateHandler)
         self.proxy.controller = viewController
         
         return viewController
@@ -181,17 +180,17 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     private lazy var updateNotificationDebouncer = Debouncer(delay: .seconds(1)) { [weak self] in self?.notifyUpdate() }
     private var settingUpdateObserver: NotificationCenter.ObservationToken?
     
-    @IBOutlet private weak var tableView: NSTableView?
+    @ViewLoading private var tableView: NSTableView
     
     
     // MARK: Lifecycle
     
-    required init?(coder: NSCoder, proxy: MultipleReplaceTableProxy, updateHandler: @escaping (String, MultipleReplace) -> Void) {
+    init(proxy: MultipleReplaceTableProxy, updateHandler: @escaping (String, MultipleReplace) -> Void) {
         
         self.proxy = proxy
         self.updateHandler = updateHandler
         
-        super.init(coder: coder)
+        super.init(nibName: nil, bundle: nil)
     }
     
     
@@ -204,13 +203,61 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     
     // MARK: View Controller Methods
     
+    override func loadView() {
+        
+        let tableView = NSTableView()
+        tableView.style = .fullWidth
+        tableView.rowSizeStyle = .default
+        tableView.intercellSpacing = NSSize(width: 3, height: 2)
+        tableView.usesAlternatingRowBackgroundColors = true
+        tableView.columnAutoresizingStyle = .uniformColumnAutoresizingStyle
+        tableView.allowsColumnReordering = false
+        tableView.allowsMultipleSelection = true
+        
+        let columns = [
+            NSTableColumn(.isEnabled,
+                          toolTip: String(localized: "Enable", table: "MultipleReplace", comment: "verb; tooltip"),
+                          fixedWidth: 20),
+            NSTableColumn(.findString,
+                          title: String(localized: "Find", table: "MultipleReplace", comment: "table column header")),
+            NSTableColumn(.replacementString,
+                          title: String(localized: "Replace With", table: "MultipleReplace", comment: "table column header")),
+            NSTableColumn(.usesRegularExpression,
+                          title: String(localized: "RE", table: "MultipleReplace", comment: "table column header (RE for Regular Expression)"),
+                          toolTip: String(localized: "Regular Expression", table: "MultipleReplace", comment: "tooltip for RE checkbox"),
+                          fixedWidth: 28),
+            NSTableColumn(.ignoresCase,
+                          title: String(localized: "IC", table: "MultipleReplace", comment: "table column header (IC for Ignore Case)"),
+                          toolTip: String(localized: "Ignore Case", table: "MultipleReplace", comment: "tooltip for IC checkbox"),
+                          fixedWidth: 28),
+            NSTableColumn(.description,
+                          title: String(localized: "Description", table: "MultipleReplace", comment: "table column header")),
+        ]
+        for column in columns {
+            tableView.addTableColumn(column)
+        }
+        
+        let scrollView = NSScrollView()
+        scrollView.documentView = tableView
+        scrollView.borderType = .bezelBorder
+        scrollView.hasVerticalScroller = true
+        scrollView.hasHorizontalScroller = true
+        scrollView.autohidesScrollers = true
+        
+        self.view = scrollView
+        self.tableView = tableView
+    }
+    
+    
     override func viewDidLoad() {
         
         super.viewDidLoad()
         
-        // register dragged type
-        self.tableView?.registerForDraggedTypes([.row])
-        self.tableView?.setDraggingSourceOperationMask([.delete], forLocal: false)
+        self.tableView.dataSource = self
+        self.tableView.delegate = self
+        
+        self.tableView.registerForDraggedTypes([.row])
+        self.tableView.setDraggingSourceOperationMask([.delete], forLocal: false)
         
         let contextMenu = NSMenu()
         contextMenu.items = [
@@ -222,12 +269,7 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
         for item in contextMenu.items {
             item.target = self
         }
-        self.tableView?.menu = contextMenu
-        
-        // set accessibility label to blank or abbreviated columns
-        for column in self.tableView?.tableColumns ?? [] where column.headerToolTip != nil {
-            column.headerCell.setAccessibilityLabel(column.headerToolTip)
-        }
+        self.tableView.menu = contextMenu
         
         self.settingUpdateObserver = NotificationCenter.default.addObserver(of: ReplacementManager.shared, for: DidManagerUpdateSettingMessage.self) { [weak self] message in
             self?.didUpdateSetting(message.change)
@@ -274,14 +316,14 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     
     
     /// Moves the clicked rules up by one row.
-    @IBAction func moveRulesUp(_ sender: Any?) {
+    @objc private func moveRulesUp(_ sender: Any?) {
         
         self.moveRules(at: self.clickedRows, down: false)
     }
     
     
     /// Moves the clicked rules down by one row.
-    @IBAction func moveRulesDown(_ sender: Any?) {
+    @objc private func moveRulesDown(_ sender: Any?) {
         
         self.moveRules(at: self.clickedRows, down: true)
     }
@@ -294,18 +336,16 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
         
         self.endEditing()
         
-        let row = self.tableView?.selectedRowIndexes.last?.advanced(by: 1) ?? self.definition.replacements.endIndex
+        let row = self.tableView.selectedRowIndexes.last?.advanced(by: 1) ?? self.definition.replacements.endIndex
         let replacements: [Replacement] = [.init()]
         
         self.insertReplacements(replacements, at: [row])
         
-        guard let tableView = self.tableView else { return }
-        
         // start editing automatically
-        let column = tableView.column(withIdentifier: .findString)
-        tableView.selectRowIndexes([row], byExtendingSelection: false)
-        tableView.scrollRowToVisible(row)
-        tableView.editColumn(column, row: row, with: nil, select: true)
+        let column = self.tableView.column(withIdentifier: .findString)
+        self.tableView.selectRowIndexes([row], byExtendingSelection: false)
+        self.tableView.scrollRowToVisible(row)
+        self.tableView.editColumn(column, row: row, with: nil, select: true)
     }
     
     
@@ -314,11 +354,7 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
         
         self.endEditing()
         
-        guard let tableView = self.tableView else { return assertionFailure() }
-        
-        let rowIndexes = tableView.selectedRowIndexes
-        
-        self.removeReplacements(at: rowIndexes)
+        self.removeReplacements(at: self.tableView.selectedRowIndexes)
         
         if self.definition.replacements.isEmpty {
             self.add()
@@ -391,7 +427,7 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
         self.proxy.resultMessage = nil
         
         self.undoManager?.removeAllActions(withTarget: self)
-        self.tableView?.reloadData()
+        self.tableView.reloadData()
         
         self.invalidateSelection()
     }
@@ -407,7 +443,7 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
         
         self.endEditing()
         self.definition.settings = settings
-        self.tableView?.reloadData()  // update regex highlight for replacement string
+        self.tableView.reloadData()  // update regex highlight for replacement string
         self.updateNotificationDebouncer.schedule()
     }
     
@@ -432,13 +468,12 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
         window.discardMarkedTextIfNeeded()
         
         guard
-            let tableView = self.tableView,
             let fieldEditor = window.firstResponder as? NSTextView,
             let textField = fieldEditor.delegate as? NSTextField,
-            textField.isDescendant(of: tableView)
+            textField.isDescendant(of: self.tableView)
         else { return }
         
-        window.makeFirstResponder(tableView)
+        window.makeFirstResponder(self.tableView)
     }
     
     
@@ -480,11 +515,11 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     /// The rows of the rules the context menu targets.
     private var clickedRows: IndexSet {
         
-        guard let tableView = self.tableView, tableView.clickedRow >= 0 else { return [] }
+        guard self.tableView.clickedRow >= 0 else { return [] }
         
-        return tableView.selectedRowIndexes.contains(tableView.clickedRow)
-            ? tableView.selectedRowIndexes
-            : [tableView.clickedRow]
+        return self.tableView.selectedRowIndexes.contains(self.tableView.clickedRow)
+            ? self.tableView.selectedRowIndexes
+            : [self.tableView.clickedRow]
     }
     
     
@@ -522,7 +557,7 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     /// Updates whether any rule is selected.
     private func invalidateSelection() {
         
-        self.proxy.hasSelection = self.tableView?.selectedRowIndexes.isEmpty == false
+        self.proxy.hasSelection = !self.tableView.selectedRowIndexes.isEmpty
     }
     
     
@@ -549,9 +584,7 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
         self.definition.replacements.insert(replacements, at: rowIndexes)
         
         // update view
-        if let tableView = self.tableView {
-            tableView.insertRows(at: rowIndexes, withAnimation: .effectGap)
-        }
+        self.tableView.insertRows(at: rowIndexes, withAnimation: .effectGap)
         
         // notify modification
         self.updateNotificationDebouncer.schedule()
@@ -574,9 +607,7 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
         }
         
         // update view
-        if let tableView = self.tableView {
-            tableView.removeRows(at: rowIndexes, withAnimation: [.slideUp, .effectFade])
-        }
+        self.tableView.removeRows(at: rowIndexes, withAnimation: [.slideUp, .effectFade])
         
         // update data
         self.definition.replacements.remove(in: rowIndexes)
@@ -611,10 +642,8 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
         }
         
         // update view
-        if let tableView = self.tableView {
-            let allColumnIndexes = IndexSet(0..<tableView.numberOfColumns)
-            tableView.reloadData(forRowIndexes: rowIndexes, columnIndexes: allColumnIndexes)
-        }
+        let allColumnIndexes = IndexSet(0..<self.tableView.numberOfColumns)
+        self.tableView.reloadData(forRowIndexes: rowIndexes, columnIndexes: allColumnIndexes)
         
         // notify modification
         self.updateNotificationDebouncer.schedule()
@@ -646,16 +675,124 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
         self.definition.replacements.insert(draggingItems, at: destinationRows)
         
         // update view
-        if let tableView = self.tableView {
-            tableView.beginUpdates()
-            tableView.removeRows(at: sourceRows, withAnimation: [.effectFade, .slideDown])
-            tableView.insertRows(at: destinationRows, withAnimation: .effectGap)
-            tableView.selectRowIndexes(destinationRows, byExtendingSelection: false)
-            tableView.endUpdates()
-        }
+        self.tableView.beginUpdates()
+        self.tableView.removeRows(at: sourceRows, withAnimation: [.effectFade, .slideDown])
+        self.tableView.insertRows(at: destinationRows, withAnimation: .effectGap)
+        self.tableView.selectRowIndexes(destinationRows, byExtendingSelection: false)
+        self.tableView.endUpdates()
         
         // notify modification
         self.updateNotificationDebouncer.schedule()
+    }
+}
+
+
+// MARK: - Table Components
+
+private final class RuleTableCellView: NSTableCellView {
+    
+    let control: NSControl
+    
+    
+    init(checkboxToolTip toolTip: String) {
+        
+        let checkbox = NSButton(checkboxWithTitle: "", target: nil, action: nil)
+        checkbox.controlSize = .small
+        checkbox.imagePosition = .imageOnly
+        checkbox.toolTip = toolTip
+        checkbox.translatesAutoresizingMaskIntoConstraints = false
+        
+        self.control = checkbox
+        
+        super.init(frame: .zero)
+        
+        self.addSubview(checkbox)
+        NSLayoutConstraint.activate([
+            checkbox.centerXAnchor.constraint(equalTo: self.centerXAnchor),
+            checkbox.centerYAnchor.constraint(equalTo: self.centerYAnchor),
+        ])
+    }
+    
+    
+    init(textField: NSTextField, lineBreakMode: NSLineBreakMode, showsWarning: Bool = false) {
+        
+        textField.isBordered = false
+        textField.drawsBackground = false
+        textField.focusRingType = .none
+        textField.lineBreakMode = lineBreakMode
+        textField.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        textField.translatesAutoresizingMaskIntoConstraints = false
+        
+        self.control = textField
+        
+        super.init(frame: .zero)
+        
+        if showsWarning {
+            let imageView = NSImageView()
+            imageView.image = NSImage(systemSymbolName: "exclamationmark.triangle.fill", accessibilityDescription: nil)?
+                .withSymbolConfiguration(.preferringMulticolor())
+            imageView.translatesAutoresizingMaskIntoConstraints = false
+            
+            self.addSubview(imageView)
+            self.imageView = imageView
+            NSLayoutConstraint.activate([
+                imageView.centerYAnchor.constraint(equalTo: self.centerYAnchor),
+                imageView.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -2),
+            ])
+        }
+        
+        self.addSubview(textField)
+        self.textField = textField
+        NSLayoutConstraint.activate([
+            textField.centerYAnchor.constraint(equalTo: self.centerYAnchor),
+            textField.leadingAnchor.constraint(equalTo: self.leadingAnchor, constant: 2),
+            textField.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -2),
+        ])
+    }
+    
+    
+    @available(*, unavailable)
+    required init?(coder: NSCoder) {
+        
+        fatalError("init(coder:) has not been implemented")
+    }
+}
+
+
+private extension NSTableColumn {
+    
+    /// Creates a column for text fields.
+    ///
+    /// - Parameters:
+    ///   - identifier: The identifier of the column.
+    ///   - title: The title in the header.
+    convenience init(_ identifier: NSUserInterfaceItemIdentifier, title: String) {
+        
+        self.init(identifier: identifier)
+        
+        self.title = title
+        self.minWidth = 40
+    }
+    
+    
+    /// Creates a column for checkboxes.
+    ///
+    /// - Parameters:
+    ///   - identifier: The identifier of the column.
+    ///   - title: The abbreviated title in the header.
+    ///   - toolTip: The full title of the column.
+    ///   - fixedWidth: The width of the column.
+    convenience init(_ identifier: NSUserInterfaceItemIdentifier, title: String = "", toolTip: String, fixedWidth: CGFloat) {
+        
+        self.init(identifier: identifier)
+        
+        self.title = title
+        self.headerToolTip = toolTip
+        self.headerCell.alignment = .center
+        self.headerCell.setAccessibilityLabel(toolTip)
+        self.minWidth = fixedWidth
+        self.maxWidth = fixedWidth
+        self.resizingMask = []
     }
 }
 
@@ -693,11 +830,12 @@ extension MultipleReplaceViewController: NSTableViewDelegate {
         
         guard
             let replacement = self.definition.replacements[safe: row],
-            let identifier = tableColumn?.identifier,
-            let cellView = tableView.makeView(withIdentifier: identifier, owner: nil) as? NSTableCellView
+            let identifier = tableColumn?.identifier
         else { return nil }
         
-        cellView.objectValue = switch identifier {
+        let cellView = tableView.makeView(withIdentifier: identifier, owner: nil) as? RuleTableCellView ?? self.makeCellView(for: identifier)
+        
+        cellView.control.objectValue = switch identifier {
             case .isEnabled:
                 replacement.isEnabled
             case .findString:
@@ -717,7 +855,9 @@ extension MultipleReplaceViewController: NSTableViewDelegate {
         // update regex field
         if let field = cellView.textField as? RegularExpressionTextField {
             field.isRegexHighlighted = replacement.isEnabled && replacement.usesRegularExpression
-            field.unescapesReplacement = self.definition.settings.unescapesReplacementString
+            field.mode = (identifier == .replacementString)
+                ? .replacement(unescapes: self.definition.settings.unescapesReplacementString)
+                : .search
         }
         
         // update warning icon
@@ -747,25 +887,56 @@ extension MultipleReplaceViewController: NSTableViewDelegate {
     }
     
     
+    // MARK: Private Methods
+    
+    /// Creates a cell view for the given column.
+    ///
+    /// - Parameters:
+    ///   - identifier: The identifier of the column.
+    /// - Returns: A cell view without a value.
+    private func makeCellView(for identifier: NSUserInterfaceItemIdentifier) -> RuleTableCellView {
+        
+        let cellView: RuleTableCellView = switch identifier {
+            case .isEnabled:
+                .init(checkboxToolTip: String(localized: "Select to use this replacement rule.", table: "MultipleReplace", comment: "tooltip"))
+            case .findString:
+                .init(textField: RegularExpressionTextField(string: ""), lineBreakMode: .byTruncatingMiddle, showsWarning: true)
+            case .replacementString:
+                .init(textField: RegularExpressionTextField(string: ""), lineBreakMode: .byTruncatingMiddle)
+            case .usesRegularExpression:
+                .init(checkboxToolTip: String(localized: "Select to search using regular expressions.", table: "TextFind", comment: "tooltip"))
+            case .ignoresCase:
+                .init(checkboxToolTip: String(localized: "Select to ignore case when searching.", table: "TextFind", comment: "tooltip"))
+            case .description:
+                .init(textField: NSTextField(string: ""), lineBreakMode: .byTruncatingTail)
+            default:
+                preconditionFailure()
+        }
+        cellView.identifier = identifier
+        cellView.control.target = self
+        cellView.control.action = #selector(didEditTableCell)
+        
+        return cellView
+    }
+    
+    
     // MARK: Actions
     
     /// Applies edited value to data model.
-    @IBAction func didEditTableCell(_ sender: NSControl) {
+    @objc private func didEditTableCell(_ sender: NSControl) {
         
-        guard let tableView = self.tableView else { return }
-        
-        let row = tableView.row(for: sender)
-        let column = tableView.column(for: sender)
+        let row = self.tableView.row(for: sender)
+        let column = self.tableView.column(for: sender)
         
         guard row >= 0, column >= 0 else { return }
         
         // update all selected checkboxes in the same column
         let rowIndex = IndexSet(integer: row)
-        let rowIndexes = (sender is NSButton && tableView.selectedRowIndexes.contains(row))
-            ? rowIndex.union(tableView.selectedRowIndexes)
+        let rowIndexes = (sender is NSButton && self.tableView.selectedRowIndexes.contains(row))
+            ? rowIndex.union(self.tableView.selectedRowIndexes)
             : rowIndex
         
-        let identifier = tableView.tableColumns[column].identifier
+        let identifier = self.tableView.tableColumns[column].identifier
         
         let replacements: [Replacement] = rowIndexes
             .map { self.definition.replacements[$0] }
