@@ -71,7 +71,20 @@ struct LiveTextInsertionView: View {
             .scenePadding([.horizontal, .bottom])
         }
         .task {
-            self.result = await Result { try await Self.analyzer.analyze(self.image, orientation: .up, configuration: .init([.text])) }
+            let result = await Result { try await Self.analyzer.analyze(self.image, orientation: .up, configuration: .init([.text])) }
+            
+            guard !Task.isCancelled else { return }
+            
+            self.result = result
+            
+            switch result {
+                case .success(let analysis) where analysis.transcript.isEmpty:
+                    AccessibilityNotification.Announcement(String(localized: "No text detected", table: "LiveTextInsertion")).post()
+                case .success:
+                    break
+                case .failure:
+                    AccessibilityNotification.Announcement(String(localized: "Detection failed", table: "LiveTextInsertion")).post()
+            }
         }
         .controlSize(.small)
         .fixedSize()

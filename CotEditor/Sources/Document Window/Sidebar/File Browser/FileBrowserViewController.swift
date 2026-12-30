@@ -810,6 +810,11 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         self.outlineView.reloadData()
         self.messageField.isHidden = !matchedNodes.isEmpty
         
+        // announce only for the filter change by the user
+        if matchedNodes.isEmpty, self.needsFilterExpansion {
+            AccessibilityNotification.Announcement(self.messageField.stringValue).post()
+        }
+        
         // select item again
         let row = self.outlineView.row(forItem: selectedItem)
         if row >= 0 {

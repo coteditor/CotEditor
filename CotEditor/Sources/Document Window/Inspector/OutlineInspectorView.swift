@@ -219,6 +219,10 @@ struct OutlineInspectorView: View, HostedPaneView {
             .onChange(of: self.model.filterString) { _, newValue in
                 if !newValue.isEmpty {
                     self.expandedNodeIDs = self.model.outlineNodes.expandableIDs
+                    
+                    if self.model.outlineNodes.isEmpty {
+                        AccessibilityNotification.Announcement(String(localized: "No Filter Results", table: "Document")).post()
+                    }
                 }
             }
             .overlay {

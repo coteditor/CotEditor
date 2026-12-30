@@ -6,6 +6,7 @@
 ### Improvements
 
 - Open UNIX executable files with a shebang as plain text when selecting them in the file browser.
+- Improve VoiceOver support.
 - Update tree-sitter-c-sharp to 0.25.1.
 - Update tree-sitter-swift to 0.7.6 and improve parsing of the Swift syntax.
 - [trivial] Prevent the Undo command from clearing the text piped to the `cot` command.

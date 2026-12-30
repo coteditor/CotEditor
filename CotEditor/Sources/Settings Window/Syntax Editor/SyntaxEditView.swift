@@ -298,6 +298,11 @@ struct SyntaxEditView: View {
         guard self.validate(name: self.name) else {
             self.focus = .nameField
             NSSound.beep()
+            if let nameError {
+                Task {  // wait for the focus change
+                    AccessibilityNotification.Announcement(nameError.localizedDescription).post()
+                }
+            }
             return
         }
         
@@ -308,6 +313,7 @@ struct SyntaxEditView: View {
         if !self.errors.isEmpty {
             self.pane = .validation
             NSSound.beep()
+            AccessibilityNotification.Announcement(String(localized: "\(self.errors.count) errors found.", table: "SyntaxEditor")).post()
             return
         }
         

@@ -675,6 +675,7 @@ struct FindMatchesCache {
         }
         
         // found feedback
+        var announcement: String?
         if let result {
             client.select(range: result.range)
             client.showFindIndicator(for: result.range)
@@ -686,10 +687,20 @@ struct FindMatchesCache {
         } else if !isIncremental {
             client.enclosingScrollView?.superview?.showHUD(symbol: forward ? .reachBottom : .reachTop)
             NSSound.beep()
+            
+            if !matches.isEmpty {
+                announcement = forward
+                    ? String(localized: "TextFinder.reachBottom.accessibilityMessage",
+                             defaultValue: "Bottom of Document", table: "TextFind",
+                             comment: "announced when the search reaches the end; refer to Apple’s translation in ScreenReader.framework")
+                    : String(localized: "TextFinder.reachTop.accessibilityMessage",
+                             defaultValue: "Top of Document", table: "TextFind",
+                             comment: "announced when the search reaches the beginning; refer to Apple’s translation in ScreenReader.framework")
+            }
         }
         
         let findResult = FindResult(action: .find, count: matches.count, currentMatchIndex: currentMatchIndex, matchedRange: matchedRange)
-        self.notify(findResult, for: client)
+        self.notify(findResult, for: client, announcement: announcement)
         if !isIncremental {
             self.settings.noteFindHistory()
         }
@@ -869,13 +880,14 @@ struct FindMatchesCache {
     /// - Parameters:
     ///   - result: The find/replacement result.
     ///   - client: The text view where performed the find/replacement.
-    private func notify(_ result: FindResult, for client: NSTextView) {
+    ///   - announcement: The message to announce to assistive apps instead of the result, if any.
+    private func notify(_ result: FindResult, for client: NSTextView, announcement: String? = nil) {
         
         let identifier = ObjectIdentifier(client)
         let message = DidFindMessage(result: result, clientIdentifier: identifier)
         
         NotificationCenter.default.post(message, subject: self)
-        AccessibilityNotification.Announcement(result.accessibilityPositionMessage ?? result.message).post()
+        AccessibilityNotification.Announcement(announcement ?? result.accessibilityPositionMessage ?? result.message).post()
     }
     
     

@@ -142,6 +142,7 @@ struct FolderFindFileScopeView: View {
             } catch {
                 self.validationError = error
                 NSSound.beep()
+                AccessibilityNotification.Announcement(error.localizedDescription).post()
                 return
             }
             
@@ -165,6 +166,7 @@ struct FolderFindFileScopeView: View {
             try fileScope.validate()
         } catch {
             self.validationError = error
+            AccessibilityNotification.Announcement(error.localizedDescription).post()
             return false
         }
         
@@ -252,6 +254,7 @@ private struct ScopeSaveView: View {
         } catch {
             self.validationError = error
             NSSound.beep()
+            AccessibilityNotification.Announcement(error.localizedDescription).post()
             return
         }
         

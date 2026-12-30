@@ -262,6 +262,7 @@ extension NSAppleEventDescriptor: @retroactive @unchecked Sendable { }
                 let log = Console.Log(message: error.localizedDescription, title: scriptName)
                 ConsolePanelController.shared.append(log: log)
                 ConsolePanelController.shared.showWindow(nil)
+                AccessibilityNotification.Announcement(log.message).post()
             default:
                 NSApp.presentError(error)
         }
