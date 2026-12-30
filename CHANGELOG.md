@@ -12,6 +12,7 @@
 - [trivial] Prevent the Undo command from clearing the text piped to the `cot` command.
 - [trivial] Display each opened file as soon as it is loaded without waiting for the others.
 - [trivial] Update the syntax based on the filename whenever a document is renamed, such as in the window title bar or the Finder.
+- [trivial] Outline the highlighted instances of the selected text when “Increase contrast” is enabled in the system Accessibility settings.
 - [beta] Improve overall stability and performance.
 - [beta] Update Czech, Korean, and Polish localizations.
 - [beta][non-AppStore ver.] Update Sparkle from 2.11.1 to 2.11.2.

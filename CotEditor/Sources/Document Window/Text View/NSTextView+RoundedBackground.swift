@@ -67,6 +67,19 @@ extension NSTextView {
             }
         }
         
+        if NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast,
+           let textColor = self.textColor
+        {
+            textColor.withAlphaComponent(0.5).setStroke()
+            for path in coloredPaths.values.joined() {
+                NSGraphicsContext.saveGraphicsState()
+                path.addClip()
+                path.lineWidth = 2  // the outer half is clipped
+                path.stroke()
+                NSGraphicsContext.restoreGraphicsState()
+            }
+        }
+        
         NSGraphicsContext.restoreGraphicsState()
     }
     
