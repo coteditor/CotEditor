@@ -385,12 +385,12 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
                 },
             ]
             
-            // observe text edits to correct the color of the text restored by undo/redo
+            // observe text edits to update the style of the text restored by undo/redo
             self.undoObserver.map(NotificationCenter.default.removeObserver)
             self.undoObserver = NotificationCenter.default.addObserver(forName: NSTextStorage.willProcessEditingNotification, object: self.textStorage, queue: .main) { [unowned self] _ in
                 MainActor.assumeIsolated { [unowned self] in
                     if let undoManager = self.undoManager, undoManager.isUndoing || undoManager.isRedoing {
-                        self.normalizeTextColor()
+                        self.normalizeTextStyle()
                     }
                 }
             }
@@ -1593,25 +1593,43 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     }
     
     
-    /// Updates the color of the text in the edited range of the text storage to the current theme color.
+    /// Updates the style of the text in the edited range of the text storage to the current one.
     ///
     /// The standard undo operation restores texts with the attributes attached at the time they were removed,
-    /// in which the text color can be outdated if the theme has changed since then.
+    /// which can be outdated if the font, the theme, or the other text style has changed since then.
     ///
     /// - Note: Call this method only while the text storage is processing editing.
-    private func normalizeTextColor() {
+    private func normalizeTextStyle() {
         
-        guard
-            let textStorage = self.textStorage,
-            let textColor = self.theme?.text.color
-        else { return }
+        guard let textStorage else { return }
         
-        assert(!textStorage.editedRange.isNotFound)
+        let editedRange = textStorage.editedRange
         
-        textStorage.enumerateAttribute(.foregroundColor, in: textStorage.editedRange) { value, range, _ in
-            guard value as? NSColor != textColor else { return }
+        assert(!editedRange.isNotFound)
+        
+        // do nothing if the text already has the current style
+        // -> Replacing the attributes makes the text storage look for the fallback fonts again.
+        var isUpToDate = false
+        textStorage.enumerateAttribute(.font, in: editedRange, options: .longestEffectiveRangeNotRequired) { font, _, stop in
+            guard font as? NSFont == self.font else { return }
             
-            textStorage.addAttribute(.foregroundColor, value: textColor, range: range)
+            // -> Check the entire range because the text removed by successive deletions can have different styles.
+            isUpToDate = [.foregroundColor, .paragraphStyle, .kern, .ligature].allSatisfy { (key: NSAttributedString.Key) in
+                var range = NSRange.notFound
+                let value = textStorage.attribute(key, at: editedRange.location, longestEffectiveRange: &range, in: editedRange)
+                
+                return range == editedRange && value as? NSObject == self.typingAttributes[key] as? NSObject
+            }
+            stop.pointee = true
+        }
+        guard !isUpToDate else { return }
+        
+        // replace all the attributes but the marks of the auto-balanced brackets
+        // -> Adding the font over lots of fallback fonts takes much more time than replacing the attributes.
+        textStorage.enumerateAttribute(.autoBalancedClosingBracket, in: editedRange) { value, range, _ in
+            var attributes = self.typingAttributes
+            attributes[.autoBalancedClosingBracket] = value
+            textStorage.setAttributes(attributes, range: range)
         }
     }
     
