@@ -1,6 +1,6 @@
 # Change Log
 
-7.3.0-beta.3 (unreleased)
+7.3.0-beta.3 (2026-12-31)
 --------------------------
 
 ### Improvements
