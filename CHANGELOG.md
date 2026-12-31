@@ -8,6 +8,11 @@
 - Update tree-sitter-swift to 0.7.8.
 
 
+### Fixes
+
+- Fix an issue where text following an emoji tag sequence could be rendered as missing glyphs after certain operations, such as opening a split editor, changing the line height, or printing.
+
+
 
 7.3.0-beta.3 (2026-12-31)
 --------------------------

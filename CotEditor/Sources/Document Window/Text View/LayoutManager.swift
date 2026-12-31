@@ -106,6 +106,22 @@ class LayoutManager: NSLayoutManager, InvisibleDrawing, ValidationIgnorable {
     
     // MARK: Layout Manager Methods
     
+    override var textStorage: NSTextStorage? {
+        
+        willSet {
+            NotificationCenter.default.removeObserver(self, name: NSTextStorage.willProcessEditingNotification, object: self.textStorage)
+        }
+        
+        didSet {
+            guard let textStorage else { return }
+            
+            NotificationCenter.default.addObserver(self, selector: #selector(resetLastResortFonts),
+                                                   name: NSTextStorage.willProcessEditingNotification,
+                                                   object: textStorage)
+        }
+    }
+    
+    
     /// Adjusts rect of last empty line.
     override func setExtraLineFragmentRect(_ fragmentRect: NSRect, usedRect: NSRect, textContainer container: NSTextContainer) {
         
@@ -312,6 +328,33 @@ extension LayoutManager: NSLayoutManagerDelegate {
 // MARK: Private Extension
 
 private extension LayoutManager {
+    
+    static let emojiTagCharacters = CharacterSet(charactersIn: "\u{E0020}"..."\u{E007F}")
+    
+    
+    /// Sets the text font back to the emoji tag characters in the Last Resort font in the edited range before the text storage fixes the fonts.
+    @objc func resetLastResortFonts(_ notification: Notification) {
+        
+        // workaround for a TextKit 1 issue where fixing the font of emoji tag characters that are already in the Last Resort font
+        // spreads the Last Resort font over the characters that follow (2026-12, macOS 27).
+        guard
+            let textStorage = notification.object as? NSTextStorage,
+            textStorage.layoutManagers.first === self
+        else { return }
+        
+        let string = textStorage.string as NSString
+        var searchRange = textStorage.editedRange
+        while searchRange.length > 0 {
+            let range = string.rangeOfCharacter(from: Self.emojiTagCharacters, options: .literal, range: searchRange)
+            guard !range.isNotFound else { break }
+            
+            if (textStorage.attribute(.font, at: range.location, effectiveRange: nil) as? NSFont)?.fontName == "LastResort" {
+                textStorage.addAttribute(.font, value: self.textFont, range: range)
+            }
+            searchRange = NSRange(range.upperBound..<searchRange.upperBound)
+        }
+    }
+    
     
     /// Draw indent guides at every given indent width.
     ///

@@ -1565,16 +1565,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         // -> Reduce the text color update as much as possible since it updates
         //    the color in the Color panel (2025-11, macOS 26.2)
         if self.textColor != theme.text.color {
-            self.textStorage?.beginEditing()
             self.textColor = theme.text.color
-            
-            // workaround for a TextKit issue where textColor update can leave
-            // LastResort fallback glyphs after emoji tag sequences (2026-05, macOS 26.4).
-            if let font {
-                self.textStorage?.addAttribute(.font, value: font, range: self.string.nsRange)
-            }
-            self.textStorage?.endEditing()
-            
         } else if self.typingAttributes[.foregroundColor] as? NSColor != theme.text.color {
             // for case when the textView was created for sub split editor
             self.typingAttributes[.foregroundColor] = theme.text.color
