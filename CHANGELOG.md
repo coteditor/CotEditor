@@ -11,6 +11,7 @@
 ### Fixes
 
 - Fix an issue where text following an emoji tag sequence could be rendered as missing glyphs after certain operations, such as opening a split editor, changing the line height, or printing.
+- [trivial] Fix an issue in split editors where changing the font or tab width could reset the right-to-left writing direction of the text.
 
 
 ### Known Issues

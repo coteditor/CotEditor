@@ -529,7 +529,9 @@ final class DocumentViewController: NSSplitViewController, ThemeChanging, NSTool
     @objc dynamic var writingDirection: NSWritingDirection = .leftToRight {
         
         didSet {
-            for textView in self.textViews where textView.baseWritingDirection != writingDirection {
+            // -> Compare with the style of the text view itself because the text views sharing the text storage
+            //    return the same .baseWritingDirection, which comes from the text, before they update their own style.
+            for textView in self.textViews where textView.defaultParagraphStyle?.baseWritingDirection != writingDirection {
                 textView.baseWritingDirection = writingDirection
             }
         }
