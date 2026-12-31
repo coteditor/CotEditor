@@ -47,6 +47,7 @@
 			<li>Introduce the new features in all the updates since the last launch in the What’s New window, and make the features in earlier versions viewable by switching pages.</li>
 			<li>Polish the wording of labels and messages throughout the app.</li>
 			<li>Add the Move Up and Move Down commands to the context menu of the reorderable lists in the Settings and the Multiple Replace window to change the order without dragging.</li>
+			<li>Open UNIX executable files with a shebang as plain text when selecting them in the file browser.</li>
 			<li>Improve VoiceOver support.</li>
 			<li>Make the scroller reflect the full length of the document right after opening documents of typical size.</li>
 			<li>Apply UNIX script output to the original range, and don’t apply it if the document’s text changes while the script runs.</li>
@@ -55,14 +56,19 @@
 			<li>Limit syntax highlighting to 20,000,000 characters for tree-sitter-based syntaxes and 50,000,000 characters for regular-expression-based syntaxes to reduce memory usage and the risk of a crash in huge documents.</li>
 			<li>Improve smart indentation in Erlang, Fortran, and MATLAB.</li>
 			<li>Update the MATLAB syntax to support more functions and keywords (thanks to Yves!).</li>
-			<li>Update tree-sitter-c-sharp to 0.25.0.</li>
+			<li>Update tree-sitter-c-sharp to 0.25.1.</li>
 			<li>Update tree-sitter-php to 0.26.0.</li>
 			<li>Update tree-sitter-scala to 0.26.15.</li>
+			<li>Update tree-sitter-swift to 0.7.6 and improve parsing of the Swift syntax.</li>
 			<li>Improve overall stability and performance.</li>
 			<li><span class="trivial">trivial</span>: Tweak the status bar appearance.</li>
+			<li><span class="trivial">trivial</span>: Prevent the Undo command from clearing the text piped to the <code>cot</code> command.</li>
+			<li><span class="trivial">trivial</span>: Display each opened file as soon as it is loaded without waiting for the others.</li>
+			<li><span class="trivial">trivial</span>: Update the syntax based on the filename whenever a document is renamed, such as in the window title bar or the Finder.</li>
+			<li><span class="trivial">trivial</span>: Outline the highlighted instances of the selected text when “Increase contrast” is enabled in the system Accessibility settings.</li>
 			<li><span class="trivial">trivial</span>: Improve the appearance of the sample line in the Sort by Pattern dialog.</li>
 			<li><span class="trivial">trivial</span>: Display code points for invisible format characters, such as zero-width spaces, in the incompatible character list in the Warnings inspector.</li>
-			<li><span class="label">non-AppStore ver.</span>: Update Sparkle from 2.10.1 to 2.11.1.</li>
+			<li><span class="label">non-AppStore ver.</span>: Update Sparkle from 2.10.1 to 2.11.2.</li>
 			<li><span class="trivial">dev</span>: Update the build environment to Xcode 27.3.</li>
 		</ul>
 	</section>
@@ -78,11 +84,20 @@
 			<li>Fix an issue where the last line of a document could be scrolled out of view when the “Overscroll” option in the Window settings pane was set to a high value.</li>
 			<li>Fix an issue where the app could freeze or crash when VoiceOver or other accessibility apps read the content under the pointer in a huge document or, with “Link URLs in documents” enabled, in a document containing many URLs.</li>
 			<li>Fix an issue where tree-sitter-based syntax parsing could keep using the CPU after closing the document or changing the syntax.</li>
+			<li>Fix an issue in the YAML syntax where an apostrophe in a word, such as “don't”, could cause the following lines to be highlighted as a string (thanks to DaniilPak!).</li>
 			<li>Fix several issues with printing, such as the last lines missing in the vertical text orientation, line numbers being cut off, or a blank page being added at the end.</li>
+			<li>Fix several issues with choosing “Save Available Text” in the alert about incompatible characters, such as leaving the document unsaved or closing it without saving.</li>
 			<li>Fix an issue in folder documents where the Undo and Redo commands were unavailable for the opened file while the focus was outside the editor, such as in the file browser.</li>
+			<li>Fix several issues with the file preview in folder documents, such as not being updated when the file was modified by another app or renamed.</li>
+			<li>Fix several issues in folder documents where a file already open in the window could not be opened from outside, such as from the Finder, or closed unexpectedly afterward.</li>
 			<li>Fix an issue where a document saved by CotEditor itself could be mistaken for an external modification, such as in iCloud Drive.</li>
+			<li>Fix an issue where choosing “Keep CotEditor’s Version” in the external modification alert could lose the changes when closing the document, or display the same alert again.</li>
+			<li>Fix an issue where duplicating a document replaced incompatible characters without warning and displayed vertical text horizontally.</li>
+			<li>Fix an issue where saving an executable file reverted permission changes made by another app while the file was open.</li>
 			<li>Fix an issue where editing a syntax did not update the comment delimiters, completion words, and other editing behaviors in documents already using the syntax.</li>
 			<li>Address a possible crash when opening some documents.</li>
+			<li>Fix an issue where the alert about inconsistent line endings appeared again when opening a document that was already open.</li>
+			<li>Fix an issue where the alert about non-text files appeared needlessly, such as when choosing “Open as Plain Text” in the file preview or opening a package as a folder.</li>
 			<li>Fix an issue where copying a long line from the Find All results in the Find window copied only part of the line.</li>
 			<li>Fix an issue in the Multiple Replace window where Replace All and Highlight All ignored the change in the rule being edited.</li>
 			<li>Fix an issue in the Find window where undoing did not work correctly after clearing the field or selecting a recent item.</li>
@@ -95,19 +110,35 @@
 			<li>Fix an issue where the Open Scripts Folder command in the Script menu opened its parent folder instead.</li>
 			<li>Fix an issue where scripts whose keyboard shortcut used only the <kbd>Option</kbd> key, or the <kbd>Option</kbd> and <kbd>Shift</kbd> keys, as modifiers could be opened or shown in the Finder instead of being run.</li>
 			<li>Fix an issue where the <code>selection</code> of a document could not be used in AppleScript after storing it in a variable.</li>
+			<li>Fix several issues when creating new documents with AppleScript or the <code>cot</code> command, such as the default syntax not being applied, the <code>contents</code> property being ignored, or an extra blank document being created on launch.</li>
+			<li>Fix an issue in folder documents where a file closed with AppleScript remained in the window.</li>
 			<li>Fix an issue where the Release Notes and About Scripting commands could not open their help pages when performed from Quick Actions.</li>
 			<li>Fix an issue in folder documents on macOS 26 where clicking the disabled Forward button in the toolbar could go back to the previous document.</li>
 			<li>Fix an issue where the additional insertion points in multi-cursor editing kept blinking after moving the focus from the editor to another view in the same window.</li>
 			<li>Fix an issue where the “Add period with double-space” option in the Mode settings pane could also affect text fields outside the editor, or be ignored in split editors after switching windows.</li>
 			<li>Fix an issue in the file browser where the selection could not be moved with the <kbd>Up Arrow</kbd> and <kbd>Down Arrow</kbd> keys while Quick Look was open.</li>
 			<li>Fix an issue in the file browser where the <kbd>Space</kbd> and <kbd>Delete</kbd> keys did not work while Caps Lock was on.</li>
+			<li>Fix an issue where unsent changes in a disconnected remote document were lost without confirmation when quitting CotEditor while the “Reopen windows from last session” option is off.</li>
+			<li>Fix an issue where a remote document was marked as saved even if sending the changes failed, while the “Enable Auto Save with Versions” option is off.</li>
 			<li><span class="trivial">trivial</span>: Fix an issue where the app could crash on every launch after importing a corrupted settings archive.</li>
 			<li><span class="trivial">trivial</span>: Address a potential crash when opening a file via the Services menu failed or was canceled.</li>
 			<li><span class="trivial">trivial</span>: Fix an issue where the “Open in CotEditor” service was offered for file paths selected in text even though it could not open them.</li>
+			<li><span class="trivial">trivial</span>: Fix several issues in the Multiple Replace window where changes in rules could be lost or overwrite another rule, such as when selecting another definition, deleting rules, or closing the window while editing.</li>
+			<li><span class="trivial">trivial</span>: Fix an issue in the Multiple Replace window where Highlight All left the previous highlights in the document when no matches were found.</li>
 			<li><span class="trivial">trivial</span>: Fix an issue in the Multiple Replace window where finishing editing a rule without changes was recorded as an undoable edit.</li>
+			<li><span class="trivial">trivial</span>: Fix an issue in the Multiple Replace window where the Undo command could remain available but do nothing after switching definitions.</li>
+			<li><span class="trivial">trivial</span>: Fix an issue where reloading themes or Multiple Replace definitions did not update the selected one.</li>
+			<li><span class="trivial">trivial</span>: Fix an issue where importing multiple themes, syntaxes, or Multiple Replace definitions at once stopped when one of them was broken or already existed.</li>
 			<li><span class="trivial">trivial</span>: Fix an issue in the Settings window where the insertion point in text fields was displayed in the wrong color after editing a keyboard shortcut.</li>
+			<li><span class="trivial">trivial</span>: Fix an issue in folder documents where the dot for unsaved changes remained in the close button after moving the edited file to the Trash or opening it in a new window.</li>
 			<li><span class="trivial">trivial</span>: Fix an issue in the file browser where the outlines of tags for selected items could appear on other items after scrolling.</li>
 			<li><span class="trivial">trivial</span>: Fix an issue in the file browser where the commands in the Add menu were not dimmed when unavailable.</li>
+			<li><span class="trivial">trivial</span>: Fix an issue where files opened at once could be added as tabs to another window when some of them were folders or already open.</li>
+			<li><span class="trivial">trivial</span>: Fix an issue where the alert about large files was not displayed for non-text files.</li>
+			<li><span class="trivial">trivial</span>: Fix an issue where the manually selected syntax and text encoding of a newly created document could be reset when the file was modified by another app.</li>
+			<li><span class="trivial">trivial</span>: Fix an issue where the “When nothing else is open” setting was occasionally not applied on launch.</li>
+			<li><span class="trivial">trivial</span>: Fix an issue where canceling the restart for the “Enable Auto Save with Versions” option caused the app to relaunch the next time it was quit.</li>
+			<li><span class="trivial">trivial</span>: Fix an issue where a document saved while still empty could be closed when opening another file.</li>
 			<li><span class="trivial">trivial</span>: Fix an issue where only the left side of the editor was updated when changing the display of the page guide or the current line highlight while zoomed out.</li>
 			<li><span class="trivial">trivial</span>: Fix an issue where the background of the line number view did not match the editor when the writing direction is right-to-left.</li>
 			<li><span class="trivial">trivial</span>: Fix an issue where the area of the status bar remained opaque in translucent windows after hiding the status bar.</li>
