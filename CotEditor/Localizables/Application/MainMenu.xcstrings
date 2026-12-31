@@ -585,7 +585,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "轉換縮進"
+            "value" : "轉換縮排"
           }
         },
         "zh-HK" : {
@@ -698,13 +698,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "以富文本拷贝"
+            "value" : "以多信息文本拷贝"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "以富文字拷貝"
+            "value" : "以帶格式文字拷貝"
           }
         },
         "zh-HK" : {
@@ -1418,7 +1418,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "隱藏縮進指示"
+            "value" : "隱藏縮排指示"
           }
         },
         "zh-HK" : {
@@ -2602,13 +2602,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "显示字符"
+            "value" : "检视字符"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "顯示字元"
+            "value" : "檢視字元"
           }
         },
         "zh-HK" : {
@@ -3405,7 +3405,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Przywróć ustawienie domyślne"
+            "value" : "Przywróć domyślną"
           }
         },
         "pt" : {
@@ -3673,13 +3673,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "全部选择"
+            "value" : "全选"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "全部選擇"
+            "value" : "全選"
           }
         },
         "zh-HK" : {
@@ -3792,7 +3792,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "选择下方列"
+            "value" : "向下扩展列选择"
           }
         },
         "zh-Hant" : {
@@ -3911,7 +3911,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "选择左侧列"
+            "value" : "向左扩展列选择"
           }
         },
         "zh-Hant" : {
@@ -4030,7 +4030,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "选择右侧列"
+            "value" : "向右扩展列选择"
           }
         },
         "zh-Hant" : {
@@ -4149,7 +4149,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "选择上方列"
+            "value" : "向上扩展列选择"
           }
         },
         "zh-Hant" : {
@@ -4238,7 +4238,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Przesuń w lewo"
+            "value" : "Zmniejsz wcięcie"
           }
         },
         "pt" : {
@@ -4357,7 +4357,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Przesuń w prawo"
+            "value" : "Zwiększ wcięcie"
           }
         },
         "pt" : {
@@ -4512,7 +4512,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "顯示縮進指示"
+            "value" : "顯示縮排指示"
           }
         },
         "zh-HK" : {
@@ -5815,13 +5815,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "横向分隔编辑器"
+            "value" : "横向分栏显示"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "橫向分隔編輯器"
+            "value" : "橫向分欄顯示"
           }
         },
         "zh-HK" : {
@@ -5934,13 +5934,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "纵向分隔编辑器"
+            "value" : "纵向分栏显示"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "縱向分隔編輯器"
+            "value" : "縱向分欄顯示"
           }
         },
         "zh-HK" : {

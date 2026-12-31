@@ -13916,7 +13916,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mostra barra di navigazione"
+            "value" : "Mostra la barra di navigazione"
           }
         },
         "ja" : {
@@ -19574,7 +19574,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rimuovi gli spazi bianchi a fine riga"
+            "value" : "Rimuovi spazi bianchi a fine riga"
           }
         },
         "ja" : {
@@ -21272,13 +21272,13 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "以帶格式文字複製"
+            "value" : "以帶格式文字拷貝"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "以帶格式文字複製"
+            "value" : "複製為帶格式文字"
           }
         }
       }
@@ -26000,7 +26000,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mostra guide di rientro"
+            "value" : "Mostra le guide di rientro"
           }
         },
         "ja" : {
@@ -26924,7 +26924,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Satır Sil"
+            "value" : "Satırı Sil"
           }
         },
         "uk" : {
@@ -28070,13 +28070,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "检视文字"
+            "value" : "检视字符"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "檢視文字"
+            "value" : "檢視字元"
           }
         },
         "zh-HK" : {
