@@ -995,6 +995,8 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
             
             self.invalidateDefaultParagraphStyle()
             
+            self.textStorage?.addFont(font)
+            
             // set to the super after updating textStorage attributes in `.invalidateDefaultParagraphStyle()`
             // to avoid the strange issue that letters change into undefined after specific characters.
             // Change the font in characters.md to reproduce this issue (2022-05, macOS 12)

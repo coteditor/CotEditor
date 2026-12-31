@@ -166,6 +166,7 @@ final class PrintTextView: NSTextView {
             
             // set to the layout manager first because the font affects the glyph generation
             (self.layoutManager as? LayoutManager)?.textFont = font
+            self.textStorage?.addFont(font)
             super.font = font
             
             self.needsUpdateTextStyle = true
