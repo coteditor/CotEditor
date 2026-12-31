@@ -13,6 +13,11 @@
 - Fix an issue where text following an emoji tag sequence could be rendered as missing glyphs after certain operations, such as opening a split editor, changing the line height, or printing.
 
 
+### Known Issues
+
+- The text added in CotEditor 7.3.0 is not yet localized in Portuguese.
+
+
 
 7.3.0-beta.3 (2026-12-31)
 --------------------------
