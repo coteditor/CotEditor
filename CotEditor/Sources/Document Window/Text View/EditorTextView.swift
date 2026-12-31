@@ -214,9 +214,6 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         self.isRichText = false
         self.allowedWritingToolsResultOptions = .plainText
         self.linkTextAttributes?.removeValue(forKey: .foregroundColor)
-        
-        // avoid AppKit falling back to Last Resort while fixing attributes during the initial setup
-        self.typingAttributes[.font] = self.font ?? .systemFont(ofSize: 0)
     }
     
     
