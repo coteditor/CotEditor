@@ -3,6 +3,10 @@
 7.3.0-rc (unreleased)
 --------------------------
 
+### Improvements
+
+- Update tree-sitter-swift to 0.7.8.
+
 
 
 7.3.0-beta.3 (2026-12-31)

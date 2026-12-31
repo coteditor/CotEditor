@@ -158,25 +158,21 @@
 (protocol_function_declaration
   name: (simple_identifier) @commands)
 
-; foo(...): only () calls are commands
+; foo(...), Module::foo(...), foo.bar.baz(...): only () calls are commands
 (call_expression
-  (simple_identifier) @commands
+  [
+    (simple_identifier) @commands
+    (scoped_identifier (simple_identifier) @commands)
+    (navigation_expression
+      (navigation_suffix (simple_identifier) @commands))
+  ]
   (call_suffix
-    (value_arguments
-      "(" (_)? ")" )))
-
-; foo.bar.baz(): highlight baz only when it's a () call
-(call_expression
-  (navigation_expression
-    (navigation_suffix (simple_identifier) @commands))
-  (call_suffix
-    (value_arguments
-      "(" (_)? ")" )))
+    (value_arguments "(")))
 
 ; .foo()
 (call_expression
   (prefix_expression (simple_identifier) @commands)
-)
+  (call_suffix))
 
 ; #macro(...)
 (macro_invocation
@@ -194,9 +190,13 @@
   target: (simple_identifier) @types
   (#match? @types "^[A-Z]"))
 
-; Type-like initializer calls: String(...), URL(...), Foo(...)
+; Type-like initializer calls: String(...), URL(...), Module::Foo(...)
 (call_expression
-  (simple_identifier) @types
+  [
+    (simple_identifier) @types
+    (scoped_identifier (simple_identifier) @types)
+  ]
+  (call_suffix)
   (#match? @types "^[A-Z]"))
   
 ; Self
