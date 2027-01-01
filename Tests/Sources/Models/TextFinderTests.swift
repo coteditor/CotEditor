@@ -9,7 +9,7 @@
 //
 //  ---------------------------------------------------------------------------
 //
-//  © 2017-2026 1024jp
+//  © 2017-2027 1024jp
 //
 //  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
@@ -647,10 +647,9 @@ import Testing
     ///
     /// - Throws: A replacement error or a missing layout manager.
     @Test(.timeLimit(.minutes(1)))
-    func undoLargeReplacementAfterClosingSplit() async throws {
+    func undoReplacementAfterClosingSplit() async throws {
         
-        let padding = String(repeating: String(repeating: "a", count: 99) + "\n", count: 50_000)
-        let string = "before\r" + padding
+        let string = "before\rtext\n"
         let document = TextDocument()
         document.textStorage.replaceCharacters(in: NSRange(), with: string)
         let controller = EditorTextViewController(document: document)
@@ -659,7 +658,6 @@ import Testing
         textView.delegate = controller
         let split = EditorTextView(textStorage: document.textStorage, lineEndingScanner: document.lineEndingScanner)
         split.delegate = controller
-        #expect(split.isLargeDocument)
         
         let undoManager = UndoManager()
         undoManager.groupsByEvent = false
@@ -679,7 +677,7 @@ import Testing
         undoManager.undo()
         #expect(textView.string == string)
         undoManager.redo()
-        #expect(textView.string == "after\r" + padding)
+        #expect(textView.string == "after\rtext\n")
     }
     
     

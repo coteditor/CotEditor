@@ -8,7 +8,7 @@
 //
 //  ---------------------------------------------------------------------------
 //
-//  © 2014-2026 1024jp
+//  © 2014-2027 1024jp
 //
 //  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
@@ -85,9 +85,7 @@ extension NSTextView {
         self.setSelectedRangesWithUndo(undoRanges)
         
         // -> AppKit fixes font attributes throughout the replaced range when copying it for undo (2026-12, macOS 27).
-        if let originalString, (self as? EditorTextView)?.isLargeDocument == true,
-           ranges == [textStorage.range], self.allowsUndo, let undoManager = self.undoManager
-        {
+        if let originalString, ranges == [textStorage.range], self.allowsUndo, let undoManager = self.undoManager {
             self.allowsUndo = false
             defer { self.allowsUndo = true }
             
