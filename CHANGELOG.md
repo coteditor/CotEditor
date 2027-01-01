@@ -10,6 +10,7 @@
 
 ### Fixes
 
+- Fix an issue in the Find window where the insertion point could go out of view when typing long or multiline text in the text fields.
 - Fix an issue where text following an emoji tag sequence could be rendered as missing glyphs after certain operations, such as opening a split editor, changing the line height, or printing.
 - [trivial] Fix an issue in split editors where changing the font or tab width could reset the right-to-left writing direction of the text.
 

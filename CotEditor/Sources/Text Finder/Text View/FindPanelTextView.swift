@@ -8,7 +8,7 @@
 //
 //  ---------------------------------------------------------------------------
 //
-//  © 2015-2026 1024jp
+//  © 2015-2027 1024jp
 //
 //  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
@@ -65,6 +65,7 @@ final class FindPanelTextView: RegexTextView {
         self.baseWritingDirection = (self.userInterfaceLayoutDirection == .rightToLeft) ? .rightToLeft : .natural
         
         // avoid wrapping
+        self.maxSize = .infinite
         self.isHorizontallyResizable = true
         self.isVerticallyResizable = true
         textContainer.widthTracksTextView = false
