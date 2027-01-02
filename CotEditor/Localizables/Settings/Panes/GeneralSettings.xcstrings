@@ -2012,7 +2012,7 @@
         },
         "pt" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "As janelas serão reabertas de acordo com o novo ajuste a partir da próxima inicialização após esta."
           }
         },

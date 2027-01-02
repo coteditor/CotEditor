@@ -9332,7 +9332,7 @@
         },
         "pt" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "O nome da pasta que contém o arquivo solto."
           }
         },
@@ -12838,7 +12838,7 @@
         },
         "pt" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "O nome não pode conter quebras de linha."
           }
         },

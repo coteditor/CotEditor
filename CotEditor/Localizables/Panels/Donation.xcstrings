@@ -698,7 +698,7 @@
         },
         "pt" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Como sinal do seu apoio, um emblema de café aparece na barra de estado enquanto o apoio contínuo estiver ativo."
           }
         },
@@ -934,7 +934,7 @@
         },
         "pt" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "O CotEditor fornece todos os recursos gratuitamente para todos. Você pode apoiar o projeto pagando um cafezinho para o desenvolvedor."
           }
         },

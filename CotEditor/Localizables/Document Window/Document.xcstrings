@@ -5209,13 +5209,13 @@
             "plural" : {
               "one" : {
                 "stringUnit" : {
-                  "state" : "needs_review",
+                  "state" : "translated",
                   "value" : "Apenas a primeira correspondência foi encontrada."
                 }
               },
               "other" : {
                 "stringUnit" : {
-                  "state" : "needs_review",
+                  "state" : "translated",
                   "value" : "Apenas as primeiras %lld correspondências foram encontradas."
                 }
               }

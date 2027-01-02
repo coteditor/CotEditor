@@ -2088,7 +2088,7 @@
         },
         "pt" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "primeiro grupo de captura"
           }
         },
@@ -2324,7 +2324,7 @@
         },
         "pt" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "quebra de linha"
           }
         },

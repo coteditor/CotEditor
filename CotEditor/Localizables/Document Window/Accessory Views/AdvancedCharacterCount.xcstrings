@@ -839,7 +839,7 @@
         },
         "pt" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Conte os caracteres da forma como as pessoas os percebem, conforme definido em Unicode. Um caractere que consiste em vários pontos de código Unicode, como emojis, é contado como um caractere."
           }
         },
