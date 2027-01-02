@@ -9,7 +9,7 @@
 //
 //  ---------------------------------------------------------------------------
 //
-//  © 2026 1024jp
+//  © 2026-2027 1024jp
 //
 //  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
@@ -47,25 +47,7 @@ public extension NSTextLayoutManager {
         }
         
         self.renderingAttributesValidator = { layoutManager, textLayoutFragment in
-            layoutManager.removeRenderingAttribute(.foregroundColor, for: textLayoutFragment.rangeInElement)
-            
-            guard
-                let string = layoutManager.textStorage?.string,
-                mode.validate(pattern: string)
-            else { return }
-            
-            for type in RegexSyntaxType.allCases.reversed() {
-                let textRanges = type.ranges(in: string, mode: mode)
-                    .compactMap(layoutManager.textRange(for:))
-                    .compactMap(textLayoutFragment.rangeInElement.intersection)
-                
-                guard !textRanges.isEmpty else { continue }
-                
-                let color = theme.color(for: type)
-                for textRange in textRanges {
-                    layoutManager.addRenderingAttribute(.foregroundColor, value: color, for: textRange)
-                }
-            }
+            layoutManager.applyRegularExpressionHighlight(mode: mode, theme: theme, in: textLayoutFragment.rangeInElement)
         }
         
         self.textContentManager?.updateRendering()
@@ -76,6 +58,39 @@ public extension NSTextLayoutManager {
     final func updateRegularExpressionHighlight() {
         
         self.textContentManager?.updateRendering()
+    }
+}
+
+
+// MARK: Private Extensions
+
+private extension NSTextLayoutManager {
+    
+    /// Applies the regular-expression syntax highlight to the given range by parsing the whole content string.
+    ///
+    /// - Parameters:
+    ///   - mode: Parse mode of regular expression.
+    ///   - theme: The color theme for regex highlighting.
+    ///   - textRange: The range to update the highlight.
+    func applyRegularExpressionHighlight(mode: RegexParseMode, theme: RegexTheme<NSColor>, in textRange: NSTextRange) {
+        
+        // clear the last highlight anyway
+        self.removeRenderingAttribute(.foregroundColor, for: textRange)
+        
+        guard let string = self.textStorage?.string else { return }
+        
+        // validate regex pattern
+        guard mode.validate(pattern: string) else { return }
+        
+        // highlight
+        for type in RegexSyntaxType.allCases.reversed() {
+            let color = theme.color(for: type)
+            for range in type.ranges(in: string, mode: mode) {
+                guard let range = self.textRange(for: range)?.intersection(textRange) else { continue }
+                
+                self.addRenderingAttribute(.foregroundColor, value: color, for: range)
+            }
+        }
     }
     
     
