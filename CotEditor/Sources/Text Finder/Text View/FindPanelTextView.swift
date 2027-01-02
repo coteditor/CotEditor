@@ -34,6 +34,7 @@ final class FindPanelTextView: RegexTextView {
     // MARK: Public Properties
     
     var action: (() -> Void)?
+    @Invalidating(.display) var placeholder: String = ""
     
     
     // MARK: Private Properties
@@ -101,6 +102,21 @@ final class FindPanelTextView: RegexTextView {
     
     
     // MARK: TextView Methods
+    
+    override func draw(_ dirtyRect: NSRect) {
+        
+        super.draw(dirtyRect)
+        
+        // draw placeholder
+        if self.string.isEmpty, !self.placeholder.isEmpty, let font {
+            let attributedPlaceholder = NSAttributedString(string: self.placeholder, attributes: [.font: font, .foregroundColor: NSColor.placeholderTextColor])
+            let inset = self.textContainerInset.width + (self.textContainer?.lineFragmentPadding ?? 0)
+            let x = (self.baseWritingDirection == .rightToLeft) ? self.bounds.maxX - inset - attributedPlaceholder.size().width : inset
+            
+            attributedPlaceholder.draw(at: NSPoint(x: x, y: self.textContainerInset.height))
+        }
+    }
+    
     
     /// The view is on focus.
     override func becomeFirstResponder() -> Bool {

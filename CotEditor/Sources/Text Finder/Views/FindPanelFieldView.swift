@@ -8,7 +8,7 @@
 //
 //  ---------------------------------------------------------------------------
 //
-//  © 2014-2026 1024jp
+//  © 2014-2027 1024jp
 //
 //  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
@@ -345,7 +345,7 @@ private struct FindTextField: NSViewRepresentable {
         let textView = FindPanelTextView()
         textView.allowsUndo = true
         textView.delegate = context.coordinator
-        textView.setValue(String(localized: self.prompt), forKey: "placeholderString")  // private property in NSTextView
+        textView.placeholder = String(localized: self.prompt)
         textView.setAccessibilityLabel(String(localized: self.prompt))
         
         let scrollView = SynchronizedScrollView()
